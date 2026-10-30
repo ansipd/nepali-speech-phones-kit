@@ -1,0 +1,55 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Build artefacts
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+
+# Test / tooling caches
+.pytest_cache/
+.pytest_basetemp*/
+.pytest_tmp*/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+
+# Tool state (WorkBuddy AI workspace memory) — not part of the package
+.workbuddy-ai/
+
+# Backup snapshots are not kept in the repository. The development trail —
+# per-change .bak copies of the lexicon and the Gold, the before/after capture
+# JSONs, the probe scripts and the run logs — is archived outside the repo.
+# This repository carries one release commit instead of that trail.
+*.bak
+*_failed_keep
+
+# Generated audit outputs. The gate and the harvest pipeline rewrite these on
+# every run; they are evidence for a single run, not source. The inputs the
+# tests and the pipeline read (corpus_latest.txt, zt_discards.tsv,
+# activation_hosts.json, oov_pending_batch.tsv) stay tracked on purpose.
+audit/corpus_latin_ignored.txt
+audit/corpus_hindi_ignored.txt
+audit/segment_snapshot_*.txt
+audit/*_w_flip.tsv
+audit/*_held_for_review.tsv
+audit/*_non_schwa_audit.tsv
+audit/night_shift.log
+audit/night_shift_summary_*.md

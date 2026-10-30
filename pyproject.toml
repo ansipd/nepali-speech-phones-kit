@@ -1,0 +1,63 @@
+[project]
+name = "nepali-speech-phones-kit"
+dynamic = ["version"]
+description = "Universal open-source G2P frontend for Standard Nepali: Devanagari (with Latin code-switch) text to canonical phoneme inventory for TTS training. Rule-based, no trained voice. Drops eSpeak's defective Nepali 'ne'."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Sandip Ghimire", email = "sandipghimire@nospam.example.com" }]
+keywords = [
+    "nepali",
+    "nepali-tts",
+    "g2p",
+    "grapheme-to-phoneme",
+    "text-to-speech",
+    "tts",
+    "phonemizer",
+    "devanagari",
+    "pronunciation",
+    "nlp",
+    "low-resource-languages",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Text Processing :: Linguistic",
+    "Natural Language :: Nepali",
+    "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.optional-dependencies]
+trainers = ["openpyxl", "indicxlit"]
+dev = ["pytest", "build"]
+
+[project.scripts]
+nspc = "nspc.cli:main"
+
+# NOTE: no [project.urls] table on purpose. This is a local, unpublished
+# project; the previous entries pointed at a repository that does not exist
+# (and at a CITATION.cff that is not shipped), which put dead links into the
+# built package metadata.
+
+[build-system]
+requires = ["setuptools>=77.0.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.dynamic]
+version = {attr = "nspc._version.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["nspc*"]
+
+[tool.setuptools.package-data]
+nspc = ["data/*.tsv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

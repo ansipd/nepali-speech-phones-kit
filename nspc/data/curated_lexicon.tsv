@@ -1,0 +1,146 @@
+# curated_lexicon.tsv — hand-maintained; the single source of truth for
+# lexicon._load_curated() (moved out of Python in Phase 3.4, 2026-09-15).
+# Validate with tools/export_curated_lexicon.py.
+# Schema: word<TAB>branch<TAB>retain<TAB>tags<TAB>note
+# tags: comma-separated key=0|1 (sorted); retain: TRUE|FALSE
+अगष्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'August' — ष्ट conjunct-final loan, no schwa (agaṣṭ)
+अनटेस्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'untested' — न-ट loan cluster, dental n kept (anṭesṭ)
+अनलाइन	C5	FALSE	donor_schwa=0,foreign=1	English 'online' — ा+इ -> ai diphthong (anlain/onlain)
+अप्थाल्मोलोजिष्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'ophthalmologist' — ष्ट cluster-final loan, no schwa (apthālmolojisṭ)
+अफिसर	C5	FALSE	donor_schwa=0,foreign=1	English 'officer' — loanword ending in live र, no schwa retention
+अर्डर	C5	FALSE	donor_schwa=0,foreign=1	English 'order' — र्ड-before-र loan cluster (arḍar -> arḍr)
+इजिप्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'Egypt' — प्ट cluster-final loan, no final schwa (ijipT)
+इण्डेक्स	C5	FALSE	donor_schwa=0,foreign=1	English 'index' — क्स cluster-final loan, no schwa (iṇḍeks)
+इन्चार्ज	C5	FALSE	donor_schwa=0,foreign=1	English 'incharge' — conjunct-final loan
+इन्स्योरेन्स	C5	FALSE	donor_schwa=0,foreign=1	English 'insurance' — न्स conjunct-final loan, final schwa deletes (insyorens)
+इभेन्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'event' — न्ट cluster-final loan, no schwa (ibheṇṭ)
+इमिरेट्स	C5	FALSE	donor_schwa=0,foreign=1	English 'Emirates' — ट्स cluster-final loan, no schwa
+इम्पेक्स	C5	FALSE	donor_schwa=0,foreign=1	English 'Imex' (proper noun) — क्स cluster-final loan, no schwa (imeks)
+एक्सचेञ्ज	C5	FALSE	donor_schwa=0,foreign=1	English 'exchange' — ञ्ज cluster-final loan, no schwa (eksaceñj)
+एक्सपर्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'expert' — क्स-प loan cluster (eksparṭ)
+एण्ड	C5	FALSE	donor_schwa=0,foreign=1	English 'and' — ण्ड cluster-final loan (eND); native काण्ड retains, hence curated
+एन्ड	C5	FALSE	donor_schwa=0,foreign=1	English 'and' (न्ड spelling) — cluster-final loan (enD)
+एभरेष्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'Everest' — ष्ट conjunct-final loan, final schwa deletes (ebharest). न्ट/र्ट/स्ट are covered by the general loan rule, but ष्ट is AMBIGUOUS (native कष्ट -> kashaTa retains), so Everest is curated.
+एभरेस्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'Everest' — स्ट spelling variant (ebharest); see एभरेष्ट.
+ओभरहेड	C5	FALSE	donor_schwa=0,foreign=1	English 'overhead' — र-ह loan cluster, R7.6 epenthesis suppressed (obharheḍ)
+काउन्सिल	C5	FALSE	donor_schwa=0,foreign=1	English 'council' — ा+उ -> au diphthong (kaunsil)
+केन	C5	FALSE	donor_schwa=0,foreign=1	English 'Ken/Cain' name — bare-final न loan, no schwa (ken)
+क्याम्प	C5	FALSE	donor_schwa=0,foreign=1	English 'camp' — cluster-final loan, no schwa
+गूजबम्प	C5	FALSE	donor_schwa=0,foreign=1	English 'goosebump' — म्प cluster-final loan, no schwa (gūjbamp)
+ग्राउन्ड	C5	FALSE	donor_schwa=0,foreign=1	English 'ground' — न्ड cluster-final loan, no schwa (grāuṇḍ)
+ग्राण्ड	C5	FALSE	donor_schwa=0,foreign=1	English 'grand' — न्ड cluster-final loan, no schwa (grāṇḍ)
+ग्रिजमन	C5	FALSE	donor_schwa=0,foreign=1	name 'Guzman' — ज-म loan cluster (grijman)
+घेर	C6	FALSE	native=1	gher (boundary/limit noun — frequent; surround-verb rare)
+चार्ज	C5	FALSE	donor_schwa=0,foreign=1	English 'charge' — र्ज cluster-final loan (ca:rj)
+चार्म	C5	FALSE	donor_schwa=0,foreign=1	English 'charm' — र्म cluster-final loan, no schwa (cārm)
+चार्ल्स	C5	FALSE	donor_schwa=0,foreign=1	English name 'Charles' — ल्स cluster-final loan, no schwa (cārls)
+छेतेन	C5	FALSE	donor_schwa=0,foreign=1	name 'Cheten' — bare-final न loan, no schwa (cheten)
+जवाहिरात	C5	FALSE	donor_schwa=0,foreign=1	Persian javahiraat — Aagantuk व -> /v/
+जिम्मेवार	C5	FALSE	donor_schwa=0,foreign=1	Persian zimmawaar — Aagantuk व -> /v/
+टेक्सटाइल	C5	FALSE	donor_schwa=0,foreign=1	English 'textile' (ा-ि spelling) — स-ट cluster -> TekSTa:il
+टेक्सटायल	C5	FALSE	donor_schwa=0,foreign=1	English 'textile' — स-ट cluster + य-as-/ai/ -> TekSTa:il
+टेष्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'test' (ष्ट spelling) — cluster-final loan (TesT); native दुष्ट retains, hence curated
+टेस्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'test' — cluster-final loan, no schwa
+ट्रम्प	C5	FALSE	donor_schwa=0,foreign=1	English 'Trump' — conjunct-final proper-noun loan, no schwa
+ट्रान्सप्लान्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'transplant' — न्ट cluster-final loan, no schwa (transplanṭ)
+ट्रान्सफर्मर	C5	FALSE	donor_schwa=0,foreign=1	English 'transformer' — स-फ loan cluster (tra:ns-pharmar)
+ट्रेडमार्क	C5	FALSE	donor_schwa=0,foreign=1	English 'trademark' — र्क conjunct-final loan, final schwa deletes (TreDama:rk)
+डाउन	C5	FALSE	donor_schwa=0,foreign=1	English 'down' — ा+उ -> au diphthong (daun)
+डाउनलोड	C5	FALSE	donor_schwa=0,foreign=1	English 'download' — ा+उ -> au + न्-ल coda (daunloD)
+डायमन्ड	C5	FALSE	donor_schwa=0,foreign=1	English 'diamond' — न्ड cluster-final loan, no schwa (dāymanḍ)
+डिपमाइन्ड	C5	FALSE	donor_schwa=0,foreign=1	English 'DeepMind' — डिप+माइन्ड compound, ा+इ -> ai + न्ड coda (DipmainD)
+डिपसिक	C5	FALSE	donor_schwa=0,foreign=1	English 'dipstick' — प-स loan cluster (ḍipsik)
+डेनमार्क	C5	FALSE	donor_schwa=0,foreign=1	English 'Denmark' — र्क cluster-final loan (Denma:rk)
+डेस्क	C5	FALSE	donor_schwa=0,foreign=1	English 'desk' — cluster-final loan, no schwa
+डोनाल्ड	C5	FALSE	donor_schwa=0,foreign=1	English 'Donald' — conjunct-final proper-noun loan, no schwa
+ड्राफ्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'draft' — फ्ट cluster-final loan, no schwa (drāphṭ)
+तलवार	C5	FALSE	donor_schwa=0,foreign=1	Persian talwar — Aagantuk व -> /v/
+नाइके	C5	FALSE	donor_schwa=0,foreign=1	English 'naike' (leader loan) — ा+इ -> ai diphthong
+नेदरल्यान्ड्स	C5	FALSE	donor_schwa=0,foreign=1	English 'Netherlands' — न्ड्स cluster-final loan (nedarlya:nDs)
+नेवा	C5	FALSE	donor_schwa=0,foreign=1	Newar endonym (Newa:) — same root as नेवार, Aagantuk व -> /v/
+नेवाः	C5	FALSE	donor_schwa=0,foreign=1	Newar endonym (Newa:) — same root as नेवार, Aagantuk व -> /v/; ः silent per NSPC Visarga Policy
+नेवार	C5	FALSE	donor_schwa=0,foreign=1	Newari (Indigenous) — Aagantuk व -> /v/
+न्यूयोर्क	C5	FALSE	donor_schwa=0,foreign=1	English proper noun 'New York' — र्क cluster-final loan, no schwa (nyu:york)
+पडकास्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'podcast' — ड-क loan cluster (paḍkāsṭ)
+पार्क	C5	FALSE	donor_schwa=0,foreign=1	
+पावर	C5	FALSE	donor_schwa=0,foreign=1	English 'power' — Aagantuk व -> /v/
+पेमेनट	C5	FALSE	donor_schwa=0,foreign=1	English 'payment' — नट cluster-final loan, no schwa (pemenṭ)
+पोस्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'post' — स्ट cluster-final loan, no schwa
+प्रेसिडेन्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'president' — न्ट cluster-final loan, no schwa (presiḍenṭ)
+प्रोजेक्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'project' — क्ट cluster-final loan, no schwa (projekṭ)
+प्लाइउड	C5	FALSE	donor_schwa=0,foreign=1	English 'plywood' — ा+इ -> ai diphthong (plaiuD) + ड coda
+फन्ड	C5	FALSE	donor_schwa=0,foreign=1	English 'fund' — न्ड cluster-final loan (phanD)
+फष्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'fist' — ष्ट conjunct-final loan, no schwa (phasṭ)
+फाष्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'fast' — ष्ट cluster-final loan (pha:sT)
+फिचर्ड	C5	FALSE	donor_schwa=0,foreign=1	English 'featured' — र्ड cluster-final loan, no schwa (phicarḍ)
+फिल्म	C5	FALSE	donor_schwa=0,foreign=1	English 'film' — cluster-final loan, no schwa
+फेर	C6	FALSE	native=1	pher (fold/turn noun — frequent; 'again' is फेरि)
+फ्लिप्ड	C5	FALSE	donor_schwa=0,foreign=1	English 'flipped' — प्ड cluster-final loan (phlipD)
+बक्स	C5	FALSE	donor_schwa=0,foreign=1	English 'box' — क्स cluster-final loan (baks)
+बिटकोइन	C5	FALSE	donor_schwa=0,foreign=1	English 'bitcoin' — ट-क cluster -> biTkoin
+बेर	C6	FALSE	native=1	ber (time/occasion, noun — frequent; निकै बेर)
+बेष्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'best' — ष्ट conjunct-final loan, no schwa (besṭ)
+बैङ्क	C5	FALSE	donor_schwa=0,foreign=1	English 'bank' — ङ्क cluster-final loan, no schwa
+बैङ्कर्स	C5	FALSE	donor_schwa=0,foreign=1	English 'bankers' — र्स cluster-final loan, no schwa (baiṅkars)
+भेरियन्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'variant' — न्ट cluster-final loan, no schwa (bheriyaṇṭ)
+मर्चेन्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'merchant' — न्ट cluster-final loan, no schwa (marcenṭ)
+माइन्ड	C5	FALSE	donor_schwa=0,foreign=1	English 'mind' — final न्ड coda + ा+इ diphthong (mainD); न्ड excluded from the general rule (native झुन्ड)
+मार्च	C5	FALSE	donor_schwa=0,foreign=1	English 'March' — र्च cluster-final loan (ma:rc)
+मास्क	C5	FALSE	donor_schwa=0,foreign=1	English 'mask' — conjunct-final (स्क) loan, no final schwa (maask)
+मुभमेन्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'movement' — भ-म loan cluster (mubhmeṇṭ)
+मेरिगोल्ड	C5	FALSE	donor_schwa=0,foreign=1	English 'marigold' — ल्ड cluster-final loan, no schwa (merigolḍ)
+मोटरसाइकल	C5	FALSE	donor_schwa=0,foreign=1	English 'motorcycle' — मोटर+साइकल compound, ा+इ -> ai in the साइकल part (moTarsaikal)
+मोबाइल	C5	FALSE	donor_schwa=0,foreign=0	English 'mobile' — a: i (no diphthong contraction)
+म्युटेन्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'mutant' — न्ट cluster-final loan, no schwa (myuṭeṇṭ)
+राउन्ड	C5	FALSE	donor_schwa=0,foreign=1	English 'round' — न्ड cluster-final loan (ra:unD)
+रिचार्ज	C5	FALSE	donor_schwa=0,foreign=1	English 'recharge' — र्ज cluster-final loan, no schwa (ricārj)
+रिपोर्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'report' — र्ट cluster-final loan, no schwa (ripōrṭ)
+रिफ्लेक्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'reflect' — क्ट cluster-final loan (riphlekT)
+रिवाज	C5	FALSE	donor_schwa=0,foreign=1	Persian riwaj — Aagantuk व -> /v/
+रिसोर्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'resort' — final र्ट coda, no schwa (risorT)
+रिस्क	C5	FALSE	donor_schwa=0,foreign=1	English 'risk' — cluster-final loan, no schwa
+लर्न	C5	FALSE	donor_schwa=0,foreign=1	English 'learn' — र्न cluster-final loan (larn)
+लाइन	C5	FALSE	donor_schwa=0,foreign=1	English 'line' — ा+इ -> ai diphthong (lain)
+लाइफ	C5	FALSE	donor_schwa=0,foreign=1	English 'life' (नेपाल लाइफ इन्स्योरेन्स) — ा+इ -> ai diphthong (laif)
+लोडसेडिङ	C5	FALSE	donor_schwa=0,foreign=1	English 'load shedding' — ड-स cluster -> loDseDiŋ
+वकिल	C5	FALSE	donor_schwa=0,foreign=1	Arabic wakil — Aagantuk व -> /v/
+वजन	C5	FALSE	donor_schwa=0,foreign=1	Persian vajan — Aagantuk व -> /v/
+वाइफ	C5	FALSE	donor_schwa=0,foreign=1	English 'wife' — ा+इ -> ai diphthong (waif)
+वाटर	C5	FALSE	donor_schwa=0,foreign=1	English 'water' — Aagantuk व -> /v/
+वारिस	C5	FALSE	donor_schwa=0,foreign=1	Arabic waaris — Aagantuk व -> /v/
+सबस्टेसन	C5	FALSE	donor_schwa=0,foreign=1	English 'substation' — ब-स/स-ट clusters -> sabSTesan
+सलवार	C5	FALSE	donor_schwa=0,foreign=1	Persian salwar — Aagantuk व -> /v/
+साउथ	C5	FALSE	donor_schwa=0,foreign=1	English 'south' — ा+उ -> au diphthong (sauth)
+सेकेन्ड	C5	FALSE	donor_schwa=0,foreign=1	English 'second' — final न्ड coda, no schwa (sekend)
+सेर	C6	FALSE	tatsama=1	ser (unit of weight, noun — frequent)
+सोसल	C5	FALSE	donor_schwa=0,foreign=1	English 'social' — loan; medial स-ल keeps /a/ (no cluster)
+स्ट्रेन	C5	FALSE	donor_schwa=0,foreign=1	English 'strain' — न bare-final loan, no schwa (sṭren)
+रिजल्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'result' — ल्ट conjunct is not a safe ending (Gold दुईपल्ट), foreign tag drops final schwa (rijalT)
+बर्खास्त	C5	FALSE	donor_schwa=0,foreign=1	Perso-Arabic 'barkhast' — स्त conjunct is native-prone (व्यस्त), foreign tag drops final schwa (barkha:st)
+डिफल्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'default' — ल्ट coda, foreign tag drops final schwa (DiphalT)
+इन्सल्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'insult' — ल्ट coda, foreign tag drops final schwa (insalT)
+फल्ट	C5	FALSE	donor_schwa=0,foreign=1	English 'fault' — ल्ट coda, foreign tag drops final schwa (phalT)
+लिङ्क	C5	FALSE	donor_schwa=0,foreign=1	the English 'link' — ङ्क coda (native अङ्क uses ङ्क too, so lexical)
+सर्च	C5	FALSE	donor_schwa=0,foreign=1	the English 'search' — र्च coda (native खर्च retains)
+पम्प	C5	FALSE	donor_schwa=0,foreign=1	the English 'pump' — म्प coda (native भूकम्प retains)
+ट्याङ्क	C5	FALSE	donor_schwa=0,foreign=1	the English 'tank' — ङ्क coda
+पोर्क	C5	FALSE	donor_schwa=0,foreign=1	the English 'pork' — र्क coda (native तर्क retains)
+बेल्ट	C5	FALSE	donor_schwa=0,foreign=1	the English 'belt' — ल्ट coda (Gold दुईपल्ट retains)
+हेल्प	C5	FALSE	donor_schwa=0,foreign=1	the English 'help' — ल्प coda (native विकल्प retains)
+र्याङ्क	C5	FALSE	donor_schwa=0,foreign=1	the English 'rank' — ङ्क coda
+होमवर्क	C5	FALSE	donor_schwa=0,foreign=1	the English 'homework' — र्क coda
+जम्प	C5	FALSE	donor_schwa=0,foreign=1	the English 'jump' — म्प coda
+बोल्ट	C5	FALSE	donor_schwa=0,foreign=1	the English 'bolt' — ल्ट coda
+अलार्म	C5	FALSE	donor_schwa=0,foreign=1	the English 'alarm' — र्म coda (native धर्म retains)
+डिस्क	C5	FALSE	donor_schwa=0,foreign=1	the English 'disk' — स्क coda (native वयस्क retains)
+फोर्क	C5	FALSE	donor_schwa=0,foreign=1	the English 'fork' — र्क coda
+सिङ्क	C5	FALSE	donor_schwa=0,foreign=1	the English 'sink' — ङ्क coda
+सर्भ	C5	FALSE	donor_schwa=0,foreign=1	the English 'serve' — र्भ coda (native सन्दर्भ retains)
+सिटबेल्ट	C5	FALSE	donor_schwa=0,foreign=1	the English 'seatbelt' — ल्ट coda
+क्लर्क	C5	FALSE	donor_schwa=0,foreign=1	the English 'clerk' — र्क coda
+रिसर्च	C5	FALSE	donor_schwa=0,foreign=1	the English 'research' — र्च coda
+स्टर्म	C5	FALSE	donor_schwa=0,foreign=1	the English 'storm' — र्म coda
+बर्थ	C5	FALSE	donor_schwa=0,foreign=1	the English 'birth' — र्थ coda (native अर्थ retains)
+डम्प	C5	FALSE	donor_schwa=0,foreign=1	the English 'dump' — म्प coda
+डिस्टर्ब	C5	FALSE	donor_schwa=0,foreign=1	the English 'disturb' — र्ब coda (native अर्ब retains)
+डार्क	C5	FALSE	donor_schwa=0,foreign=1	the English 'dark' — र्क coda

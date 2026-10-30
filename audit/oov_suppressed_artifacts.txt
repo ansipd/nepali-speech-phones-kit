@@ -1,0 +1,141 @@
+# Permanent OOV artifact suppression list.
+#
+# Words here are corpus/tokenizer ARTIFACTS (gibberish fragments, doubled-suffix
+# typos, scrape noise) that are NOT real Nepali vocabulary. They are dropped
+# entirely and must NEVER reach a human review matrix. tools/oov_flag_corpus.py
+# reads this file and skips every listed word, so a resolved artifact stops
+# re-entering the queue on each sweep (the flagger re-derives flags from the
+# corpus snapshot every run, so without this list the same artifacts reappear).
+#
+# One word per line. '#' starts a comment. Whitespace is trimmed.
+#
+# --- Batch 16 discards (owner ruling 2026-09-25) ---------------------------
+अविभ	# fragment (prefix of अविभाज्य), never a standalone word
+लिम्ब्कनेच्टलगायतका	# scrape gibberish
+सर्तकताको	# typo — correct form is सतर्कताको
+निजत्वलाईलाई	# typo — doubled suffix (…लाईलाई)
+
+# --- Batch 17 discard pile (owner ruling 2026-09-26) -----------------------
+न्ह्र्वु	# scrape gibberish (impossible n-h-r cluster)
+पुनप्र्रयोगको	# corpus typo (पुनःप्र्रयोगको / पुनःप्रयोगको)
+लेक्क्ष्य	# corpus typo
+ट्रम्पलमेन्टको	# invalid token / typo
+
+# --- Sweep-B18 discard pile (owner ruling 2026-09-26) ---------------------
+एीःद्यक्ष्क्	# scrape gibberish (visarga mid-cluster, impossible sequence)
+डिस्ट्क्टि	# scrape gibberish (garbled, no word boundary)
+अधित्रकारी	# corpus typo / invalid token
+मानसकिताले	# corpus typo — correct form is मानसिकताले
+हराएनमार्चसँगै	# tokenizer run-on (हराएन + मार्च + सँगै glued)
+वाकाङ्क्षाले	# corpus typo — correct form is आकाङ्क्षाले
+
+# --- Batch 22 discard pile (owner ruling 2026-09-27) ----------------------
+ल्ब्क्ष्ःब्	# scrape gibberish (impossible virama run, visarga mid-cluster)
+क्ष्ब्त्ब्	# scrape gibberish (impossible virama run)
+ल्ब्त्त्ब्	# scrape gibberish (impossible virama run)
+ब्क्ष्	# scrape gibberish (impossible virama run)
+गुनार्सदोतिरबीच	# mangled multi-fragment run-on (no word boundary)
+सरक्षण	# corpus typo — correct form is संरक्षण
+भारण्डपंक्षी	# mangled / garbled token
+
+# --- Zero-Touch GC 2026-09-27 ----------------------
+राष्ट्र्रपति	# impossible र्र्र (typo for राष्ट्रपति)
+पार्र्र्र्छ	# impossible 4x r
+कन्स्ट्रसन	# corpus typo for कन्स्ट्रक्सन
+इन्डोआथ्र्र्रो	# impossible 3x r
+वर्त्स्य	# garbled conjunct (no attested word)
+मत्स्त्यगन्धाको	# garbled (extra त; correct मत्स्यगन्धा)
+ल्च्द्यको	# impossible onset cluster l-c-d-y
+क्भ्म्च्ब्	# gibberish (no vowel)
+क्ष्क्ष्क्ष्	# gibberish (repeated क्ष्)
+ँभ्ल्ँक्ष्त्	# gibberish (chandrabindu mid-cluster)
+सङ्ग्र्रह	# doubled र्र (typo for सङ्ग्रह)
+इएक्स	# garbled latin-letter run (X)
+विष्ण्ॉहरि	# Hindi-only ॉ vowel sign (garbled)
+
+# --- Pin-artifact purge 2026-09-28 ----------------------
+पन्त्र्र	# doubled र्र (typo artifact; pinned by fiat 2026-09-28, now purged)
+राष्ट्र्रियस्तरका	# doubled र्र (typo artifact; pinned by fiat 2026-09-28, now purged)
+ंक्षिप्त	# leading anusvara fragment (not a word; pinned by fiat 2026-09-28, now purged)
+विज्ञप्तीः	# trailing visarga fragment (corpus artifact; pinned by fiat 2026-09-28, now purged)
+
+# --- Pin-artifact purge pass 2 2026-09-28 ----------------------
+संक्षिप्	# bare terminal virama (truncated)
+माइक्रोेसफ्टले	# two consecutive matras (impossible)
+िक्ष्लतभििष्नभलअभ	# leading sign (fragment)
+ज्ञज्ञघ	# keyboard mash / gibberish
+राम्रंरी	# keyboard mash / gibberish
+श्श्श्श्श्श्श्श्श्श	# repeated virama-consonant run (gibberish)
+श्श्श्श्श्श्श	# repeated virama-consonant run (gibberish)
+
+# --- Night shift 2026-09-28 ----------------------
+कॉलेज	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+कॉमर्स	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+बॉक्स	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+स्ट्रॉन्गेस्ट	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+रिकाॅर्ड	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+लॉर्ड	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+ऑपरेशन	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+रिकॉर्ड	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+मॉनिटरिंग	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+पॉलिटिकल	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+लॉन्च	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+ट्रांसफॉर्मेशन	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+लॉन्ड्रिंग	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+पर्माफ्रॉस्ट	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+हाइड्रोलॉजिकल	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+शॉर्ट्स	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+जॉब्स	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+रॉबर्ट्स	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+ट्रॉपिकल	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+अवॉर्ड	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+शॉर्ट	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+कॉन्टेस्ट	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+कॉक्स	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+इकोलॉजिस्ट	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+रॉयल्स	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+ऑडियोबुक	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+पॉडकास्ट	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+कॉम्पैक्ट	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+एस्ट्रोनॉमिकल	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+ऑब्जेक्ट्स	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+सॉफ्ट	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+ऑपरेटिंग	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+न्यूरोलॉजिकल	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+स्काईवॉचर्स	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+ऑब्जेक्ट	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+कॉल्स	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+नॉवेलिस्ट	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+रिस्पॉन्स	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+इलेक्ट्रॉनिक्स	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+पॉपुलिस्ट	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+मॉडर्निस्ट	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+कोऑपरेशन	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+माइक्रोसॉफ्ट	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+कॉर्पोरेशन	# non-Nepali Devanagari char (ॅ ॉ ऑ ऱ)
+
+# --- Night shift 2026-09-28 ----------------------
+माइक्रोेसफ्ट	# two consecutive matras (impossible)
+निर्र्देेशन	# two consecutive matras (impossible)
+ेक्स	# leading sign (fragment)
+कन्फिेगुरेबल	# two consecutive matras (impossible)
+
+# --- Night shift 2026-09-28 ----------------------
+डेस्टिेशन	# two consecutive matras (impossible)
+
+# --- Night shift 2026-09-29 ----------------------
+कुदिरहनुपर्र्र्नेे	# two consecutive matras (impossible)
+
+# --- Night shift 2026-10-01 ----------------------
+होेल्डिङ	# two consecutive matras (impossible)
+
+# --- Night shift 2026-10-03 ----------------------
+ह्छण्ण्ण्भ	# repeated virama-consonant run (gibberish)
+
+# --- Night shift 2026-10-04 ----------------------
+ेडरेशन	# leading sign (fragment)
+ोर्स	# leading sign (fragment)
+
+# --- Night shift 2026-10-05 ----------------------
+वर्र्र्र्र्र्र्र्र्ष	# repeated virama-consonant run (gibberish)
+ुरेमिट्यान्स	# leading sign (fragment)

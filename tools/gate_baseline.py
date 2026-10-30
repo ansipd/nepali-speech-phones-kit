@@ -1,0 +1,141 @@
+# -*- coding: utf-8 -*-
+"""SINGLE SOURCE OF TRUTH for the local CI gate baselines.
+
+2026-10-04. The three resolvers (`auto_resolve_loans`, `auto_resolve_tatsama`,
+`oov_auto_resolve`) each carried a PRIVATE copy of `EXPECTED_GOLD` /
+`EXPECTED_L3`. When the W6 change legitimately moved L3
+`68bb22da…` -> `3aba0c58…`, only `auto_resolve_loans` was updated; the other two
+were left at the much older `ed45a291…`. Their gate therefore failed BY
+CONSTRUCTION (`l3 = (sha == EXPECTED_L3)`), and the `Fatal Rollback` branch
+silently discarded **every tatsama and OOV ingest for two full night cycles**
+(2026-10-04 01:27 and 05:51) before the loop's two-consecutive-failures rule
+stopped it.
+
+This is the "duplicated predicate list drifts" failure mode. The values now live
+HERE ONLY — do not re-inline them into a tool. Import:
+
+    from tools.gate_baseline import EXPECTED_GOLD, EXPECTED_L3
+
+`tests/test_gate_baseline_single_source.py` is a STRUCTURAL guard: it asserts the
+source of each resolver imports from here and no longer inlines the literals, so
+a re-inline is caught even though it would change no behaviour.
+"""
+
+# Prime Directive: the engine must stay 100 % accurate on Gold, or roll back.
+# Gold is EVIDENCE — never rewrite Gold to match the engine.
+#
+# History (the count is a MECHANICAL consequence of the Gold row count; the
+# substantive invariant is `engine_ok == gold_rows`, i.e. 100 %):
+#   3566  -> 3671   (owner directive 2026-10-05: "we will first extend gold and
+#                    review remaining items later" — append 105 coverage rows,
+#                    ids 3568..3672, from audit/gold_extension_proposed_rows.tsv.
+#                    Independently re-verified: audit/verify_gold_extension_20261005.py
+#                    -> PASS 105/105. Engine agreement 3671/3671.)
+#   3671  -> 3684   (owner review batch 2026-10-11 — the native-ear rulings on the
+#                    12-item owner queue, audit/owner_review_queue_20261006.md.
+#                    TWO in-place Gold corrections, both owner-ruled by ear:
+#                      130 एकाएक   e k a: e k   -> e k a: y e k   (item 2, R7.5 glide)
+#                      429 थिएटर   th i e T a r -> th i y e T a r (item 5)
+#                    ONE contaminated auto-derived row repaired:
+#                      3654 पीडीएनएको  was generated FROM the defective engine and
+#                           read p i D i y e n a y e k o; it now reads
+#                           p i D i e n e k o, i.e. its own letters, per item 7.
+#                    PLUS 13 append-only coverage rows, ids 3673..3685 (item 3,
+#                    the §6 "0-slot schwa_labels" rows; col5 left empty as the
+#                    owner accepted. The 14th candidate, ५०००ई, was ruled CORRUPT
+#                    and dropped.) 8 of the 13 are numeral/ordinal rows whose
+#                    reading is realised by the number module, not by
+#                    `lx.process`, so they are deliberately EMPTY in the L3
+#                    snapshot — see the ac364d50 delta note below.
+#                    Engine agreement 3684/3684.)
+# The 2026-10-05 extension is ADDITIVE (append-only). No existing row's reading
+# was altered by it; the one in-place Gold correction of that day
+# (परराष्ट्रमन्त्री, row 2329, owner ruling) is row-count neutral.
+EXPECTED_GOLD = 3684
+
+# L3 = sha256 of `tools/segment_snapshot.py` (default tag SNAP).
+#
+# History (each supersedes the one before; the delta is enumerated at the
+# re-baseline site in `tools/auto_resolve_loans.py`, which is where the
+# enumeration comments live):
+#   074828bb… -> ed45a291…   (owner IPA review, 2026-09-30)
+#   ed45a291… -> 680ad0ce…   (R3 schwa inheritance)
+#   680ad0ce… -> 68bb22da…   (R3 guard removal / one-way-mandate)
+#   68bb22da… -> 3aba0c58…   (2026-10-03, W6 GDJ / F-1)
+#   3aba0c58… -> 2d56f369…   (2026-10-05, owner-directed Gold extension +
+#                             the परराष्ट्रमन्त्री Gold correction)
+#   2d56f369… -> 5971b0dc…   (2026-10-05, letter-acronym fix: ओसीए/आईपीएल/एनटिए
+#                             read letter-by-letter, incl. behind a case suffix)
+#   5971b0dc… -> c5a972b0…   (2026-10-06, owner ruling: नभए DOES take the R7.5
+#                             glide — the `hiatus_no_glide` pin was wrong)
+#
+# 3aba0c58 delta = EXACTLY 2 rows, both NO_GOLD_DERIVED, both the intended W6
+# host-schwa drop:
+#     ज्ञाननिर्माणमुखी  g y a: n a n i r m a: N m u kh i -> g y a: n n i r m a: N m u kh i
+#     स्वरवर्णमध्ये    s w a r a b a r N a m a dh y e   -> s w a r b a r N a m a dh y e
+#
+# 2d56f369 delta = PROVEN by audit/verify_l3_delta_20261005.py (two separate
+# processes; the engine memoises onto function objects):
+#   rows 10698 -> 11013  (+315 = 105 new Gold words x 3 eval modes)
+#   added   315   removed 0
+#   CHANGED   3   -- ALL of them परराष्ट्रमन्त्री (the one word pinned that day),
+#                    in all three eval modes:
+#       p a r r a: s T r a m a n t r i  ->  p a r a r a: s T r a m a n t r i
+#   Zero collateral: no other Gold word's output moved in any mode.
+#
+# 5971b0dc delta = PROVEN by the same two-process harness
+# (audit/verify_l3_delta_20261005.py; the 2d56f369 snapshot is preserved as
+# audit/l3_baseline_2d56f369.txt):
+#   rows 11013 -> 11013  (unchanged; no Gold rows added or removed)
+#   added 0   removed 0
+#   CHANGED   2   -- both एनटिए (Gold 137), in the two modes where the rule
+#                    path (not the lexicon pin) decides:
+#       NORMAL              e n T i e        (already correct via the pin)
+#       NO_GOLD_DERIVED     e n a T i y e -> e n T i e
+#       RULE_GENERALIZATION e n a T i y e -> e n T i e
+#   The word now reads letter-by-letter on the RULE path, i.e. the acronym fix
+#   makes the engine agree with its own Gold/lexicon instead of relying on a
+#   GOLD_DERIVED pin. Zero collateral: no other Gold word moved in any mode.
+#   (The two परराष्ट्र outlier rows corrected the same day are not Gold words,
+#    so they cannot appear in this snapshot.)
+#
+# c5a972b0 delta = PROVEN by the same two-process harness (the 5971b0dc snapshot
+# is preserved as audit/l3_baseline_5971b0dc.txt):
+#   rows 11013 -> 11013  (unchanged)
+#   added 0   removed 0
+#   CHANGED   2   -- both नभए (Gold 3301), owner ruling 2026-10-06:
+#       NORMAL                 n a bh a e -> n a bh a y e
+#       RULE_GENERALIZATION    n a bh a e -> n a bh a y e
+#   (NO_GOLD_DERIVED was already n a bh a y e: GOLD_DERIVED rows are disabled
+#    in that mode, so the rule path already produced the correct glide.)
+#   नभए's lexicon row was `hiatus_no_glide` + GOLD_DERIVED; the owner ruled the
+#   glide correct, so the row now echoes the rule. Zero collateral.
+#
+# ac364d50 delta = PROVEN by audit/verify_l3_delta_20261011.py (the c5a972b0
+# snapshot is preserved as audit/l3_new.txt; the new one as
+# audit/segment_snapshot_SNAP.txt, byte-identical to the two independent runs
+# audit/_l3_run1_20261011.txt and _l3_run2_20261011.txt):
+#   rows 11013 -> 11052  (+39 = 13 new Gold words x 3 eval modes)
+#   added   39   removed 0
+#   CHANGED   9   -- every one traced to a named owner ruling:
+#     एकाएक      NORMAL, RULE_GENERALIZATION
+#                  e k a: e k -> e k a: y e k            (item 2)
+#     थिएटर      NORMAL, RULE_GENERALIZATION
+#                  th i e T a r -> th i y e T a r        (item 5)
+#     पीडीएनएको   all 3 modes
+#                  p i D i y e n a y e k o -> p i D i e n e k o  (item 7; the row
+#                  was auto-derived FROM the defective engine, so it moved in
+#                  NORMAL too — it is now letter-by-letter like its own Gold)
+#     एनआरएन      NO_GOLD_DERIVED only
+#                  e n a: r a y e n a -> e n a: r e n    (item 7; Gold 136)
+#     एसएसपी      NO_GOLD_DERIVED only
+#                  e s a y e s p i -> e s e s p i        (item 7; Gold 1812)
+#   The last two were caught BY the harness, not predicted by it. Same shape as
+#   the 2026-10-05 एनटिए delta: NO_GOLD_DERIVED disables the GOLD_DERIVED pin,
+#   so the RULE path decides — and the rule path was defective until the item-7
+#   letter-acronym fix. NORMAL was already correct via the pin, hence a
+#   single-mode delta. Both now agree with their own Gold rows in all 3 modes.
+#   Zero collateral beyond the above: no other Gold word moved in any mode.
+#   (8 of the 39 added rows are EMPTY by design — numeral/ordinal rows whose
+#    reading comes from the number module, which `lx.process` does not model.)
+EXPECTED_L3 = "ac364d5079abcf89d90883e9f0bd4a5c5727074aa4299c9b7752059595725dc8"

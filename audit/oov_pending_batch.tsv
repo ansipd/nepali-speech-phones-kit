@@ -1,0 +1,543 @@
+Word	Generated_Phones	Flag_Reason_Category	Suggested_Fix_or_Target_Phones
+एअरलाइन्स्को	e a r l a: i n s k o	Gold_Pattern_Mismatch	preserve host-internal schwa at the join (F-1)
+एअरलाइन्स्ले	e a r l a: i n s l e	Gold_Pattern_Mismatch	preserve host-internal schwa at the join (F-1)
+व्यवसायीमैत्री	b y a b s a: y i m ai t r i	Gold_Pattern_Mismatch	preserve host-internal schwa at the join (F-1)
+फुङलिङ्देखि	ph u ng l i ng d e kh i	Gold_Pattern_Mismatch	preserve host-internal schwa at the join (F-1)
+कर्यकारी	k a r y k a: r i	Gold_Pattern_Mismatch	preserve host-internal schwa at the join (F-1)
+स्मार्टसेलले	s m a: r T s e l l e	Gold_Pattern_Mismatch	preserve host-internal schwa at the join (F-1)
+पन्थद्वारा	p a n th d w a: r a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+मोटर्सद्वारा	m o T a r s d w a: r a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+इङ्ग्ल्याण्डका	i ng g l y a: N D k a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+एन्ड्रयु	e n D r y u	Consonant_Crush	review coda deletion / epenthesis at the boundary
+एक्स्ट्राभगान्जा	e k s T r a: bh a g a: n j a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+अधिकारक्षेत्रको	a dh i k a: r k ch y e t r a k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+लिङ्क्सहरु	l i ng k s h a r u	Consonant_Crush	review coda deletion / epenthesis at the boundary
+सिग्नल्स	s i g n l s	Consonant_Crush;Foreign_Loanword_Mishandling	review coda deletion / epenthesis at the boundary; add explicit loan entry / extend loan coda
+गार्डद्वारा	g a: r D d w a: r a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+आकांक्षीमा	a: k a: ng k ch y i m a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+आर्ट्सका	a: r T s k a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+आर्ट्सबाटै	a: r T s b a: T ai	Consonant_Crush	review coda deletion / epenthesis at the boundary
+कन्स्ट्रसनसितको	k a n s T r a s a n s i t a k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+एक्स्ट्राभागान्जा	e k s T r a: bh a: g a: n j a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+बैंंकमध्ये	b ai ng ng k m a dh y e	Consonant_Crush	review coda deletion / epenthesis at the boundary
+ट्रान्सक्रिप्टको	T r a: n s k r i p T k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+कन्स्ट्रक्सनसँग	k a n s T r a k s a n s a~ g a	Consonant_Crush	review coda deletion / epenthesis at the boundary
+चार्टर्डद्वारा	c a: r T a r D d w a: r a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+अन्स्र्टको	a n s r T k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+इन्स्ट्रुमेन्टेसन	i n s T r u m e n T e s a n	Consonant_Crush	review coda deletion / epenthesis at the boundary
+मोटरस्पोर्ट्सप्रतिको	m o T a r s p o r T s p r a t i k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+भेन्चर्ससँगको	bh e n c r s s a~ g a k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+स्र्न्टर	s r n T a r	Consonant_Crush	review coda deletion / epenthesis at the boundary
+महत्त्वाकांक्षाका	m a h a t t w a: k a: ng k ch y a: k a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+रिपोर्टप्रति	r i p o r T p r a t i	Consonant_Crush	review coda deletion / epenthesis at the boundary
+ट्रान्सप्लान्टका	T r a: n s p l a: n T k a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+ट्रान्सप्लान्टले	T r a: n s p l a: n T l e	Consonant_Crush	review coda deletion / epenthesis at the boundary
+इनर्जीड्रिंक्सहरु	i n a r j i D r i ng k s h a r u	Consonant_Crush	review coda deletion / epenthesis at the boundary
+पोर्टल्यान्डमा	p o r T l y a: n D m a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+टेक्स्टमार्फत	T e k s T m a: r ph a t	Consonant_Crush	review coda deletion / epenthesis at the boundary
+प्रम्प्टबाट	p r a m p T b a: T a	Consonant_Crush	review coda deletion / epenthesis at the boundary
+आकाङ्क्षासमेत	a: k a: ng k ch y a: s a m e t	Consonant_Crush	review coda deletion / epenthesis at the boundary
+एकाउन्ट्सबाट	e k a: u n T s b a: T a	Consonant_Crush	review coda deletion / epenthesis at the boundary
+आकांक्षाएं	a: k a: ng k ch y a: e~	Consonant_Crush	review coda deletion / epenthesis at the boundary
+नेदरल्यान्ड्सविरुद्धको	n e d a r l y a: n D s b i r u d dh a k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+मन्न्त्रालयमा	m a n n t r a: l a y a m a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+फिल्मप्रति	ph i l m p r a t i	Consonant_Crush	review coda deletion / epenthesis at the boundary
+ईभेन्ट्सले	i bh e n T s l e	Consonant_Crush	review coda deletion / epenthesis at the boundary
+मोटरस्पोर्ट्सप्रति	m o T a r s p o r T s p r a t i	Consonant_Crush	review coda deletion / epenthesis at the boundary
+आकाङ्क्क्षा	a: k a: ng k k ch y a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+धीरेन्द्र्रको	dh i r e n d r r a k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+आकांक्षाबीच	a: k a: ng k ch y a: b i c	Consonant_Crush	review coda deletion / epenthesis at the boundary
+गाड्र्सले	g a: D r s l e	Consonant_Crush	review coda deletion / epenthesis at the boundary
+गाड्र्सको	g a: D r s k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+जलक्षेत्रको	j a l k ch y e t r a k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+आर्ट्सजस्ता	a: r T s j a s t a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+स्टोस्ट्र्स	s T o s T r s	Consonant_Crush;Foreign_Loanword_Mishandling	review coda deletion / epenthesis at the boundary; add explicit loan entry / extend loan coda
+वृद्धिकोमहत्त्वाकांक्षी	b ri d dh i k o m a h a t t w a: k a: ng k ch y i	Consonant_Crush	review coda deletion / epenthesis at the boundary
+तत्कालमहत्त्वाकांक्षी	t a t k a: l a m a h a t t w a: k a: ng k ch y i	Consonant_Crush	review coda deletion / epenthesis at the boundary
+वालेन्द्र्र	b a: l e n d r r a	Consonant_Crush	review coda deletion / epenthesis at the boundary
+बजारक्षेत्रका	b a j a: r k ch y e t r a k a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+इङ्गल्याण्डको	i ng g l y a: N D k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+ब्रान्डप्रतिको	b r a: n D p r a t i k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+जलक्षेत्रमा	j a l k ch y e t r a m a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+इङ्गल्याण्डका	i ng g l y a: N D k a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+मोटर्सप्रति	m o T a r s p r a t i	Consonant_Crush	review coda deletion / epenthesis at the boundary
+स्क्र्याप	s k r y a: p	Consonant_Crush	review coda deletion / epenthesis at the boundary
+संग्र्रहालयभित्र	s a ng g r r a h a: l a y a bh i t r a	Consonant_Crush	review coda deletion / epenthesis at the boundary
+संग्र्रहालय	s a ng g r r a h a: l a y a	Consonant_Crush	review coda deletion / epenthesis at the boundary
+अन्स्र्टले	a n s r T l e	Consonant_Crush	review coda deletion / epenthesis at the boundary
+स्ट्यान्र्डलाइजेसन	s T y a: n r D l a: i j e s a n	Consonant_Crush	review coda deletion / epenthesis at the boundary
+एक्स्ट्राअर्डिनरी	e k s T r a: a r D i n a r i	Consonant_Crush	review coda deletion / epenthesis at the boundary
+बैंकप्रतिको	b ai ng k p r a t i k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+दुईपांग्र्रे	d u i p a: ng g r r e	Consonant_Crush	review coda deletion / epenthesis at the boundary
+चारपांग्र्रे	c a: r p a: ng g r r e	Consonant_Crush	review coda deletion / epenthesis at the boundary
+दुईपांग्र्रेमा	d u i p a: ng g r r e m a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+चारपांग्र्रेमा	c a: r p a: ng g r r e m a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+डेनमार्कप्रति	D e n m a: r k p r a t i	Consonant_Crush	review coda deletion / epenthesis at the boundary
+पशुपंक्षीका	p a s u p a ng k ch y i k a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+अन्स्र्ट	a n s r T	Consonant_Crush;Foreign_Loanword_Mishandling	review coda deletion / epenthesis at the boundary; add explicit loan entry / extend loan coda
+बन्डप्रतिको	b a n D p r a t i k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+ट्रान्सक्रिप्टका	T r a: n s k r i p T k a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+एकाउन्टेन्ट्सलाई	e k a: u n T e n T s l a: i	Consonant_Crush	review coda deletion / epenthesis at the boundary
+जलक्षेत्रहरूमा	j a l k ch y e t r a h a r u m a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+यांग्त्जी	y a: ng g t j i	Consonant_Crush	review coda deletion / epenthesis at the boundary
+संक्षिप्तता	s a ng k ch y i p t a t a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+बजारक्षेत्रमा	b a j a: r k ch y e t r a m a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+परिवर्तनाकाङ्क्षी	p a r i b a r t a n a: k a: ng k ch y i	Consonant_Crush	review coda deletion / epenthesis at the boundary
+स्पोट्र्सका	s p o T r s k a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+आन्ड्रयु	a: n D r y u	Consonant_Crush	review coda deletion / epenthesis at the boundary
+मुविक्क्षा	m u b i k k ch y a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+नेडरल्यान्ड	n e D r l y a: n D	Consonant_Crush;Foreign_Loanword_Mishandling	review coda deletion / epenthesis at the boundary; add explicit loan entry / extend loan coda
+गल्र्सको	g a l r s k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+बिज्ञप्तिमार्फत	b i g y p t i m a: r ph a t	Consonant_Crush	review coda deletion / epenthesis at the boundary
+गर्ल्सतर्फको	g a r l s t a r ph a k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+इंग्ल्याण्डबीचको	i ng g l y a: N D b i c k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+इभेन्ट्सबाट	i bh e n T s b a: T a	Consonant_Crush	review coda deletion / epenthesis at the boundary
+राष्ट्रवाणी	r a: s T r b a: N i	Consonant_Crush	review coda deletion / epenthesis at the boundary
+संंस्करणको	s a m m s k a r a N k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+ईभेन्ट्समा	i bh e n T s m a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+ट्रम्पप्रतिको	T r a m p p r a t i k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+आकाङ्क्षाबाट	a: k a: ng k ch y a: b a: T a	Consonant_Crush	review coda deletion / epenthesis at the boundary
+चार्ल्सलाई	c a: r l s l a: i	Consonant_Crush	review coda deletion / epenthesis at the boundary
+स्त्र्युकले	s t r y u k l e	Consonant_Crush	review coda deletion / epenthesis at the boundary
+महत्वकांक्षालाई	m a h a t w a k a: ng k ch y a: l a: i	Consonant_Crush	review coda deletion / epenthesis at the boundary
+तीक्ष्णतापूर्वक	t i k ch y N a t a: p u r b a k	Consonant_Crush	review coda deletion / epenthesis at the boundary
+ह्याण्ड्ब्यागजस्ता	h y a: N D b y a: g j a s t a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+पेन्ट्सलगायत	p e n T s l a g a: y a t	Consonant_Crush	review coda deletion / epenthesis at the boundary
+फिल्मप्रतिको	ph i l m p r a t i k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+पेमेन्ट्सको	p e m e n T s k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+इन्फ्ल्यून्सर	i n ph l y u n s a r	Consonant_Crush	review coda deletion / epenthesis at the boundary
+सब्स्क्रिप्सनबाट	s a b s k r i p s a n b a: T a	Consonant_Crush	review coda deletion / epenthesis at the boundary
+ट्रान्सप्लान्टमै	T r a: n s p l a: n T m ai	Consonant_Crush	review coda deletion / epenthesis at the boundary
+ट्रान्सप्लान्टमा	T r a: n s p l a: n T m a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+ट्रान्सप्लान्टको	T r a: n s p l a: n T k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+सप्रेसेन्ट्सहरु	s a p r e s e n T s h a r u	Consonant_Crush	review coda deletion / epenthesis at the boundary
+इभेन्ट्सकी	i bh e n T s k i	Consonant_Crush	review coda deletion / epenthesis at the boundary
+अक्सिडेन्ट्सले	a k s i D e n T s l e	Consonant_Crush	review coda deletion / epenthesis at the boundary
+पिम्चर्सको	p i m c r s k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+बन्डप्रति	b a n D p r a t i	Consonant_Crush	review coda deletion / epenthesis at the boundary
+कन्ट्र्याक्टरअन्तर्गत	k a n T r y a: k T a r a n t a r g a t	Consonant_Crush	review coda deletion / epenthesis at the boundary
+पेमेन्ट्सले	p e m e n T s l e	Consonant_Crush	review coda deletion / epenthesis at the boundary
+वर्ल्डका	w a r l D k a:	Consonant_Crush	review coda deletion / epenthesis at the boundary
+आर्म्सले	a: r m s l e	Consonant_Crush	review coda deletion / epenthesis at the boundary
+स्विफ्टप्रति	s w i ph T p r a t i	Consonant_Crush	review coda deletion / epenthesis at the boundary
+अर्न्स्ट	a r n s T	Consonant_Crush;Foreign_Loanword_Mishandling	review coda deletion / epenthesis at the boundary; add explicit loan entry / extend loan coda
+बैङ्कप्रतिको	b ai ng k p r a t i k o	Consonant_Crush	review coda deletion / epenthesis at the boundary
+स्ट्र्याटस	s T r y a: T a s	Consonant_Crush	review coda deletion / epenthesis at the boundary
+लाइसन्स	l a: i s a n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मिन्टिङ	m i n T i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+साइबरसिल्ड	s a: i b a r s i l D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+टेकएक्स	T e k a y e k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+क्वालिफायर्स	k w a: l i ph a: i r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+स्टारसिप	s T a: r s i p	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+एस्टिमेट्स	e s T i m e T s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इन्फर्मेटिक्स	i n ph a r m e T i k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मिडसाइज	m i D s a: i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+चोपिङ	c o p i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मिस्टरबिस्ट	m i s T a r b i s T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+डेइटिज	D e i T i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कार्टुनिस्ट	k a: r T u n i s T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ट्यारेन्ट	T y a: r e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+डेटिंग	D e T i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+एनिमल्स	e n i m l s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फैन्स	ph ai n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सील्स	s i l s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रिएक्शन	r i y e k s a n	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+बेकर्स	b e k a r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सेंसेक्स	s e~ s e k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+यील्ड	y i l D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+डिकपलिङ	D i k a p l i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इन्स्टेन्ट्स	i n s T e n T s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फिल्डर्स	ph i l D a r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+अर्गनाइजिङ	a r g a n a: i j i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+काइन्डनेस	k a: i n D a n e s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+भ्यान्स	bh y a: n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+क्लिप्स	k l i p s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+अनरसिप	a n a r s i p	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सेन्चेज	s e n c e j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+किसनगन्ज	k i s a n g a n j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इनिसियटिभ	i n i s i y a T i bh	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सन्स	s a n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+चाईनिज	c a: i n i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+टोपोग्राफिकल	T o p o g r a: ph i k a l	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रिटर्न्स	r i T a r n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+अल्डिज	a l D i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+पोचुर्गिज	p o c u r g i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+आइडियाएक्स	a: i D i y a: y e k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ग्लामर्स	g l a: m a r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+डिल्स	D i l s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फ्रेञ्चाइज	ph r e n c a: i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+प्रोभाइडर्स	p r o bh a: i D a r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कर्केज	k a r k e j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ह्यान्डीक्राफ्ट	h y a: n D i k r a: ph T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+पिटुरुम्स	p i T u r u m s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+पिटरुम्स	p i T a r u m s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+महाएक्सचेन्ज	m a h a: y e k s a c e n j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+स्टार्ट्स	s T a: r T s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+टाइल्स	T a: i l s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कन्फिगरेशन	k a n ph i g a r e s a n	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+गेयरबक्स	g e y a r a b a k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+डिस्टिंक्टिभ	D i s T i ng k T i bh	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+टेकएक्सचेन्ज	T e k a y e k s a c e n j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+क्राइस्ट	k r a: i s T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+साइबरसोर्स	s a: i b a r s o r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+टोकनाइज	T o k a n a: i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+टेलिम्याटिक्स	T e l i m y a: T i k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फाइान्स	ph a: i a: n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+गाइडन्स	g a: i D a n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रियुजेबल	r i y u j e b a l	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कूलिङ	k u l i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कोपरेन्ट	k o p a r e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+बीस्ट	b i s T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+हेलिकप्टर्स	h e l i k a p T a r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+एडजस्टेड	e D a j a s T e D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+डिप्रेसिभ	D i p r e s i bh	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सियाओमिङ	s i y a: o m i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रिसिपिएन्ट	r i s i p i y e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इम्युनोसप्रेसिभ	i m y u n o s p r e s i bh	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+म्याककर्ड	m y a: k a k a r D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+केयररेटिङ	k e y a r r e T i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+भेइकल्स	bh e i k a l s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ह्वीलिङ	h w i l i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सेप्ट	s e p T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सेन्सेक्स	s e n s e k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+डीएसईएक्स	D i y e s a i y e k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इन्फोमेरिक्स	i n ph o m e r i k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+पार्चमेन्ट	p a: r c a m e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+खुलामन्च	kh u l a: m a n c	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+छन्महाधिवेशन	ch a n m a h a: dh i b e s a n	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+चिनपिङ	c i n p i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कोल्यप्स	k o l y a p s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+एथलेटक्स	e th l e T k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कन्टपाक्ट	k a n T a p a: k T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ग्रसकलेक्सन	g r a s a k a l e k s a n	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इम्पोटेन्ट	i m p o T e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फोरेस्ट	ph o r e s T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ग्लयामपिङ	g l y a: m a p i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मर्चन्ट	m a r c a n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+बुद्धपार्क	b u d dh a p a: r k	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मिररकिङ	m i r a r k i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फर्स	ph a r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+यूनिभभर्स	y u n i bh a bh a r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+अपग्रेडेशन	a p a g r e D e s a n	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+स्केटिंग	s k e T i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ट्रैफिकिंग	T r ai ph i k i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+यिबिंग	y i b i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सेलिंग	s e l i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फ्रेम्स	ph r e m s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कंटेंडर्स	k a N T e~ D a r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+नंबर्स	n a m b a r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मेटालर्जिकल	m e T a: l a r j i k a l	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कंसल्टेंट्स	k a m s a l T e~ T s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कोर्सेज	k o r s e j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+डेंटिस्ट	D e~ T i s T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+यूनीकोटर्स	y u n i k o T a r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रिपोर्टिंग	r i p o r T i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+अप्ट	a p T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+प्लिन्थ	p l i n th	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रिमोर्ट	r i m o r T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+बिलियनेयर्स	b i l i y a n e y a r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+भेन्ट्रान्स	bh e n T r a: n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फ्र्यांकफर्ट	ph r y a: ng k a ph a r T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+डिज	D i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+होलील्यान्ड	h o l i l y a: n D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+अकाउन्टेन्ट्स	a k a: u n T e n T s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फेभरिट्स	ph e bh r i T s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+पिन्ट्रेस्ट	p i n T r e s T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+नक्स	n a k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+एक्सलेन्स	e k s a l e n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+लाइटिंग	l a: i T i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+होर्डिंग	h o r D i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+डैशबोर्ड	D ai s a b o r D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सांचेज	s a:~ c e j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ट्याक्टिक्स	T y a: k T i k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+जेरक्स	j e r a k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+स्ल्याक्स	s l y a: k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इञ्जेक्सन	i n j e k s a n	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सिष्टर्स	s i s T a r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+चेञ्जिङ	c e n j i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सेन्टेटिभ	s e n T e T i bh	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+स्र्पोटिङ	s r p o T i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मणिमुकुन्दभलिबल	m a N i m u k u n d a bh a l i b a l	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+बडिगार्ड	b a D i g a: r D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कन्ट्राडिक्ट	k a n T r a: D i k T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सस्पेन्सन्स	s a s p e n s a n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+तबुक	t a b u k	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कन्टेस्टेन्ट	k a n T e s T e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ट्रयाक्सन	T r y a: k s a n	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+भाउचर्स	bh a: u c r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कलर्ड	k a l a r D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+आल्मन्ड	a: l m a n D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इम्याजिन्ड	i m y a: j i n D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कम्युनिटिज	k a m y u n i T i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फेल्ड	ph e l D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+डेस्टिन्ड	D e s T i n D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सोल्डर्स	s o l D a r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+काउन्टरभेलिङ	k a: u n T a r bh e l i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रेमेडिज	r e m e D i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सब्सिक्वेन्ट	s a b s i k w e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इन्ट्रेन्ट	i n T r e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इनरोलमेन्ट	i n a r o l m e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सेन्टिएन्स	s e n T i y e n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सेन्टिएन्ट	s e n T i y e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+काठेपिङ	k a: Th e p i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+नन्दबक्स	n a n d a b a k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रिबेट्स	r i b e T s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+होडिङ	h o D i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+स्क्रिनएजर्स	s k r i n a y e j a r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+पोसिबल	p o s i b a l	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सेन्टिग्रेड	s e n T i g r e D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फोरकास्ट्स	ph o r k a: s T s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+गिल्बर्ट	g i l b a r T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+प्रिभालेन्स	p r i bh a: l e n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+बेरेन्ट	b e r e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मापदन्ड	m a: p a d n D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ट्रान्जिसनिङ	T r a: n j i s a n i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मेटेरोलोजिस्ट्स	m e T e r o l o j i s T s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+जियोइन्फर्मेटिक्स	j i y o i n ph a r m e T i k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+डाइजेक्स	D a: i j e k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सिडफन्ड	s i D a ph a n D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+स्वाक्स	s w a: k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+बोइलिङ	b o i l i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ओभरहिटिङ	o bh a r h i T i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कर्ड	k a r D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+जेरोसाइन्स	j e r o s a: i n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कन्ट््याक्ट	k a n T y a: k T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फ्रिलान्स	ph r i l a: n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रिप्रेजेन्टेटिभ	r i p r e j e n T e T i bh	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फार्मास्युटिकल्स	ph a: r m a: s y u T i k a l s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ब्याट्रिज	b y a: T r i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+क्राफ्ट्स	k r a: ph T s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+स्वीजरल्याण्ड	s w i j a r l y a: N D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+टेलिकास्ट	T e l i k a: s T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+स्ट्रेन्थेनिङ	s T r e n th e n i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+बीएमएक्स	b i y e m a y e k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फेडएक्स	ph e D a y e k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+अब्दुलअजिज	a b d u l a j i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ताबुक	t a: b u k	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रेडीनेस	r e D i n e s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मुभेबल	m u bh e b a l	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+बेनिभोलेन्ट	b e n i bh o l e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+च्यारिटेबल	c y a: r i T e b a l	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इन्टेशन	i n T e s a n	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कुपमाइनर्स	k u p m a: i n a r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फिलेटिङ	ph i l e T i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+आम्र्ड	a: m r D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+प्रतिबुकिङ	p r a t i b u k i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+म्यानिफ्याक्चरिङ	m y a: n i ph y a: k c r i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+क्रेडिटकार्ड	k r e D i T k a: r D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+टे्रनिङ	T e r a n i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इन्सोरेन्स	i n s o r e n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मिट्स	m i T s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+करेस्पोन्डेन्ट	k a r e s p o n D e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सिन्डिकेटेड	s i n D i k e T e D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मल्टिप्वाइन्ट	m a l T i p w a: i n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+हेडल्याम्प्स	h e D l y a: m p s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+लिन्स	l i n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+क्रुजिङ	k r u j i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+बेप्स	b e p s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+अर्नेस्ट	a r n e s T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+हेन्ज	h e n j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+क्राउडफन्डिङ	k r a: u D a ph a n D i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+टे्रन्ड	T e r a n D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+टे्रडिङ	T e r a D i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+लुपिक्स	l u p i k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+गजार्ड	g a j a: r D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+यानिभ	y a: n i bh	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+जायनिस्ट	j a: i n i s T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+हेल्मन्ड	h e l m a n D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फेयरनेस	ph e y a r n e s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रेष्ट्रिक्ट	r e s T r i k T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फूलकोर्ट	ph u l k o r T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+एड्जस्टमेन्ट	e D j a s T m e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मिसफिल्ड	m i s ph i l D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+स्कोरबोर्ड	s k o r b o r D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+स्कोरकार्ड	s k o r k a: r D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ह्यान्डिक्राफ्ट	h y a: n D i k r a: ph T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ईबैँकिङ	i b ai~ k i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ब्याङ्किङ	b y a: ng k i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+होस्टिंग	h o s T i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+प्रोटेक्टेड	p r o T e k T e D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ऐक्शन	ai k s a n	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+जघन्थ	j a gh a n th	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सहेज	s a h e j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+बेटिंग	b e T i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+क्लियरिंग	k l i y a r i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+शील्ड	s i l D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ह्याप्पील्याण्ड	h y a: p p i l y a: N D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सेन्टीग्रेड	s e n T i g r e D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ब्राह्मणग्रन्थ	b r a: h m a N a g r a n th	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सूत्रग्रन्थ	s u t r a g r a n th	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सोफोक्लिज	s o ph o k l i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+बर्तोल्ड	b a r t o l D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+साइकल्स	s a: i k a l s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+स्ट्रङ्गेस्ट	s T r a ng g e s T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+क्युकोसिङ	k y u k o s i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ग्लेज	g l e j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+एड्भर्टाइजिङ	e D bh a r T a: i j i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+लिङ	l i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सुर्यन्स	s u r y a n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+लेनेक्स	l e n e k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+शिभान्स	s i bh a: n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+किम्बर्ट	k i m b a r T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+अक्सटल्स	a k s T a l s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ह्वाइटफिल्ड	h w a: i T ph i l D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सुप्रिन्स	s u p r i n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+होप्स	h o p s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+भर्टेक्स	bh a r T e k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+भेटरान्स	bh e T a r a: n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+एक्सिक्युटिभ	e k s i k y u T i bh	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+अक्रिडिटेड	a k r i D i T e D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+डेभलोपमेन्ट	D e bh a l o p m e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+राकेट्स	r a: k e T s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+तुम्सिङ	t u m s i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+क्वाड्रेन्ट	k w a: D r e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+थाइकिङ	th a: i k i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+क्वार्ड	k w a: r D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+अकल्याण्ड	a k a l y a: N D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मार्टिन्स	m a: r T i n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मार्टीन्स	m a: r T i n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+अम्पाएरिङ	a m p a: y e r i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+स्टोक्स	s T o k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+स्ट्रोक्स	s T r o k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+चाइनेज	c a: i n e j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रत्पार्क	r a t p a: r k	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+एक्सीलेन्स	e k s i l e n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+म्यानहन्ट	m y a: n a h a n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इन्टप्राइजेज	i n T a p r a: i j e j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रिइम्याजिनिङ	r i i m y a: j i n i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ईफ्लेक्स	i ph l e k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इडिटिङ	i D i T i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फरर्मेन्स	ph a r a r m e n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ट्यान्लेन्ट	T y a: n l e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+अनफिल्ड	a n ph i l D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+डाईहार्ड	D a: i h a: r D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सर्टलिस्टेड	s a r T a l i s T e D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+युभेन्ट्स	y u bh e n T s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ग्य्रान्ड	g y r a: n D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+टफ्ट्स	T a ph T s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+जिओपोलिटिकल	j i o p o l i T i k a l	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मलेभोलेन्ट	m a l e bh o l e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कन्सिक्वेन्स	k a n s i k w e n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इन्फ्लुयन्स	i n ph l u y a n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+भ्युअर्स	bh y u a r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+हिन्ट्स	h i n T s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फर्टिज	ph a r T i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रोमान्सिङ	r o m a: n s i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इमिनेन्ट	i m i n e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+पर्सन्स	p a r s a n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इन्क्युबेशन	i n k y u b e s a n	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+डेडहेडिङ	D e D a h e D i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+प्यासन्स	p y a: s a n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+गोस्ट	g o s T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ममफोर्ड	m a m a ph o r D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ग्रिम्स	g r i m s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+क्लेरिडेन्ट	k l e r i D e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+आल्प्स	a: l p s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+एलेट्स	e l e T s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इनहेरन्ट	i n a h e r a n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+हेलमन्ड	h e l a m a n D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मिनीमार्ट	m i n i m a: r T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फ्लेज	ph l e j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+टेलिकम्युनिकेसन्स	T e l i k a m y u n i k e s a n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कन्सल्ट्यान्ट्स	k a n s a l T y a: n T s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इनसल्भेन्ट	i n a s a l bh e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रिपेल्समेन्ट	r i p e l s m e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फ्लाईकार्ट	ph l a: i k a: r T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+आइडेन्टिकल	a: i D e n T i k a l	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+प्रिजनर्स	p r i j a n a r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मेनल्यान्ड	m e n l y a: n D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रिफ्लेक्सन्स	r i ph l e k s a n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+एक्लमटाइज	e k l a m a T a: i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रोमान्टिसाइज	r o m a: n T i s a: i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+अनप्रेडिक्टेबल	a n p r e D i k T e b a l	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कन्सिक्वयन्स	k a n s i k w a y a n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+टयाक्टिकल	T a y a: k T i k a l	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ओभररेटेड	o bh a r r e T e D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फेयरफिल्ड	ph e y a r ph i l D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+एलोफ्ट	e l o ph T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+जुरिसडिक्सन्स	j u r i s a D i k s a n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+नेपोबेबिज	n e p o b e b i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+पेप्स	p e p s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+आधारकार्ड	a: dh a: r k a: r D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मूभमेन्ट	m u bh m e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मक्गिभरिङ	m a k g i bh r i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+टर्किज	T a r k i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+अन्स	a n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+एक्स्पर्ट	e k s p a r T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ब्लास्टर्स	b l a: s T a r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रमिज	r a m i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कोल्ट्स	k o l T s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ब्याटिंग	b y a: T i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+अपुस्ट	a p u s T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+डेसिबल	D e s i b a l	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+क्रिटिसाइज	k r i T i s a: i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ओरिजिनल्स	o r i j i n l s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इम्प्रोभाइज	i m p r o bh a: i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+टर्बुलेन्ट	T a r b u l e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+प्रिपेयर्ड	p r i p e y a r D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+क्याटलिस्ट	k y a: T a l i s T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+प्वान्ट	p w a: n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इरिडेसन्ट	i r i D e s a n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सफ्टेन्ड	s a ph T e n D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+एलेगेन्स	e l e g e n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ब्लुम्स	b l u m s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ईन्च	i n c	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+अडिएन्स	a D i y e n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+अपियरेन्स	a p i y a r e n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+जेक्स	j e k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ड्युन्स	D y u n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+बेसन्ट	b e s a n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+अट्र्याक्सन	a T r y a: k s a n	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+पर्सिभरेन्स	p a r s i bh r e n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रिलेशन	r i l e s a n	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+फङ्क्सन	ph a ng k s a n	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+लिभरसफ्ट	l i bh a r a s ph T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+कम्पलेक्स	k a m p l e k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रिजेक्सन	r i j e k s a n	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रनर्स	r a n a r s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+बिसनेस	b i s a n e s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रेगुलेटिङ	r e g u l e T i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+एक्सेप्ट	e k s e p T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+हाइड्रेटेड	h a: i D r e T e D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+हाफेन्ट	h a: ph e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+जीन्स	j i n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+साइकलिस्ट	s a: i k a l i s T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मसल्स	m a s a l s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+हिप्स	h i p s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+माइक्रोब्लेडिङ	m a: i k r o b l e D i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+बोटेक्स	b o T e k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+एसेन्स	e s e n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+आर्टबेस्ट	a: r T a b e s T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+माइक्रोसेडिङ	m a: i k r o s e D i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सेडिङ	s e D i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+इन्ग्रिडिएन्ट्स	i n g r i D i y e n T s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+स्टाईलिस्ट	s T a: i l i s T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+डेडिकेशन	D e D i k e s a n	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+डेकेड	D e k e D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+मृङचिङ	m ri ng a c i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+माक्स	m a: k s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ट्रिटमन्ट	T r i T m a n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+रिपेलेन्ट	r i p e l e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+डिओडोरेन्ट	D i o D o r e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+लिभेन्ट्स	l i bh e n T s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+एकाउण्टिङ	e k a: u N T i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+अकाउण्टिङ	a k a: u N T i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+हस्ब्यान्ड	h a s b y a: n D	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सानराइज	s a: n a r a: i j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+हार्किन्स	h a: r k i n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+भर्नन्स	bh a r n a n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+पब्लिशिङ	p a b l i s i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ईभेन्ट	i bh e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+तब्ब्रेज	t a b b r e j	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+डाइरेक्टरसिप	D a: i r e k T a r s i p	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+पेजेन्ट	p e j e n T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+डेयरिङ	D e y a r i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+साइक्लोप्स	s a: i k l o p s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+सर्पोटिङ	s a r p o T i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+साइक्लिस्ट	s a: i k l i s T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+ब्रिलियन्स	b r i l i y a n s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+क्याम्स	k y a: m s	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+बर्स्ट	b a r s T	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+हाइज्याकिङ	h a: i j y a: k i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+टेलरिङ	T e l a r i ng	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda
+अक्शन	a k s a n	Foreign_Loanword_Mishandling	add explicit loan entry / extend loan coda

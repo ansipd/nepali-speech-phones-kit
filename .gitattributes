@@ -1,0 +1,12 @@
+# Normalise line endings on commit, check out LF everywhere.
+# The engine parses TSVs line by line, so a CRLF checkout would leave a stray
+# carriage return inside the last column of every lexicon and Gold row.
+* text=auto eol=lf
+
+*.py    text eol=lf
+*.tsv   text eol=lf
+*.txt   text eol=lf
+*.md    text eol=lf
+*.json  text eol=lf
+*.sh    text eol=lf
+*.bat   text eol=crlf
