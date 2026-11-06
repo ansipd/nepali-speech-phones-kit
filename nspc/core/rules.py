@@ -701,6 +701,18 @@ _COMPOUND_SUFFIXES = {
     # These drop the host's final schwa exactly like गन्ज/गढी
     # (नेपालगञ्ज -> n e p a: l g a n j, चितवनगढ -> c i t a b a n g a Dh).
     "गञ्ज", "गंज", "गढ",
+    # स्थित — "situated in X" (owner ruling 2026-11-06: "ललित पुर स्थित,
+    #   three words are joined together"). Registered here so the compound
+    #   suffix loop PEELS the guest and re-derives the HOST from its standalone
+    #   reading (F-1): ललितपुर = l a l i t p u r ⇒ ललितपुरस्थित =
+    #   l a l i t p u r s th i t, not *l a l i t a p u r s th i t.
+    #   ⚠ THIS SUFFIX IS HOST-GUARDED in the compound loop below: it fires only
+    #   when the host is an ATTESTED STANDALONE word. A blanket registration
+    #   breaks four Gold rows whose "host" is a bound Sanskrit prefix —
+    #   उपस्थित (u p a s th i t), अनुपस्थित, व्यवस्थित, अव्यवस्थित — none of
+    #   उप/अनुप/व्यव/अव्यव is in standalone_words.tsv. Same class as the
+    #   excluded स्थिति (see the 2026-08-09 note above).
+    "स्थित",
     # मूलक (native review 2026-08-09): the productive "-oriented/-based" second
     # element (उत्पादनमूलक -> utpa:danmu:lak, विकासमूलक -> bika:smu:lak,
     # सेवामूलक -> seba:mu:lak). The host's final consonant closes as a coda at
@@ -1967,6 +1979,36 @@ _VA_FRONT_MATRAS = frozenset({
     "\u0948",  # ै
 })
 
+# R6b (owner ruling 2026-11-06): a vowel+वा sequence is /w/, NOT /b/, in
+# native phonology — "कुवा, खुवा, रुवा, मेवा are all pronounced as wa".
+# ONLY the two matras the owner named are promoted. Evidence (ear-backed rows
+# only: Gold + lexicon rows with phones_source=NATIVE), counting every word
+# carrying a <matra>वा shape:
+#     ु  -> 116 W / 1 B      े  -> 19 W / 2 B     ⇒ 135 W / 3 B overall
+# The other matras are deliberately NOT included: ि has 25 W / 13 B
+# (परिवार, अनिवार्य, सचिवालय ...), ा has 16 W / 2 B (दूतावास, आवागमन),
+# ी has 10 W / 2 B. Promoting those would trade real Gold /b/ rows for guesses.
+_VA_W_MATRAS = frozenset((
+    "\u0941",  # ु
+    "\u0947",  # े
+))
+
+# The ONLY three attested /b/ rows carrying this shape. Prefix form (not exact
+# match) protects their spelling variants and morphological derivatives:
+# अनुवादक/अनुवादन/अनुवादित, बेवारिसे/बेवास्तापूर्ण, देवानगञ्जको. Verified:
+# zero attested /w/ rows start with any of these stems.
+_VA_W_B_STEMS = frozenset((
+    "अनुवाद",    # Gold  अनुवाद   a n u b a: d
+    "बेवा",     # Gold  बेवारिस  b e b a: r i s
+    "देवानग",  # NATIVE देवानगन्ज d e b a: n g a n j
+))
+
+
+def _va_wa_b_exception(word):
+    """True when a <ु/े>वा word belongs to an attested /b/ stem family and
+    must keep /b/ despite R6b. Curated from evidence, never from engine output."""
+    return any(word.startswith(s) for s in _VA_W_B_STEMS)
+
 
 def _va_seq(cps, i, pat):
     """True when the tuple `pat` matches cps at index i."""
@@ -2091,6 +2133,16 @@ def _classify_va(cps, i, tags=None):
         # postposition 'को' (नुवाकोट -> nubaaT), while सरुवाको/सरुवाहरू do.
         if _is_productive_attachment(rest):
             return "w"
+    # R6b (owner ruling 2026-11-06) — vowel+वा is /w/ EVEN MEDIALLY.
+    # The old R6 fired only at word end or before a productive attachment, so
+    # झरुवारासीमा read *jh a r u b a: r a: s i m a: and the rule path of
+    # जिम्मेवार / नेवार / सुनुवाइ / देवान्स read /b/ — the latter were hidden by
+    # GOLD_DERIVED / NATIVE pins (gate blind-spot 9). Pure rule-path capture
+    # over 27,026 व-words: 784 rows move /b/→/w/, 17 attested /w/ rows repaired,
+    # 0 attested /b/ rows broken; every exception family stays /b/.
+    if prev in _VA_W_MATRAS and nxt == "\u093e" and \
+            not _va_wa_b_exception(word):
+        return "w"
     # R7 अव- prefix -> w (user ruling 2026-09-12)
     if prev == "\u0905" and i == 1:
         return "w"
@@ -4482,6 +4534,16 @@ def _compound_joins(s, cps):
                     if suf == "मान" and _remaining in _MAN_NOT_COMPOUND:
                         continue
                     _host = _remaining[:len(_remaining) - len(suf)]
+                    # स्थित (owner ruling 2026-11-06): productive ONLY after an
+                    # ATTESTED STANDALONE host. "ललित पुर स्थित" is three joined
+                    # WORDS; उप/अनुप/व्यव/अव्यव are bound Sanskrit PREFIXES, not
+                    # words, and their Gold rows must keep the host schwa. The
+                    # guard is HOST-based (not a whole-word blacklist) so every
+                    # inflected/derived form with the same bound head is covered.
+                    # Measured: plain registration = 4 Gold + 293 corpus diffs;
+                    # guarded = 0 Gold + 8 corpus diffs, all place-name joins.
+                    if suf == "स्थित" and _host not in _standalone_vocab():
+                        continue
                     if _is_foreign_loan_host(_host):
                         _foreign_host = True
                     _join = -1

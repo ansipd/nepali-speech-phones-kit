@@ -72,6 +72,12 @@ def test_gate_baseline_holds_the_current_values():
     # in-place corrections (एकाएक, थिएटर), 1 repaired contaminated auto-derived
     # row (पीडीएनएको) and 13 append-only coverage rows (ids 3673..3685) =>
     # 3671 -> 3684. Again purely a mechanical consequence of the row count.
+    #
+    # 2026-11-06: OWNER GOLD AMENDMENT — row 2743 (रहन) corrected IN PLACE by
+    # the owner's ear (r a h a n -> r a h a n a). Row-count NEUTRAL, so this
+    # literal deliberately stays 3684. L3 DID move (ac364d50 -> 5e8d8dcc),
+    # proven by a TWO-PROCESS diff; see
+    # D:\nspc_output\20261106_gold_amendment.md. Re-checked, not re-baselined.
     assert gate_baseline.EXPECTED_GOLD == 3684, (
         "Prime Directive: the engine must stay 100 % accurate on Gold.")
     assert re.fullmatch(r"[0-9a-f]{64}", gate_baseline.EXPECTED_L3), (

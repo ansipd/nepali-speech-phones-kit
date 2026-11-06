@@ -157,7 +157,10 @@ NO_INHERIT = {
     # देव+आनन्द (not देवान+attachment).
     "पावरमाला": "p a: b a r m a: l a:",
     "पावरमान": "p a: b a r m a: n",
-    "देवानन्द": "d e b a: n a n d a",
+    # PIN UPDATE 2026-11-06 (owner ruling): the /b/ value was a capture of the
+    # engine-of-the-day. This control is about SCHWA / false stem inheritance
+    # (देव+आनन्द is not देवान+attachment), not about व — it still passes with /w/.
+    "देवानन्द": "d e w a: n a n d a",
 }
 
 

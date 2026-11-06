@@ -83,6 +83,10 @@ def test_gold_avar_screen_is_loan_only():
     # 2026-10-11: 3671 -> 3684 (owner ruling §6: 13 numeral/acronym 0-slot rows,
     # ids 3673..3685). Re-checked: none of the 13 ends in ावर either (they are
     # digit strings, ओसीए and भीआईपी), so the screen still holds.
+    # 2026-11-06: OWNER GOLD AMENDMENT corrected row 2743 (रहन) IN PLACE. The
+    # row count is unchanged at 3684 and रहन is not an ावर word, so the loan-only
+    # screen is unaffected. Re-checked, not re-baselined — see
+    # D:\nspc_output\20261106_gold_amendment.md.
     assert len(gold) == 3684, "Gold row count changed — re-check the screen"
     av = sorted(w for w in gold if LD.has_avar_loan_suffix(w))
     assert set(av) == {"पावर", "टावर"}, "unexpected Gold ावर words: %s" % av

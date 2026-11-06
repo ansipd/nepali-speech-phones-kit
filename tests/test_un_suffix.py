@@ -42,7 +42,11 @@ VERB_RETAIN = [
     ("सिकाउन",   ["s", "i", "k", "a:", "u", "n", "a"],     "sikauna (to teach)"),
     ("उडाउन",    ["u", "D", "a:", "u", "n", "a"],          "udauna (to fly)"),
     ("पढाउन",    ["p", "a", "Dh", "a:", "u", "n", "a"],    "padhauna (to teach/read-caus.)"),
-    ("खुवाउन",   ["kh", "u", "b", "a:", "u", "n", "a"],    "khuvauna (to feed)"),
+    # PIN UPDATE 2026-11-06 (owner ruling): खुवा is "khuwa", so its -उन
+    # causative inherited /w/ when the vowel+वा -> /w/ rule was generalised to
+    # medial position. This pin tests the -उन FINAL SCHWA retention, not the व;
+    # the /b/ value was a capture of the engine-of-the-day, not an ear ruling.
+    ("खुवाउन",   ["kh", "u", "w", "a:", "u", "n", "a"],    "khuwauna (to feed)"),
     ("देखाउन",   ["d", "e", "kh", "a:", "u", "n", "a"],    "dekhauna (to show)"),
     ("नुहाउन",   ["n", "u", "h", "a:", "u", "n", "a"],     "nuhauna (to bathe)"),
 ]

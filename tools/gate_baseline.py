@@ -48,6 +48,18 @@ a re-inline is caught even though it would change no behaviour.
 #                    `lx.process`, so they are deliberately EMPTY in the L3
 #                    snapshot — see the ac364d50 delta note below.
 #                    Engine agreement 3684/3684.)
+#   3684  -> 3684   (2026-11-06: OWNER GOLD AMENDMENT, row-count NEUTRAL. The
+#                    owner ruled by ear that रहन is a verb retaining its final
+#                    schwa, and explicitly chose option A in
+#                    D:\nspc_output\20261106_owner_rulings.md: amend Gold 2743
+#                    IN PLACE (`r a h a n` -> `r a h a n a`, ipa and
+#                    schwa_labels likewise) and add रहन to the curated
+#                    normalize._VERB_FINAL_LIVE_WORDS class {हुन, लिन, रहन}.
+#                    The engine AGREED with the old Gold, so this is an owner
+#                    evidence correction, NOT Gold rewritten to match the
+#                    engine. No rows appended => count unchanged; the 3684
+#                    literals duplicated in the two tests below were RE-CHECKED
+#                    and deliberately left alone. L3 did move — see delta.)
 # The 2026-10-05 extension is ADDITIVE (append-only). No existing row's reading
 # was altered by it; the one in-place Gold correction of that day
 # (परराष्ट्रमन्त्री, row 2329, owner ruling) is row-count neutral.
@@ -138,4 +150,29 @@ EXPECTED_GOLD = 3684
 #   Zero collateral beyond the above: no other Gold word moved in any mode.
 #   (8 of the 39 added rows are EMPTY by design — numeral/ordinal rows whose
 #    reading comes from the number module, which `lx.process` does not model.)
-EXPECTED_L3 = "ac364d5079abcf89d90883e9f0bd4a5c5727074aa4299c9b7752059595725dc8"
+# 5e8d8dcc delta = PROVEN by TWO INDEPENDENT FRESH PROCESSES
+# (Temp/nspc_l3_capture_20261106.py -> l3_before_amend.json and
+#  l3_after_amend.json, row-by-row diff in nspc_amend_diff_20261106.py):
+#   rows 11052 -> 11052  (unchanged)
+#   added 0   removed 0
+#   CHANGED   3   -- ALL of them रहन, in all three eval modes:
+#       NORMAL / NO_GOLD_DERIVED / RULE_GENERALIZATION
+#                    r a h a n  ->  r a h a n a
+#   Zero collateral: no other Gold word moved in any mode. There is no
+#   lexicon row for रहन, so no ECHO pin could mask the rule path.
+#
+#   Full-corpus PRODUCTION-path diff (phonemize_text, 201,347 words, two fresh
+#   processes): 5 rows moved, EVERY one classified against the named ruling:
+#       रहन      r a h a n          -> r a h a n a            (Gold 2743)
+#       रहनका    r a h a n k a:     -> r a h a n a k a:
+#       रहनबाट   r a h a n b a: T a -> r a h a n a b a: T a
+#       रहनमा    r a h a n m a:     -> r a h a n a m a:
+#       रहनमै    r a h a n m ai     -> r a h a n a m ai
+#   The last four are R7 / F-1 host-liveness propagation: joins re-derive the
+#   host from its STANDALONE reading. Verified identical to the behaviour of
+#   the two pre-existing curated members हुनमा / लिनमा. Related verb forms
+#   (रहनु, रहने, रहन्छ, गरिरहनु), the noun compound रहनसहन and every
+#   Gold-verified DELETE neighbour (सुन/गुन/धुन/जुन/दिन/पान) are UNCHANGED.
+#   0 lexicon rows changed, 0 unexplained rows.
+#   See D:\nspc_output\20261106_gold_amendment.md.
+EXPECTED_L3 = "5e8d8dcc574085ae9674edfd5627f1facfe51c39fcf7e2c96894afa28ce2378e"

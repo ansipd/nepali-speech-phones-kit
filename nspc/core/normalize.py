@@ -807,8 +807,9 @@ def _stem_is_verb_negative(stem):
 # word whose ONLY reading is the verb form (or whose verb form is the attested
 # one); noun-shaped neighbours are deliberately absent.
 #
-#   हुन  हुनु (to be)        -> huna   [Gold: h u n a]
-#   लिन  लिनु (to take)      -> lina   [Gold: l i n a]
+#   हुन  हुनु (to be)        -> huna    [Gold: h u n a]
+#   लिन  लिनु (to take)      -> lina    [Gold: l i n a]
+#   रहन  रहनु (to stay)      -> rahana  [Gold 2743: r a h a n a]
 #
 # लिन added 2026-10-01 (owner report). Without it the U5 default was C6 DELETE,
 # so `लिन` read `l i n` in every NON-sentence-final context -- e.g.
@@ -816,9 +817,30 @@ def _stem_is_verb_negative(stem):
 # `l i n a` only because the CLR imperative rule (_IMP_FREQ in
 # context_clr.py) fires on a bare/sentence-final stem; the L1 gate evaluates
 # Gold words context-free, so it never saw the divergence.
+#
+# रहन added 2026-11-06 — OWNER GOLD AMENDMENT, not an engine fix. The owner
+# ruled by ear that `रहन` is a verb and retains its final schwa ("rahana").
+# Gold 2743 had recorded `r a h a n` AND the engine agreed with it, so the
+# owner explicitly chose to AMEND Gold itself (option A, see
+# D:\nspc_output\20261106_owner_rulings.md). Gold is EVIDENCE and is never
+# rewritten to match the engine; here it was corrected by the owner's ear and
+# the engine was moved alongside it. Curated EXACT WORD only — a productive
+# matra+न rule is forbidden: सुन/गुन/धुन/जुन/दिन/पान are Gold-verified DELETE.
+#
+# OWNER CLARIFICATION (same day): "रहन is a verb just like गर्न so rahana, but
+# गहन is not a verb so it become gahan". रहन and गहन are ORTHOGRAPHICALLY
+# IDENTICAL (C + ह + न) — no spelling signal separates them, so the distinction
+# MUST be word-level. Census over Gold + lexicon + corpus: 95 words end in हन,
+# exactly ONE (रहन) retains the final /a/, the other 94 (गहन, दहन, वहन,
+# प्रोत्साहन, सहन, मोहन ...) DELETE. A productive "-हन -> -hana" rule would
+# break all 94. By contrast गर्न / भर्न / चल्न / लेख्न are a DIFFERENT shape
+# (dead consonant + न, i.e. a virama); that IS an orthographic signal and U5
+# C1 conjunct-final retention handles them without any curated word. See
+# tests/test_owner_rulings_20261106.py::VERB_NONVERB_BOUNDARY.
 _VERB_FINAL_LIVE_WORDS = frozenset((
     "\u0939\u0941\u0928",   # हुन
     "\u0932\u093f\u0928",   # लिन
+    "\u0930\u0939\u0928",   # रहन
 ))
 
 
