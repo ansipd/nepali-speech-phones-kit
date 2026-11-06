@@ -19,6 +19,7 @@ Flag families (aligned with the news-text weakness audit):
   INTERNAL_SCHWA    host-internal schwa dropped vs the standalone host
   TERMINAL_SCHWA    heavy suffix lost / light suffix kept its terminal schwa
   UNHANDLED_LOAN    loan signature not resolved by the lexicon
+  LOAN_PREFIX_CANDIDATE  narrow, evidence-clean अप/लग English-loan shape
 """
 import collections
 import glob
@@ -57,7 +58,50 @@ FIX = {
     "INTERNAL_SCHWA": "preserve host-internal schwa at the join (F-1)",
     "TERMINAL_SCHWA": "align terminal schwa with the pratyaya class",
     "UNHANDLED_LOAN": "add explicit loan entry / extend loan coda",
+    "LOAN_PREFIX_CANDIDATE": "narrow अप/लग English-loan shape: verify by ear, "
+                            "then add ONE per-word lexicon row (never a "
+                            "systemic loan rule)",
 }
+
+# ---------------------------------------------------------------------------
+# 2026-11-06 — owner hypothesis: "अप, लग ... might be useful to detect english
+# loan". Evaluated over 407,891 tokens of real Nepali text (six D:\Test
+# documents + a fresh 600-page news crawl); full census in
+# D:\nspc_output\20261106_ap_lag_loan_marker_eval.tsv.
+#
+#   A BLANKET "अप- / लग- = English loan" rule is UNSAFE:
+#     अप- 149 distinct / 1,287 tokens, only 43.4% of tokens are loans;
+#         अपराध, अपनाउन, अपमान, अपरिहार्य, अपवाद are Gold-verified NATIVE.
+#     लग- 113 distinct / 1,257 tokens, only  7.8% of tokens are loans;
+#         लगानी, लगातार, लगाउन, लगभग, लगत, लगाएको are Gold-verified NATIVE.
+#   The NARROW cluster version is 100% precise (0 native lookalikes):
+#     अप + (ड|ग|ल) : 14 distinct / 416 tokens (update, upgrade, upload, uplift)
+#     लग + इ/ई     :  2 distinct /  87 tokens (login, login+virama)
+#
+# This is a DETECTOR for the (paused) harvest loop, NOT a pronunciation rule.
+# By owner doctrine loan material is fixed with a per-word lexicon row; a
+# systemic loan rule was implemented, measured and reverted once already.
+# ---------------------------------------------------------------------------
+_LOAN_PREFIX_AP = "अप"
+_LOAN_PREFIX_AP_CLUSTER = frozenset("डगल")
+_LOAN_PREFIX_LAG = "लग"
+_LOAN_PREFIX_LAG_VOWEL = frozenset("इई")
+
+
+def is_loan_prefix_candidate(word):
+    """True for the two narrow, evidence-clean English-loan prefix shapes.
+
+    Deliberately does NOT match bare अप-/लग-: that would mis-tag hundreds of
+    native Nepali words. Only the consonant/vowel cluster that no native word
+    in the measured corpus uses is a signal.
+    """
+    if len(word) > 3 and word.startswith(_LOAN_PREFIX_AP) \
+            and word[2] in _LOAN_PREFIX_AP_CLUSTER:
+        return True
+    if len(word) > 2 and word.startswith(_LOAN_PREFIX_LAG) \
+            and word[2] in _LOAN_PREFIX_LAG_VOWEL:
+        return True
+    return False
 
 # Carry-over flags from earlier batches are intentionally NOT re-emitted here:
 # the 1,000-word batch items were resolved (lexicon/rule) or deferred by owner
@@ -136,6 +180,13 @@ def flags_for(w, lx, cache, gold):
         if (tags.get("foreign") or _nz.has_english_loan_ending(w)) \
                 and w not in gold and lx.lookup(w) is None:
             fl.append("UNHANDLED_LOAN")
+    # 7) narrow English-loan prefix candidate (owner hypothesis 2026-11-06,
+    #    measured 100% precise on 407,891 corpus tokens). Only UNVERIFIED
+    #    words are flagged: once a word has a governed lexicon row the point
+    #    of the flag is spent. This never changes a pronunciation.
+    if not _LATIN.search(w) and lx.lookup(w) is None \
+            and is_loan_prefix_candidate(w):
+        fl.append("LOAN_PREFIX_CANDIDATE")
     # de-dup, stable order
     seen, out = set(), []
     for f in fl:

@@ -61,6 +61,9 @@ CATEGORY = {
     "INTERNAL_SCHWA": "Gold_Pattern_Mismatch",
     "TERMINAL_SCHWA": "Illegal_Terminal_Schwa",
     "UNHANDLED_LOAN": "Foreign_Loanword_Mishandling",
+    # 2026-11-06 owner hypothesis, narrow evidence-clean अप/लग shape.
+    # Detector only — it never changes a pronunciation (see oov_batch_audit.py).
+    "LOAN_PREFIX_CANDIDATE": "Foreign_Loanword_Mishandling",
 }
 
 

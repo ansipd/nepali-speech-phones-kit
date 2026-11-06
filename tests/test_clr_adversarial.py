@@ -95,7 +95,13 @@ def test_a_isolated_all_29():
         # stems (कुद कुदा, सोच सोचा, नाच नाचा, दौड दौडा, ...).
         "नाच": "na:ca", "जित": "jit", "हार": "ha:ra", "सोच": "soca",
         "खोज": "khoja", "दौड": "dauDa", "नाप": "na:pa", "तौल": "taula",
-        "लुट": "luTa", "ठग": "Thag", "बोल": "bola", "लेख": "lekh",
+        # लुट — OWNER RULING 2026-11-06 (Daily Gold #5): "as a plain word"
+        # is the NOUN luT, not the bare imperative luTa. The imperative is
+        # NOT lost: test_bc_context_matrix_all_29 still asserts that
+        # `तिमी लुट` RETAINS (luTa, branch C2-IMP), and `उसको लुट` DELETES.
+        # Only the ISOLATED default moved, by the owner's ear — this is an
+        # evidence update, not a test relaxed to match the engine.
+        "लुट": "luT", "ठग": "Thag", "बोल": "bola", "लेख": "lekh",
         "सुन": "sun", "रोक": "roka", "मिल": "mila", "भेट": "bheTa",
         "राख": "ra:kha",
     }
