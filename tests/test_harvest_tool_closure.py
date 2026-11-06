@@ -106,3 +106,34 @@ def test_whole_tool_directory_imports_in_a_fresh_interpreter():
     r = subprocess.run([sys.executable, "-c", code], cwd=ROOT,
                        capture_output=True, text=True, timeout=180)
     assert r.returncode == 0, (r.stdout or "") + (r.stderr or "")
+
+
+def test_scraper_preserves_real_token_frequency(tmp_path, monkeypatch):
+    """2026-11-06 production-readiness finding: the scraper deduplicated at
+    SOURCE, so it threw away frequency and made "words used in daily life"
+    unmeasurable. --counts-out must count EVERY occurrence. The deduped corpus
+    that the harvest pipeline consumes must stay unchanged (first-seen order).
+    """
+    import tools.scrape_corpus as sc
+    page = "<p>नेपालमा नेपालमा काठमाडौं</p>"     # 3 tokens, 2 distinct
+    monkeypatch.setattr(sc, "fetch", lambda url: page)
+    monkeypatch.setattr(sc, "SOURCES", ["https://example.test/"])
+    monkeypatch.setattr(sc.time, "sleep", lambda s: None)
+    out = tmp_path / "words.txt"
+    counts = tmp_path / "freq.tsv"
+    monkeypatch.setattr(sys, "argv", [
+        "scrape_corpus.py", "--pages", "0",
+        "--out", str(out), "--counts-out", str(counts),
+        "--ignored", str(tmp_path / "latin.txt"),
+        "--hindi-ignored", str(tmp_path / "hindi.txt")])
+    sc.main()
+    with io.open(out, encoding="utf-8") as fh:
+        assert fh.read().splitlines() == ["नेपालमा", "काठमाडौं"]
+    freq = {}
+    with io.open(counts, encoding="utf-8") as fh:
+        for ln in fh:
+            if ln.startswith("#") or not ln.strip():
+                continue
+            w, n = ln.rstrip("\n").split("\t")
+            freq[w] = int(n)
+    assert freq == {"नेपालमा": 2, "काठमाडौं": 1}

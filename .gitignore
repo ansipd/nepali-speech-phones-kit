@@ -47,6 +47,9 @@ desktop.ini
 # activation_hosts.json, oov_pending_batch.tsv) stay tracked on purpose.
 audit/corpus_latin_ignored.txt
 audit/corpus_hindi_ignored.txt
+# 2026-11-06: token-frequency output of tools/scrape_corpus.py --counts-out.
+# Regenerated on every crawl; the tracked corpus_latest.txt is unchanged.
+audit/corpus_freq.tsv
 audit/segment_snapshot_*.txt
 audit/*_w_flip.tsv
 audit/*_held_for_review.tsv

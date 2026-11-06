@@ -53,6 +53,7 @@ Usage:
 import argparse
 import html
 import io
+import collections
 import os
 import re
 import sys
@@ -62,6 +63,11 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HERE, "audit", "corpus_latest.txt")
+# 2026-11-06 (production-readiness review, P0/E3): the deduplicated word list
+# DISCARDS frequency at source, which makes "words used in daily life"
+# unmeasurable. --counts-out keeps the running token counts in a second file
+# without changing the deduped output that the harvest pipeline consumes.
+COUNTS = os.path.join(HERE, "audit", "corpus_freq.tsv")
 IGNORED = os.path.join(HERE, "audit", "corpus_latin_ignored.txt")
 HINDI_IGNORED = os.path.join(HERE, "audit", "corpus_hindi_ignored.txt")
 
@@ -355,6 +361,10 @@ def main():
                          "fixed --max-pages can overrun a downstream report. "
                          "This makes the crawl deadline-safe by construction.")
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--counts-out", default=COUNTS,
+                    help="write word<TAB>token_count, sorted by descending "
+                         "frequency. Pass '' to disable. The deduped --out "
+                         "file is unchanged; this only ADDS frequency data.")
     ap.add_argument("--ignored", default=IGNORED)
     ap.add_argument("--hindi-ignored", default=HINDI_IGNORED,
                     help="log of Hindi-nukta tokens dropped at source")
@@ -380,12 +390,14 @@ def main():
     seen, ordered = set(), []
     latin_seen, latin_ordered = set(), []
     hindi_seen, hindi_ordered = set(), []
+    counts = collections.Counter()      # 2026-11-06: real token frequency
     ok, fail = 0, []
     articles = 0
     visited = set()
 
     def add(dev, latin, hindi):
         for w in dev:
+            counts[w] += 1             # EVERY occurrence, not just the first
             if w not in seen:
                 seen.add(w)
                 ordered.append(w)
@@ -438,6 +450,17 @@ def main():
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with io.open(args.out, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(ordered) + "\n")
+    if args.counts_out:
+        os.makedirs(os.path.dirname(os.path.abspath(args.counts_out)),
+                    exist_ok=True)
+        with io.open(args.counts_out, "w", encoding="utf-8",
+                     newline="\n") as f:
+            f.write("# word\ttoken_count\t(from tools/scrape_corpus.py, "
+                    "every occurrence counted)\n")
+            for w, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])):
+                f.write("%s\t%d\n" % (w, n))
+        print("token counts       : %d tokens / %d distinct -> %s"
+              % (sum(counts.values()), len(counts), args.counts_out))
     with io.open(args.ignored, "w", encoding="utf-8", newline="\n") as f:
         f.write("# Latin/English tokens EXCLUDED from the corpus (owner "
                 "decision 2026-09-24).\n")
