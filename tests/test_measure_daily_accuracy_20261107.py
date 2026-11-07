@@ -31,7 +31,7 @@ def test_band_table_math_and_coverage_totals():
     res = m.measure(freq, gold, lex, m.DEFAULT_BANDS)
     assert res["source_tokens"] == 372837
     assert res["gold_rows"] == 3684
-    assert res["lexicon_rows"] == 9597
+    assert res["lexicon_rows"] == 9608
     assert res["has_frozen_reference"] is False, "no accuracy claim without a reference"
     shares = [r["token_share_pct"] for r in res["bands"]]
     assert shares == [42.11, 53.31, 79.82, 88.54], shares

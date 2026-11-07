@@ -2926,6 +2926,23 @@ def _medial_coda_schwa(cps, i, join_idx=None, foreign=False, tatsama=False,
 # new attested acronyms are found in real Nepali text.
 _LETTER_ACRONYM_SET = {
     "एएफसी",      # AFC (Asian Football Confederation)
+    # 2026-11-07 (owner ruling): "एफसी is [an] acronym" -> FC, read
+    # letter-by-letter e ph s i. The general letter-name test deliberately
+    # requires >= 3 units (so a native string starting with a letter-name
+    # cannot over-fire), and FC tiles into only TWO units (एफ + सी). It
+    # therefore fell through to the ordinary path, which kept a spurious
+    # inherent /a/ after फ: e ph a s i. Curating the two-letter acronym here
+    # also fixes every case-marked form via `_letter_acronym_len`'s suffix
+    # strip (एफसीले -> e ph s i l e, एफसीबाट -> e ph s i b a: T a, ...).
+    # Gold control: एएफसी = e e ph s i. Never lower the >= 3 unit threshold.
+    "एफसी",       # FC (owner ruling 2026-11-07)
+    # Two attested corpus forms whose trailing material is NOT in
+    # `_NOUN_MARKING_SUFFIXES` (visarga ः, and the postposition माथि). Curating
+    # the whole surface form follows the existing सीएसआरमा precedent. Explicit
+    # matras in the trailing material (मा, थि) keep their vowels regardless of
+    # the all-final closing, so only the acronym's फ/स close.
+    "एफसीः",      # FC: (visarga) - owner's "address all spelling variants"
+    "एफसीमाथि",   # FC + माथि (postposition)
     "एनडीआईएस",   # NDIS
     "एमएएच",      # MAH
     "सीएसआर",     # CSR (also handles सीएसआरमा via suffix strip)

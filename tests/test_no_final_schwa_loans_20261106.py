@@ -174,7 +174,8 @@ def test_lexicon_row_order_and_count_are_preserved():
     with io.open(LEX, encoding="utf-8", newline="") as fh:
         lines = fh.read().splitlines()
     data = [ln for ln in lines if ln and not ln.startswith("#")]
-    # 9592 at dca7220 + 5 owner-ear rows added 2026-11-07.
-    assert len(data) == 9597, "unexpected lexicon data-row count: %d" % len(data)
+    # 9592 at dca7220 + 5 owner-ear rows 2026-11-07 + 11 held-out ear
+    # review rows (8-case ruling, 2026-11-07) = 9608.
+    assert len(data) == 9608, "unexpected lexicon data-row count: %d" % len(data)
     words = [ln.split("\t")[0] for ln in data]
     assert len(set(words)) == len(words), "duplicate lexicon word rows"
