@@ -78,11 +78,13 @@ VOWEL_AFTER_P = {
 }
 
 # Native words and conjunct-spelled loans must not be swept up.
+# अपस्किलिङ was a control here until the owner's SECOND 2026-11-07 ruling
+# ("Four up- loans ... apply the no-vowel-after-/p/ yes"), which repaired it
+# per word. It now lives in test_owner_rulings_up_loans_20261107.py.
 CONTROLS = {
     "अपराध":   "a p a r a: dh",
     "अप्रेशन": "a p r e s a n",
     "अप्टिकल": "a p T i k a l",
-    "अपस्किलिङ": "a p a s k i l i ng",
 }
 
 # engine_phones is the HISTORICAL engine output. A repair must never rewrite
