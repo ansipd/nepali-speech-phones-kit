@@ -49,6 +49,8 @@ audit/corpus_latin_ignored.txt
 audit/corpus_hindi_ignored.txt
 # 2026-11-06: token-frequency output of tools/scrape_corpus.py --counts-out.
 # Regenerated on every crawl; the tracked corpus_latest.txt is unchanged.
+# The FROZEN baseline audit/corpus_freq_baseline_20261106.tsv IS tracked, so
+# tools/measure_daily_accuracy.py has a reproducible default in a clean clone.
 audit/corpus_freq.tsv
 audit/segment_snapshot_*.txt
 audit/*_w_flip.tsv

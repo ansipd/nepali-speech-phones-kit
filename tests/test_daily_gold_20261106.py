@@ -238,12 +238,16 @@ def test_loan_prefix_flag_only_surfaces_unverified_words():
     def reasons(w):
         return flags_for(w, lx, cache, set())[1].split(";")
 
-    # an unverified member of the family -> flagged for the owner's ear
-    assert lx.lookup("अपलिफ्ट") is None
-    assert "LOAN_PREFIX_CANDIDATE" in reasons("अपलिफ्ट")
+    # an unverified member of the family -> flagged for the owner's ear.
+    # 2026-11-07: अपलिफ्ट became governed, so an inflected sibling is the
+    # remaining unpinned representative.
+    assert lx.lookup("अपडेटमा") is None
+    assert "LOAN_PREFIX_CANDIDATE" in reasons("अपडेटमा")
     # already governed -> flag's purpose is spent, no queue noise
     assert lx.lookup("अपडेट") is not None
     assert "LOAN_PREFIX_CANDIDATE" not in reasons("अपडेट")
+    assert lx.lookup("अपलिफ्ट") is not None
+    assert "LOAN_PREFIX_CANDIDATE" not in reasons("अपलिफ्ट")
     # native neighbours are never flagged
     for w in ("अपराध", "लगानी", "कपडा"):
         assert "LOAN_PREFIX_CANDIDATE" not in reasons(w)

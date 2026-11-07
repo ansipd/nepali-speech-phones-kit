@@ -1,0 +1,100 @@
+# -*- coding: utf-8 -*-
+"""Guard the loan-word DETECTOR (queue only — never a pronunciation rule).
+
+Measured 2026-11-07. See D:\\nspc_output\\20261107_loan_schwa_verdict.md and
+the module docstring in tools/detect_loanwords.py for the lower-bound caveat:
+some Gold words are themselves untagged English loans, so reported precision
+understates real precision.
+"""
+import os
+import subprocess
+import sys
+
+import pytest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from tools.detect_loanwords import LoanDetector, DEFAULT_THRESHOLD  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Precision-first operating point for the review queue.
+PRECISION_THRESHOLD = 14.0
+
+KNOWN_LOANS = (
+    "इन्टरनेट", "डिजिटल", "सफ्टबैंक", "अपग्रेड", "इलेक्ट्रोनिक्स",
+    "बैंकिङ", "स्मार्टफोन", "कन्टेन्ट", "माइक्रोसाफ्ट",
+)
+KNOWN_NATIVE = (
+    "सम्बन्धी", "राष्ट्रिय", "कार्यालय", "प्रधानमन्त्री", "घर",
+    "नेपाल", "गर्ने", "विद्यालय", "अदालत", "कृषि", "अर्को", "सिफारिस",
+)
+
+
+@pytest.fixture(scope="module")
+def detector():
+    return LoanDetector().fit()
+
+
+def test_training_evidence_sizes(detector):
+    # 5,501 is_loanword rows at the 2026-11-07 measurement, + 5 new
+    # owner-ear rows from the same day's ruling = 5,506. Gold has 3,684
+    # verified words, 3 of them tagged loans -> 3,681 usable negatives.
+    assert len(detector.pos) == 5506
+    assert len(detector.neg) == 3681
+
+
+def test_scores_are_deterministic(detector):
+    other = LoanDetector().fit()
+    for w in KNOWN_LOANS + KNOWN_NATIVE:
+        assert detector.score(w) == other.score(w), w
+
+
+def test_precision_first_threshold_separates_loans_from_native_words(detector):
+    for w in KNOWN_LOANS:
+        assert detector.score(w) >= PRECISION_THRESHOLD, (
+            "%s missed at the precision-first threshold" % w)
+    for w in KNOWN_NATIVE:
+        assert detector.score(w) < PRECISION_THRESHOLD, (
+            "%s would pollute the owner's review queue" % w)
+
+
+def test_cross_validated_precision_and_recall_meet_the_measured_floor(detector):
+    m = detector.cross_validate(threshold=DEFAULT_THRESHOLD)
+    assert m["precision"] >= 0.90, m
+    assert m["recall"] >= 0.90, m
+    assert m["tp"] > 5000, m
+    hi = detector.cross_validate(threshold=PRECISION_THRESHOLD)
+    assert hi["precision"] >= m["precision"] - 0.001, (hi, m)
+    detector.fit()  # restore full-data model for other tests
+
+
+def test_detect_returns_ranked_unique_candidates(detector):
+    words = ["घर", "इन्टरनेट", "डिजिटल"] * 2
+    hits = detector.detect(set(words), PRECISION_THRESHOLD)
+    assert [w for w, _ in hits] == ["इन्टरनेट", "डिजिटल"]
+    assert hits[0][1] >= hits[1][1]
+
+
+def test_detector_never_touches_a_pronunciation(detector):
+    """A detector is a QUEUE mechanism. Reading before == reading after."""
+    from nspc.core.text import phonemize_text
+
+    def reading(w):
+        return " ".join(x for o in phonemize_text(w) for x in o["phones"].split())
+
+    probes = ("अपग्रेड", "सोफ्टबैंक", "अपरेशन", "सम्बन्धी")
+    before = {w: reading(w) for w in probes}
+    for w in probes:
+        detector.score(w)
+    assert {w: reading(w) for w in probes} == before
+
+
+def test_self_test_cli_is_wired():
+    out = subprocess.run(
+        [sys.executable, os.path.join(ROOT, "tools", "detect_loanwords.py"),
+         "--self-test"],
+        capture_output=True, text=True, encoding="utf-8", timeout=300,
+        cwd=ROOT)
+    assert out.returncode == 0, out.stderr
+    assert "precision" in out.stdout
+    assert "positives=5506" in out.stdout

@@ -98,11 +98,13 @@ CONTROLS = {
     "इन्टर्नका":        "i n T a r n a k a:",
     "इन्टर्नशिप":       "i n T a r n a s i p",
     "सहित":            "s a h i t",
-    # HOLD_OWNER_EAR — different सोफ्ट spelling, pure-rule output, not yet ruled
-    "सोफ्टबैंक":        "s o ph T a b ai ng k",
-    "सोफ्टबैंकको":      "s o ph T a b ai ng k k o",
-    "सोफ्टबैंकलाई":     "s o ph T a b ai ng k l a: i",
-    "सोफ्टबैंकले":      "s o ph T a b ai ng k l e",
+    # OWNER RULING 2026-11-07 (supersedes the earlier HOLD): सोफ्टबैंक is a
+    # spelling variant of सफ्टबैंक, not a different pronunciation. Full guard
+    # lives in tests/test_owner_rulings_20261107.py.
+    "सोफ्टबैंक":        "s a ph T b ai ng k",
+    "सोफ्टबैंकको":      "s a ph T b ai ng k k o",
+    "सोफ्टबैंकलाई":     "s a ph T b ai ng k l a: i",
+    "सोफ्टबैंकले":      "s a ph T b ai ng k l e",
 }
 
 # Historical engine column for the 11 rows that had a lexicon entry. A repair
@@ -172,6 +174,7 @@ def test_lexicon_row_order_and_count_are_preserved():
     with io.open(LEX, encoding="utf-8", newline="") as fh:
         lines = fh.read().splitlines()
     data = [ln for ln in lines if ln and not ln.startswith("#")]
-    assert len(data) == 9592, "unexpected lexicon data-row count: %d" % len(data)
+    # 9592 at dca7220 + 5 owner-ear rows added 2026-11-07.
+    assert len(data) == 9597, "unexpected lexicon data-row count: %d" % len(data)
     words = [ln.split("\t")[0] for ln in data]
     assert len(set(words)) == len(words), "duplicate lexicon word rows"
