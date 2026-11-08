@@ -28,15 +28,15 @@ tagged `is_loanword` (इन्टरनेट, इन्डेक्स, कन
 negative set, so the reported precision is a LOWER BOUND — most measured
 "false positives" are real loans. Nothing here rewrites those labels.
 
-5-fold cross-validation (5,517 positives / 3,681 negatives) at the default
+5-fold cross-validation (5,579 positives / 3,681 negatives) at the default
 threshold 6.0:
-    precision 93.7 %, recall 94.8 %
+    precision 93.6 %, recall 94.8 %
 At threshold 14.0 (precision-first queue):
-    precision 95.5 %, recall 83.1 %
-(Re-measured 2026-11-07 after the 11 owner-ear rows from the held-out
-8-case ruling. Earlier measurements: 5,501 positives -> 93.5 % / 95.2 %
-and 95.5 % / 83.1 %; 5,506 -> 93.6 % / 95.0 % and 95.6 % / 83.2 %.
-The added rows barely move either operating point.)
+    precision 95.5 %, recall 83.0 %
+(Re-measured 2026-11-08 after 62 owner-ruled loan-join rows were appended to
+the lexicon. Earlier: 5,517 positives -> 93.7 % / 94.8 % and 95.5 % / 83.1 %;
+5,501 -> 93.5 % / 95.2 % and 95.5 % / 83.1 %; 5,506 -> 93.6 % / 95.0 % and
+95.6 % / 83.2 %. The added rows barely move either operating point.)
 
 Usage
 -----

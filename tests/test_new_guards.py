@@ -118,8 +118,13 @@ def test_verb_english_cluster_guard():
     """If the English cluster guard (ब्ल/ग्र/ट्र detection) in
     verb_final_live() is removed, ब्लकचेन would be treated as a
     verb-negative and retain a final /a/ it should not have."""
-    # ब्लकचेन is an English loan -> final schwa deleted
-    assert phones("ब्लकचेन") == ["b", "l", "a", "k", "a", "c", "e", "n"]
+    # ब्लकचेन is an English loan -> final schwa deleted.
+    # PIN UPDATE 2026-11-08 (OWNER RULING loan join): block+chain are TWO
+    # English words, so the junction /a/ after /k/ is also gone. The word
+    # still ends in a bare /n/, so this guard keeps testing exactly what it
+    # was written for (no trailing final /a/). A pin moves WITH the ruling;
+    # never revert the engine to satisfy a stale expectation.
+    assert phones("ब्लकचेन") == ["b", "l", "a", "k", "c", "e", "n"]
 
 
 # ---------- 10. -नेछ verb forms ----------

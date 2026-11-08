@@ -38,10 +38,11 @@ def detector():
 def test_training_evidence_sizes(detector):
     # 5,501 is_loanword rows at the 2026-11-07 measurement, + 5 owner-ear
     # rows from the first ruling, + 11 from the held-out 8-case ruling
-    # (9 spelling/pronunciation rows + 2 true भिडिओ compounds) = 5,517.
+    # (9 spelling/pronunciation rows + 2 true भिडिओ compounds) = 5,517,
+    # + 62 owner-ruled loan-join rows (2026-11-08) = 5,579.
     # Gold has 3,684 verified words, 3 of them tagged loans -> 3,681 usable
-    # negatives.
-    assert len(detector.pos) == 5517
+    # negatives (none of the 62 new words is a Gold row).
+    assert len(detector.pos) == 5579
     assert len(detector.neg) == 3681
 
 
@@ -99,4 +100,4 @@ def test_self_test_cli_is_wired():
         cwd=ROOT)
     assert out.returncode == 0, out.stderr
     assert "precision" in out.stdout
-    assert "positives=5517" in out.stdout
+    assert "positives=5579" in out.stdout
