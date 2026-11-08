@@ -37,6 +37,77 @@ from .u5_reference import u5
 import os
 import warnings
 
+# ---------------------------------------------------------------------------
+# OWNER RULING 2026-11-08 - visarga (ः, U+0903) is ORTHOGRAPHICALLY SILENT.
+#
+# "ः visarga just ignore it ... it should not make any differences." It must
+# contribute no phone AND must not change the final-schwa decision: WORDः has
+# to read exactly like WORD. The old engine already emitted no H token, but it
+# still used a word-final ः to decide whether the preceding consonant kept its
+# schwa (Tatsama तः/शः/नः/यः RETAIN vs "decorative" DROP). Depending on the
+# word shape that made ः ADD, DELETE or MOVE an /a/ - three different
+# directions for one silent character.
+#
+# FROZEN LEXICAL EVIDENCE is not a visarga effect. Some ः-words are Gold-
+# attested standalone lexemes whose final /a/ belongs to the WORD, not to the
+# character. Owner's explicit example: पुन has two meanings - the caste /
+# surname deletes the last schwa (pun), while the "again / repeat" homograph
+# retains it (puna), and पुनः is that second word. Those readings are Gold /
+# governed-lexicon evidence and must not be re-derived. A homograph contrast
+# is a lexical fact, NOT a reason to keep a visarga-driven schwa rule.
+#
+# Resolution order: (1) an exact governed lexicon row always wins; (2) a
+# Gold-attested standalone ः-word keeps its frozen surface reading; (3) a
+# productively derived TATSAMA adverb in -तः keeps its suffix, because its
+# final /a/ belongs to the SUFFIX (owner 2026-11-08: "retains schwa
+# automatically, not by visarga"); (4) a single TRAILING ः on any other word
+# is dropped BEFORE lookup, auto_tag, U5 and segmentation - so WORD and
+# WORDः are literally the same input and must produce the same phones.
+#
+# MEDIAL ः is NOT touched. In live text it occurs inside frozen lexical
+# compounds where the /a/ belongs to the MORPHEME, not to the character:
+#   पुनःस्थापना / पुनःसंरचना / पुनःपुनः  - "repeat" पुन = puna
+#   सुखदुःख / दुःखद / निःशुल्क         - Gold-attested tatsama
+# Stripping there would erase the /a/ of the "repeat" homograph, which the
+# owner explicitly said is a property of the WORD ("पुन is puna, retains
+# schwa automatically, not by visarga").
+#
+# Numeric guard: news text also uses ः as a time/score colon (१ः१, ६ः०३,
+# मितिः२०७६, २८ः). Stripping it would turn १ः१ into ११ ("eleven"), so a
+# token containing any digit is left untouched - punctuation, not a word
+# visarga.
+#
+# NOTE: the -तः guard is a LEXICAL class, not a visarga effect. The other
+# Tatsama endings (शः/नः/यः) are all frozen Gold words already covered by
+# (2); in live text they are decorative colons and are stripped by (4).
+# ---------------------------------------------------------------------------
+_VISARGA = "\u0903"
+_TATSAMA_TAH = "\u0924\u0903"          # तः
+_DIGIT_CHARS = frozenset("0123456789\u0966\u0967\u0968\u0969"
+                         "\u096a\u096b\u096c\u096d\u096e\u096f")
+
+
+def _visarga_variant_form(s, standalone):
+    """Return the spelling the engine should actually phonemise.
+
+    `standalone` is the Gold-attested standalone vocabulary. Frozen evidence
+    is returned unchanged; a decorative trailing ः collapses to the bare
+    spelling; a medial ः (frozen compound) is left alone.
+    """
+    if not s.endswith(_VISARGA):
+        return s
+    if any(ch in _DIGIT_CHARS for ch in s):
+        return s
+    bare = s[:-1]
+    if _VISARGA in bare:            # medial visarga: frozen lexical compound
+        return s
+    if s in standalone:
+        return s
+    if s.endswith(_TATSAMA_TAH):
+        return s
+    return bare
+
+
 # Visible diagnostics for scoped-schwa anchor failures (Phase N contract:
 # fail safe, never silently fall back to the frozen historical phones).
 #
@@ -347,7 +418,12 @@ class Lexicon:
     def lookup(self, word):
         """Return cached entry dict or None."""
         s = _nz.canonicalize(word)
-        return self._entries.get(s)
+        entry = self._entries.get(s)
+        if entry is None and _VISARGA in s:
+            bare = _visarga_variant_form(s, _rules._standalone_vocab())
+            if bare != s:
+                entry = self._entries.get(bare)
+        return entry
 
     def process(self, word, mode='default', prev=None, nxt=None,
                 eval_mode="NORMAL", window=None):
@@ -385,6 +461,16 @@ class Lexicon:
         """
         s = _nz.canonicalize(word)
         entry = self._entries.get(s)
+        # OWNER RULING 2026-11-08: an ungoverned ः-spelling is the SAME WORD
+        # as its bare spelling. Resolve it here, BEFORE any downstream path
+        # (tagging / U5 / composition / segmentation) can see the character.
+        # Exact governed rows and Gold-attested standalone ः-words are frozen
+        # evidence and are left completely untouched (see module header).
+        if entry is None and _VISARGA in s:
+            bare = _visarga_variant_form(s, _rules._standalone_vocab())
+            if bare != s:
+                s = bare
+                entry = self._entries.get(s)
         # N1 fix: a whole-word override disabled by the evaluation mode is
         # bypassed before ANY path that could reuse its phones (including
         # morphological composition of derived/attached forms).

@@ -145,3 +145,58 @@ def test_decorative_visarga_drops():
     behavior — the retention rule applies ONLY to Tatsama तः/शः/नः/यः."""
     assert _ph("उछालः") == "u ch a: l"    # headline colon, pinned
     assert _ph("डकः") == "D a k"          # English title "Duck:"
+
+
+# ---------------------------------------------------------------------------
+# OWNER RULING 2026-11-08 — "ः visarga just ignore it ... it should not make
+# any differences" / "पुन is puna, retains schwa automatically, not by
+# visarga" / "पुन means different things: caste/surname deletes the last
+# schwa, the 'repeat' meaning retains it".
+#
+# These tests lock the ruling. They do NOT relax any older expectation: every
+# test above still asserts the same frozen Gold / native readings.
+# ---------------------------------------------------------------------------
+def _joined(word):
+    """Production phones via the public pipeline, joining ALL occurrences."""
+    recs = _text.phonemize_text(word)
+    return " ".join(
+        " ".join(str(r.get("phones", "")).split()) for r in recs
+    ).strip()
+
+
+def test_owner_ruling_20261108_visarga_is_a_silent_variant():
+    """A :-spelling of a word reads EXACTLY like the word. Previously a
+    trailing ः could add, delete or move an /a/ (three directions)."""
+    words = [
+        "अर्जुन", "संस्मरण", "हुनुहुन्छ", "तस्बिरहरू", "साँझ",
+        "प्रकरण", "सरकार", "हो", "छैन", "एनपीएल", "फुटबल",
+        "सम्पादक", "मिति", "भेट्रान्स", "बास्केटबल", "एफसी",
+    ]
+    for w in words:
+        bare = _joined(w)
+        with_visarga = _joined(w + "ः")
+        assert bare == with_visarga, \
+            "%s -> %r but %s: -> %r (visarga must be silent)" % (
+                w, bare, w, with_visarga)
+
+
+def test_owner_ruling_20261108_frozen_homographs_and_tatsama_suffix():
+    """The final /a/ belongs to the WORD, not to the character. Gold's two
+    पुन homographs and the productive -तः adverbial suffix keep their
+    established readings; ः still emits no phone."""
+    assert _joined("पुन") == "p u n"            # caste / surname
+    assert _joined("पुनः") == "p u n a"          # "again / repeat"
+    assert _joined("मूलतः") == "m u l a t a"
+    assert _joined("स्वतः") == "s w a t a"
+    assert _joined("जनतः") == "j a n a t a"      # productive -तः, OOV
+    assert _joined("सिद्धान्ततः") == "s i d dh a: n t a t a"
+    assert _joined("क्रमशः") == "k r a m a s a"
+    assert "H" not in _joined("पुनः").split()
+
+
+def test_owner_ruling_20261108_numeric_colon_is_not_a_visarga():
+    """News text uses ः as a time/score colon. Stripping १ः१ would produce
+    'eleven' (११); the numeric guard must leave such tokens alone."""
+    assert _joined("१ः१") == "e k e k"
+    assert _joined("११") == "e gh a: r a"
+    assert _joined("१ः१") != _joined("११")
