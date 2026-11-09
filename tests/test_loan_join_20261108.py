@@ -14,10 +14,12 @@ A blanket "delete C-a-C schwa inside a loan" was measured and REJECTED:
 rejected: it moved native words and destroyed the owner-wanted `y` glide.
 
 Scope guard: the ruling covers LOAN words only. The three native -लाइ/-लाई
-spelling-variant words are deliberately HELD (no owner verdict) and must keep
-their current reading. L4 is not frozen; these words were L4 candidates, so
-the 63 pinned words are now IN-SAMPLE and must be excluded/marked when L4 is
-eventually frozen.
+spelling-variant words were deliberately HELD here (no owner verdict) —
+SUPERSEDED 2026-11-09, when the owner ruled that लाइ is an incorrect spelling
+of लाई and that names/nouns do not retain a final schwa. See
+tests/test_dative_spelling_20261109.py for the new readings. L4 is not frozen;
+these words were L4 candidates, so the 63 pinned words are now IN-SAMPLE and
+must be excluded/marked when L4 is eventually frozen.
 """
 import io
 import os
@@ -127,12 +129,15 @@ def test_native_and_single_english_words_are_untouched(word, expected):
 
 
 @pytest.mark.parametrize("word,expected", [
-    ("बालेनलाइ", "b a: l e n a l a: i"),
-    ("विरोधलाइ", "b i r o dh a l a: i"),
-    ("सापकोटालाइ", "s a: p a k o T a: l a: i"),
+    ("बालेनलाइ", "b a: l e n l a: i"),
+    ("विरोधलाइ", "b i r o dh l a: i"),
+    ("सापकोटालाइ", "s a: p k o T a: l a: i"),
 ])
-def test_held_native_lai_words_were_not_silently_ruled_on(word, expected):
-    """NOT loans. No owner verdict yet — must remain EXACTLY as before."""
+def test_native_lai_words_after_the_20261109_owner_verdict(word, expected):
+    """SUPERSEDES the 2026-11-08 HOLD. Owner verdict 2026-11-09: person
+    names / most nouns drop the final schwa, and लाइ is a misspelling of
+    लाई. These are NATIVE words, pinned separately from the loan ruling.
+    Full evidence: tests/test_dative_spelling_20261109.py."""
     assert _phones(word) == expected
 
 
@@ -149,7 +154,9 @@ def test_footballers_echo_pin_was_repaired_not_reverted():
 
 def test_lexicon_shape_after_the_ruling():
     rows = _lex_rows()
-    assert len(rows) == 9670, len(rows)
+    # 9670 at 50561b8 + 13 owner-ruled dative-spelling rows (2026-11-09)
+    # = 9683. Those rows are native words, so is_loanword stays 5579.
+    assert len(rows) == 9683, len(rows)
     assert all(len(r) == 12 for r in rows)
     words = [r[0] for r in rows]
     assert len(set(words)) == len(words), "duplicate lexicon word rows"

@@ -194,8 +194,9 @@ def test_standalone_sofft_is_ignored_and_unchanged():
 def test_lexicon_shape_unchanged():
     rows = _rows()
     # 9597 at 6371356 + 11 owner-ear rows from the 8-case ruling = 9608,
-    # + 62 owner-ruled loan-join rows (2026-11-08) = 9670.
-    assert len(rows) == 9670, ("governed data row count moved", len(rows))
+    # + 62 owner-ruled loan-join rows (2026-11-08) = 9670,
+    # + 13 owner-ruled dative-spelling rows (2026-11-09) = 9683.
+    assert len(rows) == 9683, ("governed data row count moved", len(rows))
     with io.open(LEX, encoding="utf-8", newline="") as fh:
         raw = fh.read()
     assert "\r\n" not in raw, "CRLF would inject \\r into the last column"
