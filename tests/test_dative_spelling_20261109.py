@@ -1,26 +1,37 @@
 # -*- coding: utf-8 -*-
-"""Owner ruling 2026-11-09 — लाइ is an incorrect spelling of लाई.
+"""Owner ruling 2026-11-09, CORRECTED 2026-11-10 — dative spelling.
 
-Owner's words: "person names doesn't retain last schwa esp for above cases
-and my experience says almost most nouns doesnt retain last schwa .... so
-becaomes balenlai .... birodlai .... and sapkotalai .... लाइ is incorrect
-spelling of लाई". The romanisation was explicitly TENTATIVE ("not excat
-engines phones"), so the target for each word is the LIVE reading of its
-attested -लाई spelling, not a hand-built phone string.
+Owner 2026-11-09: "person names doesn't retain last schwa esp for above
+cases and my experience says almost most nouns doesnt retain last schwa
+.... so becaomes balenlai .... birodlai .... and sapkotalai .... लाइ is
+incorrect spelling of लाई". The romanisation was explicitly TENTATIVE
+("not excat engines phones"), so each target is the LIVE reading of the
+attested -लाई spelling, not a hand-built phone string. 13 per-word pins.
 
-Mechanism: PER-WORD governed lexicon pins. Two systemic alternatives were
-measured and REJECTED:
+Owner 2026-11-10 CORRECTION (supersedes the reasoning in the 11-09 report):
 
-* A blanket `लाइ -> लाई` spelling alias: 8 corpus words have a LONG spelling
-  that reads with MORE schwas (विषयलाई = b i s a y a l a: i while
-  विषयलाइ = b i s a y l a: i), and the alias would also split लाइ-stem
-  loans (फ्लाइ, सप्लाइ, लाइन, लाइफ, लाइसेन्स, अनलाइन).
-* A blanket "nouns drop final schwa" rule: 814 of 3,684 Gold rows end in /a/
-  (mostly tatsama/Sanskrit). Gold is evidence and may not be rewritten.
+    "विषयलाई = विषय + लाई = bisaya + lai ...... not bisay + lai"
+    "लाई or लाइ shouldnt make any difference to schwa ...... actually लाइ
+     is incorrect spelling so focus should be made to address correct
+     spelling variant"
 
-Scope: 13 attested words where the two spellings differ by ONE stray
-junction /a/ only. Seven words where they diverge INSIDE THE HOST are HELD —
-that needs a separate verdict about the host's own schwa, not this one.
+The 11-09 report called the long readings "worse" because they carry one
+more /a/. THAT WAS WRONG. The correctly-spelled -लाई form is the authority:
+it is exactly phones(host) + phones(लाई), and Gold विषय = b i s a y a keeps
+that /a/ in EVERY suffixed form (विषयमा/विषयको/विषयले/विषयगत/विषयवस्तु).
+The misspelt -लाइ form was the defective one. Six more per-word pins make
+the spelling schwa-neutral.
+
+Scope: only misspellings whose CORRECT -लाई variant is attested in the
+corpus. एनलाइ is HELD — its host एन and correct form एनलाई are unattested,
+and it has suffixed corpus forms (एनलाइलाई, एनलाइसँग), so it behaves as a
+STEM. A/B proved pinning it moves those two derived forms while their
+correctly-spelled counterparts stay put, creating a NEW divergence.
+
+Still REJECTED: a blanket लाइ -> लाई rewrite, because लाइ is a real part of
+Gold-attested loan STEMS (लाइन, लाइफ, लाइसेन्स, अनलाइन, प्लाइउड, दिलाइदिन,
+चलाइरहेको). Still REJECTED: a blanket "nouns drop final schwa" rule —
+814 of 3,684 Gold rows end in /a/ (mostly tatsama). Gold is evidence.
 """
 import io
 import os
@@ -32,6 +43,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEX = os.path.join(ROOT, "nspc", "data", "verified_lexicon.tsv")
 GOLD = os.path.join(ROOT, "data", "gold", "gold.tsv")
 
+SHORT = "\u0932\u093e\u0907"     # लाइ
+LONG = "\u0932\u093e\u0908"      # लाई
+
 
 def _phones(w):
     """Production reading through the public pipeline, ALL occurrences joined."""
@@ -40,6 +54,11 @@ def _phones(w):
         " ".join(str(r.get("phones", "")).split())
         for r in phonemize_text(w)
     ).strip()
+
+
+def _correct(w):
+    assert w.endswith(SHORT), w
+    return w[:-len(SHORT)] + LONG
 
 
 def _lex_rows():
@@ -61,7 +80,7 @@ def test_owner_named_words(word, expected):
 
 
 # ---------------------------------------------------------------------------
-# 2. All 13 ruled words; target == live reading of the long spelling
+# 2. The 13 words ruled on 2026-11-09; target == live reading of the long form
 # ---------------------------------------------------------------------------
 RULED = [
     ("इतिहासलाइ", "i t i h a: s l a: i"),
@@ -88,12 +107,95 @@ def test_every_ruled_word(word, expected):
 @pytest.mark.parametrize("word,expected", RULED)
 def test_target_equals_the_attested_long_spelling(word, expected):
     """The pin must not invent a reading: it mirrors the -लाई form."""
-    long_form = word[:-3] + "\u0932\u093e\u0908"     # replace लाइ with लाई
-    assert _phones(long_form) == expected
+    assert _phones(_correct(word)) == expected
 
 
 # ---------------------------------------------------------------------------
-# 3. Frozen evidence: Gold, long spellings, लाइ-stem loans, held words
+# 3. Owner correction 2026-11-10 — the correct spelling is the authority
+# ---------------------------------------------------------------------------
+RULED_20261110 = [
+    ("खर्चलाइ", "kh a r c a l a: i"),
+    ("राजदूतलाइ", "r a: j d u t l a: i"),
+    ("राजसंस्थालाइ", "r a: j s a m s th a: l a: i"),
+    ("विषयलाइ", "b i s a y a l a: i"),
+    ("व्यवसायलाइ", "b y a b a s a: y a l a: i"),
+    ("सुरुङमार्गलाइ", "s u r u ng m a: r g a l a: i"),
+]
+
+
+@pytest.mark.parametrize("word,expected", RULED_20261110)
+def test_owner_correction_20261110_words(word, expected):
+    assert _phones(word) == expected
+
+
+@pytest.mark.parametrize("word,expected", RULED_20261110)
+def test_correction_target_equals_the_correct_spelling(word, expected):
+    """Ground truth is the -लाई form, never a hand-built phone string."""
+    assert _phones(_correct(word)) == expected
+
+
+def test_vishaya_host_keeps_its_schwa_in_every_suffixed_form():
+    """Owner: विषयलाई = विषय + लाई = bisaya + lai, NOT bisay + lai.
+
+    Gold विषय = b i s a y a; the host /a/ survives every suffix. The short
+    dative was the lone outlier and is now pinned to the correct reading.
+    """
+    assert _phones("विषय") == "b i s a y a"
+    assert _phones("विषयलाई") == "b i s a y a l a: i"
+    assert _phones("विषयलाइ") == "b i s a y a l a: i"
+    for suffixed in ("विषयमा", "विषयको", "विषयले", "विषयहरू",
+                     "विषयगत", "विषयवस्तु", "विषयसम्बन्धी"):
+        assert _phones(suffixed).startswith("b i s a y a "), suffixed
+
+
+# Frozen at 2026-11-10: all 81 attested word-final लाइ DATIVE spellings.
+# एनलाइ is excluded — see the HELD note in the module docstring.
+DATIVES = (
+    u"अभिकर्ताहरुलाइ", u"आइमाइलाइ", u"आइमाईहरुलाइ", u"आफूलाइ",
+    u"आर्मीलाइ", u"इतिहासलाइ", u"उनीहरूलाइ", u"ऋणीहरुलाइ",
+    u"कथालाइ", u"कम्पनिलाइ", u"कम्पनीहरूलाइ", u"कर्मचारीलाइ",
+    u"कसैलाइ", u"कांग्रेसलाइ", u"कार्यक्रमलाइ", u"कुनियतलाइ",
+    u"क्षेत्रलाइ", u"खर्चलाइ", u"खुलामंचलाइ", u"गर्नेलाइ",
+    u"घटनालाइ", u"चलाइ", u"जरालाइ", u"जिल्लालाइ", u"जुलाइ",
+    u"टीकाटिप्पणीलाइ", u"टीमलाइ", u"टोलाइ", u"ढिलाइ", u"ढुलमुलाइ",
+    u"दोलाइ", u"नखुलाइ", u"नन्दामिश्रज्यूलाइ", u"नेपाललाइ",
+    u"पत्रकारलाइ", u"प्रतियोगितालाइ", u"प्रभावितलाइ", u"प्रयोगलाइ",
+    u"प्रविधिलाइ", u"फ्लाइ", u"बटरफ्लाइ", u"बन्दिहरुलाइ", u"बाटोलाइ",
+    u"बालकलाइ", u"बालेनलाइ", u"बोर्डलाइ", u"बोलाइ", u"बोस्टनलाइ",
+    u"भलाइ", u"भुलाइ", u"भ्रष्टहरुलाइ", u"मलाइ", u"मल्टीप्लाइ",
+    u"मिलाइ", u"मोटरसाइकललाइ", u"मोलमोलाइ", u"यसलाइ", u"यूवालाइ",
+    u"यूवाहरुलाइ", u"रथलाइ", u"रविजीलाइ", u"राजदूतलाइ",
+    u"राजसंस्थालाइ", u"रायलाइ", u"रुखलाइ", u"लगायतलाइ", u"लाइ",
+    u"ल्याउनेलाइ", u"विरोधलाइ", u"विषयलाइ", u"व्यवसायलाइ",
+    u"संसारलाइ", u"सप्लाइ", u"सबैलाइ", u"सलाइ", u"सहभागिहरुलाइ",
+    u"सापकोटालाइ", u"सिलाइ", u"सुरुङमार्गलाइ", u"हजुरलाइ", u"हामीलाइ",
+)
+
+
+def test_dative_spelling_is_schwa_neutral():
+    """Owner 11-10: लाई or लाइ must not make ANY difference to schwa."""
+    assert len(DATIVES) == 81
+    bad = [(w, _phones(w), _phones(_correct(w)))
+           for w in DATIVES if _phones(w) != _phones(_correct(w))]
+    assert not bad, "dative spelling changed a reading: %s" % (bad,)
+
+
+@pytest.mark.parametrize("word,expected", [
+    ("एनलाइ", "e n l a: i"),
+    ("एनलाइलाई", "e n l a: i l a: i"),
+    ("एनलाइसँग", "e n l a: i s a~ g a"),
+])
+def test_held_stem_like_word_is_frozen(word, expected):
+    """HELD, not pinned: no attested एन / एनलाई; suffixed forms behave as a stem.
+
+    Frozen so it cannot drift silently. A/B showed that pinning एनलाइ would
+    move these two derived forms WITHOUT moving their -लाई counterparts.
+    """
+    assert _phones(word) == expected
+
+
+# ---------------------------------------------------------------------------
+# 4. Frozen evidence: Gold, लाइ-stem loans, stems, long datives
 # ---------------------------------------------------------------------------
 def test_gold_file_is_byte_identical_to_committed_evidence():
     with io.open(GOLD, "rb") as fh:
@@ -129,20 +231,6 @@ def test_lai_stem_words_are_frozen(word, expected):
 
 
 @pytest.mark.parametrize("word,expected", [
-    ("एनलाइ", "e n l a: i"),
-    ("खर्चलाइ", "kh a r c l a: i"),
-    ("राजदूतलाइ", "r a: j a d u t a l a: i"),
-    ("राजसंस्थालाइ", "r a: j a s a m s th a: l a: i"),
-    ("विषयलाइ", "b i s a y l a: i"),
-    ("व्यवसायलाइ", "b y a b s a: y a l a: i"),
-    ("सुरुङमार्गलाइ", "s u r u ng a m a: r g l a: i"),
-])
-def test_host_divergence_words_are_held(word, expected):
-    """These diverge INSIDE THE HOST, not at the dative join. No verdict yet."""
-    assert _phones(word) == expected
-
-
-@pytest.mark.parametrize("word,expected", [
     ("बालेन", "b a: l e n"),
     ("विरोध", "b i r o dh"),
     ("सापकोटा", "s a: p k o T a:"),
@@ -152,24 +240,31 @@ def test_host_divergence_words_are_held(word, expected):
     ("परिवारलाई", "p a r i b a: r l a: i"),
     ("यसलाई", "y a s l a: i"),
     ("मलाई", "m a l a: i"),
+    ("विषयलाई", "b i s a y a l a: i"),
+    ("खर्चलाई", "kh a r c a l a: i"),
+    ("व्यवसायलाई", "b y a b a s a: y a l a: i"),
 ])
 def test_stems_and_long_datives_are_untouched(word, expected):
     assert _phones(word) == expected
 
 
 def test_no_systemic_lai_alias_was_added():
-    """Guard against 'simplifying' this into a blanket spelling rule."""
+    """Guard against 'simplifying' this into a blanket spelling rule.
+
+    लाइ is a MISSPELLING, not a morpheme — registering it as a postposition
+    would be linguistically wrong and would split लाइ-stem loans.
+    """
     from nspc.core import rules
-    assert "\u0932\u093e\u0907" not in rules._POSTPOS_SET
-    assert "\u0932\u093e\u0908" in rules._POSTPOS_SET
+    assert SHORT not in rules._POSTPOS_SET
+    assert LONG in rules._POSTPOS_SET
 
 
 # ---------------------------------------------------------------------------
-# 4. Governed-row integrity
+# 5. Governed-row integrity
 # ---------------------------------------------------------------------------
 def test_lexicon_shape_and_ruling_provenance():
     rows = _lex_rows()
-    assert len(rows) == 9683, len(rows)
+    assert len(rows) == 9689, len(rows)
     assert all(len(r) == 12 for r in rows)
     words = [r[0] for r in rows]
     assert len(set(words)) == len(words), "duplicate governed word"
@@ -177,17 +272,21 @@ def test_lexicon_shape_and_ruling_provenance():
     with io.open(LEX, encoding="utf-8", newline="") as fh:
         assert "\r\n" not in fh.read(), "CRLF injects \\r into column 12"
 
-    new = [r for r in rows if r[5] == "owner_ear_20261109"]
-    assert len(new) == 13
-    assert {r[0] for r in new} == {w for w, _ in RULED}
-    for r in new:
-        assert r[1] != r[2], "ECHO pin would freeze the engine-of-the-day"
-        assert r[3] == "LEXICAL_PRONUNCIATION"
-        assert r[4] == "lexical_pronunciation", "native words are NOT loans"
-        assert r[6] == "YES" and r[10] == "NATIVE"
-        assert r[8] == "TOKEN_OVERRIDE" and r[9] == "FULL_PRONUNCIATION"
-        assert not r[1].rstrip().endswith(" a"), "retain flag would be wrong"
-        assert r[7] == "FALSE"
+    for source, expected_words in (
+        ("owner_ear_20261109", {w for w, _ in RULED}),
+        ("owner_ear_20261110", {w for w, _ in RULED_20261110}),
+    ):
+        new = [r for r in rows if r[5] == source]
+        assert len(new) == len(expected_words), (source, len(new))
+        assert {r[0] for r in new} == expected_words, source
+        for r in new:
+            assert r[1] != r[2], "ECHO pin would freeze the engine-of-the-day"
+            assert r[3] == "LEXICAL_PRONUNCIATION"
+            assert r[4] == "lexical_pronunciation", "native words are NOT loans"
+            assert r[6] == "YES" and r[10] == "NATIVE"
+            assert r[8] == "TOKEN_OVERRIDE" and r[9] == "FULL_PRONUNCIATION"
+            assert not r[1].rstrip().endswith(" a"), "retain flag would be wrong"
+            assert r[7] == "FALSE"
 
 
 def test_l3_baseline_was_not_moved():

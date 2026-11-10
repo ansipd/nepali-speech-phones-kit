@@ -177,8 +177,9 @@ def test_lexicon_row_order_and_count_are_preserved():
     # 9592 at dca7220 + 5 owner-ear rows 2026-11-07 + 11 held-out ear
     # review rows (8-case ruling, 2026-11-07) = 9608, + 62 owner-ruled
     # loan-join rows (2026-11-08) = 9670, + 13 owner-ruled dative-spelling
-    # rows (2026-11-09) = 9683. The 63rd queue word फुटबलर्स was
-    # an in-place ECHO repair, so it adds no row.
-    assert len(data) == 9683, "unexpected lexicon data-row count: %d" % len(data)
+    # rows (2026-11-09) = 9683, + 6 owner-correction rows (2026-11-10) =
+    # 9689. The 63rd queue word फुटबलर्स was an in-place ECHO repair, so
+    # it adds no row.
+    assert len(data) == 9689, "unexpected lexicon data-row count: %d" % len(data)
     words = [ln.split("\t")[0] for ln in data]
     assert len(set(words)) == len(words), "duplicate lexicon word rows"

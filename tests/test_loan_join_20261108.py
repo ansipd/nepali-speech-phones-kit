@@ -155,8 +155,9 @@ def test_footballers_echo_pin_was_repaired_not_reverted():
 def test_lexicon_shape_after_the_ruling():
     rows = _lex_rows()
     # 9670 at 50561b8 + 13 owner-ruled dative-spelling rows (2026-11-09)
-    # = 9683. Those rows are native words, so is_loanword stays 5579.
-    assert len(rows) == 9683, len(rows)
+    # + 6 owner-correction rows (2026-11-10, correct -लाई form is the
+    # authority) = 9689. All are native words, so is_loanword stays 5579.
+    assert len(rows) == 9689, len(rows)
     assert all(len(r) == 12 for r in rows)
     words = [r[0] for r in rows]
     assert len(set(words)) == len(words), "duplicate lexicon word rows"
