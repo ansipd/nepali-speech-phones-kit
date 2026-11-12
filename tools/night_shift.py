@@ -245,6 +245,25 @@ def resolve(tag, phase):
 
 
 # ----------------------------------------------------------------- stage 2 ---
+def scrape_argv(pages, depth, max_pages, deadline, counts_out):
+    """Build the scrape command. Pure and unit-testable (A4, 2026-11-12).
+
+    A4 FREQUENCY GUARD: `--counts-out` has a default, but that default is the
+    SHARED working file audit/corpus_freq.tsv. An unattended crawl therefore
+    silently overwrote the accumulated frequency dimension with just that
+    run's counts. We now ALWAYS pass an explicit, per-run dated path so each
+    crawl's frequency is preserved and the frozen 2026-11-06 baseline is
+    never touched.
+    """
+    if not counts_out:
+        raise ValueError("A4: a per-run --counts-out path is mandatory")
+    return ["tools/scrape_corpus.py", "--pages", str(pages),
+            "--depth", str(depth),
+            "--max-pages", str(max_pages),
+            "--counts-out", counts_out,
+            "--deadline", deadline]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--until", default="07:30",
@@ -309,14 +328,21 @@ def main():
         # --sec-per-page can never let the scrape overrun the loop deadline.
         # 45 min is reserved for the resolve + gate that must follow it.
         scrape_dl = time.strftime("%H:%M", time.localtime(deadline - 2700))
-        rc, out = run(["tools/scrape_corpus.py", "--pages", str(args.pages),
-                       "--depth", str(args.depth),
-                       "--max-pages", str(args.max_pages),
-                       "--deadline", scrape_dl], timeout=scrape_to)
+        counts_out = os.path.join(AUDIT, "corpus_freq_%s.tsv" % tag)
+        rc, out = run(scrape_argv(args.pages, args.depth, args.max_pages,
+                                  scrape_dl, counts_out), timeout=scrape_to)
         log("  scrape  : rc=%d words=%s pages=%s ok/fail=%s"
             % (rc, field(out, "distinct words") or "?",
                field(out, "article pages") or "?",
                field(out, "sources ok/fail") or "?"))
+        # A4: a "successful" crawl that produced no frequency data is a
+        # failure. Never let the loop continue as if nothing was lost.
+        if rc == 0 and (not os.path.isfile(counts_out) or
+                        os.path.getsize(counts_out) == 0):
+            log("  scrape  : A4 counts file missing/empty -> treating as failure")
+            rc = 1
+        elif rc == 0:
+            log("  scrape  : frequency preserved -> %s" % counts_out)
         if rc != 0:
             fails += 1
             log("  scrape failed (rc=%d); retry next cycle" % rc)

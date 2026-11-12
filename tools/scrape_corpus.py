@@ -45,6 +45,10 @@ evaluates WORDS, so an attached danda corrupts frequency and OOV counts. Every
 token is stripped of danda (and double danda) before it enters the corpus.
 
 Writes one word per line to audit/corpus_latest.txt and prints a summary.
+A3 GUARD (2026-11-12): by default the word list is UNIONED with the existing
+corpus and a dated snapshot is written alongside it; a crawl can never again
+erase the accumulated vocabulary. Pass --out-mode replace explicitly for the
+old destructive behaviour.
 
 Usage:
     python tools/scrape_corpus.py                # homepages only
@@ -343,6 +347,67 @@ def article_links(html_text, base):
     return out
 
 
+def read_corpus_words(path):
+    """Return the accumulated word list, or [] when the file does not exist.
+
+    Kept deliberately simple/pure so the A3 data-loss guard is unit-testable
+    without doing a network crawl.
+    """
+    if not path or not os.path.isfile(path):
+        return []
+    with io.open(path, encoding="utf-8") as fh:
+        return [ln.rstrip("\r\n") for ln in fh]
+
+
+def union_word_lists(existing, new):
+    """`existing` + every word in `new` not already present, order-preserving.
+
+    A3 DATA-LOSS GUARD (2026-11-12). Until this fix, `--out` was opened with
+    "w" and written with ONLY the words seen in the current crawl, erasing the
+    196,842 accumulated distinct words in audit/corpus_latest.txt. A crawl is
+    additive evidence: it may ADD words, it may never DISCARD them. Blank and
+    comment lines are ignored so a header in a hand-edited corpus is harmless.
+    """
+    out, seen = [], set()
+    for w in list(existing) + list(new):
+        if not w or w.startswith("#") or w in seen:
+            continue
+        seen.add(w)
+        out.append(w)
+    return out
+
+
+def write_corpus(path, new_words, out_mode="union"):
+    """Write this crawl's words into `path` WITHOUT losing accumulated words.
+
+    Returns (final_words, snapshot_path, prior_count, lost_count). Pure apart
+    from the two files it writes, so the A3 guard is testable with tmp_path and
+    needs no network crawl. `out_mode="replace"` is the old destructive
+    behaviour and is reachable only by explicit caller request.
+    """
+    out_dir = os.path.dirname(path) or "."
+    os.makedirs(out_dir, exist_ok=True)
+    if out_mode == "union":
+        prior = read_corpus_words(path)
+        final = union_word_lists(prior, new_words)
+        lost = len(set(w for w in prior if w and not w.startswith("#")) -
+                   set(final))
+        if lost:
+            raise RuntimeError("A3 union lost %d accumulated words" % lost)
+    elif out_mode == "replace":
+        prior, final, lost = [], list(new_words), 0
+    else:
+        raise ValueError("unknown out-mode: %s" % out_mode)
+    with io.open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(final) + "\n")
+    # A10: a dated, never-overwritten snapshot doubles as the per-run manifest.
+    stamp = time.strftime("%Y%m%d_%H%M%S")
+    snap = os.path.join(out_dir, "corpus_snapshot_%s.txt" % stamp)
+    with io.open(snap, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(final) + "\n")
+    return final, snap, len(prior), lost
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pages", type=int, default=0,
@@ -361,6 +426,12 @@ def main():
                          "fixed --max-pages can overrun a downstream report. "
                          "This makes the crawl deadline-safe by construction.")
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--out-mode", choices=("union", "replace"), default="union",
+                    help="A3 guard (2026-11-12): 'union' (DEFAULT) merges the "
+                         "words from this crawl into the accumulated corpus and "
+                         "also writes a dated snapshot, so no word is ever "
+                         "lost. 'replace' restores the old destructive "
+                         "behaviour and must be requested EXPLICITLY.")
     ap.add_argument("--counts-out", default=COUNTS,
                     help="write word<TAB>token_count, sorted by descending "
                          "frequency. Pass '' to disable. The deduped --out "
@@ -447,9 +518,14 @@ def main():
                     frontier.append((u, d + 1))
         time.sleep(args.sleep)
 
-    os.makedirs(os.path.dirname(args.out), exist_ok=True)
-    with io.open(args.out, "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(ordered) + "\n")
+    final, snap, prior_n, lost = write_corpus(args.out, ordered,
+                                              args.out_mode)
+    if args.out_mode == "union":
+        print("corpus union       : %d prior + %d this run -> %d (lost %d)"
+              % (prior_n, len(ordered), len(final), lost))
+    else:
+        print("WARNING: --out-mode replace DISCARDS the accumulated corpus")
+    print("corpus snapshot    : %s" % snap)
     if args.counts_out:
         os.makedirs(os.path.dirname(os.path.abspath(args.counts_out)),
                     exist_ok=True)
