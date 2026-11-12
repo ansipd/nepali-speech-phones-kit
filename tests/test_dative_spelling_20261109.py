@@ -23,10 +23,17 @@ The misspelt -लाइ form was the defective one. Six more per-word pins make
 the spelling schwa-neutral.
 
 Scope: only misspellings whose CORRECT -लाई variant is attested in the
-corpus. एनलाइ is HELD — its host एन and correct form एनलाई are unattested,
-and it has suffixed corpus forms (एनलाइलाई, एनलाइसँग), so it behaves as a
-STEM. A/B proved pinning it moves those two derived forms while their
-correctly-spelled counterparts stay put, creating a NEW divergence.
+corpus.
+
+OWNER RULING 2026-11-12 (supersedes the 11-10 "HELD" reasoning below):
+एनलाइ is simply an INCORRECT SPELLING and is OUT OF SCOPE — we cannot and
+should not spend resources chasing every misspelling. The correct spelling
+is ऐनलाई (U+0910 ऐ, NOT U+090F ए), read "ainlai": the न retains NO schwa.
+That form IS attested in the corpus and the engine ALREADY reads it
+`ai n l a: i` = Gold ऐन (`ai n`) + लाई (`l a: i`). So no pin is needed;
+the 11-10 claim that "no correctly-spelled form is attested" was a search
+error (it looked for एनलाई, with the wrong vowel). The three एनलाइ forms
+stay FROZEN so they cannot drift, and are deliberately NOT repaired.
 
 Still REJECTED: a blanket लाइ -> लाई rewrite, because लाइ is a real part of
 Gold-attested loan STEMS (लाइन, लाइफ, लाइसेन्स, अनलाइन, प्लाइउड, दिलाइदिन,
@@ -149,7 +156,8 @@ def test_vishaya_host_keeps_its_schwa_in_every_suffixed_form():
 
 
 # Frozen at 2026-11-10: all 81 attested word-final लाइ DATIVE spellings.
-# एनलाइ is excluded — see the HELD note in the module docstring.
+# एनलाइ is excluded — owner ruling 2026-11-12: out-of-scope misspelling,
+# see the module docstring. Its correct spelling is ऐनलाई, not एनलाई.
 DATIVES = (
     u"अभिकर्ताहरुलाइ", u"आइमाइलाइ", u"आइमाईहरुलाइ", u"आफूलाइ",
     u"आर्मीलाइ", u"इतिहासलाइ", u"उनीहरूलाइ", u"ऋणीहरुलाइ",
@@ -185,13 +193,37 @@ def test_dative_spelling_is_schwa_neutral():
     ("एनलाइलाई", "e n l a: i l a: i"),
     ("एनलाइसँग", "e n l a: i s a~ g a"),
 ])
-def test_held_stem_like_word_is_frozen(word, expected):
-    """HELD, not pinned: no attested एन / एनलाई; suffixed forms behave as a stem.
+def test_out_of_scope_misspelling_is_frozen_not_repaired(word, expected):
+    """OWNER 2026-11-12: incorrect spellings are NOT a fix target.
 
-    Frozen so it cannot drift silently. A/B showed that pinning एनलाइ would
-    move these two derived forms WITHOUT moving their -लाई counterparts.
+    Frozen so the reading cannot drift silently, and so nobody re-opens the
+    11-10 "HELD" decision as if it were an unresolved question.
     """
     assert _phones(word) == expected
+
+
+def test_correct_spelling_ainlai_is_already_right():
+    """OWNER 2026-11-12: ऐनलाई = "ainlai", न retains NO schwa.
+
+    Ground truth is Gold, not a hand pin: Gold ऐन = `ai n`. The correctly
+    spelled form is attested in the corpus and must equal
+    phones(ऐन) + phones(लाई) with NO epenthetic /a/ after न.
+    """
+    ai_na = "\u0910\u0928"                      # ऐन
+    correct = ai_na + LONG                     # ऐनलाई
+    short_variant = ai_na + SHORT               # ऐनलाइ (also schwa-neutral)
+    assert _phones(ai_na) == "ai n"
+    assert _phones(LONG) == "l a: i"
+    assert _phones(correct) == "ai n l a: i"
+    assert _phones(short_variant) == "ai n l a: i"
+    assert "n a " not in _phones(correct)
+    # The authority really is Gold, not a hand-written expectation.
+    with io.open(GOLD, encoding="utf-8") as fh:
+        # Gold columns: id | word | phones | ipa | schwa_labels (bare header).
+        gold_ain = [c for c in (ln.rstrip("\r\n").split("\t")
+                                for ln in fh)
+                    if len(c) > 2 and c[1] == ai_na]
+    assert len(gold_ain) == 1 and gold_ain[0][2] == "ai n", gold_ain
 
 
 # ---------------------------------------------------------------------------
