@@ -296,7 +296,9 @@ def test_no_systemic_lai_alias_was_added():
 # ---------------------------------------------------------------------------
 def test_lexicon_shape_and_ruling_provenance():
     rows = _lex_rows()
-    assert len(rows) == 9689, len(rows)
+    # 9689 at b23ea64 + 8 autonomous v4 cycle-1 spelling-variant rows
+    # (2026-11-12) = 9697.
+    assert len(rows) == 9697, len(rows)
     assert all(len(r) == 12 for r in rows)
     words = [r[0] for r in rows]
     assert len(set(words)) == len(words), "duplicate governed word"

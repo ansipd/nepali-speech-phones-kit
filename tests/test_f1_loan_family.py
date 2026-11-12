@@ -87,8 +87,37 @@ class F1LoanGuards(unittest.TestCase):
         self.assertEqual(phones("विष्ट"), "b i s T a")
         self.assertEqual(phones("प्रष्ट"), "p r a s T a")
         self.assertEqual(phones("उत्कृष्ट"), "u t k ri s T a")
-        self.assertEqual(phones("कम्युनिष्ट"), "k a m y u n i s T a")
+        # कम्युनिष्ट was REMOVED from this native/Tatsama guard on 2026-11-12:
+        # it is the English loan "communist", not a native ष्ट word. See the
+        # dedicated test below, which now asserts the rule path explicitly.
         self.assertEqual(phones("विशिष्ट"), "b i s i s T a")
+
+    def test_communist_loan_rule_path_untouched_gold_parity_pinned(self):
+        """2026-11-12 cycle 1: an old guard mis-classified an English loan.
+
+        This guard (written 2026-09-04) asserted कम्युनिष्ट ->
+        `k a m y u n i s T a`, treating it as a native ष्ट word. But its
+        attested spelling variant कम्युनिस्ट is Gold row 1837 =
+        `k a m y u n i s T` with schwa_labels [1][0], and Gold row 3588
+        (कम्युनिस्टहरू) likewise has no final schwa. The independent
+        2026-08-07 review test also records `kamyunisT (communist, स्ट coda)`.
+        The owner's 2026-11-07 ruling requires ALL attested spelling variants
+        to be read correctly and identically.
+
+        Cycle 1 therefore adds ONE governed GOLD_DERIVED pin copying that Gold
+        reading onto the ष्ट spelling. This is a LEXICON pin, NOT a rule
+        change: in NO_GOLD_DERIVED mode the F1 rule path STILL produces
+        `k a m y u n i s T a`. The original guard's intent (F1 extensions
+        must not touch the native ष्ट rule) is preserved and is now asserted
+        explicitly instead of being implied by a production-path reading.
+        Gold was NOT edited; no systemic loan rule was introduced.
+        """
+        from evaluate_gold_leakage import LeakageAwareLexicon
+        lk = LeakageAwareLexicon(mode="NO_GOLD_DERIVED")
+        self.assertEqual(" ".join(lk.process("कम्युनिष्ट")[0]),
+                         "k a m y u n i s T a")            # rule path UNTOUCHED
+        self.assertEqual(phones("कम्युनिस्ट"), "k a m y u n i s T")  # Gold 1837
+        self.assertEqual(phones("कम्युनिष्ट"), "k a m y u n i s T")  # I1 parity
 
     def test_english_compound_boundaries_keep_a(self):
         # (ड,क)/(ड,र) guards: conjunct-second ड is a compound boundary
