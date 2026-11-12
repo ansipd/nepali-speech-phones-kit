@@ -16,6 +16,7 @@ Stages
 1. RESOLVE  the fresh corpus through the full hierarchy:
               loans -> tatsama -> reflag(queue)
               -> full-population invariant finder (READ-ONLY, A5)
+              -> repetition promotion PROPOSALS (READ-ONLY, v4)
               -> generate -> suppress -> ingest -> gate -> reflag(verify)
 2. LOOP     scrape -> resolve, repeating until the deadline. Each cycle is
             independent; a failure is logged and the next cycle retries.
@@ -56,6 +57,8 @@ GOLD = os.path.join(ROOT, "data", "gold", "gold.tsv")
 FINDER_OUT = os.path.join(AUDIT, "full_population_candidates.tsv")
 FINDER_SUMMARY = os.path.join(AUDIT, "full_population_summary.json")
 LEDGER = os.path.join(AUDIT, "repetition_ledger.json")
+PROMOTE_OUT = os.path.join(AUDIT, "repetition_proposals.tsv")
+PROMOTE_SUMMARY = os.path.join(AUDIT, "repetition_promote_summary.json")
 
 
 # ---------------------------------------------------------------- helpers ---
@@ -213,6 +216,25 @@ def resolve(tag, phase):
     except Exception as exc:                              # noqa: BLE001
         log("  full-pop: skipped (%s)" % exc)
 
+    # v4: turn finder candidates + qualified repetition shapes into explicit
+    # per-word pin PROPOSALS. READ-ONLY. The v4 cycle valve, not this stage,
+    # decides whether anything is ever written to the governed lexicon.
+    try:
+        rc_p, out_p = run(promote_argv(
+            os.path.relpath(FINDER_OUT, ROOT),
+            os.path.relpath(LEDGER, ROOT),
+            os.path.relpath(PROMOTE_OUT, ROOT),
+            os.path.relpath(PROMOTE_SUMMARY, ROOT)), timeout=600)
+        log("  promote : rc=%d proposals=%s direct=%s repetition=%s "
+            "waiting=%s batch_candidates=%s"
+            % (rc_p, field(out_p, "proposals") or "?",
+               field(out_p, "direct") or "?",
+               field(out_p, "repetition") or "?",
+               field(out_p, "waiting") or "?",
+               field(out_p, "batch_candidates") or "?"))
+    except Exception as exc:                              # noqa: BLE001
+        log("  promote : skipped (%s)" % exc)
+
     rc, out = run(["tools/_zt_generate.py"])
     log("  generate: rc=%d %s" % (rc, " | ".join(out.strip().splitlines())))
 
@@ -302,6 +324,23 @@ def finder_argv(corpus, out, summary, ledger, cycle_tag, batch_size=10000):
             "--summary", summary, "--ledger", ledger,
             "--cycle-tag", cycle_tag,
             "--batch-size", str(batch_size)]
+
+
+def promote_argv(candidates, ledger, out, summary, policy="tools/v4_invariant_policy.json"):
+    """Build the v4 repetition-promotion command. Pure and unit-testable.
+
+    This stage is READ-ONLY with respect to Gold, the engine and the governed
+    lexicon. It only writes the two proposal artifacts under audit/. A missing
+    path is a hard error: silently reusing a default candidate file would let
+    a stale cycle propose rows that no longer have an independent authority.
+    """
+    for label, value in (("candidates", candidates), ("ledger", ledger),
+                         ("out", out), ("summary", summary)):
+        if not value:
+            raise ValueError("v4 promotion: %s path is mandatory" % label)
+    return ["tools/repetition_promote.py",
+            "--candidates", candidates, "--ledger", ledger,
+            "--policy", policy, "--out", out, "--summary", summary]
 
 
 def main():

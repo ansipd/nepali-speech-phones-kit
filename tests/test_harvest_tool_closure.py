@@ -37,6 +37,9 @@ HARVEST_STAGES = (
     # A5 full-population invariant finder (2026-11-12): READ-ONLY, but it is
     # now a real resolve() stage, so its closure is a hard invariant too.
     "full_population_finder.py",
+    # v4 repetition -> PROPOSAL adapter (2026-11-12): READ-ONLY, but it is a
+    # real resolve() stage, so its closure is a hard invariant too.
+    "repetition_promote.py",
     "_zt_generate.py",
     "autosuppress.py",
     "apply_oov_attemptB.py",

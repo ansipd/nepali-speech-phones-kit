@@ -65,3 +65,7 @@ audit/full_population_summary.json
 audit/repetition_ledger.json
 audit/scheduler_launcher.log
 audit/scheduler_launcher_manifest.json
+# 2026-11-12 v4: repetition -> per-word pin PROPOSALS (read-only, never a
+# governed-lexicon write). Regenerated per resolve() cycle, not source.
+audit/repetition_proposals.tsv
+audit/repetition_promote_summary.json
