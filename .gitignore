@@ -58,3 +58,10 @@ audit/*_held_for_review.tsv
 audit/*_non_schwa_audit.tsv
 audit/night_shift.log
 audit/night_shift_summary_*.md
+# 2026-11-12 A5/A6: read-only full-population candidate finder, repetition
+# ledger and scheduler-launcher outputs. Regenerated per run, not source.
+audit/full_population_candidates.tsv
+audit/full_population_summary.json
+audit/repetition_ledger.json
+audit/scheduler_launcher.log
+audit/scheduler_launcher_manifest.json

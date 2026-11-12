@@ -1,0 +1,64 @@
+{
+  "policy_id": "NSPC-INVARIANT-POLICY-v1-20261112",
+  "source_registry": "NSPC-INVARIANTS-v1-20261112",
+  "scope": "CONSISTENCY ONLY. Full-population candidate finding inside attested spelling-variant groups. NOT an accuracy oracle; never publish an accuracy percentage from this policy.",
+  "safe_fold_classes": [
+    "LONG_SHORT_I",
+    "LONG_SHORT_U",
+    "SHT_ST"
+  ],
+  "unsafe_fold_classes": {
+    "CHANDRABINDU": "HOLD: nasalisation vs homorganic nasal can be phonemically distinct; no owner ruling to fold it",
+    "E_VS_AI": "NEVER folded: owner 2026-11-12, एनलाइ is an incorrect spelling, not a variant of ऐनलाई",
+    "GEMINATE_RT": "NEVER folded: owner 2026-11-07, कार्तिक / कात्तिक is a real cluster difference",
+    "LAI_VS_LAAI": "NEVER folded: handled only by the dedicated dative invariant, and only where the correct -लाई form is attested",
+    "VISARGA": "NEVER folded: owner 2026-11-08/09, पुन / पुनः are semantically distinct homographs"
+  },
+  "authority_allowlist": [
+    "GOLD_ROW",
+    "GOLD_DERIVED",
+    "NATIVE_OWNER_EAR"
+  ],
+  "authority_denylist": [
+    "AUTO",
+    "ECHO",
+    "RULE_PATH_ONLY",
+    "NONE"
+  ],
+  "frequency_threshold": 5,
+  "repetition_threshold_K": 3,
+  "min_cycles": 2,
+  "fold_pairs": [
+    ["ी", "ि", "LONG_SHORT_I"],
+    ["ू", "ु", "LONG_SHORT_U"],
+    ["ई", "इ", "LONG_SHORT_I"],
+    ["ऊ", "उ", "LONG_SHORT_U"],
+    ["ष्ट", "स्ट", "SHT_ST"],
+    ["ँ", "ं", "CHANDRABINDU"],
+    ["र्त", "त्त", "GEMINATE_RT"]
+  ],
+  "suffixes": [
+    "समेत",
+    "सहित",
+    "भित्र",
+    "देखि",
+    "माथि",
+    "सँग",
+    "संग",
+    "हरू",
+    "हरु",
+    "बाट",
+    "लाई",
+    "लाइ",
+    "ले",
+    "मा",
+    "की",
+    "को",
+    "का"
+  ],
+  "promotion": {
+    "native_fold": "RULE_CANDIDATE_ONLY_AFTER_ZERO_DIFF_FULL_CORPUS_NEUTRALITY_PROOF",
+    "loan_compound_prefix_suffix": "BATCH_PIN_ONLY_ONE_GOVERNED_ROW_PER_ATTESTED_SURFACE_FORM",
+    "systemic_loan_rule": "FORBIDDEN"
+  }
+}

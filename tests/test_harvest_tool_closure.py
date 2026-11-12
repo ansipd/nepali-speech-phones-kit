@@ -34,6 +34,9 @@ HARVEST_STAGES = (
     "auto_resolve_loans.py",
     "auto_resolve_tatsama.py",
     "oov_flag_corpus.py",
+    # A5 full-population invariant finder (2026-11-12): READ-ONLY, but it is
+    # now a real resolve() stage, so its closure is a hard invariant too.
+    "full_population_finder.py",
     "_zt_generate.py",
     "autosuppress.py",
     "apply_oov_attemptB.py",
@@ -50,6 +53,7 @@ HARVEST_STAGES = (
 # ImportError rather than a failed stage.
 IMPORTED_MODULES = (
     "oov_batch_audit.py",       # oov_flag_corpus.py:37, module-level import
+    "repetition_ledger.py",     # full_population_finder.py, module-level import
 )
 
 _IMPORT_RE = re.compile(

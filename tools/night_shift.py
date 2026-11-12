@@ -14,8 +14,9 @@ Stages
 0. WAIT     block until the in-flight domain sweep flushes its log (it writes
             its output only at phase end, so log size > 0 == finished).
 1. RESOLVE  the fresh corpus through the full hierarchy:
-              loans -> tatsama -> reflag(queue) -> generate
-              -> suppress -> ingest -> gate -> reflag(verify)
+              loans -> tatsama -> reflag(queue)
+              -> full-population invariant finder (READ-ONLY, A5)
+              -> generate -> suppress -> ingest -> gate -> reflag(verify)
 2. LOOP     scrape -> resolve, repeating until the deadline. Each cycle is
             independent; a failure is logged and the next cycle retries.
 
@@ -52,6 +53,9 @@ DISCARDS = os.path.join(AUDIT, "zt_discards.tsv")
 CORPUS = os.path.join(AUDIT, "corpus_latest.txt")
 LEX = os.path.join(ROOT, "nspc", "data", "verified_lexicon.tsv")
 GOLD = os.path.join(ROOT, "data", "gold", "gold.tsv")
+FINDER_OUT = os.path.join(AUDIT, "full_population_candidates.tsv")
+FINDER_SUMMARY = os.path.join(AUDIT, "full_population_summary.json")
+LEDGER = os.path.join(AUDIT, "repetition_ledger.json")
 
 
 # ---------------------------------------------------------------- helpers ---
@@ -190,6 +194,25 @@ def resolve(tag, phase):
     log("  reflag  : rc=%d residual=%s (rc=2 means depleted, OK)"
         % (rc, flags or "?"))
 
+    # A5: scan the WHOLE population, including Gold / governed / standalone
+    # words. READ-ONLY: candidates and repetition shapes only; the v4 cycle
+    # valve, not this stage, decides whether anything may ever be written.
+    try:
+        rc_f, out_f = run(finder_argv(
+            os.path.relpath(CORPUS, ROOT),
+            os.path.relpath(FINDER_OUT, ROOT),
+            os.path.relpath(FINDER_SUMMARY, ROOT),
+            os.path.relpath(LEDGER, ROOT), tag), timeout=1800)
+        log("  full-pop: rc=%d candidates=%s auto_fix=%s hold=%s known=%s "
+            "shapes=%s batch_candidates=%s"
+            % (rc_f, field(out_f, "candidates") or "?",
+               field(out_f, "auto_fix") or "?", field(out_f, "hold") or "?",
+               field(out_f, "known rows") or "?",
+               field(out_f, "shapes") or "?",
+               field(out_f, "batch_candidates") or "?"))
+    except Exception as exc:                              # noqa: BLE001
+        log("  full-pop: skipped (%s)" % exc)
+
     rc, out = run(["tools/_zt_generate.py"])
     log("  generate: rc=%d %s" % (rc, " | ".join(out.strip().splitlines())))
 
@@ -262,6 +285,23 @@ def scrape_argv(pages, depth, max_pages, deadline, counts_out):
             "--max-pages", str(max_pages),
             "--counts-out", counts_out,
             "--deadline", deadline]
+
+
+def finder_argv(corpus, out, summary, ledger, cycle_tag, batch_size=10000):
+    """Build the A5 full-population invariant finder command.
+
+    Pure and unit-testable. Unlike the legacy OOV flagger, this scan includes
+    Gold / governed / standalone words; it is READ-ONLY and emits candidates
+    plus a repetition-ledger update. A cycle tag is mandatory so the same run
+    can never be double-counted.
+    """
+    if not cycle_tag:
+        raise ValueError("A5: a cycle tag is mandatory")
+    return ["tools/full_population_finder.py",
+            "--corpus", corpus, "--out", out,
+            "--summary", summary, "--ledger", ledger,
+            "--cycle-tag", cycle_tag,
+            "--batch-size", str(batch_size)]
 
 
 def main():
