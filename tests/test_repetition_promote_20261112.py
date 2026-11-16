@@ -29,7 +29,10 @@ POLICY = finder.load_policy()
 GOLD = os.path.join(ROOT, "data", "gold", "gold.tsv")
 LEX = os.path.join(ROOT, "nspc", "data", "verified_lexicon.tsv")
 
-WEEK = "\u0935\u093f\u0915"          # विक
+# Synthetic surface form: 2026-11-16 Gold-compound guard rejects real विक,
+# because Gold विकल्प/विकसित/विकराल attest the b i k a stem. This test is
+# about tier/verdict behaviour, not about that word's phonology.
+WEEK = "XYZ_SURFACE"
 WEEK_LONG = "\u0935\u0940\u0915"     # वीक
 SHAPE = "FOLD:LONG_SHORT_I"
 

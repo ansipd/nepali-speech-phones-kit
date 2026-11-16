@@ -159,3 +159,33 @@ def test_cli_default_lexicon_denies_week_and_keeps_gold_attested_majbut(tmp_path
     assert s["proposals"] == 1 and s["direct_authority"] == 1
     assert s["word_specific_exception_denies"] == 1
     assert s["waiting_reasons"].get(promote.WORD_SPECIFIC_DENY) == 1
+
+
+def test_gold_compound_stem_blocks_cross_lexeme_schwa_deletion():
+    """Cycle 3 guard: Gold इष्टमित्र proves इष्ट keeps its final /a/.
+
+    ``ईस्ट`` is the English "East" spelling in Gold; ``इष्ट`` ("desired") is a
+    distinct native lexeme. A mechanical ष्ट->स्ट fold must not delete the
+    schwa that Gold attests inside इष्टमित्र. This is a DENY-ONLY check.
+    """
+    bad = row("\u0907\u0937\u094d\u091f", "i s T a", "i s T",
+              "\u0908\u0938\u094d\u091f", "FOLD:SHT_ST", "LONG_SHORT_I|SHT_ST")
+    gold = {"\u0907\u0937\u094d\u091f\u092e\u093f\u0924\u094d\u0930":
+            "i s T a m i t r a", "\u0908\u0938\u094d\u091f": "i s T"}
+    proposals, waiting = promote.select([bad], ledger_mod.empty(), POLICY,
+                                        {}, gold)
+    assert proposals == []
+    expected = (promote.GOLD_COMPOUND_DENY + ":" +
+                "\u0907\u0937\u094d\u091f\u092e\u093f\u0924\u094d\u0930")
+    assert waiting[0]["reason"] == expected, waiting
+    s = promote.build_summary([bad], proposals, waiting,
+                              ledger_mod.empty(), POLICY)
+    assert s["gold_compound_denies"] == 1
+
+    # A neutral candidate with no Gold compound stem is still admissible.
+    good = row("\u092a\u0947\u0937\u094d\u091f", "p e s T a", "p e s T",
+               "\u092a\u0947\u0938\u094d\u091f", "FOLD:SHT_ST", "SHT_ST")
+    p2, w2 = promote.select([good], ledger_mod.empty(), POLICY, {},
+                            {"\u0908\u0938\u094d\u091f": "i s T"})
+    assert len(p2) == 1 and p2[0]["tier"] == "DIRECT_AUTHORITY", (p2, w2)
+    assert w2 == []

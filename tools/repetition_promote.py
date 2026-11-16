@@ -59,6 +59,16 @@ SCHWA_DELETE_ONLY (7 of the 8 Cycle 1 repairs). Every other delta is HOLD with
 a machine-readable reason. HOLD is not a rejection of the word: a later named
 ruling can admit another class. No accuracy claim is implied either way.
 
+2026-11-16 HARDENING -- Gold compound stem evidence
+---------------------------------------------------
+An orthographic fold can also join two DIFFERENT LEXEMES that happen to share
+a spelling shape. Cycle 3 found इष्ट ("desired", native) folded with ईस्ट
+(English "East") and proposed deleting its final schwa. Gold independently
+attests इष्टमित्र = ``i s T a m i t r a``, so the इष्ट stem's final /a/ is
+evidence, not an invariant defect. A candidate whose CURRENT reading is the
+reading prefix of a Gold compound beginning with the same word is therefore
+HOLD with a named reason. This is DENY ONLY; it never authorises a reading.
+
 Honesty bound: this is a CONSISTENCY oracle, not accuracy. No accuracy
 percentage may be derived from any number this module prints.
 
@@ -82,7 +92,7 @@ if ROOT not in sys.path:
 from tools.repetition_ledger import (           # noqa: E402
     batch_candidates, load as load_ledger,
 )
-from tools.full_population_finder import load_policy  # noqa: E402
+from tools.full_population_finder import load_gold, load_policy  # noqa: E402
 
 POLICY = os.path.join(ROOT, "tools", "v4_invariant_policy.json")
 LEX = os.path.join(ROOT, "nspc", "data", "verified_lexicon.tsv")
@@ -101,6 +111,7 @@ FREQ_ONLY_REASON = "BELOW_FREQ_THRESHOLD"
 WORD_SPECIFIC_EXCEPTION_TYPES = frozenset(("VA_EXCEPTION",))
 WORD_SPECIFIC_PHENOMENA = frozenset(("va:b->w",))
 WORD_SPECIFIC_DENY = "HARD_DENY:WORD_SPECIFIC_PHONEMIC_EXCEPTION"
+GOLD_COMPOUND_DENY = "HARD_DENY:GOLD_COMPOUND_STEM_EVIDENCE"
 
 
 def load_authority_meta(path=LEX):
@@ -163,6 +174,27 @@ def reading_delta_class(reading, target):
     return "OTHER_PHONEMIC_CHANGE"
 
 
+def gold_compound_conflict(word, reading, gold_map):
+    """Gold compound proving the candidate's CURRENT stem reading. Pure.
+
+    Returns the conflicting Gold word, or None. ``ईस्ट`` -> ``इष्ट`` is
+    NOT a spelling variant: Gold ``इष्टमित्र = i s T a m i t r a`` attests that
+    ``इष्ट`` keeps its final schwa. A per-word pin deleting it would break that
+    Gold compound, so the proposal must HOLD. Deny only; never authorises.
+    """
+    if not word or not reading or not gold_map:
+        return None
+    prefix = reading + " "
+    for gold_word, phones in gold_map.items():
+        if gold_word == word or not gold_word.startswith(word):
+            continue
+        if len(gold_word) <= len(word):
+            continue
+        if str(phones).startswith(prefix):
+            return gold_word
+    return None
+
+
 def read_candidates(path):
     """Read the finder's '#'-prefixed TSV header plus data rows."""
     rows, header = [], None
@@ -187,15 +219,15 @@ def unsafe_classes(classes, policy):
     return sorted(c for c in (classes or "").split("|") if c in bad)
 
 
-def select(rows, ledger, policy, authority_meta=None):
+def select(rows, ledger, policy, authority_meta=None, gold_map=None):
     """Pure. Return (proposals, waiting) from finder rows + a ledger.
 
     No file writes, no engine import, no lexicon / Gold / reading mutation.
     The hard denies are re-checked here rather than trusting the finder's
     verdict, so a forged or stale candidate TSV cannot promote a protected
-    word. ``authority_meta`` is an optional pre-loaded map (see
-    ``load_authority_meta``); with None the guard is inert and the function
-    stays completely pure for unit tests.
+    word.     ``authority_meta`` and ``gold_map`` are optional pre-loaded maps (see
+    ``load_authority_meta`` / ``load_gold``); with None their guards are inert
+    and the function stays completely pure for unit tests.
     """
     qualified = batch_candidates(ledger)
     proposals, waiting, seen = [], [], set()
@@ -231,6 +263,10 @@ def select(rows, ledger, policy, authority_meta=None):
         delta = reading_delta_class(reading, target)
         if delta != ALLOWED_DELTA:
             wait(r, "HARD_DENY:DELTA_" + delta)
+            continue
+        conflict = gold_compound_conflict(word, reading, gold_map)
+        if conflict:
+            wait(r, GOLD_COMPOUND_DENY + ":" + conflict)
             continue
         if word in seen:
             wait(r, "HARD_DENY:DUPLICATE_SURFACE_FORM")
@@ -302,6 +338,9 @@ def build_summary(rows, proposals, waiting, ledger, policy):
                         if w["reason"].startswith("HARD_DENY:")),
         word_specific_exception_denies=sum(
             1 for w in waiting if w["reason"] == WORD_SPECIFIC_DENY),
+        gold_compound_denies=sum(
+            1 for w in waiting
+            if w["reason"].startswith(GOLD_COMPOUND_DENY)),
         authority_exception_denylist=sorted(WORD_SPECIFIC_EXCEPTION_TYPES),
         authority_phenomenon_denylist=sorted(WORD_SPECIFIC_PHENOMENA),
         systemic_rule_emitted=False,
@@ -329,7 +368,8 @@ def main():
     rows = read_candidates(a.candidates)
     ledger = load_ledger(a.ledger)
     proposals, waiting = select(rows, ledger, policy,
-                                load_authority_meta(a.lexicon))
+                                load_authority_meta(a.lexicon),
+                                load_gold())
     write_proposals(a.out, proposals)
     summary = build_summary(rows, proposals, waiting, ledger, policy)
 
