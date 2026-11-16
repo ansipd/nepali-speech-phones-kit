@@ -35,6 +35,30 @@ Every other row WAITs with a machine-checkable reason. A shape that repeats
 does NOT authorise a rule: one governed row per attested surface form only.
 A systemic loan rule is FORBIDDEN (owner ruling 2026-11-07/08).
 
+2026-11-12 HARDENING -- word-specific phonemic exceptions
+--------------------------------------------------------
+A governed ``VA_EXCEPTION`` / ``va:b->w`` row is a WORD-SPECIFIC declaration
+that ONE word reads /w/ instead of the default /b/ ("every /w/ is
+lexicon-declared, one row per word"; owner ruling 2026-11-07/08). The safe
+fold classes are ORTHOGRAPHIC (long/short vowels, ष्ट/स्ट). Using a VA row as
+a fold authority would import /w/ into a DIFFERENT word through a vowel fold
+-- a de facto systemic व -> /w/ rule, which is forbidden. Live case found by
+the 11-12 proposal audit: वीक (NATIVE VA_EXCEPTION ``w i k``) proposed as the
+authority for विक (``b i k``) under FOLD:LONG_SHORT_I. HOLD, do not pin.
+
+2026-11-12 HARDENING -- conservative reading delta
+--------------------------------------------------
+A mechanical orthographic fold can also group two DIFFERENT LEXEMES, not just
+two spellings. Live counter-examples from the 2-cycle proposal set:
+  * तीर ("arrow", ``t i r``) folded with तिर ("towards", ``t i r a``) ->
+    proposed ADDING a final schwa;
+  * आवासिय / गर्भवति / वेस्टइंडीज / सम्वन्धि -> proposed /b/ <-> /w/
+    consonant swaps from a vowel fold, i.e. the forbidden systemic व rule.
+The only delta class with a committed, owner-accepted precedent is
+SCHWA_DELETE_ONLY (7 of the 8 Cycle 1 repairs). Every other delta is HOLD with
+a machine-readable reason. HOLD is not a rejection of the word: a later named
+ruling can admit another class. No accuracy claim is implied either way.
+
 Honesty bound: this is a CONSISTENCY oracle, not accuracy. No accuracy
 percentage may be derived from any number this module prints.
 
@@ -61,6 +85,7 @@ from tools.repetition_ledger import (           # noqa: E402
 from tools.full_population_finder import load_policy  # noqa: E402
 
 POLICY = os.path.join(ROOT, "tools", "v4_invariant_policy.json")
+LEX = os.path.join(ROOT, "nspc", "data", "verified_lexicon.tsv")
 CANDIDATES = os.path.join(ROOT, "audit", "full_population_candidates.tsv")
 LEDGER = os.path.join(ROOT, "audit", "repetition_ledger.json")
 OUT = os.path.join(ROOT, "audit", "repetition_proposals.tsv")
@@ -70,6 +95,72 @@ PROPOSAL_COLS = ("word", "reading", "target", "authority", "shape",
                  "classes", "freq", "tier", "reason")
 HARD_DENY_KNOWN = frozenset(("GOLD", "GOVERNED", "STANDALONE"))
 FREQ_ONLY_REASON = "BELOW_FREQ_THRESHOLD"
+
+# Dated 2026-11-12. Deny ONLY, never authorise: these rows are word-specific
+# phonemic declarations, not evidence about another surface form.
+WORD_SPECIFIC_EXCEPTION_TYPES = frozenset(("VA_EXCEPTION",))
+WORD_SPECIFIC_PHENOMENA = frozenset(("va:b->w",))
+WORD_SPECIFIC_DENY = "HARD_DENY:WORD_SPECIFIC_PHONEMIC_EXCEPTION"
+
+
+def load_authority_meta(path=LEX):
+    """word -> governed-row provenance. READ-ONLY.
+
+    Used exclusively to REJECT an authority that is a word-specific phonemic
+    exception. It can never make a proposal admissible. A missing file simply
+    yields an empty map, so pure callers remain pure.
+    """
+    meta = {}
+    if not path or not os.path.isfile(path):
+        return meta
+    with io.open(path, encoding="utf-8-sig") as fh:
+        for line in fh:
+            if line.startswith("#") or not line.strip():
+                continue
+            r = line.rstrip("\r\n").split("\t")
+            if len(r) < 5:
+                continue
+            meta[r[0]] = dict(
+                exception_type=r[3].strip(), phenomenon=r[4].strip(),
+                source_batch=r[5].strip() if len(r) > 5 else "",
+                phones_source=r[10].strip() if len(r) > 10 else "")
+    return meta
+
+
+def is_word_specific_exception(authority, meta_by_authority):
+    """True iff the authority is a per-word /b/ -> /w/ declaration."""
+    rec = (meta_by_authority or {}).get(authority)
+    if not rec:
+        return False
+    return (rec.get("exception_type") in WORD_SPECIFIC_EXCEPTION_TYPES
+            or rec.get("phenomenon") in WORD_SPECIFIC_PHENOMENA)
+
+
+ALLOWED_DELTA = "SCHWA_DELETE_ONLY"
+
+
+def reading_delta_class(reading, target):
+    """Classify a proposed reading change by its PHONEMIC delta. Pure.
+
+    Only plain schwa ``a`` tokens are stripped; long ``a:`` is a real vowel and
+    is never removed. ``SCHWA_DELETE_ONLY`` is the single admissible class: it
+    is the committed Cycle 1 precedent for LONG_SHORT_I / LONG_SHORT_U / SHT_ST
+    spelling variants. Adding a schwa, reordering one, or changing any
+    consonant (notably /b/ <-> /w/) is a phonemic claim that a mechanical
+    orthographic fold cannot justify.
+    """
+    a, b = (reading or "").split(), (target or "").split()
+    if a == b:
+        return "IDENTICAL"
+    def skeleton(v):
+        return [t for t in v if t != "a"]
+    if skeleton(a) == skeleton(b):
+        if len(b) < len(a):
+            return "SCHWA_DELETE_ONLY"
+        if len(b) > len(a):
+            return "SCHWA_ADD_ONLY"
+        return "SCHWA_REORDER"
+    return "OTHER_PHONEMIC_CHANGE"
 
 
 def read_candidates(path):
@@ -96,16 +187,19 @@ def unsafe_classes(classes, policy):
     return sorted(c for c in (classes or "").split("|") if c in bad)
 
 
-def select(rows, ledger, policy):
+def select(rows, ledger, policy, authority_meta=None):
     """Pure. Return (proposals, waiting) from finder rows + a ledger.
 
     No file writes, no engine import, no lexicon / Gold / reading mutation.
     The hard denies are re-checked here rather than trusting the finder's
     verdict, so a forged or stale candidate TSV cannot promote a protected
-    word.
+    word. ``authority_meta`` is an optional pre-loaded map (see
+    ``load_authority_meta``); with None the guard is inert and the function
+    stays completely pure for unit tests.
     """
     qualified = batch_candidates(ledger)
     proposals, waiting, seen = [], [], set()
+    meta_by_authority = authority_meta or {}
 
     def wait(row, why):
         waiting.append(dict(word=row.get("word", ""),
@@ -130,6 +224,13 @@ def select(rows, ledger, policy):
             continue
         if not target or not authority or target == reading:
             wait(r, "HARD_DENY:NO_INDEPENDENT_TARGET")
+            continue
+        if is_word_specific_exception(authority, meta_by_authority):
+            wait(r, WORD_SPECIFIC_DENY)
+            continue
+        delta = reading_delta_class(reading, target)
+        if delta != ALLOWED_DELTA:
+            wait(r, "HARD_DENY:DELTA_" + delta)
             continue
         if word in seen:
             wait(r, "HARD_DENY:DUPLICATE_SURFACE_FORM")
@@ -199,6 +300,10 @@ def build_summary(rows, proposals, waiting, ledger, policy):
         waiting_reasons=dict(reasons),
         hard_denies=sum(1 for w in waiting
                         if w["reason"].startswith("HARD_DENY:")),
+        word_specific_exception_denies=sum(
+            1 for w in waiting if w["reason"] == WORD_SPECIFIC_DENY),
+        authority_exception_denylist=sorted(WORD_SPECIFIC_EXCEPTION_TYPES),
+        authority_phenomenon_denylist=sorted(WORD_SPECIFIC_PHENOMENA),
         systemic_rule_emitted=False,
         writes_to_gold_or_lexicon=False,
         shape_progress=shape_progress(ledger, policy),
@@ -213,6 +318,9 @@ def main():
     ap.add_argument("--candidates", default=CANDIDATES)
     ap.add_argument("--ledger", default=LEDGER)
     ap.add_argument("--policy", default=POLICY)
+    ap.add_argument("--lexicon", default=LEX,
+                    help="governed lexicon, read only to REJECT word-specific "
+                         "phonemic exceptions used as fold authorities")
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--summary", default=SUMMARY)
     a = ap.parse_args()
@@ -220,7 +328,8 @@ def main():
     policy = load_policy(a.policy)
     rows = read_candidates(a.candidates)
     ledger = load_ledger(a.ledger)
-    proposals, waiting = select(rows, ledger, policy)
+    proposals, waiting = select(rows, ledger, policy,
+                                load_authority_meta(a.lexicon))
     write_proposals(a.out, proposals)
     summary = build_summary(rows, proposals, waiting, ledger, policy)
 

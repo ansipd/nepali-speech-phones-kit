@@ -162,6 +162,25 @@ def test_summary_never_emits_a_systemic_rule_or_a_data_write(tmp_path):
     assert all("rule" not in c for c in head), "no rule column is allowed"
 
 
+def _neutral_lexicon(path):
+    """A 12-column lexicon whose authority is NOT a VA_EXCEPTION.
+
+    The 11-12 hardening denies word-specific /b/ -> /w/ authorities. This
+    CLI test is about READ-ONLY behaviour, not that guard, so it supplies a
+    neutral provenance map. The live-lexicon guard has its own dated tests.
+    """
+    cols = ["", "w i k", "", "LEXICAL_PRONUNCIATION", "frozen_irregularity",
+            "test_batch", "YES", "TRUE", "TOKEN_OVERRIDE",
+            "FULL_PRONUNCIATION", "NATIVE", "neutral test authority"]
+    cols[0] = WEEK_LONG
+    with io.open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("# word\tverified_phones\tengine_phones\texception_type\t"
+                 "phenomenon\tsource_batch\tnative_verified\tretain\t"
+                 "entry_kind\tverification_scope\tphones_source\tnotes\n")
+        fh.write("\t".join(cols) + "\n")
+    return path
+
+
 def test_cli_writes_only_proposals_and_never_touches_gold_or_lexicon(tmp_path):
     cand = write_rows(str(tmp_path / "candidates.tsv"), [row()])
     led_path = str(tmp_path / "ledger.json")
@@ -169,11 +188,12 @@ def test_cli_writes_only_proposals_and_never_touches_gold_or_lexicon(tmp_path):
         json.dump(ledger_mod.empty(), fh)
     out = str(tmp_path / "proposals.tsv")
     summary = str(tmp_path / "summary.json")
+    lex = _neutral_lexicon(str(tmp_path / "lex.tsv"))
 
     before = (sha(GOLD), sha(LEX))
     p = subprocess.run(
         [sys.executable, "tools/repetition_promote.py",
-         "--candidates", cand, "--ledger", led_path,
+         "--candidates", cand, "--ledger", led_path, "--lexicon", lex,
          "--out", out, "--summary", summary],
         cwd=ROOT, capture_output=True, text=True, timeout=120)
     assert p.returncode == 0, (p.stdout, p.stderr)
