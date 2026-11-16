@@ -180,7 +180,7 @@ def test_lexicon_row_order_and_count_are_preserved():
     # rows (2026-11-09) = 9683, + 6 owner-correction rows (2026-11-10) =
     # 9689. The 63rd queue word फुटबलर्स was an in-place ECHO repair, so
     # it adds no row. + 8 autonomous v4 cycle-1 spelling-variant rows
-    # (2026-11-12) = 9697.
-    assert len(data) == 9697, "unexpected lexicon data-row count: %d" % len(data)
+    # (2026-11-12) = 9697, + 31 autonomous v4 cycle-2 rows (2026-11-16) = 9728.
+    assert len(data) == 9728, "unexpected lexicon data-row count: %d" % len(data)
     words = [ln.split("\t")[0] for ln in data]
     assert len(set(words)) == len(words), "duplicate lexicon word rows"

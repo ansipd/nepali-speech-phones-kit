@@ -165,8 +165,9 @@ def test_lexicon_shape_and_census():
     # 9608 at 8f65922 + 62 owner-ruled loan-join rows (2026-11-08) = 9670,
     # + 13 owner-ruled dative-spelling rows (2026-11-09) = 9683,
     # + 6 owner-correction rows (2026-11-10) = 9689,
-    # + 8 autonomous v4 cycle-1 spelling-variant rows (2026-11-12) = 9697.
-    assert len(rows) == 9697, ("governed data row count moved", len(rows))
+    # + 8 autonomous v4 cycle-1 spelling-variant rows (2026-11-12) = 9697,
+    # + 31 cycle-2 spelling-variant rows (2026-11-16) = 9728.
+    assert len(rows) == 9728, ("governed data row count moved", len(rows))
     words = [r[0] for r in rows]
     assert len(set(words)) == len(words), "duplicate lexicon word rows"
     assert sum(1 for r in rows if r[4] == "is_loanword") == 5579

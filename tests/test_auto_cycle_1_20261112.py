@@ -94,7 +94,7 @@ def test_cycle1_spelling_variants_are_schwa_and_phone_identical(word, authority)
 
 def test_cycle1_rows_are_real_overrides_and_never_become_authorities():
     rows = _lex_rows()
-    assert len(rows) == 9697, len(rows)
+    assert len(rows) == 9728, len(rows)  # 9697 + 31 Cycle 2 pins (2026-11-16)
     cycle = [r for r in rows if r[5].startswith("auto_cycle_20261112_c1")]
     assert len(cycle) == 8, len(cycle)
     gold = _gold()
