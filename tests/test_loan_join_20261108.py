@@ -158,9 +158,9 @@ def test_lexicon_shape_after_the_ruling():
     # + 6 owner-correction rows (2026-11-10, correct -लाई form is the
     # authority) = 9689. All are native words, so is_loanword stays 5579.
     # + 8 autonomous v4 cycle-1 spelling-variant rows (2026-11-12) = 9697,
-    # + 31 cycle-2 spelling-variant rows (2026-11-16) = 9728. All are tagged
-    # lexical_pronunciation, so is_loanword stays 5579.
-    assert len(rows) == 9728, len(rows)
+    # + 31 cycle-2 + 6 cycle-3 spelling-variant rows = 9734 (2026-11-16).
+    # All are tagged lexical_pronunciation, so is_loanword stays 5579.
+    assert len(rows) == 9734, len(rows)
     assert all(len(r) == 12 for r in rows)
     words = [r[0] for r in rows]
     assert len(set(words)) == len(words), "duplicate lexicon word rows"
