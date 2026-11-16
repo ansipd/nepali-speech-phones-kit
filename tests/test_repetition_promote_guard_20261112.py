@@ -85,9 +85,20 @@ def test_va_authority_is_hard_denied_even_with_a_forged_auto_fix():
 
     # The same row with a neutral authority WOULD be admissible: the deny is
     # about provenance, not a blanket ban on LONG_SHORT_I proposals.
-    good = row(WIK, "b i k", "b i k a", "neutral", SHAPE_I, "LONG_SHORT_I")
+    good = row(WIK, "b i k a", "b i k", "neutral", SHAPE_I, "LONG_SHORT_I")
     p2, _ = promote.select([good], ledger_mod.empty(), POLICY, meta)
     assert len(p2) == 1 and p2[0]["tier"] == "DIRECT_AUTHORITY"
+
+    # Even with a neutral authority, a /b/ -> /w/ leap or a schwa ADD is not
+    # a mechanical spelling fold. No verdict may bypass this deny.
+    leap = row(WIK, "b i k", "w i k", "neutral", SHAPE_I, "LONG_SHORT_I")
+    p3, w3 = promote.select([leap], ledger_mod.empty(), POLICY, meta)
+    assert p3 == []
+    assert w3[0]["reason"] == "HARD_DENY:DELTA_OTHER_PHONEMIC_CHANGE"
+    add = row(WIK, "b i k", "b i k a", "neutral", SHAPE_I, "LONG_SHORT_I")
+    p4, w4 = promote.select([add], ledger_mod.empty(), POLICY, meta)
+    assert p4 == []
+    assert w4[0]["reason"] == "HARD_DENY:DELTA_SCHWA_ADD_ONLY"
 
 
 def test_repetition_tier_is_also_guarded():

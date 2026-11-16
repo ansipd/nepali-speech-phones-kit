@@ -41,7 +41,10 @@ def sha(path):
 
 def row(word=WEEK, verdict="AUTO_FIX", reason="ATTESTED_AUTHORITY",
         known="CORPUS_ONLY", classes="LONG_SHORT_I", shape=SHAPE,
-        reading="b i k", target="w i k", authority=WEEK_LONG, freq="5"):
+        # 2026-11-16: positive fixtures must use the ONLY admissible delta,
+        # SCHWA_DELETE_ONLY. The old "b i k -> w i k" fixture was a /b/ -> /w/
+        # phonemic leap, correctly denied by the committed 11-12 guard.
+        reading="b i k a", target="b i k", authority="neutral", freq="5"):
     return dict(word=word, reading=reading, target=target,
                 authority=authority, verdict=verdict, reason=reason,
                 shape=shape, group=word, classes=classes, freq=freq,
@@ -78,7 +81,7 @@ def test_direct_authority_promoted_without_repetition():
     assert len(proposals) == 1, proposals
     assert proposals[0]["tier"] == "DIRECT_AUTHORITY"
     assert proposals[0]["word"] == WEEK
-    assert proposals[0]["target"] == "w i k"
+    assert proposals[0]["target"] == "b i k"
     assert proposals[0]["reason"] == (
         "ONE_GOVERNED_ROW_PER_ATTESTED_SURFACE_FORM")
     assert waiting == []
@@ -112,6 +115,26 @@ def test_repetition_never_substitutes_for_authority_or_a_fold_class():
         "HARD_DENY:UNSAFE_FOLD_CLASS"}
 
 
+def test_forbidden_deltas_are_denied_for_every_verdict():
+    """A 2026-11-12 guard regression: AUTO_FIX must NOT bypass the delta check.
+
+    A forged verdict can never turn a /b/ -> /w/ leap or an added schwa into
+    an attested spelling variant. Both tiers stay HOLD with a named reason.
+    """
+    cases = [
+        (row(target="w i k"), "HARD_DENY:DELTA_OTHER_PHONEMIC_CHANGE"),
+        (row(reading="b i k", target="b i k a"),
+         "HARD_DENY:DELTA_SCHWA_ADD_ONLY"),
+        (row(verdict="HOLD", reason="BELOW_FREQ_THRESHOLD",
+             target="w i k"), "HARD_DENY:DELTA_OTHER_PHONEMIC_CHANGE"),
+    ]
+    led = qualified_ledger()
+    for candidate, expected in cases:
+        proposals, waiting = promote.select([candidate], led, POLICY)
+        assert proposals == [], (candidate, proposals)
+        assert waiting[0]["reason"] == expected, waiting
+
+
 def test_hard_denies_are_rechecked_even_when_verdict_is_forged():
     forged = [row(known="GOLD"), row(known="GOVERNED"),
               row(known="STANDALONE")]
@@ -122,7 +145,7 @@ def test_hard_denies_are_rechecked_even_when_verdict_is_forged():
 
 
 def test_identical_reading_and_duplicate_surface_form_never_promote():
-    same = row(target="b i k")
+    same = row(target="b i k a")  # identical to the default reading
     proposals, waiting = promote.select([same], ledger_mod.empty(), POLICY)
     assert proposals == []
     assert waiting[0]["reason"] == "HARD_DENY:NO_INDEPENDENT_TARGET"
@@ -169,7 +192,7 @@ def _neutral_lexicon(path):
     CLI test is about READ-ONLY behaviour, not that guard, so it supplies a
     neutral provenance map. The live-lexicon guard has its own dated tests.
     """
-    cols = ["", "w i k", "", "LEXICAL_PRONUNCIATION", "frozen_irregularity",
+    cols = ["", "b i k", "", "LEXICAL_PRONUNCIATION", "frozen_irregularity",
             "test_batch", "YES", "TRUE", "TOKEN_OVERRIDE",
             "FULL_PRONUNCIATION", "NATIVE", "neutral test authority"]
     cols[0] = WEEK_LONG
