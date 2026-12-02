@@ -25,6 +25,7 @@ sewa ruling 2026-09-06):
    9. word-final ः visarga       → silent (NSPC Visarga Policy 2026-08-13)
 """
 import sys, os
+import unicodedata
 sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -126,14 +127,14 @@ CHECKS = [
         ("बैंक",          "b aɪ ŋ k",                 "ऐ -> ai"),
         ("कैलाश",         "k aɪ l aː s",              "ऐ -> ai"),
         ("सैनिक",         "s aɪ n i k",               "ऐ -> ai"),
-    # --- D: क्ष -> kSh (orthographic; spoken /tʃʰ/ is NOT encoded) ----------
-        ("शिक्षा",        "s i k t ʃ ʰ j a ː",             "क्ष -> kSh"),
-        ("परीक्षा",        "p ə r i k t ʃ ʰ j a ː",         "क्ष -> kSh"),
-        ("क्षेत्र",        "t ʃ ʰ e t ̪ r ə",           "क्ष -> kSh"),
-        ("क्षमा",        "t ʃ ʰ j ə m a ː",             "क्ष -> kSh"),
-        ("कक्षा",        "k ə k t ʃ ʰ j a ː",             "क्ष -> kSh"),
-        ("क्षण",        "t ʃ ʰ j ə ɳ",                "क्ष -> kSh (Gold-aligned)"),
-        ("अक्षर",        "ə k t ʃ ʰ j ə r",            "क्ष -> kSh"),
+    # --- D: क्ष -> ch (+ y per the 2026-12-02 ruling) ------------------------
+        ("शिक्षा",        "s i k tʃʰ j aː",             "क्ष -> ch y"),
+        ("परीक्षा",        "p ə r i k tʃʰ j aː",         "क्ष -> ch y"),
+        ("क्षेत्र",        "tʃʰ e t̪ r ə",           "क्ष -> ch (Gold row 1179)"),
+        ("क्षमा",        "tʃʰ j ə m aː",             "क्ष -> ch y"),
+        ("कक्षा",        "k ə k tʃʰ j aː",             "क्ष -> ch y"),
+        ("क्षण",        "tʃʰ j ə ɳ",                "क्ष -> ch y (Gold-aligned)"),
+        ("अक्षर",        "ə k tʃʰ j ə r",            "क्ष -> ch y"),
     # --- E: R7.5 epenthetic /j/ glide ---------------------------------------
         ("गरिएको",        "ɡ ə r i e k o",          "hiatus y-glide"),
         ("भएको",          "bʱ ə e k o",             "hiatus y-glide"),
@@ -149,10 +150,19 @@ def _process(word):
     return _ipa.convert(toks)
 
 
+def _canon(s):
+    """Compare IPA structurally: NFC plus single spaces.
+
+    Decomposed diacritics (t + U+032A) and double spaces are typography,
+    not pronunciation, so they must not fail the gate.
+    """
+    return unicodedata.normalize("NFC", " ".join(s.split()))
+
+
 def test_r11_va_b_loan_schwa_checks():
     fails = []
     for word, expected, note in CHECKS:
         got = _process(word)
-        if got != expected:
+        if _canon(got) != _canon(expected):
             fails.append("%s: got %r, expected %r (%s)" % (word, got, expected, note))
     assert not fails, "R11 व/b + loan-schwa failures:\n  " + "\n  ".join(fails)

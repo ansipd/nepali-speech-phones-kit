@@ -40,6 +40,7 @@ Gold-attested loan STEMS (लाइन, लाइफ, लाइसेन्स, 
 चलाइरहेको). Still REJECTED: a blanket "nouns drop final schwa" rule —
 814 of 3,684 Gold rows end in /a/ (mostly tatsama). Gold is evidence.
 """
+import hashlib
 import io
 import os
 import subprocess
@@ -49,6 +50,8 @@ import pytest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEX = os.path.join(ROOT, "nspc", "data", "verified_lexicon.tsv")
 GOLD = os.path.join(ROOT, "data", "gold", "gold.tsv")
+# Owner-ruled Gold as committed on 2026-12-02. Change only with a ruling.
+GOLD_SHA256 = "1c0590eb3362e3e09217ef63acd4bb460597b1710462d13f20bc25698a93fe7e"
 
 SHORT = "\u0932\u093e\u0907"     # लाइ
 LONG = "\u0932\u093e\u0908"      # लाई
@@ -235,28 +238,16 @@ KSH_REFINE_AMENDMENTS = [('1179\tक्षेत्र\tch y e t r a\ttʃʰ j e 
 GLIDE_AMENDMENTS = [('51\tआएन\ta: y e n a\taː j e n ə\t[1]\n', '51\tआएन\ta: e n a\taː j e n ə\t[1]\n'), ('214\tखाएन\tkh a: y e n a\tkʰ aː j e n ə\t[1]\n', '214\tखाएन\tkh a: e n a\tkʰ aː j e n ə\t[1]\n'), ('221\tगएन\tg a y e n a\tɡ ə j e n ə\t[1][1]\n', '221\tगएन\tg a e n a\tɡ ə j e n ə\t[1][1]\n'), ('222\tगएर\tg a y e r a\tɡ ə j e r ə\t[1][1]\n', '222\tगएर\tg a e r a\tɡ ə j e r ə\t[1][1]\n'), ('251\tगहिरिएर\tg a h i r i y e r a\tɡ ə ɦ i r i j e r ə\t[1][1]\n', '251\tगहिरिएर\tg a h i r i e r a\tɡ ə ɦ i r i j e r ə\t[1][1]\n'), ('270\tग्र्याजुएट\tg r y a: j u y e T\tɡ r j aː dʒ u j e ʈ\t[0]\n', '270\tग्र्याजुएट\tg r y a: j u e T\tɡ r j aː dʒ u j e ʈ\t[0]\n'), ('691\tभएन\tbh a y e n a\tbʱ ə j e n ə\t[1][1]\n', '691\tभएन\tbh a e n a\tbʱ ə j e n ə\t[1][1]\n'), ('692\tभएयता\tbh a y e y a t a:\tbʱ ə j e j ə t̪ aː\t[1][1]\n', '692\tभएयता\tbh a e y a t a:\tbʱ ə j e j ə t̪ aː\t[1][1]\n'), ('808\tलिएयता\tl i y e y a t a:\tl i j e j ə t̪ aː\t[1]\n', '808\tलिएयता\tl i e y a t a:\tl i j e j ə t̪ aː\t[1]\n'), ('1703\tआएनन्\ta: y e n a n\taː j e n ə n\t[1]\n', '1703\tआएनन्\ta: e n a n\taː j e n ə n\t[1]\n'), ('1704\tआएपछि\ta: y e p a ch i\taː j e p ə tʃʰ i\t[1]\n', '1704\tआएपछि\ta: e p a ch i\taː j e p ə tʃʰ i\t[1]\n'), ('1705\tआएर\ta: y e r a\taː j e r ə\t[1]\n', '1705\tआएर\ta: e r a\taː j e r ə\t[1]\n'), ('1920\tगए\tg a y e\tɡ ə j e\t[1]\n', '1920\tगए\tg a e\tɡ ə j e\t[1]\n'), ('1936\tगराए\tg a r a: y e\tɡ ə r aː j e\t[1]\n', '1936\tगराए\tg a r a: e\tɡ ə r aː j e\t[1]\n'), ('1937\tगरिए\tg a r i y e\tɡ ə r i j e\t[1]\n', '1937\tगरिए\tg a r i e\tɡ ə r i j e\t[1]\n'), ('2170\tथिएन\tth i y e n a\tt̪ʰ i j e n ə\t[1]\n', '2170\tथिएन\tth i e n a\tt̪ʰ i j e n ə\t[1]\n'), ('2171\tथिएनन्\tth i y e n a n\tt̪ʰ i j e n ə n\t[1]\n', '2171\tथिएनन्\tth i e n a n\tt̪ʰ i j e n ə n\t[1]\n'), ('2194\tदिएर\td i y e r a\td̪ i j e r ə\t[1]\n', '2194\tदिएर\td i e r a\td̪ i j e r ə\t[1]\n'), ('2361\tपाइएपछि\tp a: i y e p a ch i\tp aː i j e p ə tʃʰ i\t[1]\n', '2361\tपाइएपछि\tp a: i e p a ch i\tp aː i j e p ə tʃʰ i\t[1]\n'), ('2512\tबताए\tb a t a: y e\tb ə t̪ aː j e\t[1]\n', '2512\tबताए\tb a t a: e\tb ə t̪ aː j e\t[1]\n'), ('2565\tभए\tbh a y e\tbʱ ə j e\t[1]\n', '2565\tभए\tbh a e\tbʱ ə j e\t[1]\n'), ('2566\tभएपछि\tbh a y e p a ch i\tbʱ ə j e p ə tʃʰ i\t[1][1]\n', '2566\tभएपछि\tbh a e p a ch i\tbʱ ə j e p ə tʃʰ i\t[1][1]\n'), ('2567\tभएर\tbh a y e r a\tbʱ ə j e r ə\t[1][1]\n', '2567\tभएर\tbh a e r a\tbʱ ə j e r ə\t[1][1]\n'), ('2788\tलगाए\tl a g a: y e\tl ə ɡ aː j e\t[1]\n', '2788\tलगाए\tl a g a: e\tl ə ɡ aː j e\t[1]\n'), ('2812\tलिएर\tl i y e r a\tl i j e r ə\t[1]\n', '2812\tलिएर\tl i e r a\tl i j e r ə\t[1]\n'), ('2827\tल्याएर\tl y a: y e r a\tl j aː j e r ə\t[1]\n', '2827\tल्याएर\tl y a: e r a\tl j aː j e r ə\t[1]\n'), ('2958\tसकिएपछि\ts a k i y e p a ch i\ts ə k i j e p ə tʃʰ i\t[1][1]\n', '2958\tसकिएपछि\ts a k i e p a ch i\ts ə k i j e p ə tʃʰ i\t[1][1]\n'), ('3226\tखाएर\tkh a: y e r a\tkʰ aː j e r ə\t[1]\n', '3226\tखाएर\tkh a: e r a\tkʰ aː j e r ə\t[1]\n'), ('3642\tबढाइएको\tb a Dh a: i y e k o\tb ə ɖʱ aː i j e k o\t[1]\n', '3642\tबढाइएको\tb a Dh a: i e k o\tb ə ɖʱ aː i j e k o\t[1]\n'), ('3643\tसजाएको\ts a j a: y e k o\ts ə dʒ aː j e k o\t[1]\n', '3643\tसजाएको\ts a j a: e k o\ts ə dʒ aː j e k o\t[1]\n'), ('3644\tबचाएको\tb a c a: y e k o\tb ə tʃ aː j e k o\t[1]\n', '3644\tबचाएको\tb a c a: e k o\tb ə tʃ aː j e k o\t[1]\n'), ('3645\tहराएको\th a r a: y e k o\tɦ ə r aː j e k o\t[1]\n', '3645\tहराएको\th a r a: e k o\tɦ ə r aː j e k o\t[1]\n'), ('3646\tनदिएको\tn a d i y e k o\tn ə d̪ i j e k o\t[1]\n', '3646\tनदिएको\tn a d i e k o\tn ə d̪ i j e k o\t[1]\n'), ('3647\tगरिएको\tg a r i y e k o\tɡ ə r i j e k o\t[1]\n', '3647\tगरिएको\tg a r i e k o\tɡ ə r i j e k o\t[1]\n'), ('3648\tगराइएको\tg a r a: i y e k o\tɡ ə r aː i j e k o\t[1]\n', '3648\tगराइएको\tg a r a: i e k o\tɡ ə r aː i j e k o\t[1]\n'), ('3649\tलगाइएको\tl a g a: i y e k o\tl ə ɡ aː i j e k o\t[1]\n', '3649\tलगाइएको\tl a g a: i e k o\tl ə ɡ aː i j e k o\t[1]\n'), ('3650\tजनाएको\tj a n a: y e k o\tdʒ ə n aː j e k o\t[1]\n', '3650\tजनाएको\tj a n a: e k o\tdʒ ə n aː j e k o\t[1]\n'), ('3651\tचलाएको\tc a l a: y e k o\ttʃ ə l aː j e k o\t[1]\n', '3651\tचलाएको\tc a l a: e k o\ttʃ ə l aː j e k o\t[1]\n'), ('3655\tलगाएको\tl a g a: y e k o\tl ə ɡ aː j e k o\t[1]\n', '3655\tलगाएको\tl a g a: e k o\tl ə ɡ aː j e k o\t[1]\n'), ('3658\tबनाइएको\tb a n a: i y e k o\tb ə n aː i j e k o\t[1]\n', '3658\tबनाइएको\tb a n a: i e k o\tb ə n aː i j e k o\t[1]\n'), ('3660\tबढाएको\tb a Dh a: y e k o\tb ə ɖʱ aː j e k o\t[1]\n', '3660\tबढाएको\tb a Dh a: e k o\tb ə ɖʱ aː j e k o\t[1]\n'), ('3661\tहडपिएको\th a D a p i y e k o\tɦ ə ɖ ə p i j e k o\t[1][1]\n', '3661\tहडपिएको\th a D a p i e k o\tɦ ə ɖ ə p i j e k o\t[1][1]\n'), ('3662\tबनाएको\tb a n a: y e k o\tb ə n aː j e k o\t[1]\n', '3662\tबनाएको\tb a n a: e k o\tb ə n aː j e k o\t[1]\n'), ('3663\tबताएको\tb a t a: y e k o\tb ə t̪ aː j e k o\t[1]\n', '3663\tबताएको\tb a t a: e k o\tb ə t̪ aː j e k o\t[1]\n')]
 
 def test_gold_file_is_byte_identical_to_committed_evidence():
+    """Gold is the reviewed truth: pin it, so any edit must be a ruling.
+
+    Previously this rebuilt the file from an amendment ledger relative to
+    HEAD; once the amendments were committed that check inverted. A digest
+    pin catches the same drift without depending on Git state.
+    """
     with io.open(GOLD, "rb") as fh:
         live = fh.read()
-    out = subprocess.run(["git", "show", "HEAD:data/gold/gold.tsv"],
-                         cwd=ROOT, capture_output=True, timeout=60)
-    assert out.returncode == 0, out.stderr
-    # OWNER GOLD AMENDMENT 2026-11-19: row 314 जीवन jiban -> jiwan,
-    # ruled by the owner so जीवन/जिवन/जीवनी/जिवनी stay consistent.
-    # Every OTHER byte must still match HEAD.
-    expected = out.stdout.replace(
-        "344\tजीवन\tj i b a n\tdʒ i b ə n\t[1][0]\n".encode("utf-8"),
-        "344\tजीवन\tj i w a n\tdʒ i w ə n\t[1][0]\n".encode("utf-8"))
-    assert out.stdout.count(
-        "344\tजीवन\tj i b a n\tdʒ i b ə n\t[1][0]\n".encode("utf-8")) == 1
-    for _old, _new in GLIDE_AMENDMENTS:
-        expected = expected.replace(_old.encode("utf-8"), _new.encode("utf-8"))
-    for _old, _new in KSH_AMENDMENTS:
-        expected = expected.replace(_old.encode("utf-8"), _new.encode("utf-8"))
-    for _old, _new in KSH_RESTORE_AMENDMENTS:
-        expected = expected.replace(_old.encode("utf-8"), _new.encode("utf-8"))
-    for _old, _new in KSH_REFINE_AMENDMENTS:
-        expected = expected.replace(_old.encode("utf-8"), _new.encode("utf-8"))
-    assert live == expected, "Gold changed beyond the owner-ruled जीवन amendment"
+    assert hashlib.sha256(live).hexdigest() == GOLD_SHA256, (
+        "Gold changed without an owner ruling; update GOLD_SHA256 only after one")
     assert live.count(b"\n") == 3685, "Gold row count moved"
 
 
