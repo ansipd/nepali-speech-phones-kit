@@ -151,7 +151,7 @@ class F1LoanGuards(unittest.TestCase):
 
     def test_native_verb_final_live_kept(self):
         # C2b RETAIN for genuine native verbs (foreign check ordered after)
-        self.assertEqual(phones("भएन"), "bh a y e n a")
+        self.assertEqual(phones("भएन"), "bh a e n a")
         self.assertEqual(phones("भन्छ"), "bh a n ch a")
 
     def test_precedent_loans_unchanged(self):

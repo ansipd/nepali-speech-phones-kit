@@ -198,8 +198,8 @@ def test_lexicon_shape_unchanged():
     # + 13 owner-ruled dative-spelling rows (2026-11-09) = 9683,
     # + 6 owner-correction rows (2026-11-10) = 9689,
     # + 8 autonomous v4 cycle-1 spelling-variant rows (2026-11-12) = 9697,
-    # + 31 cycle-2 + 6 cycle-3 spelling-variant rows = 9734 (2026-11-16).
-    assert len(rows) == 9734, ("governed data row count moved", len(rows))
+    # + 31 cycle-2 + 6 cycle-3 spelling-variant rows (+owner review 2026-11-19) = 9993.
+    assert len(rows) == 9993, ("governed data row count moved", len(rows))
     with io.open(LEX, encoding="utf-8", newline="") as fh:
         raw = fh.read()
     assert "\r\n" not in raw, "CRLF would inject \\r into the last column"

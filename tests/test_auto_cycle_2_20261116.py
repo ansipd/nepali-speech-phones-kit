@@ -96,7 +96,7 @@ def test_cycle2_rows_are_overrides_with_frozen_safe_folds(word, expected, author
     assert r[0] not in _gold(), "Gold is evidence, never rewritten"
     assert r[1] == expected and r[2] != r[1], "must be OVERRIDE, not ECHO"
     assert r[3] == "LEXICAL_PRONUNCIATION"
-    assert r[4] == "lexical_pronunciation", "is_loanword stays 5579"
+    assert r[4] == "lexical_pronunciation", "is_loanword stays 5345"
     assert r[5] == BATCH and r[6] == "AUTO"
     assert r[7] == ("TRUE" if expected.endswith(" a") else "FALSE")
     assert r[8] == "TOKEN_OVERRIDE" and r[9] == "FULL_PRONUNCIATION"
@@ -108,7 +108,7 @@ def test_cycle2_rows_are_overrides_with_frozen_safe_folds(word, expected, author
 
 def test_cycle2_row_count_and_no_duplicates():
     rows = _lex_rows()
-    assert len(rows) == 9734, len(rows)  # 9728 + 6 Cycle 3 pins (2026-11-16)
+    assert len(rows) == 9993, len(rows)  # 9728 + 6 Cycle 3 pins + 2 daily batch 001
     cycle = [r for r in rows if r[5] == BATCH]
     assert len(cycle) == 31, len(cycle)
     assert len({r[0] for r in rows}) == len(rows)

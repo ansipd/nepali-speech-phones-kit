@@ -31,28 +31,28 @@ PUNCT = set("।,;.!?\"'()[]{}:/-–—‘’“”…")
 OCR_MAP = {
     "¥": "र्",
 }
-# Common Latin-in-Nepali loanwords (transliteration path, not letter-fallback)
-LOAN_LATIN = {
-    "online": "अनलाइन",
-    "school": "स्कुल",
-    "bus": "बस",
-    "college": "कलेज",
-    "phone": "फोन",
-    "computer": "कम्प्युटर",
-    "digital": "डिजिटल",
-    "internet": "इन्टरनेट",
-    "vaccine": "भ्याक्सिन",
-    "mobile": "मोबाइल",
-    "facebook": "फेसबुक",
-    "google": "गुगल",
-    "cycle": "साइकल",
-    "wife": "वाइफ",
-    "line": "लाइन",
-    "download": "डाउनलोड",
-    "down": "डाउन",
-    "council": "काउन्सिल",
-    "south": "साउथ",
-}
+# THE single English-loanword dictionary now lives in mixed_script.ENGLISH,
+# which both the sentence path and the single-word path read. This name is
+# kept for existing callers/tests; it is the same object, not a copy, so the
+# two lists can never drift apart again (2026-11-19).
+LOAN_LATIN = _mixed.ENGLISH
+
+
+def ocr_clean(s):
+    """Repair the known OCR artifact '¥' -> 'र्', except when '¥' is being
+    used as the currency symbol (a digit follows). Without the exception,
+    ¥500 would become र्500 before the number module can read it."""
+    if "¥" not in s:
+        return s
+    out = []
+    for i, ch in enumerate(s):
+        if ch == "¥":
+            nxt = s[i + 1:]
+            if not re.match(r"\s*[0-9\u0966-\u096f]", nxt):
+                out.append("र्")
+                continue
+        out.append(ch)
+    return "".join(out)
 
 
 def tokenize(text):
@@ -63,9 +63,8 @@ def tokenize(text):
     tokens = []
     # split on whitespace first, then classify each chunk
     for chunk in text.split():
-        # Basic OCR cleaning
-        for noise, fix in OCR_MAP.items():
-            chunk = chunk.replace(noise, fix)
+        # Basic OCR cleaning (currency-aware: ¥500 stays a currency symbol)
+        chunk = ocr_clean(chunk)
         # strip surrounding punctuation
         stripped = chunk.strip("".join(PUNCT))
         if not stripped:
@@ -103,6 +102,7 @@ def normalize_text_pipeline(text, formal=False):
         text = text[1:]
     text = _mixed.normalize_mixed_script(text)
     text = expand_numbers(text, formal=formal)
+    text = ocr_clean(text)
     # Preserve any trailing punctuation so sentence-final markers (?, !, etc.)
     # survive preprocessing for downstream TTS/prosody use.
     terminal_punct = ""
@@ -130,9 +130,8 @@ def tokenize_with_numbers(text, formal=False):
     # Devanagari (and digits). Roman->Devanagari is the first pipeline step.
     text = _mixed.normalize_mixed_script(text)
     for chunk in text.split():
-        # Basic OCR cleaning
-        for noise, fix in OCR_MAP.items():
-            chunk = chunk.replace(noise, fix)
+        # Basic OCR cleaning (currency-aware: ¥500 stays a currency symbol)
+        chunk = ocr_clean(chunk)
         stripped = chunk.strip("".join(PUNCT))
         if not stripped:
             continue

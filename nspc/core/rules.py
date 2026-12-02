@@ -1439,17 +1439,6 @@ def _load_va_lexicon_stems():
 _VERIFIED_W_STEMS = _load_va_lexicon_stems()
 
 
-def _is_verified_w_stem_attached(s, i=None):
-    """True if `s` is a verified /w/-loan stem (or native /w/ whitelist stem)
-    with a productive attachment (पावरमा, तलवारको, आवश्यकताभन्दा, रावलले ...),
-    or the stem in bare-halant orthography (भगवान् -> bhagwan). Matched by the
-    CONTROLLED grapheme analysis (_verified_stem_attachment) — prefix match
-    plus EXACT productive-attachment grammar. False for a different word that
-    merely ends in a stem substring (स्वजन, हाइड्रोपावर — those stay on the
-    rule path). `i` (optional) restricts the match to a व INSIDE the stem span
-    (a व inside the attachment is classified by its own rules)."""
-    return _verified_stem_attachment(s, i) is not None
-
 
 def _va_loan_word_stem(s, i=None):
     """True if `s` is (or is a suffixed form of) an English-w loanword whose
@@ -1865,19 +1854,6 @@ _ENGLISH_LOAN_W_WORDS = {
 }
 
 
-def _is_ware_suffix_va(cps, i):
-    """True when the व at cps[i] is the onset of the English compound second
-    element वेयर ("ware") / वर्ड ("word"): सफ्टवेयर, हार्डवेयर, पासवर्ड.
-    The व is the English glide /w/ ("wer"/"ward"), never the native /b/."""
-    if i + 1 >= len(cps) or cps[i] != "\u0935":
-        return False
-    nxt = cps[i + 1]
-    if nxt == "\u0947":                       # व + े (वेयर)
-        return "".join(cps[i + 2:i + 4]) == "\u092f\u0930"
-    if nxt == "\u0930":                       # व + र + ् + ड (वर्ड: वर्ड = व र ् ड)
-        return "".join(cps[i + 2:i + 4]) == "\u094d\u0921"
-    return False
-
 
 # ---------------------------------------------------------------------------
 # CANONICAL DETERMINISM DOCTRINE (owner ruling, 2026-09-13 V8 freeze)
@@ -2162,16 +2138,6 @@ def _is_ware_suffix_ya(cps, i):
     return (cps[i - 2] == "\u0935" and cps[i - 1] == "\u0947"
             and i + 1 < len(cps) and cps[i + 1] == "\u0930")
 
-
-def _is_english_loan_w(cps, i):
-    """True when the व at cps[i] is in a known English loanword where व maps
-    to /w/ (English 'w'). Uses a curated set of English loanwords confirmed
-    by native review. This avoids false positives from native words that
-    coincidentally share orthographic patterns with English loans."""
-    if cps[i] != "\u0935":
-        return False
-    s = "".join(cps)
-    return s in _ENGLISH_LOAN_W_WORDS
 
 
 def _is_curated_w(s):
@@ -2846,7 +2812,17 @@ def _medial_coda_schwa(cps, i, join_idx=None, foreign=False, tatsama=False,
         if cps[i] in _LIQUID_CODA:
             return True
         elif cps[i] == "\u0935":  # व coda before a stop (a consonant already
-            return True        # precedes: guard above rejects word-onset व)
+            # PRODUCTIVE -वटा SUFFIX (owner ruling 2026-11-19): Gold वटा =
+            # w a T a: (with the व's schwa). In तीसवटा/दसवटा the medial व was
+            # treated as a coda and lost that schwa (w T a:). When व is followed
+            # by ट + ा and only a productive attachment remains, it is the
+            # suffix onset, not a coda — keep the /a/. This is a schwa decision,
+            # not a व->b/w decision (which stays lexicon-owned per 2026-09-28).
+            if c2 == "\u091f" and c2_pos + 1 < n and cps[c2_pos + 1] == "\u093e":
+                rest = "".join(cps[c2_pos + 2:])
+                if not rest or _is_productive_attachment(rest):
+                    return False
+            return True
     # (2b) -तः ablative suffix (native authority 2026-08-09; revised against the
     # authoritative Gold 2026-08-11): the Tatsama suffix -तः (visarga-ending
     # "by means of", e.g. आधारतः "based on") is a real suffix boundary. The
@@ -3713,7 +3689,27 @@ def _segmental_loop(cps, n, out, tags, retain, is_postposition,
                 # compound_continuation: the क्ष opens a compound's second
                 # element (नेवार+क्षत्री) — it is NOT a word onset, so the
                 # क coda stays (charter block at _COMPOUND_CONTINUATIONS).
-                if i == 0 and not compound_continuation:
+                # OWNER RULING 2026-12-02: restore the original क्ष glide.
+                # The 11-30 ruling covered ONLY क्षे -> छे; the 12-01
+                # generalisation to every matra was an agent inference and is
+                # reverted. Medial क्ष + matra reads k ch y + vowel
+                # (कक्षा k a k ch y a:), word-initial reads ch y + vowel
+                # (क्षेत्र ch y e t r a). cha and chya are different
+                # pronunciations. क्ष् + ् (लक्ष्मी/लक्ष्य) is not a matra.
+                # word-initial: drop the क coda (क्षमा -> chhyama).
+                # compound_continuation: the क्ष opens a compound's second
+                # element (नेवार+क्षत्री) — it is NOT a word onset, so the
+                # क coda stays (charter block at _COMPOUND_CONTINUATIONS).
+                # OWNER RULING 2026-12-02 (refined): क्षा keeps the glide
+                # (सुरक्षा surakchya); EVERY OTHER matra drops it
+                # (क्षेत्र chetra, कक्षि kachhi). cha and chya differ.
+                if nxt_cp == "\u093e" and _is_matra(nxt_cp):
+                    tokens = (["ch", "y", "a"] if i == 0 and not compound_continuation
+                              else ["k", "ch", "y", "a"])
+                elif _is_matra(nxt_cp):
+                    tokens = (["ch", "a"] if i == 0 and not compound_continuation
+                              else ["k", "ch", "a"])
+                elif i == 0 and not compound_continuation:
                     tokens = ["ch", "y", "a"]
                 # क्ष् + live य (लक्ष्य): the live य carries the y — drop
                 # the cluster's glide and let the य supply it. The trailing
@@ -4993,9 +4989,13 @@ def segment(word, tags=None, override=None, eval_mode="NORMAL",
     # (_ANUSVARA_NASAL, applied in the anusvara branch above) and is
     # unchanged: कंठ -> k a N Th a.
 
-    # R7.5 (WS-G extraction): named post-segmental stage.
-    out, dead_r_positions = _r75_glide_epenthesis(
-        out, dead_r_positions, _acronym_word)
+    # R7.5 (WS-G extraction): DISABLED by owner ruling 2026-11-30.
+    # Nepali native speaker ruling: a bare vowel+e sequence has NO glide
+    # (गए = g a e, not gaye). Frozen unseen benchmark: +148 fixed, -8 broken
+    # (net 87.60% -> 89.35%). Main Gold's 47 glide-bearing words are updated
+    # to the owner's convention in data/gold/gold.tsv.
+    # out, dead_r_positions = _r75_glide_epenthesis(
+    #     out, dead_r_positions, _acronym_word)
 
     # R7.6 (WS-G extraction): named post-segmental stage.
     out, dead_r_positions = _r76_r_epenthesis(

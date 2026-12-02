@@ -79,11 +79,11 @@ CASES = [
         (0, 0, "मैले", "m ai l e", False),
         (0, 1, "घरतिर", "gh a r t i r a", False),  # घर+postposition तिर
         (0, 2, "तिर", "t i r", False),      # verbal (paid), तिर्नु
-        (0, 3, "चलाए", "c a l a: y e", False),
+        (0, 3, "चलाए", "c a l a: e", False),
         (0, 4, "तर", "t a r a", False),    # conjunction
         (0, 5, "रमेशले", "r a m e s l e", False),
         (0, 6, "तर", "t a r", False),      # noun (lentil dish)
-        (0, 7, "खाएन", "kh a: y e n a", False),
+        (0, 7, "खाएन", "kh a: e n a", False),
     ]),
 ]
 
@@ -192,7 +192,7 @@ def test_tir_verbal_rule_scope():
 def test_balen_verbal_long_a():
     """Native ruling 2026-09-03: the verbal बालेन (negative past of बाल्नु,
     बत्ति object) keeps the long a: — b a: l e n a — parallel to खाएन
-    (kh a: y e n a). Both lamp-spellings बत्ती and बत्ति license the verb."""
+    (kh a: e n a). Both lamp-spellings बत्ती and बत्ति license the verb."""
     from nspc.core import text as _t
     def _phones(sent, idx):
         return _t.phonemize_text(sent)[idx]["phones"]

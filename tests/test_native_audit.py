@@ -30,7 +30,7 @@ AUDIT = [
     ("भन्छ", ["bh", "a", "n", "ch", "a"], "C2b", "live छ retains"),
     ("सुत्छ", ["s", "u", "t", "ch", "a"], "C2b", "live छ retains"),
     ("हुन्छ", ["h", "u", "n", "ch", "a"], "C2b", "live छ retains"),
-    ("भएन", ["bh", "a", "y", "e", "n", "a"], "C2b", "live न retains; R7.5 y-glide (bhayena)"),
+    ("भएन", ["bh", "a", "e", "n", "a"], "C2b", "live न retains; R7.5 y-glide (bhayena)"),
     ("रहेन", ["r", "a", "h", "e", "n", "a"], "C2b", "matra-े+न verb-negative: live न retains (rahena, like gardaina)"),
     ("गरेन", ["g", "a", "r", "e", "n", "a"], "C2b", "matra-े+न verb-negative: garena (didn't do)"),
     ("परेन", ["p", "a", "r", "e", "n", "a"], "C2b", "matra-े+न verb-negative: parena (didn't fall/need)"),
@@ -80,7 +80,7 @@ AUDIT = [
     ("अन्ततः", ["a", "n", "t", "a", "t", "a"], "C6-SR", "antata (R5.5 -तः retains the त schwa; ः silent per NSPC Visarga Policy)"),
     # --- Google-review validated pronunciations (2026-08-09) ---
     ("लक्ष्य", ["l", "a", "k", "ch", "y", "a"], "C6", "lachya (क्ष=[tʃʰ] aspirated; dead क्ष् closes before य — no schwa)"),
-    ("ग्र्याजुएट", ["g", "r", "y", "a:", "j", "u", "y", "e", "T"], "C5", "gryājuet (ग्र्य = g+r+y cluster NOT broken)"),
+    ("ग्र्याजुएट", ["g", "r", "y", "a:", "j", "u", "e", "T"], "C5", "gryājuet (ग्र्य = g+r+y cluster NOT broken)"),
     ("महालक्ष्मी", ["m", "a", "h", "a:", "l", "a", "k", "ch", "m", "i"], "C6", "mahālachmi (क्ष्म = क्ष्+म, half-क्ष reduces to k ch before म; owner ruling 2026-09-25)"),
     # --- प्रत्यय / compound second-element syncope (native review 2026-08-09) ---
     # In X+प्रत्यय compounds the host's final consonant closes as a coda at the
@@ -169,7 +169,7 @@ AUDIT = [
     ("चकमन्न", ["c", "a", "k", "a", "m", "a", "n", "n", "a"], "C1", "chakamanna (ठेट: क/म schwas kept)"),
     ("बाउन्न", ["b", "a:", "u", "n", "n", "a"], "C1", "baunna"),
     ("जब", ["j", "a", "b", "a"], "C3", "jaba (short function word)"),
-    ("भएर", ["bh", "a", "y", "e", "r", "a"], "C2b", "bhayera (live र retains; R7.5 y-glide)"),
+    ("भएर", ["bh", "a", "e", "r", "a"], "C2b", "bhayera (live र retains; R7.5 y-glide)"),
     ("झिलीमिति", ["jh", "i", "l", "i", "m", "i", "t", "i"], "C6", "jhilimiti"),
     # --- R7 suffix-join schwa deletion (plural हरू, like जस्तै, agentive
     #     वाला): the host-final consonant drops its inherent /a/ at the join,

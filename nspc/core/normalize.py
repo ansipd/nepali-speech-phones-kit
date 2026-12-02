@@ -73,11 +73,68 @@ NS_SUFFIX = "\u0928\u094d\u0938"  # न् स (dead न + live dental स)
 # ending in म्स is a foreign loan whose final स deletes (U5.C5 donor-no-schwa).
 MS_SUFFIX = "\u092e\u094d\u0938"  # म् स (dead म + live dental स)
 
-# Any word-final dead-C + live-स loan coda (र्स / न्स / म्स). These are
-# orthographically UNIQUE to English loanwords (native Nepali uses र्ष /
-# anusvara ं instead), so every such word is a foreign loan whose final स
-# deletes its inherent /a/.
-_LOAN_S_CODAS = (RS_SUFFIX, NS_SUFFIX, MS_SUFFIX)
+# English "-ds / -ngs / -ts / -ks / -ls" loan codas (owner ruling 2026-11-26):
+# बिसाइड्स (ड्स), वार्निङ्स (ङ्स), हजार्ड्स (ड्स), ब्लग्स/लेग्स etc. A dead
+# consonant + live dental स word-finally is a loan marker; native words that
+# keep final schwa (नबस, रासस, फ्वास्स) end in बस/सस/स्स — NOT in these codas,
+# so they are unaffected. Gold screen: every such coda word drops final schwa.
+DS_SUFFIX = "\u0921\u094d\u0938"   # ड्स (-ds): बिसाइड्स, हजार्ड्स
+NGS_SUFFIX = "\u0919\u094d\u0938"  # ङ्स (-ngs): वार्निङ्स (ङ=U+0919)
+TS_SUFFIX = "\u0924\u094d\u0938"   # ट्स (-ts)
+KS_SUFFIX = "\u0915\u094d\u0938"   # क्स (-ks)
+LS_SUFFIX = "\u0932\u094d\u0938"   # ल्स (-ls)
+
+# Any word-final dead-C + live-स loan coda. These are orthographically UNIQUE
+# to English loanwords (native Nepali uses र्ष / anusvara ं instead), so every
+# such word is a foreign loan whose final स deletes its inherent /a/.
+# STRICT word-end C+virama+स loan coda (owner ruling 2026-11-30).
+# Whitelisted preceding consonant ONLY — never [क-ह]: that would wrongly
+# include स (ideophones झस्स/फुस्स), त (Sanscript वत्स/बीभत्स — owner rules
+# these KEEP final schwa: वत्स = batsa), and ख/द/ह (Perso-Arabic शख्स/बह्स).
+# The old table mistakenly encoded dental त्स (U+0924) instead of retroflex
+# ट्स (U+092C); English /ts/ loans use ट्स (नोट्स, स्पोर्ट्स, आर्ट्स).
+_LOAN_S_CODAS = tuple(
+    c + "\u094d\u0938" for c in
+    "\u0915\u0917\u0919\u091f\u0921\u0925\u0928\u092a\u092b\u092c\u092d\u092e\u0930\u0932\u0935"
+)  # क ग ङ ट ड थ न प फ ब भ म र ल व + ् + स (owner's exact list)
+# Note: ण is NOT a Sanskrit marker here — English loans like हाउण्ड्स/
+#वार्निङ्स legitimately contain it. Dental त is excluded by the whitelist
+# itself (वत्स keeps its schwa), so the character gate only needs the truly
+# Tatsama-only markers.
+_STRICT_S_SANSKRIT = ("ष", "ऋ", "क्ष", "ज्ञ", "ः", "ँ")
+_STRICT_S_NATIVE_EXCL = {
+    "बिर्स", "नबिर्स", "तर्स", "नतर्स", "बर्स", "घर्स",
+    "पल्स", "नपल्स", "अक्स",
+}
+
+
+# Bounded English loan suffixes whose join schwa is deleted by rule (Option B).
+# Each was verified against ALL Gold + governed rows: zero contradictions.
+LOAN_JOIN_SUFFIXES = {
+    "मेन्ट": "m e n T", "मेन्टस": "m e n T s",
+    "बिल्डर्स": "b i l D a r s", "बिल्डर": "b i l D a r",
+    "ल्डर्स": "l D a r s", "ल्डर": "l D a r",
+    "वर्कर्स": "w a r k a r s", "वर्कर": "w a r k a r",
+    "टर्स": "T a r s", "डर्स": "D a r s",
+}
+_VOWEL_TOKENS = {"a", "a:", "i", "i:", "u", "u:", "e", "ai", "o", "au"}
+
+
+def loan_join_schwa_fix(word, tokens):
+    """Return tokens with the extra join 'a' removed for a bounded English
+    loan suffix, else None. Only fires on the RULE path (never on governed or
+    Gold rows) — callers must check source == 'rule'. Word-end only."""
+    for suf, sread in LOAN_JOIN_SUFFIXES.items():
+        if not word.endswith(suf) or len(word) <= len(suf) + 1:
+            continue
+        sr = sread.split()
+        n = len(sr)
+        if len(tokens) <= n + 1 or tokens[-n - 1] != "a" or tokens[-n:] != sr:
+            continue
+        if tokens[-n - 2] in _VOWEL_TOKENS:
+            continue
+        return tokens[:-n - 1] + sr
+    return None
 
 
 def has_rs_loan_suffix(s):
@@ -88,7 +145,15 @@ def has_rs_loan_suffix(s):
     plural/possessive/singular loans — native/Tatsama words use the retroflex
     र्ष (वर्ष, कर्ष) or the anusvara ं (हंस), never र्स/न्स/म्स.
     Every such word is a foreign loan whose final स is a coda and deletes its
-    inherent /a/ (U5.C5 donor-no-schwa)."""
+    inherent /a/ (U5.C5 donor-no-schwa).
+
+    STRICT 2026-11-30: $-anchored only, whitelisted C, Sanskrit/native guards.
+    Dental -त्स words (वत्स, बीभत्स) are NOT loans and keep final /a/."""
+    s = s.replace("\u200c", "").replace("\u200d", "")
+    if s in _STRICT_S_NATIVE_EXCL:
+        return False
+    if any(m in s for m in _STRICT_S_SANSKRIT):
+        return False
     return s.endswith(_LOAN_S_CODAS)
 
 

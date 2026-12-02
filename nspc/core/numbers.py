@@ -45,8 +45,10 @@ Design notes (per NSPC-Kit methodology: rule-based, native-ear authority):
   handle, so no ordinal table is needed in the number module.
   No changes needed to the pronunciation engine.
 
-Not yet covered (out of scope for v0): ordinals, currency (रुपैयाँ),
-percentages, fractions (१/२). Can be added as separate functions later.
+Not yet covered: ordinals (Nepali writes them as full words). Currency
+SYMBOLS in front of a number are read as the currency name (see
+_CURRENCY_WORDS); the rupee forms रु. and ₹ are deliberately left alone
+(owner ruling 2026-11-19). Time (१०:३०) is out of scope for this module.
 """
 
 from __future__ import annotations
@@ -198,6 +200,23 @@ _POINT_FORMAL = "दशमलव"
 # Fraction "by" word and percentage word (modern spoken Nepali).
 _FRACTION_BY = "बाइ"      # "a/b" -> "a बाइ b"  (e.g. १/२ -> एक बाइ दुई)
 _PERCENT_WORD = "प्रतिशत"  # "50%" -> "पचास प्रतिशत"
+# Currency symbols read as their spoken name. Owner ruling 2026-11-19:
+# dollar/pound/euro/yen/etc. must be spoken; रु. and ₹ stay as they are.
+_CURRENCY_WORDS = {
+    "$": "डलर", "£": "पाउन्ड", "€": "युरो", "¥": "येन",
+    "₩": "वोन", "₽": "रुबल", "₺": "लिरा", "₱": "पेसो",
+}
+_CURRENCY_CHARS = "".join(_CURRENCY_WORDS)
+_CURRENCY_PREFIX_RE = re.compile(
+    r"([" + re.escape(_CURRENCY_CHARS) + r"])\s*(?=[०-९0-9])")
+_CURRENCY_SUFFIX_RE = re.compile(
+    r"(?<=[०-९0-9])\s*([" + re.escape(_CURRENCY_CHARS) + r"])")
+# A currency symbol standing alone (not glued to a number or a Devanagari
+# word) is still a word: "$" -> डलर. The Devanagari guard keeps the OCR
+# artifact पु¥याउन intact.
+_CURRENCY_ALONE_RE = re.compile(
+    r"(?<![\w\u0900-\u097f])([" + re.escape(_CURRENCY_CHARS) + r"])"
+    r"(?![\w\u0900-\u097f])")
 _RANGE_WORD = "देखि"      # UNUSED since the owner ruling 2026-09-20 removed
                           # the range separator (see verbalize_range). Kept
                           # only so the historical form is greppable.
@@ -244,7 +263,7 @@ _RANGE_DASH_RE = re.compile(
 # reads them digit-by-digit. Deliberately broad at the regex level; the
 # quantity-vs-opaque decision is made in is_opaque_number() so that fiscal
 # ranges like "२०८३-८४" still expand as quantities (owner ruling 2026-09-20).
-_OPAQUE_RE = re.compile(r"[०-९0-9]+(?:[-\u2013\u2014/][०-९0-9]+)+")
+_OPAQUE_RE = re.compile(r"[०-९0-9]+(?:[-\u2013\u2014/\.][०-९0-9]+)+")
 
 # Vehicle Number Plate Regexes
 _ZONES = "मेची|कोशी|सगरमाथा|जनकपुर|बागमती|नारायणी|गण्डकी|धवलागिरी|धौलागिरी|लुम्बिनी|राप्ती|भेरी|कर्णाली|सेती|महाकाली|मे|को|स|ज|बा|ना|ग|ध|लु|रा|भे|क|से|म"
@@ -534,8 +553,8 @@ def verbalize_range(s, formal=False):
 
 
 def _opaque_parts(s):
-    """Split an opaque number on its -/–/— separators, dropping empties."""
-    return [p for p in re.split(r"[-\u2013\u2014/]", s) if p]
+    """Split an opaque number on its -/–/—//. separators, dropping empties."""
+    return [p for p in re.split(r"[-\u2013\u2014/\.]", s) if p]
 
 
 def is_opaque_number(s):
@@ -553,6 +572,10 @@ def is_opaque_number(s):
     if len(parts) >= 3:
         return True
     if len(parts) == 2:
+        # A two-part number joined by a dot is a DECIMAL (0.5, 12.5), never an
+        # opaque ID. Three-part dotted numbers are dates (२०८१.०५.१२).
+        if "." in s:
+            return False
         left = parts[0]
         return left.startswith("0") or left.startswith("\u0966")   # 0 / ०
     return False
@@ -630,6 +653,19 @@ def normalize_numbers_in_text(text, formal=False):
         if end < len(text) and not text[end].isspace() and text[end] not in PUNCT:
             out = out + " "   # separate last number word from glued keyword
         return out
+
+    # Currency symbols FIRST (owner ruling 2026-11-19): replace the symbol
+    # with its spoken name and leave the digits for the normal passes below.
+    # "$5" -> "डलर 5" -> "डलर पाँच"; "5$" -> "5 डलर" -> "पाँच डलर".
+    # रु. / ₹ are intentionally untouched.
+    def _currency_prefix(m):
+        return _CURRENCY_WORDS[m.group(1)] + " "
+    def _currency_suffix(m):
+        return " " + _CURRENCY_WORDS[m.group(1)]
+    text = _CURRENCY_PREFIX_RE.sub(_currency_prefix, text)
+    text = _CURRENCY_SUFFIX_RE.sub(_currency_suffix, text)
+    text = _CURRENCY_ALONE_RE.sub(
+        lambda m: _CURRENCY_WORDS[m.group(1)], text)
 
     # Vehicle number plates FIRST, so they are not consumed by the normal digit matcher.
     def _new_plate_replacer(m):

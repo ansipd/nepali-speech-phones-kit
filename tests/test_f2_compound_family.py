@@ -130,7 +130,7 @@ class F2Guards(unittest.TestCase):
         self.assertEqual(phones("हुनेगरी"), "h u n e g a r i")
         self.assertEqual(phones("गर्नेगरी"), "g a r n e g a r i")
         # गर्नु participle inflections are NOT गरी compounds
-        self.assertEqual(phones("गरीएको"), "g a r i y e k o")
+        self.assertEqual(phones("गरीएको"), "g a r i e k o")
         self.assertEqual(phones("गरीरहेको"), "g a r i r a h e k o")
         # city adjectives नगरी/नागरीक/महानगरीय unchanged
         self.assertEqual(phones("नगरी"), "n a g a r i")

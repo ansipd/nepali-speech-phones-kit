@@ -9,10 +9,10 @@ a canonical token in `inventory.VALID`, and that the IPA adapter maps every
 such token (it must never silently fall through to its default
 `TO_IPA.get(t, t)`). Nothing exercised that broadly before.
 
-The Latin channel is intentionally different: `text.phonemize_word` documents
-an "unknown Latin / foreign: letter fallback, OOV" path that emits ASCII
-letter tokens and sets `ipa` to those raw letters. That path is by design and
-is asserted separately (ASCII letters, not inventory tokens).
+The Latin channel now goes through the same Devanagari letter-to-sound
+converter as the sentence path (2026-11-19), so it must also emit canonical
+tokens. The ASCII-letter allowance below is kept only as a defensive safety
+net for a future regression; it is no longer an expected output.
 
 This test throws:
   * a seeded corpus of random Devanagari strings (including malformed:

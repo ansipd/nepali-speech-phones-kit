@@ -47,7 +47,7 @@ def test_dv_sanskrit_stays_w():
     cases = {
         "द्वन्द्व": "d w a n d w a",
         "द्वारा": "d w a: r a:",
-        "द्विपक्षीय": "d w i p a k ch y i y a",
+        "द्विपक्षीय": "d w i p a k ch i y a",
     }
     for w, want in cases.items():
         assert _ph(w) == want, "%s -> %r, want %r" % (w, _ph(w), want)

@@ -53,7 +53,7 @@ WHITELIST = {
     "pokhara": "पोखरा",
     "whatsapp": "वाट्सएप",
     "youtube": "युट्युब",
-    "internet": "इन्टर्नेट",
+    "internet": "इन्टरनेट",
     "computer": "कम्प्युटर",
     "mobile": "मोबाइल",
     "phone": "फोन",
@@ -95,6 +95,104 @@ WHITELIST = {
     "oct": "अक्टोबर",
     "nov": "नोभेम्बर",
     "dec": "डिसेम्बर",
+
+    # ------------------------------------------------------------------
+    # SINGLE ENGLISH LIST (2026-11-19).
+    #
+    # Before this, the full-text path used this dictionary while the
+    # single-word path used normalize_text.LOAN_LATIN (19 words) and the two
+    # had drifted: 8 words existed only in the other list, and "internet" was
+    # spelled two ways. These entries are the former LOAN_LATIN values, moved
+    # here so both paths can read ONE table. normalize_text.LOAN_LATIN now
+    # aliases the merged dictionary (see ENGLISH below).
+    # ------------------------------------------------------------------
+    "vaccine": "भ्याक्सिन",
+    "download": "डाउनलोड",
+    "south": "साउथ",
+    "wife": "वाइफ",
+    "cycle": "साइकल",
+    "line": "लाइन",
+    "council": "काउन्सिल",
+    "down": "डाउन",
+
+    # Everyday code-switch words a news/Nepali sentence actually contains.
+    # Native-accented loan spellings, so the phonology engine reads them the
+    # same way it reads the Devanagari form directly.
+    "software": "सफ्टवेयर",
+    "update": "अपडेट",
+    "windows": "विन्डोज",
+    "linux": "लिनक्स",
+    "twitter": "ट्विटर",
+    "viber": "भाइबर",
+    "tiktok": "टिकटक",
+    "iphone": "आइफोन",
+    "android": "एन्ड्रोइड",
+    "covid": "कोभिड",
+    "zoom": "जुम",
+    "pizza": "पिज्जा",
+    "taxi": "ट्याक्सी",
+    "quiz": "क्विज",
+    "xylophone": "जाइलोफोन",
+    "chocolate": "चकलेट",
+    "dance": "डान्स",
+    "note": "नोट",
+    "world": "वर्ल्ड",
+    "modi": "मोदी",
+    "omicron": "ओमिक्रोन",
+    "usa": "यु एस ए",
+    "bbc": "बी बी सी",
+    "app": "एप",
+    "apps": "एप्स",
+    "podcast": "पोडकास्ट",
+    "website": "वेबसाइट",
+    "server": "सर्भर",
+    "data": "डेटा",
+    "file": "फाइल",
+    "login": "लगइन",
+    "password": "पासवर्ड",
+    "instagram": "इन्स्टाग्राम",
+    "messenger": "मेसेन्जर",
+    "telegram": "टेलिग्राम",
+    "camera": "क्यामेरा",
+    "photo": "फोटो",
+    "battery": "ब्याट्री",
+    "charger": "चार्जर",
+    "laptop": "ल्यापटप",
+    "desktop": "डेस्कटप",
+    "mouse": "माउस",
+    "keyboard": "किबोर्ड",
+    "printer": "प्रिन्टर",
+    "wifi": "वाइफाइ",
+    "router": "राउटर",
+    "link": "लिङ्क",
+    "click": "क्लिक",
+    "share": "सेयर",
+    "post": "पोस्ट",
+    "story": "स्टोरी",
+    "live": "लाइभ",
+    "stream": "स्ट्रिम",
+    "channel": "च्यानल",
+    "news": "न्युज",
+    "report": "रिपोर्ट",
+    "budget": "बजेट",
+    "bank": "बैंक",
+    "market": "मार्केट",
+    "price": "प्राइस",
+    "stock": "स्टक",
+    "trading": "ट्रेडिङ",
+    "investor": "इन्भेस्टर",
+    "company": "कम्पनी",
+    "office": "अफिस",
+    "manager": "म्यानेजर",
+    "doctor": "डाक्टर",
+    "hospital": "हस्पिटल",
+    "student": "स्टुडेन्ट",
+    "teacher": "टिचर",
+    "exam": "इग्जाम",
+    "result": "रिजल्ट",
+    "problem": "प्रोब्लम",
+    "project": "प्रोजेक्ट",
+    "meeting": "मिटिङ",
 }
 
 # Tier 1b: GENERAL English-loanword dictionary (non-brand, everyday/technical
@@ -144,6 +242,13 @@ LOANWORDS = {
     "ssa": "एस एस ए",
 }
 
+# THE single English -> Devanagari lookup. Both the full-text path
+# (normalize_mixed_script) and the single-word path (text.phonemize_word)
+# read this table, so a word can never get two different answers depending
+# on whether it arrived alone or inside a sentence.
+ENGLISH = dict(WHITELIST)
+ENGLISH.update(LOANWORDS)
+
 # ---------------------------------------------------------------------------
 # Tier 2a: optional ML transliteration (AI4Bharat IndicXlit), lazy import.
 # ---------------------------------------------------------------------------
@@ -171,106 +276,230 @@ def _indicxlit_transliterate(roman):
 
 
 # ---------------------------------------------------------------------------
-# Tier 2b: lightweight rule-based Roman -> Devanagari mapper (offline fallback).
-# This is an APPROXIMATION of Nepali-accented pronunciation, not a full
-# transliteration engine. It handles the common cases so the pipeline never
-# emits raw Roman text. Forms are Indic-phonetic, verified against native ear
-# for typical loanwords.
+# Tier 2b: offline English -> Devanagari letter-to-sound mapper.
+#
+# English spelling is not phonetic, so this is NOT a letter-by-letter
+# transliteration. It reads the common English graphemes the way an English
+# speaker says them, then writes the result with Devanagari matras: a vowel
+# after a consonant is a mark on that consonant, not a separate standing
+# letter. It handles silent final -e, soft c/g, the usual digraphs, and maps
+# every English letter (including z/x/q/v) to a Devanagari sound. It never
+# leaves raw ASCII letters in the output.
 # ---------------------------------------------------------------------------
-# Vowel map (Roman short/long -> Devanagari). '' means "no inherent vowel".
-_VOWELS = {
-    "a": "अ", "aa": "आ",
-    "i": "इ", "ee": "ई", "ii": "ई", "e": "ए",
-    "u": "उ", "oo": "ऊ", "uu": "ऊ", "o": "ओ",
-    "ri": "ऋ", "ae": "ऐ", "ai": "ऐ", "au": "औ", "ow": "औ",
+# Vowel graphemes -> list of (matra, independent) parts. A part with a matra
+# is written as that matra after a consonant, or as the independent letter at
+# the start of a word / after another vowel. A part with matra=None is always
+# independent (second half of sequences like "ai" -> ा + इ).
+_VOWEL_GRAPHEMES = [
+    ("eigh", [("े", "ए")]),
+    ("igh", [("ाइ", "आइ")]),
+    ("ough", [("ो", "ओ")]),
+    ("ee", [("ी", "ई")]),
+    ("ea", [("ी", "ई")]),
+    ("ie", [("ाइ", "आइ")]),
+    ("oo", [("ु", "उ")]),
+    ("ou", [("ा", "आ"), (None, "उ")]),
+    ("ow", [("ो", "ओ")]),
+    ("oa", [("ो", "ओ")]),
+    ("oi", [("ो", "ओ"), (None, "इ")]),
+    ("oy", [("ो", "ओ"), (None, "इ")]),
+    ("ai", [("ा", "आ"), (None, "इ")]),
+    ("ay", [("े", "ए")]),
+    ("au", [("ो", "ओ")]),
+    ("aw", [("ो", "ओ")]),
+    ("ue", [("ु", "उ")]),
+    ("ew", [("्यु", "यु")]),
+    ("ei", [("े", "ए")]),
+    ("aa", [("ा", "आ")]),
+    ("a", [("", "अ")]),
+    ("e", [("े", "ए")]),
+    ("i", [("ि", "इ")]),
+    ("o", [("ो", "ओ")]),
+    ("u", [("ु", "उ")]),
+    # 'y' reaches the vowel table only when the consonant pass declined it
+    # (word-final or between consonants): city -> सिटी.
+    ("y", [("ी", "ई")]),
+]
+_AEIOU = set("aeiou")
+
+# Magic-e: the silent final -e lengthens the last vowel.
+_MAGIC_E = {"a": [("े", "ए")], "e": [("ी", "ई")],
+            "i": [("ाइ", "आइ")], "o": [("ो", "ओ")], "u": [("ु", "उ")]}
+
+# Single-letter consonants (with inherent अ; the engine's own schwa rules
+# then keep or delete it exactly as for a Devanagari word).
+_CONS = {
+    "k": "क", "g": "ग", "j": "ज", "z": "ज",
+    "t": "ट", "d": "ड", "n": "न", "p": "प", "b": "ब",
+    "f": "फ", "v": "व", "w": "व", "s": "स", "h": "ह",
+    "l": "ल", "r": "र", "m": "म", "y": "य",
 }
-# Consonant map (Roman cluster -> Devanagari consonant with inherent अ).
-# REDESIGN NOTE: these are INPUT (Roman -> Devanagari) keys. They transliterate
-# foreign/loan spellings into Devanagari BEFORE the G2P core runs; the core's
-# collapse charter then applies (श/ष/स -> s, ञ -> n, ः silent, व -> b/w).
-# So "sh"->श and "S"->श/ष inputs end up as 's' tokens downstream — kept here
-# so Roman input spellings still resolve to a real Devanagari letter.
-_CONSONANTS = {
-    "k": "क", "kh": "ख", "g": "ग", "gh": "घ", "ng": "ङ",
-    "c": "च", "ch": "छ", "j": "ज", "jh": "झ", "ny": "ञ",
-    "t": "ट", "th": "ठ", "d": "ड", "dh": "ढ", "n": "ण",
-    "T": "त", "Th": "थ", "D": "द", "Dh": "ध", "N": "न",
-    "p": "प", "ph": "फ", "f": "फ", "b": "ब", "bh": "भ",
-    "m": "म", "y": "य", "r": "र", "l": "ल", "w": "व", "v": "व",
-    "sh": "श", "s": "स", "S": "श", "h": "ह",
-    "ks": "क्ष", "gy": "ज्ञ", "tr": "त्र", "dr": "द्र", "shr": "श्र",
-}
-# Halant (vowel-killer) used when a consonant is followed by another consonant
-# or explicit 'h' (aspirated) / end-of-cluster.
+# Multi-letter consonant graphemes, longest first.
+_CONS_DIGRAPHS = [
+    ("tch", "च"), ("sch", "स्क"), ("sh", "श"), ("ch", "च"),
+    ("ph", "फ"), ("th", "थ"), ("wh", "व"), ("ck", "क"),
+    ("gh", "ग"), ("ng", "ङ्ग"), ("qu", "क्व"),
+]
 _HALANT = "्"
-_VISARGA = "ः"
+# All-caps words are read as letter names.
+_LETTER_NAMES = {
+    "a": "ए", "b": "बी", "c": "सी", "d": "डी", "e": "ई", "f": "एफ",
+    "g": "जी", "h": "एच", "i": "आइ", "j": "जे", "k": "के", "l": "एल",
+    "m": "एम", "n": "एन", "o": "ओ", "p": "पी", "q": "क्यु", "r": "आर",
+    "s": "एस", "t": "टी", "u": "यु", "v": "भी", "w": "डब्ल्यु",
+    "x": "एक्स", "y": "वाइ", "z": "जेड",
+}
+# Common word endings, appended as a unit (longest first).
+_TAILS = [
+    ("ation", "एसन"), ("tion", "सन"), ("sion", "सन"),
+    ("ment", "मेन्ट"), ("ness", "नेस"), ("less", "लेस"),
+    ("ful", "फुल"), ("ing", "िङ"), ("ly", "ली"), ("ous", "स"),
+    ("ble", "बल"), ("ple", "पल"), ("tle", "टल"), ("dle", "डल"),
+    ("cle", "कल"), ("gle", "गल"), ("kle", "कल"), ("fle", "फल"),
+    ("zle", "जल"), ("er", "र"), ("ed", "ड"),
+]
+
+
+def _match_vowel(s, i):
+    for key, parts in _VOWEL_GRAPHEMES:
+        if s.startswith(key, i):
+            return key, parts
+    return None, None
+
+
+def _consonant_at(s, i, word_start):
+    """Return (dev, consumed) for a consonant grapheme at i, else (None, 0)."""
+    ch = s[i]
+    # 'y' is a vowel at the end of a word or between consonants (city, cycle).
+    if ch == "y":
+        prev_cons = i > 0 and s[i - 1] not in _AEIOU
+        nxt = s[i + 1] if i + 1 < len(s) else ""
+        if prev_cons and (i == len(s) - 1 or nxt not in _AEIOU):
+            return None, 0
+    if word_start:
+        if s.startswith("kn", i):
+            return "न", 2
+        if s.startswith("wr", i):
+            return "र", 2
+        if s.startswith("ps", i):
+            return "स", 2
+        if ch == "x":
+            return "ज", 1
+    for key, dev in _CONS_DIGRAPHS:
+        if s.startswith(key, i):
+            return dev, len(key)
+    if ch == "c":
+        nxt = s[i + 1] if i + 1 < len(s) else ""
+        return ("स", 1) if nxt in "eiy" else ("क", 1)
+    if ch == "g":
+        nxt = s[i + 1] if i + 1 < len(s) else ""
+        return ("ज", 1) if nxt in "eiy" else ("ग", 1)
+    if ch == "x":
+        return "क्स", 1
+    if ch in _CONS:
+        if i + 1 < len(s) and s[i + 1] == ch:
+            # A doubled consonant is one sound. "zz" keeps the Nepali
+            # geminate spelling (pizza -> पिज्जा); the rest collapse.
+            if ch == "z":
+                return "ज्ज", 2
+            return _CONS[ch], 2
+        return _CONS[ch], 1
+    return None, 0
+
+
+def _all_caps(s):
+    return len(s) >= 2 and s.isalpha() and s.upper() == s
 
 
 def _rule_transliterate(roman):
-    """Approximate Roman -> Devanagari for a single lowercased token.
+    """Read a Roman token as English and return a Devanagari string.
 
-    Strategy: left-to-right greedy longest-match over consonant digraphs then
-    single consonants, inserting halant between consecutive consonants, and
-    appending vowels. This is intentionally simple and offline.
+    Acronyms are read as letter names. Ordinary words go through the
+    grapheme reader above. Non-letters (digits, punctuation) inside the token
+    are preserved verbatim.
     """
+    if _all_caps(roman):
+        return " ".join(_LETTER_NAMES.get(c.lower(), c) for c in roman
+                        if c.isalpha())
+
     s = roman.lower()
+    # Find a known tail, but only when a real stem is left in front of it.
+    tail = ""
+    for ending, dev in _TAILS:
+        if s.endswith(ending) and len(s) > len(ending) + 2:
+            tail = dev
+            s = s[:-len(ending)]
+            break
+
+    # Silent final -e (note, cake, time) and consonant+"le" (little, table).
+    magic_idx = -1
+    if not tail and len(s) > 2 and s.endswith("e"):
+        if s[-2] not in _AEIOU and (s[-3] in _AEIOU or s.endswith("le")):
+            s = s[:-1]
+            for k in range(len(s) - 1, -1, -1):
+                if s[k] in _AEIOU:
+                    magic_idx = k
+                    break
+
     out = []
+    state = "start"  # "cons" | "vowel" | "other"
     i = 0
     n = len(s)
-    pending_halant = False  # whether the last emitted consonant needs a halant
     while i < n:
         ch = s[i]
-        # whitespace / digits / punctuation -> keep as-is inside a token
         if not ch.isalpha():
             out.append(ch)
-            pending_halant = False
+            state = "other"
             i += 1
             continue
-        # try 2-char consonant digraph first
-        two = s[i:i + 2]
-        matched = None
-        if two in _CONSONANTS:
-            matched = _CONSONANTS[two]
-            i += 2
-        elif ch in _CONSONANTS:
-            matched = _CONSONANTS[ch]
-            i += 1
-        if matched is not None:
-            if pending_halant and out:
-                # join previous consonant to this one with halant
-                if out[-1] not in ("ः",) and len(out[-1]) == 1:
-                    out[-1] = out[-1] + _HALANT
-            out.append(matched)
-            pending_halant = True
+        dev, used = _consonant_at(s, i, i == 0)
+        if dev is not None:
+            if state == "cons":
+                out.append(_HALANT)
+            out.append(dev)
+            # A collapsed doubled consonant closes its own syllable.
+            state = "vowel" if used == 2 and dev not in ("ज्ज",) else "cons"
+            i += used
             continue
-        # vowel (single char)
-        if ch in _VOWELS:
-            v = _VOWELS[ch]
-            if pending_halant:
-                # a following vowel replaces the pending halant (inherent vowel)
-                if out and out[-1].endswith(_HALANT):
-                    out[-1] = out[-1][:-1]
-                out.append(v)
-                pending_halant = False
-            else:
-                out.append(v)
+        key, parts = _match_vowel(s, i)
+        if key is None:
+            # Unknown letter: keep it out of the ASCII channel by spelling it.
+            out.append(_LETTER_NAMES.get(ch, ""))
+            state = "vowel"
             i += 1
             continue
-        # unknown char -> keep literally
-        out.append(ch)
-        pending_halant = False
-        i += 1
-    return "".join(out)
+        if key == "a" and i == 1 and s[0] == "w":
+            parts = [("ा", "आ")]          # wa- -> वा (water, watch)
+        if i == magic_idx:
+            parts = _MAGIC_E.get(key, parts)
+        if state == "cons":
+            first = True
+            for matra, indep in parts:
+                if first and matra is not None:
+                    out.append(matra)
+                else:
+                    out.append(indep)
+                first = False
+            if key == "a" and i == n - 1 and i != magic_idx:
+                out.append("ा")           # word-final -a (pizza)
+        else:
+            out.append("".join(indep for _m, indep in parts))
+        state = "vowel"
+        i += len(key)
+
+    result = "".join(out)
+    return result + tail
 
 
 def transliterate_roman(roman):
-    """Tier 1 + Tier 2 dispatch for a single Roman token (lowercased lookup
-    is case-insensitive). Returns a Devanagari string."""
+    """THE single Roman -> Devanagari entry point.
+
+    One lookup table (ENGLISH) and one fallback converter are used by BOTH
+    the sentence path and the single-word path, so the answer never depends
+    on how the word arrived. Case-insensitive; returns Devanagari."""
     key = roman.lower()
-    if key in WHITELIST:
-        return WHITELIST[key]
-    if key in LOANWORDS:
-        return LOANWORDS[key]
+    if key in ENGLISH:
+        return ENGLISH[key]
     ml = _indicxlit_transliterate(roman)
     if ml:
         return ml

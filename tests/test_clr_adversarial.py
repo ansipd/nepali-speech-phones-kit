@@ -138,14 +138,19 @@ def test_bc_context_matrix_all_29():
 def test_d_attached_morphology():
     # F-1 invariant (owner ruling 2026-09-19): a production-LIVE verb-stem host
     # KEEPS its inherent schwa before an oblique postposition (नाच -> na:ca:
-    # नाचको -> na:cako). Production-dead stems still close (लेख/खेल/दिन/बस/तार).
-    for stem, want in [("नाच", "na:cako"), ("सोच", "socako"),
+    # नाचको -> na:cko). Owner ruling 2026-11-22 supersedes F-1 here: in
+    # "उसको नाचको", नाच is a noun, not a production-live verb stem.
+    # Production-dead stems still close (लेख/खेल/दिन/बस/तार).
+    for stem, want in [("नाच", "na:cko"), ("सोच", "socako"),
                        ("दौड", "dauDako"),
                        ("लेख", "lekhko"), ("खेल", "khelko"), ("दिन", "dinko"),
                        ("बस", "basko"), ("तार", "ta:rko")]:
         _expect_tok(stem + "को", "उसको", None, want,
                     f"D.attach {stem}को -> {want} (noun phrase)")
-        _expect_ret(stem + "को", "उसको", None, True, f"D.attach {stem}को retain")
+        # नाचको is now a governed noun override (retain=False); the other
+        # F-1 hosts still keep their schwa (retain=True).
+        _expect_ret(stem + "को", "उसको", None, stem != "नाच",
+                    f"D.attach {stem}को retain")
 
 
 # --- E. Separate postpositions (nominal head -> DELETE) ---------------------
@@ -290,7 +295,7 @@ def test_o_mixed_occurrences():
         ("तार", "ta:r"), ("काटेर", "ka:Tera"), ("नदी", "nadi"), ("तार", "ta:ra"),
     ])
     _expect_sent("किताबको खोल हटाएर किताब खोल।", [
-        ("किताबको", "kita:bko"), ("खोल", "khol"), ("हटाएर", "haTa:yera"),
+        ("किताबको", "kita:bko"), ("खोल", "khol"), ("हटाएर", "haTa:era"),
         ("किताब", "kita:b"), ("खोल", "khola"),
     ])
     # V-O double: bare stem twice in a row (Phase-2 fix). Object noun before a
@@ -361,7 +366,7 @@ def test_s_mixed_script():
         ("यो", "yo"), ("स्कुल", "skul"), ("राम्रो", "ra:mro"), ("हो", "ho"),
     ])
     _expect_sent("नाच dance राम्रो छ।", [
-        ("नाच", "na:c"), ("डअण्चए", "DaNcaye"), ("राम्रो", "ra:mro"), ("छ", "cha"),
+        ("नाच", "na:c"), ("डान्स", "Da:ns"), ("राम्रो", "ra:mro"), ("छ", "cha"),
     ])
 
 

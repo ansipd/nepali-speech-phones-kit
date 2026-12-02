@@ -37,6 +37,7 @@ import collections
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -111,13 +112,41 @@ def worker(words_path, out_path):
             dst.write("%s\t%s\t%s\n" % (w, reading, status))
 
 
+class _TempDir(object):
+    """Throwaway directory that also works where tempfile's own 0o700 creation
+    cannot be reopened by its owner (a Windows DACL quirk)."""
+
+    def __init__(self, prefix):
+        self.prefix = prefix
+        self.path = None
+
+    def __enter__(self):
+        self.path = tempfile.mkdtemp(prefix=self.prefix)
+        try:
+            probe = os.path.join(self.path, ".probe")
+            with io.open(probe, "w", encoding="utf-8") as fh:
+                fh.write("x")
+            os.unlink(probe)
+        except OSError:
+            shutil.rmtree(self.path, ignore_errors=True)
+            self.path = os.path.join(
+                tempfile.gettempdir(),
+                self.prefix + next(tempfile._get_candidate_names()))
+            os.makedirs(self.path, 0o777)
+        return self.path
+
+    def __exit__(self, *exc):
+        shutil.rmtree(self.path, ignore_errors=True)
+        return False
+
+
 def run_batches(words, batch_size):
     """Return (readings, status_counter, n_batches), one fresh process/batch."""
     if batch_size < 1:
         raise ValueError("batch-size must be >= 1")
     readings, status, n_batches = {}, collections.Counter(), 0
     me = os.path.abspath(__file__)
-    with tempfile.TemporaryDirectory(prefix="nspc_fpf_") as td:
+    with _TempDir("nspc_fpf_") as td:
         for i in range(0, len(words), batch_size):
             chunk = words[i:i + batch_size]
             idx = i // batch_size + 1

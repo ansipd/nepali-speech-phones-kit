@@ -410,6 +410,6 @@ def test_trap7_accepts_a_list_valued_root_map():
 def test_trap7_matra_alignment_does_not_read_a_replacement_as_a_loss():
     """A matra-initial attachment REPLACES the root's final inherent /a/, so the
     aligned region is one token shorter -- that must NOT count as a lost schwa."""
-    roots = {u"क्षेत्र": "ch y e t r a"}
+    roots = {u"क्षेत्र": "ch e t r a"}
     assert F.stem_schwa_contradiction(
-        u"क्षेत्रीय", "ch y e t r i y a", roots) is None
+        u"क्षेत्रीय", "ch e t r i y a", roots) is None

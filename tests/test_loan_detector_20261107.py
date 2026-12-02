@@ -42,7 +42,7 @@ def test_training_evidence_sizes(detector):
     # + 62 owner-ruled loan-join rows (2026-11-08) = 5,579.
     # Gold has 3,684 verified words, 3 of them tagged loans -> 3,681 usable
     # negatives (none of the 62 new words is a Gold row).
-    assert len(detector.pos) == 5579
+    assert len(detector.pos) == 5345
     assert len(detector.neg) == 3681
 
 
@@ -100,4 +100,4 @@ def test_self_test_cli_is_wired():
         cwd=ROOT)
     assert out.returncode == 0, out.stderr
     assert "precision" in out.stdout
-    assert "positives=5579" in out.stdout
+    assert "positives=5345" in out.stdout

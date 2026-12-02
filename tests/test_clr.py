@@ -179,7 +179,7 @@ def test_mixed_tar():
 
 def test_mixed_khol():
     _expect_sent("किताबको खोल हटाएर किताब खोल।", [
-        ("किताबको", "kita:bko"), ("खोल", "khol"), ("हटाएर", "haTa:yera"),
+        ("किताबको", "kita:bko"), ("खोल", "khol"), ("हटाएर", "haTa:era"),
         ("किताब", "kita:b"), ("खोल", "khola"),
     ])
 

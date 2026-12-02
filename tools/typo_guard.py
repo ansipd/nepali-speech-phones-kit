@@ -156,6 +156,10 @@ ALLOWLIST = {
     "हिन्ट": "English loan 'hint' (distinct from हन्ट 'hunt'); mis-tagged "
              "LEXICAL_PRONUNCIATION rather than LOANWORD_PRONUNCIATION.",
     "कालेज": "accepted Nepali variant of कलेज (college); in wide written use.",
+    "जेन": "OWNER RULING 2026-11-19: जेन = jen (English loan name, no final "
+           "schwa). The guard sees a one-matra difference from Gold जन; the "
+           "owner confirms जेन is a distinct valid loanword. Reviewed and "
+           "rejected as a typo — do not re-flag.",
     "व्यवसायीमैत्री": "OWNER RULING 2026-10-27: 'व्यवसायीमैत्री is correct — "
                      "byabasayamaitri'. The guard sees व्यवसायमैत्री + one "
                      "matra (the ी); the owner confirms the word is valid, not "

@@ -212,7 +212,7 @@ def test_repaired_pin_is_not_an_echo():
 DABLYU = {
     # the word alone, and before a consonant letter — already correct
     "डब्ल्यु": "D a b l y u",
-    "डब्ल्युएच": "D a b l y u y e c",            # W H
+    "डब्ल्युएच": "D a b l y u e c",            # W H
     # before a vowel letter — the /a/ used to be deleted
     "डब्ल्युएचओ": "D a b l y u e c o",           # W H O
     "डब्ल्युएचओको": "D a b l y u e c o k o",

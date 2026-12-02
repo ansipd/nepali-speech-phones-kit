@@ -51,6 +51,10 @@ def _prep(text, formal=False):
     text = text.replace("\u200d", "").replace("\u200c", "")
     text = _mixed.normalize_mixed_script(text)
     text = _numbers.normalize_numbers_in_text(text, formal=formal)
+    # Repair remaining OCR artifacts (¥ -> र्). Currency ¥ has already been
+    # replaced with "येन" above, so this is unambiguous. Doing it on the whole
+    # string (not per token) keeps पु¥याउन together as one word.
+    text = _nt.ocr_clean(text)
     return text
 
 
@@ -64,15 +68,6 @@ def _classify_char(ch):
     if ch.isspace():
         return "space"
     return "other"
-
-
-def _is_latin_bounded_dot(tokens, ch):
-    """A '.' is a boundary UNLESS it sits between two Latin letters
-    (e.g. "e.g.", "Dr."). We inspect the previously-emitted token and the
-    current char's context is handled by the caller."""
-    if ch != _DOT:
-        return True
-    return True
 
 
 def _scan(text):
@@ -127,9 +122,7 @@ def _scan(text):
 
 
 def _ocr_clean(surface):
-    for noise, fix in _nt.OCR_MAP.items():
-        surface = surface.replace(noise, fix)
-    return surface
+    return _nt.ocr_clean(surface)
 
 
 def tokenize_occurrences(text, formal=False):
@@ -241,27 +234,38 @@ def phonemize_word(word, prev=None, nxt=None, mode="default", window=None):
     surface = _ocr_clean(word)
     lx = _lex_default()
     if _LATIN_RUN.fullmatch(surface) and not _DEVANAGARI_RUN.fullmatch(surface):
-        if _nt.is_loan_latin(surface):
-            dev = _nt.LOAN_LATIN[surface.lower()]
-            res = lx.process(dev, mode=mode, prev=prev, nxt=nxt,
-                             window=window)
-            tokens, tags, branch, retain, source = res
-            return {
-                "text": surface, "tokens": tokens, "phones": " ".join(tokens),
-                "ipa": _inv.to_ipa(tokens), "branch": branch, "retain": retain,
-                "source": source, "tags": dict(tags), "prev": prev, "nxt": nxt,
-                "clr": None,
-            }
-        # unknown Latin / foreign: letter fallback, OOV
-        tokens = list(surface.lower())
+        # ONE English path: the same table + converter the sentence pipeline
+        # uses. This replaces the old second dictionary and the raw-ASCII
+        # letter fallback, so a word cannot get a different answer depending
+        # on whether it arrived alone or inside a sentence.
+        dev = _mixed.transliterate_roman(surface)
+        parts = [p for p in dev.split() if p]
+        tokens, tags, branch, retain, source = [], {}, "C5", False, "rule"
+        for k, part in enumerate(parts):
+            res = lx.process(part,
+                             mode=mode,
+                             prev=prev if k == 0 else None,
+                             nxt=nxt if k == len(parts) - 1 else None,
+                             window=window if k == 0 else None)
+            tokens.extend(res[0])
+            tags.update(res[1])
+            branch = res[2] if res[2] else branch
+            retain = retain or res[3]
+            source = res[4] or source
         return {
             "text": surface, "tokens": tokens, "phones": " ".join(tokens),
-            "ipa": " ".join(tokens), "branch": "C5", "retain": False,
-            "source": "rule", "tags": {"foreign": True},
-            "prev": prev, "nxt": nxt, "clr": None,
+            "ipa": _inv.to_ipa(tokens), "branch": branch, "retain": retain,
+            "source": source, "tags": dict(tags), "prev": prev, "nxt": nxt,
+            "clr": None,
         }
     res = lx.process(surface, mode=mode, prev=prev, nxt=nxt, window=window)
     tokens, tags, branch, retain, source = res
+    # Option B (owner 2026-11-30): bounded English loan suffixes are handled
+    # by rule, so their governed rows can be pruned. Only on the rule path.
+    if source == "rule":
+        fixed = _nz.loan_join_schwa_fix(surface, tokens)
+        if fixed is not None:
+            tokens = fixed
     return {
         "text": surface, "tokens": tokens, "phones": " ".join(tokens),
         "ipa": _inv.to_ipa(tokens), "branch": branch, "retain": retain,
