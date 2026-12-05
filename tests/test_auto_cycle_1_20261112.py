@@ -94,7 +94,7 @@ def test_cycle1_spelling_variants_are_schwa_and_phone_identical(word, authority)
 
 def test_cycle1_rows_are_real_overrides_and_never_become_authorities():
     rows = _lex_rows()
-    assert len(rows) == 9993, len(rows)  # 9728 + 6 Cycle 3 pins + 2 daily batch 001
+    assert len(rows) == 9995, len(rows)  # 9993 + 2 owner rulings 2026-12-04
     cycle = [r for r in rows if r[5].startswith("auto_cycle_20261112_c1")]
     assert len(cycle) == 8, len(cycle)
     gold = _gold()
@@ -126,6 +126,6 @@ def test_cycle1_did_not_touch_unsafe_classes_or_incorrect_spellings():
 
 
 def test_cycle1_gold_and_loan_census_unchanged():
-    assert len(_gold()) == 3684
+    assert len(_gold()) == 3689
     rows = _lex_rows()
     assert sum(1 for r in rows if r[4] == "is_loanword") == 5345

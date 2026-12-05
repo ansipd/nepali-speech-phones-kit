@@ -27,15 +27,16 @@ from . import inventory as _inv
 from . import boundary as _boundary
 from . import composition as _composition
 from . import tatsama as _tatsama
-
-# NOTE (2026-09-15, audit 3.3): symbols from u5_reference (u5,
-# _PARTICIPLE_CONVERB_STEMS) are imported LAZILY at their call sites, not here.
-# This is forced, not stylistic: u5_reference does `from .rules import
-# _POSTPOSITIONS` at module scope, so a module-scope `from .u5_reference ...`
-# here would be a circular import. Do not hoist these; lexicon.py had no such
-# constraint and its five lazy u5 imports were collapsed to one at module scope.
-
-VI_RAMA = "\u094d"
+from .tables import (
+    CLUSTER_MAP,
+    CONSONANT_BASE,
+    INDEP_VOWEL,
+    MATRA_TO_VOWEL,
+    VI_RAMA,
+    _POSTPOSITIONS,
+    _POSTPOS_SET,
+    _SUFFIX_BEHAVIORS,
+)
 
 # ---------------------------------------------------------------------------
 # ACTION 2 — -ing LOANWORD PRE-NORMALIZER (owner directive 2026-09-25)
@@ -73,115 +74,9 @@ def _normalize_ing(s):
     return _ING_RE.sub("\u093f\u0919", s)
 
 
-# ---------------------------------------------------------------------------
-# Matra (dependent vowel) -> canonical vowel token
-# ---------------------------------------------------------------------------
-MATRA_TO_VOWEL = {
-    "\u093e": "a:",   # ा  -> a: (long vowel)
-    "\u093f": "i",    # ि  -> i
-    "\u0940": "i",    # ी  -> i (REDESIGN: ई collapsed to i — length not contrastive)
-    "\u0941": "u",    # ु  -> u
-    "\u0942": "u",    # ू  -> u (REDESIGN: ऊ collapsed to u — length not contrastive)
-    "\u0943": "ri",   # ृ  -> ri (modern Nepali, was r~ Sanskrit vocalic r)
-    "\u0947": "e",    # े  -> e
-    "\u0948": "ai",   # ै  -> ai (the Sanskrit diphthong ऐ is ai in Nepali)
-    "\u094b": "o",    # ो  -> o
-    "\u094c": "au",   # ौ  -> au  (au-kar; e.g. सम्झौता -> samjhauta)
-}
-
-# Independent vowels (word-initial)
-INDEP_VOWEL = {
-    "\u0905": "a",   # अ
-    "\u0906": "a:",  # आ
-    "\u0907": "i",   # इ
-    "\u0908": "i",   # ई (REDESIGN: collapsed to i)
-    "\u0909": "u",   # उ
-    "\u090a": "u",   # ऊ (REDESIGN: collapsed to u)
-    "\u090b": "ri",  # ऋ (modern Nepali)
-    "\u090f": "e",   # ए
-    "\u0910": "ai",  # ऐ (independent vowel, same as matra ै)
-    "\u0913": "o",   # ओ (independent vowel, same as matra ो)
-    "\u0914": "au",  # औ (independent vowel, same as matra ौ)
-}
-
-# ---------------------------------------------------------------------------
-# Single consonant base -> canonical token
-# ---------------------------------------------------------------------------
-CONSONANT_BASE = {
-    "\u0915": "k", "\u0916": "kh", "\u0917": "g", "\u0918": "gh", "\u0919": "ng",
-    "\u091a": "c", "\u091b": "ch", "\u091c": "j", "\u091d": "jh", "\u091e": "n",
-    "\u091f": "T", "\u0920": "Th", "\u0921": "D", "\u0922": "Dh", "\u0923": "N",
-    "\u0924": "t", "\u0925": "th", "\u0926": "d", "\u0927": "dh", "\u0928": "n",
-    "\u092a": "p", "\u092b": "ph", "\u092c": "b", "\u092d": "bh", "\u092e": "m",
-    "य": "y", "र": "r", "ल": "l", "व": "b", "स": "s",
-    # REDESIGN: व maps to 'b' (the R2.3 native default). The special व
-    # branch in segment() overrides this for /w/ environments (conjuncts,
-    # -वान्, Perso-Arabic, English loans). The 'v' (/ʋ/) token is DELETED —
-    # व is never a labiodental fricative in spoken Nepali (b or w only).
-    # REDESIGN (Sibilant Merge Charter): श ष स -> ONE sibilant token 's'.
-    # Spoken Nepali has no /ʃ/ (श) or /ʂ/ (ष) — देश = दोष = /des/. All three
-    # graphemes map to 's'. (The old engine had sh/S; they are deleted.)
-    "श": "s", "ष": "s", "ह": "h",
-}
-
-# Conjunct clusters (dead C + live C) -> canonical token(s). These are the
-# principled multi-char realizations (R7). A conjunct is formed by a DEAD
-# consonant (halanta) joined to a LIVE consonant; the LIVE second consonant
-# retains its inherent /a/ (verified native: त्र=tra, प्र=pra, क्र=kra, द्र=dra,
-# श्र=sra, स्त=sta, स्म=sma, ज्ञ=gyan/gya). So every conjunct here
-# emits the second consonant PLUS an 'a', unless the orthography already
-# carries an explicit matra after the conjunct (handled by the segmenter), in
-# which case the matra supplies the vowel and no trailing 'a' is added.
-#
-# KSH REDESIGN (2026-09-08, spoken-register charter): क्ष -> छ्य (chhy =
-# aspirated palatal छ + य glide). The 2026-08-10 Tatsama /kʂ/ (k S) ruling is
-# REPLACED by the owner's spoken forms: कक्षा=kakchhya, पक्ष=pakchhya,
-# शिक्षा=sikchhya, लक्ष्य=lakchhya, क्षमा=chhyama, क्षेत्र=chhyetra,
-# मोक्ष=mokchhya, लक्ष्मी=lakchhmi. Rule shape (ALL positions, deterministic):
-#   - क् of क्ष stays a 'k' coda:  medial कक्षा -> k a k ch y a:
-#   - WORD-INITIAL क्ष drops the क: क्षमा -> ch y a m a: (chhyama)
-#   - The य glide rides on the inherent-a slot: any matra after क्ष REPLACES
-#     the glide+vowel per the segmenter's standard matra rule (क्षेत्र =
-#     ch e t r a — the glide is sub-phonemic after the palatal [tʃʰ], so
-#     chhyetra == chhetra in synthesis; we keep the uniform ch y mapping).
-#   - क्ष्म (ष dead before म्): no glide (a glide cannot sit in a consonant
-#     cluster): लक्ष्मी -> l a k ch m i (lakchhmi).
-#   - क्ष्य (य orthographic and LIVE): the live य supplies the y: लक्ष्य ->
-#     l a k ch y a (lakchhya) — the cluster emits k ch only.
-# Implementation: KSH is handled by a dedicated context function
-# (_ksh_tokens) in the segment loop, NOT by a single CLUSTER_MAP row,
-# because the expansion depends on what follows (matra/live-C/य/म्/end).
-CLUSTER_MAP = {
-     ("\u0915", "\u094d", "\u0937"): ["k", "ch", "y", "a"],  # क्ष -> kchya BASE (medial; see _KSH charter block in segment loop: initial drops क, क्ष्य/क्ष्म drop the glide)
-     ("\u091c", "\u094d", "\u091e"): ["g", "y", "a"],  # ज्ञ (ज+्+ञ) -> gya (ज्ञान=gyan; यज्ञ=yagya)
-     ("\u0924", "\u094d", "\u0930"): ["t", "r", "a"],   # त्र -> Tra (dental t)
-     ("\u0936", "\u094d", "\u0930"): ["s", "r", "a"],  # श्र -> sra (REDESIGN: श -> s)
-     ("\u0938", "\u094d", "\u0924"): ["s", "t", "a"],   # स्त -> sta
-     ("\u0938", "\u094d", "\u0924", "\u094d", "\u0930"): ["s", "t", "r", "a"],  # स्त्र -> stra (dental t)
-     ("\u0938", "\u094d", "\u092e"): ["s", "m", "a"],   # स्म -> sma
-     ("\u0926", "\u094d", "\u0930"): ["d", "r", "a"],   # द्र -> dra
-     ("\u0915", "\u094d", "\u0930"): ["k", "r", "a"],   # क्र -> kra
-     ("\u0917", "\u094d", "\u0930"): ["g", "r", "a"],   # ग्र -> gra
-     ("\u092a", "\u094d", "\u0930"): ["p", "r", "a"],   # प्र -> pra
-("\u0928", "\u094d", "\u0921"): ["n", "D", "a"],   # न्ड -> nda  (dental nasal + retroflex d + a)
-     ("\u0928", "\u094d", "\u0926", "\u094d", "\u0930"): ["n", "d", "r", "a"],  # न्द्र -> ndra
-     # ---- ञ-before-palatal assimilation (Rule: ञ्+C palatal -> n + C) ----
-     # REDESIGN NOTE: ञ -> n everywhere (CONSONANT_BASE). The palatal nasal
-     # [ɲ] of Sanskrit surfaces as dental [n] in spoken Nepali — this was
-     # ALREADY the engine's behavior; the redesign just deletes the unused
-     # 'ny' token. Examples (native-validated):
-     #   सञ्चालन  = s a n c a l a n    (sanchalan, NOT sa-nycha-lan)
-     #   मञ्च      = m a n c            (manch)
-     #   पञ्चायती = p a n c a y a t i  (panchayati)
-     # The nasal is DENTAL [n] (token 'n', NOT retroflex 'N'); म+n+च = manc.
-     ("\u091e", "\u094d", "\u091a"): ["n", "c", "a"],   # ञ्च -> ncha
-     ("\u091e", "\u094d", "\u091b"): ["n", "ch", "a"],  # ञ्छ -> ncha (aspirated)
-     ("\u091e", "\u094d", "\u091c"): ["n", "j", "a"],   # ञ्ज -> nja
-     ("\u091e", "\u094d", "\u091d"): ["n", "jh", "a"],  # ञ्झ -> njha
-     ("\u091e", "\u094d", "\u0936"): ["n", "s", "a"],   # ञ्श -> nsa (rare; श->s)
-     ("\u091e", "\u094d", "\u0937"): ["n", "s", "a"],   # ञ्ष -> nsa (rare; ष->s)
-     ("\u092a", "\u094d", "\u0930", "\u0947"): ["p", "r", "e"],  # प्रे -> pre (matra replaces र's अ)
-}
+# MATRA_TO_VOWEL, INDEP_VOWEL, CONSONANT_BASE, and CLUSTER_MAP are defined in
+# nspc/core/tables.py and re-exported above so u5_reference and rules share a
+# single source of truth without circular imports.
 # Valid conjunct pairs (C1, C2) where C1 + virama + C2 forms a valid conjunct
 # Derived from CLUSTER_MAP for efficient lookup
 _VALID_CONJUNCT = set()
@@ -556,74 +451,8 @@ _SPOKEN_SCHWA_REDUCTION = {
 # whether the suffix's own final inherent /a/ is RETAINed at the boundary.
 # All other Internally-consumed: R7 join-schwa deletion logic still uses
 # the subset keys; nothing downstream references the old split list.
-_SUFFIX_BEHAVIORS = {
-    "पछि":     {"type": "postposition", "retain_schwa": True},
-    "अघि":     {"type": "postposition", "retain_schwa": True},
-    "भरि":     {"type": "postposition", "retain_schwa": True},
-    "सम्म":    {"type": "postposition", "retain_schwa": True},
-    "पहिले":   {"type": "postposition", "retain_schwa": True},
-    "सँग":     {"type": "postposition", "retain_schwa": True},
-    # सँगै (2026-09-07, comitative+emphatic): सँग + emphatic ै — SAME join
-    # behavior as सँग (मलिकसँगै -> malik-sa~gai, the host's क closes; probe
-    # verified मलिक drops=True). Standalone सँगै keeps sa~gai via its own
-    # segment path; only the host-final schwa is affected.
-    "सँगै":    {"type": "postposition", "retain_schwa": True},
-    # सम्मै (2026-09-25, owner ruling): सम्म + emphatic ै — SAME join behavior as
-    # सम्म. It was missing from this registry while "सम्म" was present, so the
-    # splitter fell through to the shorter "मै" and took "…सम्" as the host
-    # (नेपालसम्मै -> host नेपालसम्), false-flagging the whole -सम्मै family.
-    # Registering the full suffix makes the host नेपाल (a real word), so the
-    # INTERNAL_SCHWA heuristic no longer fires.
-    "सम्मै":   {"type": "postposition", "retain_schwa": True},
-    "बाट":     {"type": "postposition", "retain_schwa": True},
-    "तिर":     {"type": "postposition", "retain_schwa": True},
-    "पनि":     {"type": "postposition", "retain_schwa": True},
-    "सित":     {"type": "postposition", "retain_schwa": True},
-    # पटक/पल्ट are NOT postpositions: they are lexical counters / nouns
-    # ("दुई पटक" = twice, "एक पल्ट" = once, "पहिलो पटक" = first time) and as
-    # standalone/head tokens DELETE their final schwa like any native noun
-    # (पटक -> patak, पल्ट -> palt), exactly parallel to फरक -> pharak.
-    # पति is likewise NOT a postposition (taxonomy fix 2026-08-25): it is a
-    # lexical/compound-forming element of lordship/headship (राष्ट्रपति,
-    # सभापति, दलपति...) and lives in _COMPOUND_SUFFIXES below. Removing it
-    # from this dict ends the POSTPOS_SHADOWS_COMPOUND conflict; phone
-    # behavior for the compound family is pinned by tests.
-    "बिना":    {"type": "postposition", "retain_schwa": True},
-    # विना (2026-09-03, routing-gap fix): free spelling variant of बिना
-    # ("without") — SAME word, so it owns the SAME join behavior
-    # (host-state preservation: रामविना = ra:m-bina:, identical to रामबिना).
-    # Corpus protection: the only विना-final corpus words are the borrowed
-    # names सविना/रविना/रुविना, whose single-consonant hosts keep their
-    # inherent vowel via the _host_drops_at_join monosyllabic-host rule
-    # (सविना -> sa-bina:, byte-stable).
-    "विना":    {"type": "postposition", "retain_schwa": True},
-    "पछाडि":   {"type": "postposition", "retain_schwa": True},
-    "मा":      {"type": "postposition", "retain_schwa": True},
-    "मै":      {"type": "postposition", "retain_schwa": True},
-    "ले":      {"type": "postposition", "retain_schwa": True},
-    "को":      {"type": "postposition", "retain_schwa": True},
-    "का":      {"type": "postposition", "retain_schwa": True},
-    "की":      {"type": "postposition", "retain_schwa": True},
-    "लाई":     {"type": "postposition", "retain_schwa": True},
-    "कै":      {"type": "postposition", "retain_schwa": True},
-    "भित्र":   {"type": "postposition", "retain_schwa": True},
-    "देखि":    {"type": "postposition", "retain_schwa": True},
-    "तर्फ":    {"type": "postposition", "retain_schwa": True},
-    "विरुद्ध": {"type": "postposition", "retain_schwa": True},
-    # ---- compound-final suffix: DELETE on the HOST's final /a/ (R6.4) ----
-    # Used in compounds like ठूलादार where the head's stem-final inherent
-    # schwa is dropped at the join boundary, overriding the head's own U5
-    # decision.
-    "दार":     {"type": "compound-suffix", "retain_schwa": False},
-    # ---- number-compound suffixes (R7 NUM): host ALWAYS drops ----
-    "तीस":     {"type": "number-compound", "retain_schwa": False, "host_drop": True},
-    "चालीस":   {"type": "number-compound", "retain_schwa": False, "host_drop": True},
-    "पन्न":    {"type": "number-compound", "retain_schwa": False, "host_drop": True},
-    "सट्ठी":   {"type": "number-compound", "retain_schwa": False, "host_drop": True},
-    "हत्तर":   {"type": "number-compound", "retain_schwa": False, "host_drop": True},
-}
-_POSTPOSITIONS = [k for k, v in _SUFFIX_BEHAVIORS.items() if v["type"] == "postposition"]
-_POSTPOS_SET = set(_POSTPOSITIONS)
+# _SUFFIX_BEHAVIORS, _POSTPOSITIONS, and _POSTPOS_SET are defined in
+# nspc/core/tables.py and re-exported at the top of this module.
 
 # Noun-morphology suffixes (native authority 2026-08-09, Gemini review): case
 # markers and postpositions that can ONLY attach to a noun / name, never to a
@@ -2857,6 +2686,16 @@ def _medial_coda_schwa(cps, i, join_idx=None, foreign=False, tatsama=False,
             _rest = "".join(cps[c2_pos + 1:])
             if c2_pos == n - 1 or _is_productive_attachment(_rest):
                 return False
+        # (न,स) word-final guard (fresh-crawl loop 2026-12-04): when स is
+        # word-FINAL or carries only a productive attachment (पानस, मानस, बोनस,
+        # भेनस, वीनस, बिजनस, पानसको), स is itself a dead coda so न MUST keep
+        # its vowel (p a: n a s, not p a: n s). Medial compounds/stems where स
+        # opens a new syllable (सुनसरी, मनसुनी, विधानसभा, विमानस्थल) keep the
+        # coda deletion unchanged.
+        if (cps[i], c2) == ("\u0928", "\u0938"):
+            _rest = "".join(cps[c2_pos + 1:])
+            if c2_pos == n - 1 or _is_productive_attachment(_rest):
+                return False
         # (म,क) onset guard: when म is preceded by a consonant WITHOUT a
         # matra between them, it is a syllable ONSET, not a coda. The pair
         # should not fire (दुश्मनसमक्ष: म is onset of समक्ष, not coda before क).
@@ -3306,14 +3145,19 @@ def bigram_context_override(word, prev=None, nxt=None, window=None):
     p = _norm_ctx(prev)
     n = _norm_ctx(nxt)
     if s in _HETERO_IMP_STEMS and p in _MID_PRONOUNS:
-        # Object-position guard (mixed-occurrence audit 2026-08-02): a bare
-        # stem IMMEDIATELY followed by another verified bare verb stem is the
-        # OBJECT NOUN of a V-O double construction (तिमी खेल खेल = "you play
-        # the game"; खेल हेर = "watch the game"), NOT the imperative. The verb
-        # is sentence-final; the preceding homograph is the object -> DELETE.
-        if n is not None and n in _ctxcls.VERIFIED_VERB_STEMS:
+        # Object-position guard (mixed-occurrence audit 2026-08-02 + SOV finite
+        # verb guard): a bare stem IMMEDIATELY followed by another verified
+        # bare verb stem (तिमी खेल खेल) OR a non-auxiliary finite verb (तिमी
+        # खेल जित्यौ, तिमी मान राख्यौ) is the OBJECT NOUN, NOT an imperative ->
+        # DELETE. Auxiliaries (तिमी खेल सक्छौ) stay verb + aux -> RETAIN.
+        if n is not None and (
+            n in _ctxcls.VERIFIED_VERB_STEMS
+            or (_ctxcls.is_finite_verb_form(n)
+                and not n.startswith(_AUX_PREFIXES)
+                and n not in _AUX_WORDS)
+        ):
             return ("C6", False,
-                    "object noun before a bare verb stem -> DELETE (R8 Rule 1 object guard)")
+                    "object noun before a verb -> DELETE (R8 Rule 1 object guard)")
         return ("C2-IMP", True,
                 "mid-register imperative (तिमी/तपाईं) -> RETAIN (R8 Rule 1)")
     if s in _HETERO_VERB_STEMS and n is not None and \
@@ -3878,7 +3722,12 @@ def _segmental_loop(cps, n, out, tags, retain, is_postposition,
                 # Gold evidence: नभई -> n a bh a i (the ONLY Gold row with a
                 # consonant directly before independent ई) RETAINS. So ई/ऊ now
                 # fall through to the ordinary schwa decision exactly like इ/उ.
-                if nxt in ("\u0905", "\u0906", "\u090b"):
+                # Guard i > 0 (fresh-crawl loop 2026-12-04): a WORD-INITIAL
+                # single consonant (e.g. negative prefix न in नआउने, नआएको,
+                # नअटेको, नअपनाउँदा) cannot be a coda and keeps its inherent /a/
+                # (n a a: u n e, not n a: u n e). Medial compound joins
+                # (गैरआवासीय, घरआँगन, वनअधिकार) have i > 0 and stay unchanged.
+                if i > 0 and nxt in ("\u0905", "\u0906", "\u090b"):
                     i += 1
                     continue
                 # इ/ई (U+0907/U+0908) / उ/ऊ (U+0909/U+090A) after a live

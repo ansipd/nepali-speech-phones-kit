@@ -274,25 +274,75 @@ def phonemize_word(word, prev=None, nxt=None, mode="default", window=None):
     }
 
 
+_SHORT_PAUSE_CHARS = frozenset(",;:\u2013\u2014-")
+
+
+def _punct_and_pause_after(raw, raw_idx):
+    """Return (punct_after, pause) immediately following raw[raw_idx] before the
+    next word token, for TTS prosody phrasing."""
+    punct_parts = []
+    pause = "none"
+    j = raw_idx + 1
+    while j < len(raw):
+        kind = raw[j]["kind"]
+        if kind in _WORD_KINDS:
+            break
+        surf = raw[j]["surface"]
+        punct_parts.append(surf)
+        if kind == "boundary":
+            pause = "long"
+        elif pause != "long" and any(ch in _SHORT_PAUSE_CHARS for ch in surf):
+            pause = "short"
+        j += 1
+    return "".join(punct_parts), pause
+
+
 def phonemize_text(text, mode="default", formal=False):
     """Phonemize a full text through the single public pipeline.
 
     Returns an ordered list of occurrence records (word tokens only):
       {"sentence_id", "token_index", "text", "phones", "ipa", "tokens",
-       "branch", "retain", "source", "tags", "prev", "nxt"}
+       "branch", "retain", "source", "tags", "prev", "nxt",
+       "window", "punct_after", "pause"}
     Repeated spellings keep every occurrence as its own record.
     """
-    occs = tokenize_occurrences(text, formal=formal)
+    prepped = _prep(text, formal=formal)
+    raw = _scan(prepped)
+    occs = []
+    raw_indices = []
+    sent_id = 0
+    idx = 0
+    for r_i, tok in enumerate(raw):
+        if tok["kind"] == "boundary":
+            sent_id += 1
+            idx = 0
+            continue
+        surface = _ocr_clean(tok["surface"])
+        if not surface:
+            continue
+        occs.append({
+            "sentence_id": sent_id,
+            "token_index": idx,
+            "surface": surface,
+            "kind": tok["kind"],
+        })
+        raw_indices.append(r_i)
+        idx += 1
+
     results = []
     for i, occ in enumerate(occs):
         if occ["kind"] not in ("devanagari", "latin"):
             continue
         prev, nxt = _neighbors(occs, i)
         window = _clause_window(occs, i)
+        punct_after, pause = _punct_and_pause_after(raw, raw_indices[i])
         rec = phonemize_word(occ["surface"], prev=prev, nxt=nxt, mode=mode,
                              window=window)
         rec["sentence_id"] = occ["sentence_id"]
         rec["token_index"] = occ["token_index"]
+        rec["window"] = window
+        rec["punct_after"] = punct_after
+        rec["pause"] = pause
         results.append(rec)
     return results
 

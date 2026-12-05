@@ -35,6 +35,7 @@ from . import composition as _composition
 from .u5_reference import u5
 
 import os
+import threading
 import warnings
 
 # ---------------------------------------------------------------------------
@@ -192,10 +193,10 @@ _ORIGIN_TAGS = {
 # Sourced from rules._SUFFIX_BEHAVIORS (Fix 4 of linguistic audit, 2026-07-24)
 # so the lexicon, segmenter, and U5 all read the SAME suffix dictionary:
 # ONE source of truth.
-from .rules import _SUFFIX_BEHAVIORS as _SB
-_TRAILING_DELETE_SUFFIXES = [
+from .tables import _SUFFIX_BEHAVIORS as _SB
+_TRAILING_DELETE_SUFFIXES = tuple(
     k for k, v in _SB.items() if v.get("retain_schwa") is False
-]
+)
 
 
 def _origin_to_tags(origin):
@@ -212,28 +213,17 @@ class Lexicon:
     def __init__(self, path=None):
         self.path = path or _res.resource_path(_SEED_RESOURCE)
         self._entries = {}     # word -> {tags, branch, retain, origin, pos}
-        # Compiled SCHWA_EXCEPTION ops, keyed by canonical word. Kept OUT of
-        # `_entries` (which is load-time state and may be read concurrently):
-        # `process()` is a READ path and must not write to the shared cache.
-        # Value is the ops list, or None for "segmental residue" (the word
-        # keeps the historical full-override path).
         self._scoped_ops = {}
+        self._scoped_ops_lock = threading.Lock()
         self._load()
 
     def _scoped_ops_for(self, s, entry):
-        """Memoised compile of anchored schwa ops for a SCHWA_EXCEPTION entry.
-
-        Compilation stays LAZY (first process() call) on purpose: the rule
-        pipeline consults the default lexicon, so compiling during _load()
-        would recurse into a half-built lexicon. The result is memoised here
-        rather than written onto `entry`, so `_entries` remains exactly as
-        loaded and repeated/concurrent process() calls cannot race on it.
-        """
+        """Thread-safe memoised compile of anchored schwa ops for a SCHWA_EXCEPTION entry."""
         if s in self._scoped_ops:
             return self._scoped_ops[s]
         ops = _schwa_scope.build_scoped_ops_for(s, entry["tokens"])
-        self._scoped_ops[s] = ops
-        return ops
+        with self._scoped_ops_lock:
+            return self._scoped_ops.setdefault(s, ops)
 
     def _load(self):
         path = self.path
@@ -611,7 +601,7 @@ class Lexicon:
                 tags["conjunct"] = False
                 tags["dead"] = False
                 branch, retain, _ = u5(s, tags)
-            if any(s.endswith(suf) for suf in _TRAILING_DELETE_SUFFIXES):
+            if s.endswith(_TRAILING_DELETE_SUFFIXES):
                 tags = dict(tags)
                 tags["conjunct"] = False
                 tags["verb"] = False
@@ -634,14 +624,17 @@ class Lexicon:
         return (tokens, tags, branch, retain, "rule")
 
 
-# Module-level default instance (lazy)
+# Module-level default instance (lazy, thread-safe)
 _DEFAULT = None
+_DEFAULT_LOCK = threading.Lock()
 
 
 def default():
     global _DEFAULT
     if _DEFAULT is None:
-        _DEFAULT = Lexicon()
+        with _DEFAULT_LOCK:
+            if _DEFAULT is None:
+                _DEFAULT = Lexicon()
     return _DEFAULT
 
 

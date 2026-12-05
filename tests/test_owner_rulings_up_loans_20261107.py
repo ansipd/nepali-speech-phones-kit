@@ -168,7 +168,7 @@ def test_no_systemic_ap_rule_and_siblings_unchanged():
 def test_gold_words_are_untouched_by_this_ruling():
     """The ruling changed zero Gold rows - Gold is evidence, not output."""
     gold = _gold()
-    assert len(gold) == 3684, len(gold)
+    assert len(gold) == 3689, len(gold)
     for w, phones in gold.items():
         if w.startswith("अप"):
             assert _tokens(w) == phones, (w, _tokens(w), phones)
@@ -198,8 +198,8 @@ def test_lexicon_shape_unchanged():
     # + 13 owner-ruled dative-spelling rows (2026-11-09) = 9683,
     # + 6 owner-correction rows (2026-11-10) = 9689,
     # + 8 autonomous v4 cycle-1 spelling-variant rows (2026-11-12) = 9697,
-    # + 31 cycle-2 + 6 cycle-3 spelling-variant rows (+owner review 2026-11-19) = 9993.
-    assert len(rows) == 9993, ("governed data row count moved", len(rows))
+    # 9993 + 2 owner-ruled rows (2026-12-04: ब्रेनवास, वारेन) = 9995.
+    assert len(rows) == 9995, ("governed data row count moved", len(rows))
     with io.open(LEX, encoding="utf-8", newline="") as fh:
         raw = fh.read()
     assert "\r\n" not in raw, "CRLF would inject \\r into the last column"

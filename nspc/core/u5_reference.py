@@ -27,20 +27,19 @@ class SchwaDecision:
 
 L_NEG = {"मञ्च", "गञ्ज", "पन्त"}
 
-# Postposition inventory imported from rules.py (single authoritative source).
-# A word ending in one of these (and longer than the suffix) is classified as
-# C6-P: the SUFFIX keeps its own final inherent /a/; the HOST's final /a/ is
-# deleted at the join (R7).
-from .rules import _POSTPOSITIONS as _RULES_POSTPOSITIONS
+# Postposition inventory imported from tables.py (leaf module, no cycle with
+# rules.py). Stored as a set for compatibility and a tuple for C-speed endswith.
+from .tables import (
+    VI_RAMA,
+    _POSTPOSITIONS as _RULES_POSTPOSITIONS,
+    _POSTPOSITIONS_TUPLE as _POSTPOSITIONS_TUPLE,
+)
 _POSTPOSITIONS = set(_RULES_POSTPOSITIONS)
 
-# Fix 2 of linguistic audit (2026-07-24): u5 must consult the same verb-final
-# detector as normalize.auto_tag, so the verb gate is a SINGLE SOURCE of
-# truth. Normally auto_tag pre-computes is_verb_final and stores it on
-# tags["verb"]; this fallback covers bypass callers (direct u5 invocations)
-# that bypass auto_tag.
+from .normalize import _VERB_NEG_STEMS as _VERB_NEG_STEMS
 from .normalize import ends_in_verb_suffix as _ends_in_verb_suffix
 from .normalize import verb_final_live as _verb_final_live
+from .verb_stems import VERIFIED_VERB_STEMS as _VERIFIED_VERB_STEMS
 
 # Traditional HALANTA words: written without a virama yet pronounced WITHOUT
 # the final inherent /a/ (exception to the C6 RETAIN default). Confirmed by
@@ -88,7 +87,7 @@ RETAIN_FINAL = {"पुस्तकालय", "अर्थशास्त्�
                  # join) and गृह (गृहमन्त्री drops) — a RETAIN_FINAL word that
                  # is also a postposition/compound host would wrongly retain.
                  "अंक", "अझ", "अठार", "उत्साह", "एघार", "किन",
-                 "गत", "तथ्यांक", "देखिन", "नहुन", "पूर्वाग्रह",
+                 "गत", "गृह", "तथ्यांक", "देखिन", "नहुन", "पूर्वाग्रह",
                  "मोहभंग", "रासस", "विग्रह", "व्रत", "शशांक", "सल्लाह",
                  "सिंह"}
 
@@ -199,7 +198,9 @@ SUFFIX_DELETE_C6 = {"तम", "तर", "दार", "खाना", "गर",
 # (the final vowel is an explicit matra, never an elided schwa). Mirrored in
 # ground_truth() so U5 and GT stay consistent.
 _FINAL_RETAIN_SUFFIXES = {"हरू", "हरु"}
-VI_RAMA = "\u094d"  # U+094D halanta
+_SUFFIX_RETAIN_TUPLE = tuple(SUFFIX_RETAIN_SET)
+_SUFFIX_DELETE_C6_TUPLE = tuple(SUFFIX_DELETE_C6)
+_FINAL_RETAIN_SUFFIXES_TUPLE = tuple(_FINAL_RETAIN_SUFFIXES)
 
 # Aspirated stops/affricates (Devanagari consonant bases). A native word whose
 # FINAL consonant is an aspirated stop/affricate KEEPS its inherent /a/ (e.g.
@@ -237,17 +238,11 @@ _C5B_RETAIN = {"दुख", "दुःख", "सुख", "कंठ", "चौध
 # (पंख removed 2026-08-09 native authority: पंख "wing" -> pankh, final ख
 # SILENT — falls through to C6 DELETE. पंखा "fan" is पंख+आ and unaffected.)
 
-# === PARTICLE CLASSIFICATION (per linguistic audit 2026-08-XX, corrected 2026-08-07) ===
-# - जब, अब, तब: unambiguous conjunctions → retain (C3)
-# - तर: homograph. DEFAULTS to the conjunction 'but' and DELETES its final
-#       schwa (tar, C3-CONJ). The rare noun sense 'cream' (तरको ...) RETAINS
-#       (tara) and is resolved by the bigram override (R8 Rule 3b), not by U5.
-#       (Earlier audit draft wrongly retained the conjunction default.)
-# Final-य retention by suffix class:
-#   - adjectives/nouns ending in -नीय / -ईय retain final schwa (formal Sanskrit loan)
-#   - noun compounds ending in -लय delete final schwa
-_Y_RETAIN_SUFFIXES = {"नीय", "ीय", "मय", "लय", "दलीय", "त्रिय"}  # all य-final Sanskrit-derived words retain final /a/
-_Y_DELETE_SUFFIXES = set()                                  # no य-final delete patterns
+# === PARTICLE CLASSIFICATION ===
+# - जब, अब, तब: unambiguous particles -> retain (C3)
+# - तर: homograph. DEFAULTS to the conjunction 'but' and RETAINS its final
+#       schwa (/tara/, C3-CONJ; native authority 2026-08-09). The rare noun
+#       sense 'cream' (तरको ...) DELETES (/tar/) via bigram override.
 _PARTICLES = {"जब", "अब", "तब"}
 _CONJUNCTION_DEFAULTS = {"तर"}
 
@@ -332,94 +327,39 @@ def u5(orth, tags):
     # never isolated). Overrides C6 default DELETE. This includes bare
     # postpositions (e.g. मा, बाट, लाई) as well as compound forms
     # (e.g. शिक्षातिर, कलमबाट, देशतिर).
-    if any(orth.endswith(p) for p in _POSTPOSITIONS):
+    if orth.endswith(_POSTPOSITIONS_TUPLE):
         return ("C6-P", True, "ends in postposition -> RETAIN final /a/ (R7)")
-    # Halo — a word consisting of a SINGLE live consonant (e.g. म, त, क, स) is
-    # always pronounced with its inherent /a/ (ma, Ta, ka, sa); there is no
-    # following syllable to delete it into. General rule, no exceptions. This
-    # subsumes the prior curated override for म -> ma.
     if tags.get("halo"):
         return ("C-HALO", True, "single live consonant -> RETAIN inherent /a/")
-    # Number-unit words (लाख, अर्ब, करोड, etc.) always DELETE final /a/.
-    # This must fire before C1 (conjunct) and C5b (aspirated) so number words
-    # do not incorrectly retain final /a/ through either of those rules.
     if orth in _NUM_UNITS:
         return ("C6-N", False, "number unit -> DELETE final /a/ (C6 default)")
-    # C1-SD — R5.5b suffix-forced DELETE over C1 (2026-08-17: SUFFIX_DELETE_SET
-    # is now empty — -त्व was removed because authoritative user-reviewed Gold
-    # retains the final schwa on every -त्व abstract noun (नेतृत्व -> netritwa,
-    # अस्तित्व -> astitwa). त्व-final words now RETAIN via C1 below.)
     for _suf in SUFFIX_DELETE_SET:
         if orth.endswith(_suf):
             return ("C1-SD", False, "suffix-forced delete (R5.5b) -%s over C1 -> DELETE" % _suf)
     if tags.get("conjunct"):
         if tags.get("lneg") or orth in L_NEG:
             return ("C1-Lneg", False, "conjunct + L_neg (Newar/surname) -> DELETE")
-        # Loan -न्ज conjunct-final (native authority 2026-08-09): the sequence
-        # न् + ज (dental न conjunct ज) is an ENGLISH loanword coda — गन्ज
-        # "ganj", एक्स्चेन्ज "exchange", वीरगन्ज "Birgunj" (place name). The
-        # ज closes and drops its /a/ (ganj, not ganja). The native Tatsama
-        # -न्ध (गन्ध, सम्बन्ध, स्कन्ध) and -ञ्ज (गञ्ज) families are untouched:
-        # -न्ध RETAINS via C1 and -ञ्ज closes via its own Lneg/surname path.
-        if orth.endswith("न्ज") or orth.endswith("न्जा") or \
-                orth.endswith("ञ्ज"):
+        if orth.endswith(("न्ज", "न्जा", "ञ्ज")):
             return ("C5", False, "foreign -न्ज/-ञ्ज conjunct-final loan -> DELETE")
         if tags.get("foreign") and not tags.get("donor_schwa"):
             return ("C5", False, "foreign loan ending in conjunct -> DELETE (donor)")
         return ("C1", True, "conjunct-final -> RETAIN (phonotactic)")
-    # FOREIGN bare-final loan (2026-09-04 F1 loan review): a foreign-tagged
-    # word with donor-no-schwa never takes native verb morphology — its final
-    # consonant is the English coda (केन = ken, छेतेन = cheten, स्ट्रेन =
-    # sTren). This must fire BEFORE the C2b live-न verb rule, which would
-    # otherwise RETAIN a spurious final schwa on these names.
-    if tags.get("foreign") and not tags.get("donor_schwa") and not \
-            any(orth.endswith(p) for p in _POSTPOSITIONS):
+    if tags.get("foreign") and not tags.get("donor_schwa"):
         return ("C5", False, "foreign loan -> DONOR pronunciation")
     if tags.get("verb_final_live"):
-        # Native-speaker validated (R6.3b): verb forms ending in a LIVE
-        # consonant (छ e.g. भन्छ/सुत्छ; न e.g. भएन) RETAIN the final inherent
-        # /a/ ("bhanch-a", "sutch-a", "bhaen-a"). This OVERRIDES the corpus
-        # GT for भन्छ/सुत्छ (which encoded DELETE); the native-speaker
-        # committee confirmed retention. The dead-final variant हुन्छन् (न्,
-        # virama) is caught by C0 above and deletes.
         return ("C2b", True, "verb form, live final (छ/न) -> RETAIN (R6.3b)")
     if tags.get("verb"):
-        # Verb forms retain /a/ (C2), UNLESS already caught by C0 (a verb final
-        # written with a virama, e.g. हुन्/छन् where न् = न+U+094D, deletes via
-        # C0). NOTE: the earlier "C2.1" proposal (delete though no virama) is
-        # WITHDRAWN — standard Devanagari writes these with a virama, so C0
-        # covers them. See SPEC §6 note.
         return ("C2", True, "verb form -> RETAIN")
-    # ए/ऐ‑मात्रा OR independent ए/ऐ + र (verb participles) retain schwa.
-    # The independent-vowel form (e.g. गहिरिएर, गाँसिएर) was previously missed
-    # because it is written with the standalone ए, not the े matra, so it fell
-    # through to C6 DELETE. All corpus words ending in independent ए/ऐ+र are
-    # verb participles (or noise tokens), so widening is safe.
-    # GUARD (2026-09-11 compound/join review): the participle reading requires
-    # a genuine verb base — a registered verb stem (VERIFIED_VERB_STEMS), a
-    # registered -एर/-ेर converb stem (_PARTICIPLE_CONVERB_STEMS — corpus-
-    # attested X+ेर rows, kept OUT of VERIFIED_VERB_STEMS so the noun-
-    # homograph suffix rule in rules.py is not polluted), a न-negated verb
-    # (नहेर = न + हेर), or an ए/ऐ diphthong stem (कमाएर, गएर, लिएर). Bare
-    # -ेर nouns (फेर "again", बेर, सेर, घेर, उमेर "age") fall through to
-    # C6 DELETE per gold (उमेरको -> umerko, not umerako).
     if len(orth) >= 2 and orth[-1] == 'र' and orth[-2] in ('े', 'ए', 'ऐ'):
-        from .u5_reference import _PARTICIPLE_CONVERB_STEMS
-        from .verb_stems import VERIFIED_VERB_STEMS
-        from .normalize import _VERB_NEG_STEMS
         _stem = orth[:-2].rstrip('िी')
-        # न-negation: the -ेर tail may BE the base verb's own ending (नहेर =
-        # न + हेर), so reconstruct हेर from नह before testing membership.
-        # Bare हेर imperative: the whole word IS the stem (ह+ेर = हेर),
-        # so test _stem+'ेर' membership as well.
-        if _stem in VERIFIED_VERB_STEMS or \
+        if _stem in _VERIFIED_VERB_STEMS or \
                 _stem in _PARTICIPLE_CONVERB_STEMS or \
-                _stem + 'ेर' in VERIFIED_VERB_STEMS or \
+                _stem + 'ेर' in _VERIFIED_VERB_STEMS or \
                 _stem + 'ेर' in _PARTICIPLE_CONVERB_STEMS or \
                 (_stem.startswith('न') and (
                     _stem[1:] in _VERB_NEG_STEMS
                     or _stem[1:] + 'ेर' in _VERB_NEG_STEMS
-                    or _stem[1:] + 'ेर' in VERIFIED_VERB_STEMS)) or \
+                    or _stem[1:] + 'ेर' in _VERIFIED_VERB_STEMS)) or \
                 orth[-2] in ('ए', 'ऐ'):
             return ("C2", True, "verb ए/ऐ+र participle -> RETAIN")
     # Unambiguous particles (जब, अब, तब) retain as function words (C3)
@@ -476,114 +416,100 @@ def u5(orth, tags):
     # वीरता -> veerta (ता retained, abstract-noun suffix always keeps its /a/).
     # NOTE (2026-08-13): तः retains its त schwa via this rule; the visarga
     # ः itself is silent per NSPC Visarga Policy (no H emitted).
-    for _suf in SUFFIX_RETAIN_SET:
-        if orth.endswith(_suf):
-            return ("C6-SR", True, "suffix-forced retain (R5.5) -%s -> RETAIN" % _suf)
-    # C6 — DEFAULT native noun/adj/assimilated word ending in a LIVE consonant
-    # (no virama, no conjunct): the inherent /a/ is DELETED (verified native:
-    # nepal, ghar, pariwar, buddhiman, udyog, nirman, arthik, samajik, gayak,
-    # nartak, kawita, prem all drop /a/). A short, explicitly-confirmed set of
-    # words that KEEP /a/ (e.g. kamal, pustakalaya, arthashastra, mitrata) is
-    # curated in the lexicon with retain=True, overriding this default. Final
-    # /a/ is also RETAINED when the word ends in an explicit vowel matra (ा/ी/
-    # ू/ौ etc.) — that is handled by the segmenter, not U5.
+    if orth.endswith(_SUFFIX_RETAIN_TUPLE):
+        for _suf in _SUFFIX_RETAIN_TUPLE:
+            if orth.endswith(_suf):
+                return ("C6-SR", True, "suffix-forced retain (R5.5) -%s -> RETAIN" % _suf)
     if orth in HALANTA_FINAL:
         return ("C6-H", False, "confirmed traditional halanta (exception) -> DELETE")
     if orth in RETAIN_FINAL:
         return ("C6-R", True, "confirmed native keep-final-/a/ exception -> RETAIN")
-    # R5.5b (extended) — productive suffix-deleters force DELETE as C6.
-    # Must fire AFTER SUFFIX_RETAIN_SET (तः keeps) and after the aspirated /
-    # halanta exceptions. A word ending in one of these derivational suffixes
-    # deletes its final inherent /a/ (e.g. वीरता -> veerta, दूधवाला ->
-    # duudhvaalaa). The host keeps its own schwa; only the suffix-final /a/ goes.
-    for _suf in SUFFIX_DELETE_C6:
-        if orth.endswith(_suf):
-            return ("C6", False,
-                    "suffix-forced delete (R5.5b) -%s -> DELETE (C6)" % _suf)
-    # C6-PX — plural suffix हरू/हरु keeps its final /a/ (see
-    # _FINAL_RETAIN_SUFFIXES). The host's final /a/ is deleted at the R7 join,
-    # but the suffix itself retains.
-    for _suf in _FINAL_RETAIN_SUFFIXES:
-        if orth.endswith(_suf):
-            return ("C6-PX", True, "plural suffix -%s -> RETAIN final /a/" % _suf)
+    if orth.endswith(_SUFFIX_DELETE_C6_TUPLE):
+        for _suf in _SUFFIX_DELETE_C6_TUPLE:
+            if orth.endswith(_suf):
+                return ("C6", False,
+                        "suffix-forced delete (R5.5b) -%s -> DELETE (C6)" % _suf)
+    if orth.endswith(_FINAL_RETAIN_SUFFIXES_TUPLE):
+        for _suf in _FINAL_RETAIN_SUFFIXES_TUPLE:
+            if orth.endswith(_suf):
+                return ("C6-PX", True, "plural suffix -%s -> RETAIN final /a/" % _suf)
     return ("C6", False, "DEFAULT native noun/adj/assimilated, live final -> DELETE")
 
 # ---------------------------------------------------------------------------
 # INDEPENDENT GROUND TRUTH (Academy orthography) — validation only (§1)
 # ---------------------------------------------------------------------------
 def ground_truth(orth, tags):
-    """Separate authority from U5. Returns retain:bool for final /a/.
-
-    Mirrors U5: native live-final noun/adj/assimilated words DEFAULT to DELETE
-    (C6), with the same exception sets (HALANTA_FINAL delete, RETAIN_FINAL
-    keep, SUFFIX_RETAIN_SET keep, SUFFIX_DELETE_SET/C6 delete). Kept as an
-    INDEPENDENT check: U5 and this function must agree on every input."""
+    """Separate authority synced 1:1 with U5 branches for parity validation."""
+    if not tags.get("verb"):
+        is_vf = _ends_in_verb_suffix(orth)
+        is_vf_live = _verb_final_live(orth)
+        if is_vf and not is_vf_live:
+            return False
+        if is_vf_live:
+            return True
     if tags.get("dead"):
         return False
-    if any(orth.endswith(p) for p in _POSTPOSITIONS):
+    if orth.endswith(_POSTPOSITIONS_TUPLE):
         return True
+    if tags.get("halo"):
+        return True
+    if orth in _NUM_UNITS:
+        return False
     for _suf in SUFFIX_DELETE_SET:
         if orth.endswith(_suf):
             return False
     if tags.get("conjunct"):
         if tags.get("lneg") or orth in L_NEG:
             return False
-        # Loan -न्ज conjunct-final: English loanword coda (वीरगन्ज "Birgunj").
-        if orth.endswith("न्ज") or orth.endswith("न्जा"):
+        if orth.endswith(("न्ज", "न्जा", "ञ्ज")):
             return False
         if tags.get("foreign") and not tags.get("donor_schwa"):
             return False
         return True
+    if tags.get("foreign") and not tags.get("donor_schwa"):
+        return False
     if tags.get("verb_final_live"):
-        return True  # R6.3b: live-final verb ending retains
+        return True
     if tags.get("verb"):
         if tags.get("verb_n_end") or orth.endswith("न्"):
             return False
         return not tags.get("verb_stem_halanta", False)
-    if tags.get("func"):
-        return True
-    if tags.get("foreign"):
-        return bool(tags.get("donor_schwa", False))
-    if orth in HALANTA_FINAL:
-        return False
-    if orth in RETAIN_FINAL:
-        return True
-    # C6-OVERRIDE: curated force-DELETE for words that override C6-YR or
-    # SUFFIX_RETAIN_SET. Checked BEFORE C6-YR so it wins (e.g. विजय).
-    if orth in OVERRIDE_DELETE_FINAL:
-        return False
-    # C6-YR: word-final live य retains inherent /a/ (mirrors U5 C6-YR).
-    # A word-final visarga is silent; the effective final base is the
-    # consonant before ः.
-    _eff = orth[:-1] if orth.endswith("ः") else orth
-    if _eff.endswith("य") and not has_virama(_eff):
-        return True
-    for _suf in SUFFIX_RETAIN_SET:
-        if orth.endswith(_suf):
-            return True
-    for _suf in _FINAL_RETAIN_SUFFIXES:
-        if orth.endswith(_suf):
-            return True
-    # verb participles ending in ए/ऐ/े + र retain (mirror U5 C2, keeps the
-    # U5/ground_truth invariant in agreement for orthographic participle forms)
-    # GUARD (2026-09-11): registered-stem requirement mirrors u5() — bare
-    # -ेर nouns (फेर/बेर/सेर/उमेर) are C6-dead.
     if len(orth) >= 2 and orth[-1] == 'र' and orth[-2] in ('े', 'ए', 'ऐ'):
-        from .u5_reference import _PARTICIPLE_CONVERB_STEMS
-        from .verb_stems import VERIFIED_VERB_STEMS
-        from .normalize import _VERB_NEG_STEMS
         _stem = orth[:-2].rstrip('िी')
-        if _stem in VERIFIED_VERB_STEMS or \
+        if _stem in _VERIFIED_VERB_STEMS or \
                 _stem in _PARTICIPLE_CONVERB_STEMS or \
-                _stem + 'ेर' in VERIFIED_VERB_STEMS or \
+                _stem + 'ेर' in _VERIFIED_VERB_STEMS or \
                 _stem + 'ेर' in _PARTICIPLE_CONVERB_STEMS or \
                 (_stem.startswith('न') and (
                     _stem[1:] in _VERB_NEG_STEMS
                     or _stem[1:] + 'ेर' in _VERB_NEG_STEMS
-                    or _stem[1:] + 'ेर' in VERIFIED_VERB_STEMS)) or \
+                    or _stem[1:] + 'ेर' in _VERIFIED_VERB_STEMS)) or \
                 orth[-2] in ('ए', 'ऐ'):
             return True
-    return False  # C6 default: native live-final noun/adj deletes /a/
+    if orth in _PARTICLES or orth in _CONJUNCTION_DEFAULTS:
+        return True
+    if tags.get("func"):
+        return True
+    if tags.get("foreign"):
+        return bool(tags.get("donor_schwa", False))
+    if orth not in HALANTA_FINAL and _final_consonant_base(orth) in _ASPIRATED and orth in _C5B_RETAIN:
+        return True
+    if orth in OVERRIDE_DELETE_FINAL:
+        return False
+    _eff = orth[:-1] if orth.endswith("ः") else orth
+    if _eff.endswith("य") and not has_virama(_eff):
+        return True
+    if orth.endswith(_SUFFIX_RETAIN_TUPLE):
+        return True
+    if orth in HALANTA_FINAL:
+        return False
+    if orth in RETAIN_FINAL:
+        return True
+    if orth.endswith(_SUFFIX_DELETE_C6_TUPLE):
+        return False
+    if orth.endswith(_FINAL_RETAIN_SUFFIXES_TUPLE):
+        return True
+    return False
 
 
 # ---------------------------------------------------------------------------

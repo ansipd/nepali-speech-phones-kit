@@ -13,16 +13,17 @@ from . import normalize as _nz
 from . import inventory as _inv
 
 
-def trace_word(word, prev=None, nxt=None, **etym):
+def trace_word(word, prev=None, nxt=None, window=None, **etym):
     s = _nz.NFC(word)
     facts = _nz.analyze(s)
     # Route through the lexicon so curated entries (foreign loans, fixed
     # tokens, contextual CLR) trace EXACTLY what production emits — a trace
     # that differs from the real output (e.g. showing an-la:a-in while the
-    # engine emits anlain) is worse than no trace. prev/nxt are honoured so
-    # the bigram/CLR context is identical to the caller's processing.
+    # engine emits anlain) is worse than no trace. prev/nxt/window are
+    # honoured so the bigram/clause-window CLR context is identical to the
+    # caller's processing.
     from . import lexicon as _lex
-    res = _lex.default().process(word, prev=prev, nxt=nxt)
+    res = _lex.default().process(word, prev=prev, nxt=nxt, window=window)
     tokens, tags, branch, retain, source = res
     steps = ["lexicon lookup: source=" + source]
     if branch is not None:
@@ -42,18 +43,17 @@ def trace_word(word, prev=None, nxt=None, **etym):
         "tokens": tokens,
         "ipa": ipa,
         "steps": steps,
-        "clr": None,  # filled by trace_word_context when prev/nxt known
+        "clr": None,  # filled by trace_word_context when prev/nxt/window known
     }
 
 
-def trace_word_context(word, prev=None, nxt=None, **etym):
+def trace_word_context(word, prev=None, nxt=None, window=None, **etym):
     """Like trace_word but also resolves CLR (Contextual Lexical Resolution)
-    for the word given its neighbor surfaces. The CLR block is debug-only
-    metadata; it never alters the phoneme output produced by rules.segment."""
-    tr = trace_word(word, prev=prev, nxt=nxt, **etym)
+    for the word given its neighbor surfaces and optional clause window."""
+    tr = trace_word(word, prev=prev, nxt=nxt, window=window, **etym)
     from . import clr as _clr
-    if _clr.resolve(word, prev=prev, nxt=nxt) is not None:
-        tr["clr"] = _clr.explain(word, prev=prev, nxt=nxt)
+    if _clr.resolve(word, prev=prev, nxt=nxt, window=window) is not None:
+        tr["clr"] = _clr.explain(word, prev=prev, nxt=nxt, window=window)
     return tr
 
 

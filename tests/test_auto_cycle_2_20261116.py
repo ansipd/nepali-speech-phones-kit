@@ -108,7 +108,7 @@ def test_cycle2_rows_are_overrides_with_frozen_safe_folds(word, expected, author
 
 def test_cycle2_row_count_and_no_duplicates():
     rows = _lex_rows()
-    assert len(rows) == 9993, len(rows)  # 9728 + 6 Cycle 3 pins + 2 daily batch 001
+    assert len(rows) == 9995, len(rows)  # 9993 + 2 owner rulings 2026-12-04
     cycle = [r for r in rows if r[5] == BATCH]
     assert len(cycle) == 31, len(cycle)
     assert len({r[0] for r in rows}) == len(rows)

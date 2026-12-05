@@ -1,0 +1,5 @@
+{
+  "name": "NSPC-Kit — Nepali Speech Phones Kit",
+  "description": "Rule-based grapheme-to-phoneme (G2P) workbench for Standard Nepali. Converts Devanagari and mixed-script text into canonical TTS phoneme tokens and IPA with Contextual Lexical Resolution (CLR) inspection.",
+  "requestFramePermissions": []
+}

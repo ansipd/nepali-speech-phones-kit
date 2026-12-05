@@ -50,8 +50,8 @@ import pytest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEX = os.path.join(ROOT, "nspc", "data", "verified_lexicon.tsv")
 GOLD = os.path.join(ROOT, "data", "gold", "gold.tsv")
-# Owner-ruled Gold as committed on 2026-12-02. Change only with a ruling.
-GOLD_SHA256 = "1c0590eb3362e3e09217ef63acd4bb460597b1710462d13f20bc25698a93fe7e"
+# Owner-ruled Gold (2026-12-04): +5 append-only owner-verified rows (3686..3690).
+GOLD_SHA256 = "787466fb03415a6e0fbc49b6747b3a4f8a09fb9ad2db699187d3ee1ff19fb06b"
 
 SHORT = "\u0932\u093e\u0907"     # लाइ
 LONG = "\u0932\u093e\u0908"      # लाई
@@ -248,7 +248,7 @@ def test_gold_file_is_byte_identical_to_committed_evidence():
         live = fh.read()
     assert hashlib.sha256(live).hexdigest() == GOLD_SHA256, (
         "Gold changed without an owner ruling; update GOLD_SHA256 only after one")
-    assert live.count(b"\n") == 3685, "Gold row count moved"
+    assert live.count(b"\n") == 3690, "Gold row count moved"
 
 
 @pytest.mark.parametrize("word,expected", [
@@ -309,8 +309,8 @@ def test_no_systemic_lai_alias_was_added():
 def test_lexicon_shape_and_ruling_provenance():
     rows = _lex_rows()
     # 9689 at b23ea64 + 8 autonomous v4 cycle-1 spelling-variant rows
-    # 9697 at cycle 1, + 31 cycle-2 rows + 6 cycle-3 rows (+owner review 2026-11-19) = 9993.
-    assert len(rows) == 9993, len(rows)
+    # 9993 + 2 owner-ruled loan rows (2026-12-04: ब्रेनवास, वारेन) = 9995.
+    assert len(rows) == 9995, len(rows)
     assert all(len(r) == 12 for r in rows)
     words = [r[0] for r in rows]
     assert len(set(words)) == len(words), "duplicate governed word"
@@ -337,6 +337,6 @@ def test_lexicon_shape_and_ruling_provenance():
 
 def test_l3_baseline_was_not_moved():
     from tools.gate_baseline import EXPECTED_GOLD, EXPECTED_L3
-    assert EXPECTED_GOLD == 3684
+    assert EXPECTED_GOLD == 3689
     assert EXPECTED_L3 == (
-        "5e8d8dcc574085ae9674edfd5627f1facfe51c39fcf7e2c96894afa28ce2378e")
+        "df9fc79256f24e52f89c5e6c9e746b687ca64ff3a2edf9dbdf7b08c90bdd27f2")

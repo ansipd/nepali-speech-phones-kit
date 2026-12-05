@@ -706,6 +706,11 @@ def ends_in_verb_suffix(s):
     # ends in virama (न्) -> verb negative/final (also caught by C0 dead-final)
     if cps[-1] == VI_RAMA:
         return True
+    # Present-negative verb -दैन (10/10 Gold: गर्दैन, हुँदैन, दिँदैन, सक्दैन, ...):
+    # passive & long stems like सकिँदैन/पाइँदैन/देखिँदैन/बताउँदैन must not be
+    # cut off by the generic stem-length guard below. No Nepali noun ends in दैन.
+    if n >= 4 and s.endswith("\u0926\u0948\u0928"):
+        return True
     # verb ending छ after a virama: न्+छ / त्+छ (भन्छ, सुत्छ, हुन्छ)
     if cps[-2] == VI_RAMA and cps[-1] == "\u091b":
         return True
@@ -751,9 +756,11 @@ def ends_in_verb_suffix(s):
             return True
         return False
     # infinitive उन (independent vowel उ + न). Short verbs like आउन (3 cps)
-    # must still be caught; only exclude known non-verb nouns like साउन (month).
+    # must still be caught; exclude known non-verb nouns (साउन/फागुन) and
+    # English -own loans (टाउन/डाउन/क्राउन/ब्राउन/क्लाउन).
     _NON_VERB_UN = {"साउन", "फागुन"}
-    if cps[-2] == "\u0909" and cps[-1] == "\u0928" and s not in _NON_VERB_UN:
+    if cps[-2] == "\u0909" and cps[-1] == "\u0928" and s not in _NON_VERB_UN \
+            and not _is_english_own_loan(s):
         return True
     # हुन (matra ु + live न): the infinitive of हुनु (to be). The dead form
     # हुन् is caught above (virama). Only हुन is a verb here; matra-ु+न nouns
@@ -835,14 +842,35 @@ _VERB_EN_MATRA_NOUN_STEMS = {
 }
 
 
+def _is_english_own_loan(word):
+    """True for English -own loanwords (टाउन, डाउन, क्राउन, ब्राउन, क्लाउन)
+    whose onset is a retroflex stop (ट/ड) or a C+्+(र|ल) cluster before ाउन.
+    Native Nepali -ाउन verbs (गाउन, पाउन, ल्याउन, भ्याउन, बनाउन) are untouched."""
+    if not word.endswith("\u093e\u0909\u0928"):  # ाउन
+        return False
+    onset = word[:-3]
+    if len(onset) == 1 and onset in ("\u091f", "\u0921"):  # ट, ड (टाउन, डाउन)
+        return True
+    if len(onset) == 3 and onset[1] == VI_RAMA and onset[2] in ("\u0930", "\u0932"):
+        # क्राउन, ब्राउन, क्लाउन, ड्राउन, ग्राउन (ल्याउन/भ्याउन have य -> untouched)
+        return True
+    return False
+
+
 def _stem_is_verb_negative_matra(stem):
     """Decide whether a stem written with matra-े+न (e.g. झरेन) is a genuine
-    verb-negative. Default TRUE (productive suffix); only stems with NO standard
-    verb (नर्नु, काल्नु are not standard verbs) are excluded, so नरेन (name) ->
-    naren, कालेन -> kalen. बालेन defaults to the verb-negative bālena (didn't
-    light) per the grammar > proper-noun policy — the proper noun "Balen" is a
-    known homographic limitation of context-free G2P."""
+    verb-negative. Default TRUE (productive suffix); exclude stems with NO
+    standard verb (नर्नु, काल्नु) AND single-onset stems with no prior vowel
+    (e.g. पेन, चेन, येन, केन, फेन, ट्रेन, प्लेन, क्रेन, ड्रेन — Nepali past-
+    negative -ेन verbs always have a syllable before the final consonant;
+    monosyllabic roots use independent ए: आएन, गएन, खाएन, दिएन, लिएन)."""
     if stem in _VERB_EN_MATRA_NOUN_STEMS:
+        return False
+    # Single consonant (क, प, च, य, ल, म, फ, स, ...) or single onset cluster
+    # (ट्र, प्ल, क्र, ड्र, ब्र, ग्र, स्य, श्य) -> noun/loan, never a -ेन verb.
+    if len(stem) == 1:
+        return False
+    if len(stem) == 3 and stem[1] == VI_RAMA and stem[2] in ("\u092f", "\u0930", "\u0932"):
         return False
     return True
 
@@ -933,6 +961,12 @@ def verb_final_live(word):
     # DELETE. No Nepali noun ends in भएन, so this is safe.
     if word.endswith("भएन"):
         return True
+    # Present-negative verb -दैन (10/10 Gold: गर्दैन, हुँदैन, दिँदैन, सक्दैन, ...):
+    # passive and causative stems (सकिँदैन, पाइँदैन, देखिँदैन, बताउँदैन, जानुहुँदैन)
+    # have >=5 stem codepoints without a virama and were wrongly rejected by the
+    # length guard below. No Nepali noun ends in दैन.
+    if n >= 4 and word.endswith("\u0926\u0948\u0928"):
+        return True
     # live छ after a virama (न्+छ / त्+छ)
     if cps[-2] == VI_RAMA and cps[-1] == "\u091b":
         return True
@@ -986,7 +1020,7 @@ def verb_final_live(word):
     # धुन) use U+0941, not the independent U+0909, so they are untouched.
     _NON_VERB_UN_LIVE = {"साउन", "फागुन"}
     if n >= 3 and cps[-2] == "\u0909" and cps[-1] == "\u0928" and \
-            word not in _NON_VERB_UN_LIVE:
+            word not in _NON_VERB_UN_LIVE and not _is_english_own_loan(word):
         return True
     # हुन (matra ु + live न): the infinitive of हुनु (to be) -> huna [ɦuna].
     # Distinct from the dead form हुन् (virama) which deletes.

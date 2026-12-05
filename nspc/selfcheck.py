@@ -20,8 +20,6 @@ Prints a clear PASS / FAIL and returns a bool. Run via:
 """
 import sys
 
-sys.stdout.reconfigure(encoding="utf-8")
-
 __all__ = ["run", "results"]
 
 
@@ -34,6 +32,11 @@ def _check(name, fn):
 
 
 def run():
+    if hasattr(sys.stdout, "reconfigure"):
+        try:
+            sys.stdout.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
     from . import _version as _ver
     from .core import inventory as _inv
     from .core import lexicon as _lex

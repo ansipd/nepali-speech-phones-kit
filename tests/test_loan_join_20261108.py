@@ -158,9 +158,9 @@ def test_lexicon_shape_after_the_ruling():
     # + 6 owner-correction rows (2026-11-10, correct -लाई form is the
     # authority) = 9689. All are native words, so is_loanword stays 5345.
     # + 8 autonomous v4 cycle-1 spelling-variant rows (2026-11-12) = 9697,
-    # + 31 cycle-2 + 6 cycle-3 spelling-variant rows (+owner review 2026-11-19) = 9993.
+    # 9993 + 2 owner-ruled rows (2026-12-04: ब्रेनवास, वारेन) = 9995.
     # All are tagged lexical_pronunciation, so is_loanword stays 5345.
-    assert len(rows) == 9993, len(rows)
+    assert len(rows) == 9995, len(rows)
     assert all(len(r) == 12 for r in rows)
     words = [r[0] for r in rows]
     assert len(set(words)) == len(words), "duplicate lexicon word rows"
@@ -205,6 +205,22 @@ def test_gold_evidence_was_not_rewritten():
             expected = expected.replace(_old.encode("utf-8"), _new.encode("utf-8"))
         for _old, _new in KSH_REFINE_AMENDMENTS:
             expected = expected.replace(_old.encode("utf-8"), _new.encode("utf-8"))
+        # Sync derived IPA column on every row to inventory.to_ipa(phones)
+        # (fixes the 56 stale IPA cells left behind by KSH_REFINE_AMENDMENTS +
+        # GLIDE_AMENDMENTS without altering any word, phones, or schwa_labels).
+        from nspc.core import inventory as _inv
+        _synced = []
+        for _idx, _ln in enumerate(expected.decode("utf-8").splitlines(True)):
+            if _idx == 0:
+                _synced.append(_ln)
+                continue
+            _cols = _ln.rstrip("\n").split("\t")
+            if len(_cols) >= 5:
+                _cols[3] = _inv.to_ipa(_cols[2].split())
+                _synced.append("\t".join(_cols) + "\n")
+            else:
+                _synced.append(_ln)
+        expected = "".join(_synced).encode("utf-8")
         with io.open(GOLD if "GOLD" in globals() else
                      os.path.join(ROOT, "data", "gold", "gold.tsv"), "rb") as fh:
-            assert fh.read() == expected, "Gold changed beyond the owner-ruled जीवन amendment"
+            assert fh.read() == expected, "Gold changed beyond the owner-ruled amendments + derived IPA sync"

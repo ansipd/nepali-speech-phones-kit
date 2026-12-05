@@ -78,7 +78,7 @@ def test_gate_baseline_holds_the_current_values():
     # literal deliberately stays 3684. L3 DID move (ac364d50 -> 5e8d8dcc),
     # proven by a TWO-PROCESS diff; see
     # D:\nspc_output\20261106_gold_amendment.md. Re-checked, not re-baselined.
-    assert gate_baseline.EXPECTED_GOLD == 3684, (
+    assert gate_baseline.EXPECTED_GOLD == 3689, (
         "Prime Directive: the engine must stay 100 % accurate on Gold.")
     assert re.fullmatch(r"[0-9a-f]{64}", gate_baseline.EXPECTED_L3), (
         "EXPECTED_L3 must be a sha256 hex digest.")

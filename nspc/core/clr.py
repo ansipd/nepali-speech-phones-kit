@@ -6,131 +6,76 @@ Deterministic, offline, bounded-context disambiguation of Nepali
 pronunciation-sensitive homographs (identical written form, different
 final-schwa behaviour).
 
-Why it exists
--------------
-Isolated word-level G2P cannot always pick the right pronunciation: a single
-surface can be a noun (DELETE schwa), an imperative verb (RETAIN), a proper
-noun, or a postposition. CLR inspects a BOUNDED neighbor window (prev/nxt)
-and selects a lexical/morphological analysis BEFORE the ordinary NSPC
-phonological rules run. It does NOT inject arbitrary phone strings: it returns
-a `(branch, retain, note)` override that the existing U5/segment pipeline
-consumes, so all segmental realization stays rule-driven.
-
-Design constraints
-------------------
-- Deterministic pure function of (word, prev, nxt). No global state.
-- Offline, no LLM/API/statistical POS. Android-safe.
-- Declarative registry: word-specific lexical evidence is data, not code
-  spaghetti. The selection engine is generic and reusable.
-- Token-local: repeated identical surfaces in one sentence resolve
-  independently (each occurrence sees only its own neighbors).
-- Grammar > proper nouns: when a productive grammatical form collides with a
-  proper noun, the productive form wins unless strong local proper-name
-  evidence (title + name, name + surname) is present.
-
-Evidence hierarchy (per word, ordered):
-  Tier 1  exact verified multiword patterns (title+surname, genitive NP)
-  Tier 2  attached suffixes / morphology (handled by R7, not here)
-  Tier 3  grammatical position (sentence-final imperative, genitive prev,
-          object-before-verb, title+name)
-  Tier 4  small verified semantic classes
-  Tier 5  documented fallback (default analysis)
+All predicates share a uniform `(prev, nxt, window=None)` signature (zero
+runtime `inspect.signature` overhead) and import shared constants from
+`nspc.core.clr_data`.
 """
 from . import normalize as _nz
-from .context_clr import ADJECTIVE_NOUN_PRE
+from .clr_data import (
+    ADJECTIVE_NOUN_PRE,
+    ADVERBIAL_MODIFIERS,
+    BALEN_TITLE_PREV as _BALEN_TITLE_PREV,
+    CLIMBABLE_OBJECTS as _CLIMBABLE_OBJECTS,
+    CROSS_OBJECTS as _CROSS_OBJECTS,
+    CTX_PUNCT as _PUNCT,
+    CUTTABLE_OBJECTS as _CUTTABLE_OBJECTS,
+    DAIRY_CREAM_NEXT as _DAIRY_CREAM_NEXT,
+    DAIRY_CREAM_PREV as _DAIRY_CREAM_PREV,
+    DEMONSTRATIVES as _DEMONSTRATIVES_TUPLE,
+    FILLABLE_OBJECTS as _FILLABLE_OBJECTS,
+    FINITE_VERB_FORMS as _FINITE_VERB_WINDOW,
+    GENITIVE_POST as _GENITIVE_POST_TUPLE,
+    GOLD_NOUN_PREV as _GOLD_NOUN_PREV,
+    HITTABLE_OBJECTS as _HITTABLE_OBJECTS,
+    IGNITABLE_OBJECTS as _IGNITABLE_OBJECTS,
+    INTIMATE_PRONOUNS as _INTIMATE_WINDOW,
+    LISTENABLE_OBJECTS as _LISTENABLE_OBJECTS,
+    LOCATION_WORDS as _LOCATION_WORDS,
+    MID_IMPERATIVE_PRONOUNS,
+    OPENABLE_OBJECTS as _OPENABLE_OBJECTS,
+    RUB_OBJECTS as _RUB_OBJECTS,
+    SELLABLE_OBJECTS as _SELLABLE_OBJECTS,
+    WRITABLE_OBJECTS as _WRITABLE_OBJECTS,
+    is_ctx_boundary as _is_ctx_boundary,
+    is_finite_verb_form,
+    is_locative_imperative_prev,
+    norm_ctx as _norm_ctx,
+)
 
-# Punctuation considered a sentence/token boundary for the imperative test.
-# Mirrors rules._CTX_PUNCT so sentence-final is detected consistently.
-_PUNCT = set("।,;.!?\"'()[]{}:/\u2013\u2014\u2018\u2019\u201c\u201d")
+_GENITIVE_POST = set(_GENITIVE_POST_TUPLE)
+_DEMONSTRATIVES = set(_DEMONSTRATIVES_TUPLE)
+_MID_PRONOUN_WINDOW = set(MID_IMPERATIVE_PRONOUNS)
 
-_GENITIVE_POST = {"को", "का", "की"}
-_DEMONSTRATIVES = {"यो", "त्यो", "यी", "ती", "यस", "त्यस", "उ", "ऊ"}
-
-# Small verified semantic classes (Tier 4) — keep evidence-based and small.
-_LOCATION_WORDS = {"यहाँ", "तल", "माथि", "पछि", "अघि", "चुपचाप", "कुर्सीमा", "गाडीबाट"}
-_OPENABLE_OBJECTS = {"किताब", "ढोका", "झ्याल", "बाकस", "कपाट", "झोला"}
-_FILLABLE_OBJECTS = {"गिलास", "फाराम", "भाँडो", "ट्यांकी", "गिलास"}
-_RUB_OBJECTS = {"पाउडर", "औषधि", "तेल", "मलहम"}
-_CROSS_OBJECTS = {"नदी", "बाटो", "पारि", "नहर", "खोला"}
-
-# ---------------------------------------------------------------------------
-# Wider clause-window evidence (§26, 2026-09-03). These sets are consulted
-# ONLY by window-aware predicates (_p_midpol_subject_clause_final, the तिर
-# verbal-next rule) so the per-token bigram contract is untouched elsewhere.
-# ---------------------------------------------------------------------------
-_MID_PRONOUN_WINDOW = {"तिमी", "तपाईं"}
-_INTIMATE_WINDOW = {"त", "तँ", "ता", "तैले", "तँले", "ताले"}
-# High-frequency finite verb forms (mirror of context_clr.FINITE_VERB_FORMS —
-# kept as a local frozenset to avoid a circular import at module load).
-_FINITE_VERB_WINDOW = frozenset({
-    "लागेन", "आएन", "गएन", "भएन", "बढेन", "घटेन", "खाएन", "पाएन",
-    "हेरेन", "सुनेन", "बोलेन", "पढेन", "लेखेन", "बसेन", "सोचेन",
-    "कुदेन", "नाचेन", "दौडेन", "दिएन", "लिएन", "गरेन", "भनेन",
-    "खायौं", "गयौं", "आयौं", "बढ्यौं", "घट्यौं", "पायौं", "दियौं",
-    "लियौं", "हेर्यौं", "सुन्यौं", "बोल्यौं", "पढ्यौं", "लेख्यौं",
-    "बस्यौं", "सोच्यौं", "कुद्यौं", "नाच्यौं", "दौड्यौं", "गर्यौं",
-    "भन्यौं", "जान्यौं", "खेल्यौं", "मान्यौं", "दिनौं", "लाग्यौं",
-    "किनिस्", "ल्याइस्", "देखिस्", "बोलिस्", "सुनिस्", "खाइस्",
-    "गइस्", "आइस्", "पढिस्", "लेखिस्", "हिँडिस्", "गरिस्",
-    "आयो", "गयो", "भयो", "बढ्यो", "घट्यो", "खायो", "पायो", "दियो",
-    "लियो", "हेर्यो", "सुन्यो", "बोल्यो", "पढ्यो", "लेख्यो", "बस्यो",
-    "सोच्यो", "कुद्यो", "नाच्यो", "दौड्यो", "गर्यो", "भन्यो", "जान्यो",
-    "खेल्यो", "मान्यो", "लाग्यो", "उठ्यो", "हिँड्यो", "उड्यो",
-    "आए", "गए", "भए", "बढे", "घटे", "खाए", "पाए", "दिए", "लिए",
-    "हेरे", "सुने", "बोले", "पढे", "लेखे", "बसे", "सोचे", "कुदे",
-    "नाचे", "दौडे", "गरे", "भने", "खेले", "माने", "लागे", "उठे",
-    "जानेछ", "हुनेछ", "खानेछ", "गर्नेछ", "हेर्नेछ", "आउनेछ", "पढ्नेछ",
-})
 # Verbal तिर (root of तिर्नु "pay"): a bare तिर DIRECTLY followed by a
-# चलाउ-verb (चलाए/चलाउँछ/चलाउनु...) is the verb "paid/drove" — the
-# घरतिर तिर चलाए idiom (§19 sentence 4). Corpus 2026-09-03: bare तिर in
-# news text is 100% the postposition (time approximations); the verbal
-# reading needs exactly this चलाउ-next evidence, nothing broader.
+# चलाउ-verb (चलाए/चलाउँछ/चलाउनु...) is the verb "paid/drove".
 _TIR_OPERATIVE_NEXT = ("चला",)
 
 
-def _norm_ctx(tok):
-    """Normalize a neighbor token: strip surrounding punctuation + NFC."""
-    if tok is None:
-        return None
-    t = str(tok).strip()
-    t = t.strip("".join(_PUNCT))
-    t = _nz.NFC(t)
-    return t or None
-
-
-def _is_ctx_boundary(tok):
-    """True if a raw neighbor token is purely punctuation / sentence end."""
-    if tok is None:
-        return True
-    t = str(tok).strip()
-    return t == "" or all(c in _PUNCT for c in t)
-
-
 def _ends_with(tok, suffixes):
-    return tok is not None and any(tok.endswith(s) for s in suffixes)
+    return tok is not None and tok.endswith(suffixes)
+
+
+# Bare root nouns ending in का/की/को that are NOT genitive postpositions
+# (e.g. ढोका "door" in "ढोका खोल" -> imperative khola, NOT genitive!).
+_NON_GENITIVE_ROOTS = frozenset({
+    "ढोका", "बोका", "खोका", "लौका", "मौका", "नाका", "काका", "चोका",
+    "खोकी", "टोकरी", "चौकी", "लोको", "बोको", "ठोको", "ट्याङ्की", "ट्यांकी",
+    "बिर्को", "फिता", "छक्का", "चौका", "मुक्का", "भनेको", "राँको",
+}) | _OPENABLE_OBJECTS | _FILLABLE_OBJECTS | _RUB_OBJECTS | _CROSS_OBJECTS \
+   | _LOCATION_WORDS | _WRITABLE_OBJECTS | _CUTTABLE_OBJECTS \
+   | _HITTABLE_OBJECTS | _SELLABLE_OBJECTS | _CLIMBABLE_OBJECTS \
+   | _LISTENABLE_OBJECTS
 
 
 # ---------------------------------------------------------------------------
-# Analysis registry (declarative evidence). Each surface maps to ordered
-# analyses; the first whose POSITIVE context rules match is selected, subject
-# to NEGATIVE context rules; otherwise the DEFAULT analysis wins.
-#
-#   "default": analysis id used when no positive context matches
-#   "analyses": id -> {retain, branch, meaning}
-#   "positive": [(analysis_id, tier, matched_when(...))]
-#   "negative": [(analysis_id, tier, matched_when(...))]
+# Uniform (prev, nxt, window=None) CLR predicates
 # ---------------------------------------------------------------------------
 
-def _p_proper_noun_name(prev, nxt):
-    """Tier 1: title + personal name (मेयर बालेन), name + surname (बालेन शाह),
-    or name followed by a postposition/inflection (बालेनको, बालेनलाई,
-    बालेनले, बालेनमा, बालेनसँग). A verb-negative reading (बालेन = "didn't
-    light") cannot take को/ले/लाई/मा/सँग as an attachment, so name +
-    postposition is unambiguous: it is the proper noun -> n closes (ba:len)."""
-    if prev is not None and prev in {"मेयर", "श्री", "डा.", "डा", "प्रोफेसर", "सर"}:
+def _p_proper_noun_name(prev, nxt, window=None):
+    """Tier 1: title + personal name, name + surname, or name + postposition."""
+    if prev is not None and prev in _BALEN_TITLE_PREV:
         return True
-    if nxt is not None and nxt.startswith("शाह"):
+    if nxt is not None and nxt.startswith(("शाह", "जी", "सर")):
         return True
     if nxt is not None and nxt.startswith(("को", "का", "की", "ले", "लाई",
                                            "मा", "बाट", "सँग", "संग",
@@ -139,150 +84,187 @@ def _p_proper_noun_name(prev, nxt):
     return False
 
 
-def _p_verb_neg_object_prev(prev, nxt):
-    """Tier 1: बालेन as the verb-negative 'didn't light' only when preceded by
-    a CLEAR object/lamp-like noun (बत्ती बालेन, दियो बालेन, टर्च बालेन). A
-    generic content/name prev (राम बालेन) is AMBIGUOUS — the proper noun is
-    the more-frequent default, so we keep the name (ba:len). Native authority
-    2026-08-09: verb only via clear verb context, else noun default."""
+def _p_verb_neg_object_prev(prev, nxt, window=None):
+    """Tier 1: बालेन as verb-negative 'didn't light' after an ignitable noun
+    (बत्ती, आगो, ग्यास, दियो, मैनबत्ती, चूल्हो, धूप, हिटर, ...)."""
     if prev is None:
         return False
-    if prev in {"मेयर", "श्री", "डा.", "डा", "प्रोफेसर", "सर"}:
-        return False  # title + name, not a verb
-    if prev.endswith(("को", "का", "की", "ले", "लाई")):
-        return False  # genitive/agent prev -> still the name
-    if _p_proper_noun_name(prev, nxt):
+    if prev in _BALEN_TITLE_PREV:
         return False
-    # clear light-object context only (lamp/bulb/torch/light source).
-    # 2026-09-02: both बत्ती (dirga ी) and बत्ति (short ि) spellings accepted —
-    # the §19 regression sentence uses बत्ति; the variant is attested
-    # orthography for the same lamp noun.
-    return prev in {"बत्ती", "बत्ति", "दियो", "टर्च", "दीप", "बल्ब", "लालटिन",
-                    "मैनबत्ती", "मैनबत्ति", "टुकी"}
+    if prev.endswith(("को", "का", "की", "ले", "लाई")):
+        return False
+    if _p_proper_noun_name(prev, nxt, window):
+        return False
+    return prev in _IGNITABLE_OBJECTS
 
 
 def _p_tir_operative_next(prev, nxt, window=None):
-    """Tier 1: bare तिर as the verb तिर्नु ("pay/settle") when DIRECTLY
-    followed by a चलाउ-operative verb (तिर चलाए = "paid", घरतिर तिर चलाउनु
-    = "pay toward the house"). The §19 sentence-4 idiom. The postposition
-    reading never precedes a finite operative verb, so this evidence is
-    unambiguous. Native authority 2026-09-03; corpus: the construction is
-    rare but the rule fires only on exact चलाउ-roots, never broader."""
+    """Tier 1: bare तिर followed by चलाउ-operative verb (तिर चलाए)."""
     if nxt is None:
         return False
     return nxt.startswith(_TIR_OPERATIVE_NEXT)
 
 
-def _p_genitive_prev(prev, nxt):
+def _p_tar_milk_cream(prev, nxt, window=None):
+    """Tier 1/3: तर as 'milk cream / malai' (दूधको तर, दहीको तर, चियामा तर
+    लाग्यो, तर जम्यो, तर फाल, तर हटाऊ, तर खाएन, तरको) -> DELETE (t a r).
+    Conjunction 'but' (ऊ आयो तर बसेन) stays default TARA_CONJ (t a r a)."""
+    if prev in _DAIRY_CREAM_PREV:
+        return True
+    if nxt in _DAIRY_CREAM_NEXT:
+        return True
+    if window and any(w in _DAIRY_CREAM_PREV for w in window[-3:]):
+        return True
+    return False
+
+
+def _p_genitive_prev(prev, nxt, window=None):
     """Tier 3: preceded by a genitive noun phrase (किताबको खोल, बिजुलीको तार,
     उसको भर, धनुषको तिर). The focal token is the head noun -> DELETE."""
-    return _ends_with(prev, ("को", "का", "की"))
+    if prev is None or prev in _NON_GENITIVE_ROOTS:
+        return False
+    return _ends_with(prev, _GENITIVE_POST_TUPLE)
+
+
+def _p_adjective_noun_prev(prev, nxt, window=None):
+    """Tier 3: preceded by an attributive adjective (राम्रो लेख, शुद्ध सुन,
+    नयाँ लेख, ठूलो मार) -> head noun DELETE."""
+    return prev is not None and (prev in ADJECTIVE_NOUN_PRE or prev in _GOLD_NOUN_PREV)
+
+
+def _p_finite_verb_next(prev, nxt, window=None):
+    """Tier 3: SOV noun head immediately before a finite verb (तार काटियो,
+    सुन बेच्यौ, सुन हरायो, लेख छापियो) -> DELETE."""
+    return is_finite_verb_form(nxt)
 
 
 def _p_midpol_subject_clause_final(prev, nxt, window=None):
-    """Tier 3 — WIDER clause-window construction (§26, native authority
-    2026-09-03): a clause-final bare stem is the MID-POLITE IMPERATIVE when
-    the clause's subject is the mid-register pronoun तिमी/तपाईं at (or near)
-    clause start, with no intervening finite verb — i.e. the imperative
-    reading is licensed by the CLAUSE, not by the immediate bigram
-    (तिमी सुनको आवाज सुन = "listen to the sound of gold" -> suna).
-
-    Narrowness guarantees (corpus-audited 2026-09-03, 48,450 sentences):
-    * the pronoun must occur in the SAME clause window (text._clause_window
-      already stops at sentence ends and strong connectors);
-    * nothing between the pronoun and the stem may be a FINITE verb form
-      (a finite verb would make the bare stem an object noun: तिमी सुन
-      किनिस् -> sun "you bought gold");
-    * nothing between the pronoun and the stem may be an INTIMATE pronoun
-      (त) — the intimate register deletes (त सुन -> sun), so a mixed
-      register can only be the noun;
-    * the stem itself must be clause-final (nxt is a boundary);
-    * register-distinct: तिमी/तपाईं (mid-polite) RETAIN, त/तँ (intimate)
-      DELETE — the intimate pronoun in the window blocks this rule entirely.
-    Corpus: 0 counterexamples of the construction; bare सुन is 100% the
-    noun "gold" in news text, so ONLY this construction may flip सुन."""
+    """Tier 3 — Wider clause-window construction (§26): clause-final bare stem
+    with mid-polite subject तिमी/तपाईं in the same clause and no intervening
+    intimate pronoun or finite verb -> mid-polite imperative RETAIN."""
     if not _is_ctx_boundary(nxt):
         return False
-    if window is None or not window:
+    if not window:
         return False
-    # Intimate pronoun anywhere between clause start and the stem: the
-    # addressee register is intimate, so the imperative would DELETE; the
-    # bare stem is more likely the noun -> not this rule.
     if any(w in _INTIMATE_WINDOW for w in window):
         return False
     if not any(w in _MID_PRONOUN_WINDOW for w in window):
         return False
-    # A finite verb between subject and stem: the clause already has its
-    # verb, so the final bare stem is an object/subject NOUN (SOV).
     for w in window:
-        if w in _FINITE_VERB_WINDOW:
+        if is_finite_verb_form(w):
             return False
     return True
 
 
-def _p_sentence_final_imperative(prev, nxt):
-    """Tier 3: sentence-final command position — nxt is a boundary, prev is a
-    present imperative signal. CLEAR signals (verb context): a mid-register
-    pronoun (तिमी/तपाईं), an adverbial modifier (राम्ररी/छिटो — "think well!",
-    "run fast!"), or a locative/object word (यहाँ बस, ढोका खोल, नदी तार).
-    AMBIGUOUS prev (a bare name/content word: राम बस, रामले सुन) is NOT a
-    clear verb context — the noun is the more-frequent reading, so it falls
-    through to the noun default. Native authority 2026-08-09: verb only via
-    clear verb context, else noun."""
+def _has_intimate_subject(window):
+    """True when an intimate 2sg pronoun (त/तँ) governs the current clause;
+    intimate imperatives DELETE final schwa (त सुन -> s u n), never RETAIN."""
+    return bool(window) and any(w in _INTIMATE_WINDOW for w in window)
+
+
+def _p_sentence_final_imperative(prev, nxt, window=None):
+    """Tier 3: sentence-final command position with clear imperative signal."""
     if not _is_ctx_boundary(nxt):
+        return False
+    if _has_intimate_subject(window):
         return False
     if prev is None:
         return False
     if prev in _DEMONSTRATIVES:
-        return False  # 'यो बस।' -> noun
-    if _ends_with(prev, ("को", "का", "की")):
-        return False  # genitive -> noun
+        return False
+    if prev not in _NON_GENITIVE_ROOTS and _ends_with(prev, _GENITIVE_POST_TUPLE):
+        return False
     if prev in ADJECTIVE_NOUN_PRE:
-        return False  # 'राम्रो बस।' -> noun head
-    # clear imperative signals; REGISTER GUARD: intimate त/तँ -> delete (rok),
-    # only तिमी/तपाईं (mid-register) -> retain (roka). Native authority 2026-08-09.
-    _INTIMATE = {"त", "तँ", "तैले", "तँले"}
-    _ADV = {"राम्ररी", "छिटो", "राम्रोसँग", "बिस्तारै", "राम्रासँग",
-            "सुस्तरी", "ढिलो", "मिठोसँग", "ठीकसँग", "ठीक", "सोझै",
-            "सिधै", "साह्रै", "धेरै", "अलिकति", "त्यसरी", "यसरी",
-            "नरमरी", "पूरै", "भरिभराउ", "खुब", "निकै", "अलि", "कम", "बढी"}
-    return (prev in ("तिमी", "तपाईं")
-            or (prev in _ADV and prev not in _INTIMATE)
-            or (prev in _LOCATION_WORDS and prev not in _INTIMATE)
+        return False
+    return (prev in MID_IMPERATIVE_PRONOUNS
+            or (prev in ADVERBIAL_MODIFIERS and prev not in _INTIMATE_WINDOW)
+            or (prev in _LOCATION_WORDS and prev not in _INTIMATE_WINDOW)
             or prev in _OPENABLE_OBJECTS
             or prev in _FILLABLE_OBJECTS
             or prev in _RUB_OBJECTS
             or prev in _CROSS_OBJECTS)
 
 
-def _p_loc_class(prev, nxt):
-    """Tier 4: prev in a verified location class (यहाँ बस -> basa)."""
-    return prev in _LOCATION_WORDS
+def _p_loc_class(prev, nxt, window=None):
+    """Tier 4: verified location word (यहाँ बस -> basa) OR sentence-final
+    locative/ablative phrase (खाटमा बस।, भुइँमा बस।, बसबाट झर। -> RETAIN)."""
+    if _has_intimate_subject(window):
+        return False
+    if prev in _LOCATION_WORDS:
+        return True
+    if _is_ctx_boundary(nxt) and is_locative_imperative_prev(prev):
+        return True
+    return False
 
 
-def _p_openable_class(prev, nxt):
-    return prev in _OPENABLE_OBJECTS
+def _p_openable_class(prev, nxt, window=None):
+    return not _has_intimate_subject(window) and prev in _OPENABLE_OBJECTS
 
 
-def _p_fillable_class(prev, nxt):
-    return prev in _FILLABLE_OBJECTS
+def _p_fillable_class(prev, nxt, window=None):
+    return not _has_intimate_subject(window) and prev in _FILLABLE_OBJECTS
 
 
-def _p_rub_class(prev, nxt):
-    return prev in _RUB_OBJECTS
+def _p_rub_class(prev, nxt, window=None):
+    return not _has_intimate_subject(window) and prev in _RUB_OBJECTS
 
 
-def _p_cross_class(prev, nxt):
-    return prev in _CROSS_OBJECTS
+def _p_cross_class(prev, nxt, window=None):
+    return not _has_intimate_subject(window) and prev in _CROSS_OBJECTS
 
 
-# सिंह heteronym (2026-09-15 audit, F-1 follow-up): the lion-noun (retain,
-# si-ngh-a) vs the surname Singh (delete, si-ngh). Bounded bigram evidence.
+def _p_listenable_class(prev, nxt, window=None):
+    """Tier 4: listenable object before sentence-final सुन (मेरो कुरा सुन।,
+    गीत सुन।, समाचार सुन।, खबर सुन।, सल्लाह सुन।) -> SUNA_IMP (s u n a)."""
+    return (not _has_intimate_subject(window)
+            and _is_ctx_boundary(nxt)
+            and prev in _LISTENABLE_OBJECTS)
+
+
+def _p_writable_class(prev, nxt, window=None):
+    """Tier 4: writable object or medium before sentence-final लेख (चिठी लेख।,
+    कापीमा लेख।, नाम लेख।, उत्तर लेख।) -> LEKHA_IMP (l e kh a)."""
+    if not _is_ctx_boundary(nxt) or _has_intimate_subject(window):
+        return False
+    return prev in _WRITABLE_OBJECTS or is_locative_imperative_prev(prev)
+
+
+def _p_cuttable_class(prev, nxt, window=None):
+    return (not _has_intimate_subject(window)
+            and _is_ctx_boundary(nxt)
+            and prev in _CUTTABLE_OBJECTS)
+
+
+def _p_hittable_class(prev, nxt, window=None):
+    return (not _has_intimate_subject(window)
+            and _is_ctx_boundary(nxt)
+            and prev in _HITTABLE_OBJECTS)
+
+
+def _p_sellable_class(prev, nxt, window=None):
+    return (not _has_intimate_subject(window)
+            and _is_ctx_boundary(nxt)
+            and prev in _SELLABLE_OBJECTS)
+
+
+def _p_climbable_class(prev, nxt, window=None):
+    if not _is_ctx_boundary(nxt) or _has_intimate_subject(window):
+        return False
+    return prev in _CLIMBABLE_OBJECTS or is_locative_imperative_prev(prev)
+
+
+def _p_wake_class(prev, nxt, window=None):
+    if not _is_ctx_boundary(nxt) or _has_intimate_subject(window):
+        return False
+    return (prev in ADVERBIAL_MODIFIERS
+            or prev in _LOCATION_WORDS
+            or is_locative_imperative_prev(prev))
+
+
+# सिंह heteronym: lion-noun (retain, singha) vs surname Singh (delete, singh).
 _SINGH_SURNAME_PRE = {"दान", "नैन", "मान", "प्रताप", "रण", "भीम", "जय",
                       "रतन", "करण", "अमर", "केशव", "पृथ्वी", "गुरु"}
 _SINGH_ANIMAL_CTX = {"जङ्गल", "जंगल", "दरबार", "गुफा", "शेर", "वन", "सिंहासन"}
-# Function words / postpositions that, immediately before सिंह, mean it is NOT
-# a name+surname sequence (so the default lion reading stands).
 _SINGH_FUNCTION_PREV = {
     "र", "वा", "तथा", "पनि", "को", "का", "की", "मा", "ले", "लाई", "बाट",
     "देखि", "सँग", "अनि", "तर", "पछि", "अघि", "भने", "हो", "छ", "छन्",
@@ -290,11 +272,7 @@ _SINGH_FUNCTION_PREV = {
 }
 
 
-def _p_singh_surname(prev, nxt):
-    """Surname reading (delete). Triggered by an explicit given-name preceder
-    (दान/नैन/मान/प्रताप …) OR any content word immediately before सिंह — the
-    dominant news pattern (जितेन्द्र सिंह, प्रकाशमान सिंह). Function words and
-    the animal contexts fall through to the lion default."""
+def _p_singh_surname(prev, nxt, window=None):
     if prev is None or prev in _SINGH_FUNCTION_PREV:
         return False
     if prev in _SINGH_ANIMAL_CTX:
@@ -302,71 +280,76 @@ def _p_singh_surname(prev, nxt):
     return True
 
 
-def _p_singh_animal(prev, nxt):
-    """Animal/noun reading (retain): a jungle/palace/lion-cave context."""
+def _p_singh_animal(prev, nxt, window=None):
     return prev in _SINGH_ANIMAL_CTX or nxt in _SINGH_ANIMAL_CTX
-
 
 
 # ---------------------------------------------------------------------------
 # Registry: surface -> CLR entry.
-#   default_analysis is the Tier 5 fallback (documented).
-#   positive rules are tried in order; the first match selects that analysis.
-#   negative rules REMOVE an analysis from contention (defensive).
+#   default_analysis is the Tier 5 fallback.
+#   positive rules are tried in priority order; first match wins.
 # ---------------------------------------------------------------------------
 CLR_REGISTRY = {
+    "तर": {
+        "default_analysis": "TARA_CONJ",
+        "analyses": {
+            "TARA_CONJ": {"retain": True,  "branch": "C3-CONJ", "meaning": "but (conjunction)"},
+            "TAR_CREAM": {"retain": False, "branch": "C6",      "meaning": "milk cream / malai (noun)"},
+        },
+        "positive": [
+            ("TAR_CREAM", 1, _p_tar_milk_cream),
+        ],
+    },
     "बस": {
         "default_analysis": "BAS_NOUN",
         "analyses": {
-            "BAS_NOUN":      {"retain": False, "branch": "C6", "meaning": "bus (vehicle)"},
+            "BAS_NOUN":       {"retain": False, "branch": "C6", "meaning": "bus (vehicle)"},
             "BAS_IMPERATIVE": {"retain": True,  "branch": "C2-IMP", "meaning": "sit / stay (imperative)"},
         },
         "positive": [
+            ("BAS_NOUN", 3, _p_genitive_prev),
+            ("BAS_NOUN", 3, _p_finite_verb_next),
             ("BAS_IMPERATIVE", 4, _p_loc_class),
             ("BAS_IMPERATIVE", 3, _p_sentence_final_imperative),
         ],
-        "negative": [],
     },
     "तार": {
         "default_analysis": "TAR_NOUN",
         "analyses": {
-            "TAR_NOUN":  {"retain": False, "branch": "C6", "meaning": "wire / cable (noun)"},
-            "TARA_IMP":  {"retain": True,  "branch": "C2-IMP", "meaning": "cross / help cross (imperative)"},
+            "TAR_NOUN": {"retain": False, "branch": "C6", "meaning": "wire / cable (noun)"},
+            "TARA_IMP": {"retain": True,  "branch": "C2-IMP", "meaning": "cross / help cross (imperative)"},
         },
         "positive": [
+            ("TAR_NOUN", 3, _p_genitive_prev),
+            ("TAR_NOUN", 3, _p_finite_verb_next),
             ("TARA_IMP", 4, _p_cross_class),
             ("TARA_IMP", 3, _p_sentence_final_imperative),
-        ],
-        "negative": [
-            ("TAR_NOUN", 3, _p_genitive_prev),
         ],
     },
     "खोल": {
         "default_analysis": "KHOL_NOUN",
         "analyses": {
-            "KHOL_NOUN":  {"retain": False, "branch": "C6", "meaning": "cover / wrapper / casing (noun)"},
-            "KHOLA_IMP":  {"retain": True,  "branch": "C2-IMP", "meaning": "open (imperative)"},
+            "KHOL_NOUN": {"retain": False, "branch": "C6", "meaning": "cover / wrapper / casing (noun)"},
+            "KHOLA_IMP": {"retain": True,  "branch": "C2-IMP", "meaning": "open (imperative)"},
         },
         "positive": [
+            ("KHOL_NOUN", 3, _p_genitive_prev),
+            ("KHOL_NOUN", 3, _p_finite_verb_next),
             ("KHOLA_IMP", 4, _p_openable_class),
             ("KHOLA_IMP", 3, _p_sentence_final_imperative),
-        ],
-        "negative": [
-            ("KHOL_NOUN", 3, _p_genitive_prev),
         ],
     },
     "भर": {
         "default_analysis": "BHAR_NOUN",
         "analyses": {
-            "BHAR_NOUN":  {"retain": False, "branch": "C6", "meaning": "trust / reliance; extent (noun)"},
-            "BHARA_IMP":  {"retain": True,  "branch": "C2-IMP", "meaning": "fill (imperative)"},
+            "BHAR_NOUN": {"retain": False, "branch": "C6", "meaning": "trust / reliance; extent (noun)"},
+            "BHARA_IMP": {"retain": True,  "branch": "C2-IMP", "meaning": "fill (imperative)"},
         },
         "positive": [
+            ("BHAR_NOUN", 3, _p_genitive_prev),
+            ("BHAR_NOUN", 3, _p_finite_verb_next),
             ("BHARA_IMP", 4, _p_fillable_class),
             ("BHARA_IMP", 3, _p_sentence_final_imperative),
-        ],
-        "negative": [
-            ("BHAR_NOUN", 3, _p_genitive_prev),
         ],
     },
     "झर": {
@@ -376,21 +359,22 @@ CLR_REGISTRY = {
             "JHARA_IMP": {"retain": True,  "branch": "C2-IMP", "meaning": "get down / descend (imperative)"},
         },
         "positive": [
+            ("JHAR_NOUN", 3, _p_genitive_prev),
+            ("JHAR_NOUN", 3, _p_finite_verb_next),
+            ("JHARA_IMP", 4, _p_loc_class),
             ("JHARA_IMP", 3, _p_sentence_final_imperative),
         ],
-        "negative": [],
     },
     "छुट": {
         "default_analysis": "CHUT_NOUN",
         "analyses": {
-            "CHUT_NOUN": {"retain": False, "branch": "C6", "meaning": "discount / concession (noun)"},
+            "CHUT_NOUN":  {"retain": False, "branch": "C6", "meaning": "discount / concession (noun)"},
             "CHUTA_VERB": {"retain": True,  "branch": "C2-IMP", "meaning": "be separated / be missed (verb)"},
         },
         "positive": [
-            ("CHUTA_VERB", 3, _p_sentence_final_imperative),
-        ],
-        "negative": [
             ("CHUT_NOUN", 3, _p_genitive_prev),
+            ("CHUT_NOUN", 3, _p_finite_verb_next),
+            ("CHUTA_VERB", 3, _p_sentence_final_imperative),
         ],
     },
     "दल": {
@@ -400,61 +384,134 @@ CLR_REGISTRY = {
             "DALA_IMP": {"retain": True,  "branch": "C2-IMP", "meaning": "rub / apply by rubbing (imperative)"},
         },
         "positive": [
+            ("DAL_NOUN", 3, _p_genitive_prev),
+            ("DAL_NOUN", 3, _p_finite_verb_next),
             ("DALA_IMP", 4, _p_rub_class),
             ("DALA_IMP", 3, _p_sentence_final_imperative),
         ],
-        "negative": [
-            ("DAL_NOUN", 3, _p_genitive_prev),
-        ],
     },
     "बालेन": {
-        # Frequent reading = the proper noun (Balen, the mayor), so default to
-        # the NAME (delete, ba:len). The verb-negative sense (बालेन = "didn't
-        # light") is the rare reading, only via clear verb context
-        # (prev = object noun, e.g. बत्ती बालेन). Native authority 2026-08-09:
-        # default to the more-frequent reading.
         "default_analysis": "BALEN_PROPER_NOUN",
         "analyses": {
             "BALEN_PROPER_NOUN": {"retain": False, "branch": "C6", "meaning": "Balen (proper noun)"},
-            "BALENA_VERB_NEG": {"retain": True,  "branch": "C2b", "meaning": "did not light (verb-negative)"},
+            "BALENA_VERB_NEG":   {"retain": True,  "branch": "C2b", "meaning": "did not light (verb-negative)"},
         },
         "positive": [
             ("BALENA_VERB_NEG", 1, _p_verb_neg_object_prev),
         ],
-        "negative": [],
     },
     "तिर": {
-        # Postposition is the overwhelming default (corpus 2026-09-03: all
-        # bare तिर in news text are time/direction approximations).
         "default_analysis": "TIR_POSTPOS",
         "analyses": {
-            "TIR_POSTPOS": {"retain": True,  "branch": "C6-P", "meaning": "toward / directional (postposition)"},
+            "TIR_POSTPOS":    {"retain": True,  "branch": "C6-P", "meaning": "toward / directional (postposition)"},
             "TIR_ARROW_NOUN": {"retain": False, "branch": "C6", "meaning": "arrow (lexical noun)"},
-            "TIR_VERB": {"retain": False, "branch": "C2b", "meaning": "paid (verb, तिर्नु past / halanta)"},
+            "TIR_VERB":       {"retain": False, "branch": "C2b", "meaning": "paid (verb, तिर्नु past / halanta)"},
         },
         "positive": [
             ("TIR_VERB", 1, _p_tir_operative_next),
             ("TIR_ARROW_NOUN", 3, _p_genitive_prev),
         ],
-        "negative": [],
     },
     "सुन": {
-        # Corpus 2026-09-03 (48,450 sentences): bare सुन is 100% the noun
-        # "gold" in news text, so the noun is the default. The imperative
-        # "listen!" exists ONLY via (a) the adjacent mid-polite bigram
-        # (तिमी सुन। -> suna) or (b) the mid-polite subject construction with
-        # a wider clause window (§19 sentence 1, §26) — never broader.
         "default_analysis": "SUN_NOUN",
         "analyses": {
             "SUN_NOUN": {"retain": False, "branch": "C6", "meaning": "gold (noun)"},
             "SUNA_IMP": {"retain": True,  "branch": "C2-IMP", "meaning": "listen! (imperative, mid-polite)"},
         },
         "positive": [
+            ("SUN_NOUN", 3, _p_genitive_prev),
+            ("SUN_NOUN", 3, _p_adjective_noun_prev),
+            ("SUN_NOUN", 3, _p_finite_verb_next),
+            ("SUNA_IMP", 4, _p_listenable_class),
             ("SUNA_IMP", 3, _p_sentence_final_imperative),
             ("SUNA_IMP", 3, _p_midpol_subject_clause_final),
         ],
-        "negative": [
-            ("SUN_NOUN", 3, _p_genitive_prev),
+    },
+    "लेख": {
+        "default_analysis": "LEKH_NOUN",
+        "analyses": {
+            "LEKH_NOUN": {"retain": False, "branch": "C6", "meaning": "article / essay / writing (noun)"},
+            "LEKHA_IMP": {"retain": True,  "branch": "C2-IMP", "meaning": "write! (imperative, mid-polite)"},
+        },
+        "positive": [
+            ("LEKH_NOUN", 3, _p_genitive_prev),
+            ("LEKH_NOUN", 3, _p_adjective_noun_prev),
+            ("LEKH_NOUN", 3, _p_finite_verb_next),
+            ("LEKHA_IMP", 4, _p_writable_class),
+            ("LEKHA_IMP", 3, _p_sentence_final_imperative),
+            ("LEKHA_IMP", 3, _p_midpol_subject_clause_final),
+        ],
+    },
+    "काट": {
+        "default_analysis": "KAT_NOUN",
+        "analyses": {
+            "KAT_NOUN":  {"retain": False, "branch": "C6", "meaning": "cut / trim (noun)"},
+            "KATA_IMP":  {"retain": True,  "branch": "C2-IMP", "meaning": "cut! (imperative, mid-polite)"},
+        },
+        "positive": [
+            ("KAT_NOUN", 3, _p_genitive_prev),
+            ("KAT_NOUN", 3, _p_adjective_noun_prev),
+            ("KAT_NOUN", 3, _p_finite_verb_next),
+            ("KATA_IMP", 4, _p_cuttable_class),
+            ("KATA_IMP", 3, _p_sentence_final_imperative),
+            ("KATA_IMP", 3, _p_midpol_subject_clause_final),
+        ],
+    },
+    "मार": {
+        "default_analysis": "MAR_NOUN",
+        "analyses": {
+            "MAR_NOUN": {"retain": False, "branch": "C6", "meaning": "blow / hit / impact (noun)"},
+            "MARA_IMP": {"retain": True,  "branch": "C2-IMP", "meaning": "hit / kill / strike! (imperative)"},
+        },
+        "positive": [
+            ("MAR_NOUN", 3, _p_genitive_prev),
+            ("MAR_NOUN", 3, _p_adjective_noun_prev),
+            ("MAR_NOUN", 3, _p_finite_verb_next),
+            ("MARA_IMP", 4, _p_hittable_class),
+            ("MARA_IMP", 3, _p_sentence_final_imperative),
+            ("MARA_IMP", 3, _p_midpol_subject_clause_final),
+        ],
+    },
+    "बेच": {
+        "default_analysis": "BEC_NOUN",
+        "analyses": {
+            "BEC_NOUN":  {"retain": False, "branch": "C6", "meaning": "sale stem (default)"},
+            "BECA_IMP":  {"retain": True,  "branch": "C2-IMP", "meaning": "sell! (imperative, mid-polite)"},
+        },
+        "positive": [
+            ("BEC_NOUN", 3, _p_genitive_prev),
+            ("BEC_NOUN", 3, _p_finite_verb_next),
+            ("BECA_IMP", 4, _p_sellable_class),
+            ("BECA_IMP", 3, _p_sentence_final_imperative),
+            ("BECA_IMP", 3, _p_midpol_subject_clause_final),
+        ],
+    },
+    "उठ": {
+        "default_analysis": "UTH_DEFAULT",
+        "analyses": {
+            "UTH_DEFAULT": {"retain": False, "branch": "C6", "meaning": "bare stem (default)"},
+            "UTHA_IMP":    {"retain": True,  "branch": "C2-IMP", "meaning": "wake up / get up! (imperative)"},
+        },
+        "positive": [
+            ("UTH_DEFAULT", 3, _p_genitive_prev),
+            ("UTH_DEFAULT", 3, _p_finite_verb_next),
+            ("UTHA_IMP", 4, _p_wake_class),
+            ("UTHA_IMP", 3, _p_sentence_final_imperative),
+            ("UTHA_IMP", 3, _p_midpol_subject_clause_final),
+        ],
+    },
+    "चढ": {
+        "default_analysis": "CADH_DEFAULT",
+        "analyses": {
+            "CADH_DEFAULT": {"retain": False, "branch": "C6", "meaning": "bare stem (default)"},
+            "CADHA_IMP":    {"retain": True,  "branch": "C2-IMP", "meaning": "climb / board! (imperative)"},
+        },
+        "positive": [
+            ("CADH_DEFAULT", 3, _p_genitive_prev),
+            ("CADH_DEFAULT", 3, _p_finite_verb_next),
+            ("CADHA_IMP", 4, _p_climbable_class),
+            ("CADHA_IMP", 3, _p_sentence_final_imperative),
+            ("CADHA_IMP", 3, _p_midpol_subject_clause_final),
         ],
     },
     "सिंह": {
@@ -468,38 +525,15 @@ CLR_REGISTRY = {
             ("SINGH_LION", 3, _p_genitive_prev),
             ("SINGH_SURNAME", 3, _p_singh_surname),
         ],
-        "negative": [],
     },
 }
 
-# Surfaces registered for CLR (exported for trace/tests).
 CLR_SURFACES = frozenset(CLR_REGISTRY)
 
 
-def _accepts_window(fn):
-    """True if a predicate accepts the third `window` argument (§26
-    wider-window rules). Legacy 2-arg predicates keep the bigram contract."""
-    import inspect
-    try:
-        params = inspect.signature(fn).parameters
-    except (TypeError, ValueError):
-        return False
-    return "window" in params
-
-
 def resolve(word, prev=None, nxt=None, _seen=None, window=None):
-    """Select the CLR analysis for `word` given neighbor surfaces.
-
-    Returns (branch, retain, note, analysis_id) or None if the word is not a
-    registered CLR surface. `prev`/`nxt` are raw neighbor surfaces (punctuation
-    stripped internally). `window` (§26, 2026-09-03) is the optional ordered
-    same-clause pre-context surfaces; rules whose predicate accepts a third
-    `window` argument may consult it (wider-window constructions), all other
-    predicates stay purely bigram. Pure function; no state.
-
-    The analysis selection only chooses RETAIN vs DELETE (and a branch label).
-    All phone realization still runs through the ordinary NSPC rules.
-    """
+    """Select the CLR analysis for `word` given neighbor surfaces and optional
+    wider clause window. Pure function; no reflection, no swallowed errors."""
     s = _nz.NFC(word)
     entry = CLR_REGISTRY.get(s)
     if entry is None:
@@ -508,25 +542,14 @@ def resolve(word, prev=None, nxt=None, _seen=None, window=None):
     n = _norm_ctx(nxt)
     analyses = entry["analyses"]
 
-    def _match(rule):
-        aid, tier, fn = rule
-        try:
-            if _accepts_window(fn):
-                return bool(fn(p, n, window))
-            return bool(fn(p, n))
-        except Exception:
-            return False
-
-    # Positive rules in registry order; first match selects the analysis.
-    for rule in entry.get("positive", []):
-        if _match(rule):
-            aid, tier, _fn = rule
+    for aid, tier, fn in entry.get("positive", ()):
+        if fn(p, n, window):
             a = analyses[aid]
             note = ("CLR: %s selected (%s) [tier %d] -> %s"
                     % (aid, a["meaning"], tier,
                        "RETAIN" if a["retain"] else "DELETE"))
             return a["branch"], a["retain"], note, aid
-    # Fallback: default analysis.
+
     aid = entry["default_analysis"]
     a = analyses[aid]
     note = ("CLR: %s default (%s) -> %s"
@@ -534,17 +557,15 @@ def resolve(word, prev=None, nxt=None, _seen=None, window=None):
     return a["branch"], a["retain"], note, aid
 
 
-def explain(word, prev=None, nxt=None):
+def explain(word, prev=None, nxt=None, window=None):
     """Debug trace for one token: candidate analyses, selected analysis,
-    evidence. Returned as a dict; used only in debug/trace output, never in
-    production phoneme output."""
+    and evidence. Accepts `window` so debug output matches production exactly."""
     s = _nz.NFC(word)
     entry = CLR_REGISTRY.get(s)
     if entry is None:
         return {"surface": s, "registered": False}
-    res = resolve(word, prev=prev, nxt=nxt)
-    branch, retain, note, aid = res
-    return {
+    branch, retain, note, aid = resolve(word, prev=prev, nxt=nxt, window=window)
+    out = {
         "surface": s,
         "registered": True,
         "prev": _norm_ctx(prev),
@@ -556,3 +577,6 @@ def explain(word, prev=None, nxt=None):
         "branch": branch,
         "evidence": note,
     }
+    if window:
+        out["window"] = list(window)
+    return out

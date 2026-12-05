@@ -139,31 +139,27 @@ def _ipa_symbols(s):
 
 
 def _read_tsv(path):
-    """Open a TSV that may have a '#'-prefixed header comment line, returning
-    a csv.DictReader whose fieldnames are the stripped header names. Data rows
-    are those that do not start with '#' (comment rows are skipped)."""
-    fh = open(path, encoding="utf-8", newline="")
-    header = None
-    for line in fh:
-        if line.startswith("#"):
-            # Header comment line: '# col1\tcol2\t...'
-            header = line.lstrip("#").strip()
+    """Read a TSV that may have a '#'-prefixed header comment line, returning
+    `(rows, None)` with the file handle safely closed via context manager."""
+    with open(path, encoding="utf-8", newline="") as fh:
+        header = None
+        for line in fh:
+            if line.startswith("#"):
+                header = line.lstrip("#").strip()
+                break
+            header = line.strip()
             break
-        header = line.strip()
-        break
-    else:
-        fh.close()
-        return None, fh
-    fieldnames = [c.strip() for c in header.split("\t")] if header else None
-    reader = csv.DictReader(fh, delimiter="\t", fieldnames=fieldnames)
-    # Skip any remaining comment lines inside the reader.
-    rows = []
-    for row in reader:
-        first = row.get(fieldnames[0]) if fieldnames else None
-        if first is not None and str(first).lstrip().startswith("#"):
-            continue
-        rows.append(row)
-    return rows, fh
+        else:
+            return None, None
+        fieldnames = [c.strip() for c in header.split("\t")] if header else None
+        reader = csv.DictReader(fh, delimiter="\t", fieldnames=fieldnames)
+        rows = []
+        for row in reader:
+            first = row.get(fieldnames[0]) if fieldnames else None
+            if first is not None and str(first).lstrip().startswith("#"):
+                continue
+            rows.append(row)
+    return rows, None
 
 
 # ---------------------------------------------------------------------------
@@ -395,7 +391,6 @@ def validate_lexicon_tsv(path=None):
                     "row %d (%s): TAG_EXCEPTION should have phones_source "
                     "NONE (no invented phones), got %r"
                     % (i, word, psrc))
-    fh.close()
     return problems
 
 

@@ -17,12 +17,18 @@ linguistic rules. All text processing goes through the SINGLE public pipeline
 import sys
 import argparse
 
-sys.stdout.reconfigure(encoding="utf-8")
-
 from .core import trace as _trace
 from .core import text as _text
 from .core.adapters import ipa as _ipa
 from .core.adapters import json as _json
+
+
+def _ensure_utf8_stdout():
+    if hasattr(sys.stdout, "reconfigure"):
+        try:
+            sys.stdout.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
 
 
 def _process_text(text, fmt, debug_clr=False):
@@ -32,7 +38,7 @@ def _process_text(text, fmt, debug_clr=False):
     for r in results:
         if debug_clr:
             tr = _trace.trace_word_context(
-                r["text"], prev=r["prev"], nxt=r["nxt"])
+                r["text"], prev=r["prev"], nxt=r["nxt"], window=r.get("window"))
             r["trace"] = tr["steps"]
             r["clr"] = tr["clr"]
         else:
@@ -41,6 +47,7 @@ def _process_text(text, fmt, debug_clr=False):
 
 
 def main(argv=None):
+    _ensure_utf8_stdout()
     ap = argparse.ArgumentParser(prog="nspc", description="Nepali Speech Phones Kit")
     ap.add_argument("--text", help="Devanagari (or mixed) text")
     ap.add_argument("--file", help="path to a text file")

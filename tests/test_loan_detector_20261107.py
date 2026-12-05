@@ -40,10 +40,9 @@ def test_training_evidence_sizes(detector):
     # rows from the first ruling, + 11 from the held-out 8-case ruling
     # (9 spelling/pronunciation rows + 2 true भिडिओ compounds) = 5,517,
     # + 62 owner-ruled loan-join rows (2026-11-08) = 5,579.
-    # Gold has 3,684 verified words, 3 of them tagged loans -> 3,681 usable
-    # negatives (none of the 62 new words is a Gold row).
+    # Gold has 3,689 verified words, 4 of them tagged loans (incl. बिजनेस) -> 3,685 usable negatives.
     assert len(detector.pos) == 5345
-    assert len(detector.neg) == 3681
+    assert len(detector.neg) == 3685
 
 
 def test_scores_are_deterministic(detector):

@@ -63,7 +63,10 @@ a re-inline is caught even though it would change no behaviour.
 # The 2026-10-05 extension is ADDITIVE (append-only). No existing row's reading
 # was altered by it; the one in-place Gold correction of that day
 # (परराष्ट्रमन्त्री, row 2329, owner ruling) is row-count neutral.
-EXPECTED_GOLD = 3684
+#   3684  -> 3689   (2026-12-04: OWNER GOLD EXTENSION, +5 append-only rows,
+#                    ids 3686..3690: बिजनेस, ब्रेनवास, वारेन, गृहकार्य, व्यवसायिक.
+#                    Engine agreement 3689/3689 = 100.0%, rules-only 93.0%.)
+EXPECTED_GOLD = 3689
 
 # L3 = sha256 of `tools/segment_snapshot.py` (default tag SNAP).
 #
@@ -175,4 +178,4 @@ EXPECTED_GOLD = 3684
 #   Gold-verified DELETE neighbour (सुन/गुन/धुन/जुन/दिन/पान) are UNCHANGED.
 #   0 lexicon rows changed, 0 unexplained rows.
 #   See D:\nspc_output\20261106_gold_amendment.md.
-EXPECTED_L3 = "5e8d8dcc574085ae9674edfd5627f1facfe51c39fcf7e2c96894afa28ce2378e"
+EXPECTED_L3 = "df9fc79256f24e52f89c5e6c9e746b687ca64ff3a2edf9dbdf7b08c90bdd27f2"

@@ -85,7 +85,7 @@ def test_cycle3_cross_lexeme_proposal_stayed_held():
 
 def test_cycle3_row_count_and_no_duplicates():
     rows = _lex_rows()
-    assert len(rows) == 9993, len(rows)
+    assert len(rows) == 9995, len(rows)
     assert sum(1 for r in rows if r[5] == BATCH) == 6
     assert sum(1 for r in rows if r[5] == "auto_cycle_20261116_c2") == 31
     assert sum(1 for r in rows if r[5].startswith("auto_cycle_20261112_c1")) == 8
