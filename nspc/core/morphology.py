@@ -12,7 +12,7 @@ these lists.
 DESCRIPTIVE-OVERRIDES-PRESCRIPTIVE (owner guardrail)
 ----------------------------------------------------
 Dhakal describes formal, prescriptive Pāṇinian grammar. NSPC models descriptive
-modern spoken Kathmandu Nepali. **Where any rule here contradicts the
+modern spoken Standard Nepali. **Where any rule here contradicts the
 3,566/3,566 Gold Standard, Gold STRICTLY OVERRIDES the book.** Any flag that
 screening finds Gold-contradicting is corrected (noted inline as `[Gold]`).
 

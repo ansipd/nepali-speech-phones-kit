@@ -329,6 +329,9 @@ _ANUSVARA_LEXICAL_OVERRIDES = {
     "सिंहदरबारको": "ng",     # COMPOUND + INFLECTIONAL (genitive)
     "सिंहदरबारस्थित": "ng",  # COMPOUND + INFLECTIONAL (located at)
     "दानसिंह": "ng",         # COMPOUND (दान + सिंह, proper name)
+    # ---- मंसिर family (spoken ng: mang-sir, owner ruling) ----
+    # Prefix inheritance in segment() covers मंसिरको, मंसिरमा, मंसिरदेखि, मंसिरसम्म, etc.
+    "मंसिर": "ng",           # LEXICAL_ROOT (Standard Nepali: mangsir)
     # ---- संज्ञा (spoken ng) ----
     # Type: LEXICAL_ROOT
     # Authoritative: sangya. Nasal = ng. NOT Pancham (ज्ञ is not च-वर्ग).
@@ -668,7 +671,7 @@ _COMPOUND_SUFFIXES = {
     # "pass-word") -> pa:s-varD (स closes). The वेयर/वर्ड elements are
     # orthographically transparent English loans and are curated here exactly
     # like the native compound second elements above.
-    "वेयर", "वर्ड",
+    "वेयर", "वर्ड", "वर्क", "वे",
     # ठगबाज (ठग+बाज "thag-baaj"): native noun+बाज compound — the host ठग's
     # final ग closes before the ब onset (Thag-ba:j, not Thaga-ba:j).
     "बाज",
@@ -787,6 +790,11 @@ _COMPOUND_SUFFIXES = {
     "मुखी", "शाला", "गारी", "तान्त्रिक", "बद्ध",
     "बन्धन", "वार्ता", "घाट", "भेद", "गर्जन", "पसार",
     "कुटा", "भूषा", "पाट", "फोड", "माफी",
+    # Native echo/compound second elements (screened: 0 Gold collisions):
+    # रोकथाम, देखभाल, रेखदेख, उतारचढाव, आवतजावत, भीडभाड, ब्याजदर, दिनप्रतिदिन,
+    # फाइभजी/जेनजी/सिलवालजी, च्याटजीपीटी, एनसेल/सर्टसेल
+    "थाम", "भाल", "देख", "चढाव", "जावत",
+    "भाड", "दर", "प्रतिदिन", "जीपीटी", "सेल", "जी",
     # ---- 2026-09-15 WS-C batch 2 (tools/propose_rule.py screened) ----------
     # Gold +7 / broke 0 / OOV PASS:
     #   दारी (इमानदारी, फौजदारी)  काल (वर्तमानकाल)  यापन (जीवनयापन)
@@ -1034,7 +1042,7 @@ _COMPOUND_HOST_DROP = {"वाला", "वाल",
                        # (सफ्टवेयर -> saphT-berar "soft-ware", सफ्ट standalone
                        # keeps ट; हार्डवेयर -> ha:rD-berar; पासवर्ड ->
                        # pa:s-varD).
-                       "वेयर", "वर्ड",
+                       "वेयर", "वर्ड", "वर्क", "वे",
                        # 2026-09-15 (WS-C -कारी): force the host to drop at a
                        # -कारी join (तरकारी = tar-ka:ri, not tara-ka:ri);
                        # कार्यकारी is restored by _COMPOUND_RETAIN_WORDS.
@@ -1707,55 +1715,56 @@ _ENGLISH_LOAN_W_WORDS = {
 #   R1a post-virama conjunct र्व -> b;  R1b other C्व -> w
 #   R2 pre-virama व् -> b;  R3 word-initial -> b (English-w loan stems -> w)
 #   R4 medial /w/ word set (V8 audit);  R5 व+front-vowel matra -> b
-#   R6 native suffix families (word-end) -> w;  R7 अव- prefix -> w
-#   R8 default -> b
 # ---------------------------------------------------------------------------
-_VA_MEDIAL_W_EXACT = frozenset({
-    # आव- native family (non-deterministic: आवेदन आवेश आवरण are b)
-    "आवश्यक", "आवश्यकता", "आवश्यकताको", "आवश्यकतामा", "आवश्यकताभन्दा",
-    "आवश्यकीय", "अत्यावश्यक", "अद्यावधिक", "आवर", "आवाज", "आवासीय",
-    "आत्मवत्", "यथावत्", "गर्भवती", "कलावती", "सम्भवतः", "सम्भावित",
-    "चेतावनी", "जवाफदार", "जवाफदेहिता", "सवाल", "गिरावट", "चुहावट",
-    "आविष्कार",  # owner ruling 2026-09-19 (Torture Test): /w/, not /b/
-    "जरिवाना", "हवाई", "तवर", "धवल", "लवण", "श्रवण", "श्रवणकुमार",
-    "श्रवणशक्ति", "चितवन", "दिवाकर", "दिवान", "एकदिवसीय",
-    "नवल", "नवलकिशोर", "नवलपरासी", "नवलपुर", "नवलपुरको", "नवलपुरलगायतमा",
-    "रावल", "अग्रवाल", "वंशावली", "सिलवालजी", "गढवाल", "लोकसेवा",
-    "समाजसेवा", "सेवा", "सीमावर्ती", "भागवत", "वृद्धावस्था",
-    "सम्भावना", "भावना", "भावनाको", "भावनात्मक", "भावनाभन्दा",
-    "सम्भावनायुक्त", "सम्भावनामाझ",
-    # -ुवा/-ुवात/-ुवाट lexicalized family (सुरुवात, बालुवाटार; गेहूं-type
-    # -ुवा nouns) — not a productive suffix, so listed as words
-    "सरुवा", "कछुवा", "मरुवा", "करुवा", "भतुवा", "खजुवा", "हलुवा",
-    "गहुवा", "चटुवा", "पटुवा", "कटुवा", "छरुवा", "बलुवा", "डडुवा",
-    "सुरुवात", "सुरुवातको", "बालुवाटार",
-    # English medial loans
-    "पावर", "पावरट्रेन", "पावरफुल", "पावरपोइन्ट", "टावर", "नेटवर्क",
-    "पासवर्ड", "हार्डवेयर", "सफ्टवेयर", "हवार्ड", "डेवाल्ड",
-})
+# VA CASCADE V9 — Clean 4-Rule Standard Nepali (2026-12-05)
+# ---------------------------------------------------------------------------
+# Zero arbitrary native word lists in rules.py. Four clean, productive rules:
+#   R1  Non-र conjunct C+्+व (स्व, द्व, त्व, श्व, ध्व, न्व, ज्व, ह्व, क्व) -> w
+#       (Reph र्व -> b, except English -वर्ड/-वार्ड like हार्वर्ड; तस्वीर -> b)
+#   R2  Hard-b positions (coda व्+C, word-final व#, post-nasal ंव, front/ṛ
+#       matras ि/ी/े/ै/ृ) -> b
+#   R3  Natural spoken Nepali w-environments:
+#         (a) (ु / े) + वा  (कुवा, मेवा, सेवा, सुरुवात, सरुवा, नेवार, जिम्मेवार)
+#         (b) productive suffixes: -वाला/-वाल/-वान(्)/-वाना/-वानी/-वारी/-वास/
+#             -वटा/-वत्/-ावट, plus post-consonantal -वार (उम्मेदवार/तलवार/सलवार)
+#         (c) अव- prefix & -अवस्था compound (अवसर, अवस्था, वृद्धावस्था)
+#   R4  English w-loan stems (वेब-, वाटर-, वाइ-, विन्ड-, वेस्ट/वेष्ट, वारेन/
+#       वारेन्ट, वार्ड, -वेयर, -वर्ड, -वर्क, पावर, टावर, आवर) -> w
+#   R5  Default -> b (100% consistent across roots: जीवन/खेलजीवन, सम्भव/सम्भावना,
+#       जवाफ/जवाफदार, आवेदन/आवश्यक)
+# ---------------------------------------------------------------------------
+_VA_MEDIAL_W_EXACT = frozenset()  # Retired in V9 (kept empty for legacy imports)
 
+# English & Tibeto-Burman w-initial stems (e.g. वेब, वाटर, वाङचुक).
 _VA_INIT_W_EXACT = frozenset({
-    "वेब", "वेभ", "विग", "विन्डोज", "विन्डसिल्ड", "वान", "वाक", "वाकिङ",
-    "वारेन्ट", "वारेन्टमा", "वार्ड", "वार्स", "वाट", "वाटर", "वाटरकलर",
-    "वाटरप्रुफ", "वाट्सएप", "वाट्सएपमा", "वासिङ", "वासिङ्टन", "वासिङ्टनमा",
-    "वासिङमेसिन", "वाइन", "वाइफ", "वाइपर", "वायर", "वायर्ड", "वाल",
-    "वालपेपर", "वार्मअप", "वेल्डिङ", "वेल्डिङमा", "वल्ड", "वल्भ्स",
-    "वल्भ्सले", "वेष्ट", "वेष्टमिडस्थित", "वेस्टमिन्स्टर",
-    "वकालत", "वकिल", "वजन", "वजनदार", "वरपर", "वटा", "वासेपुर",
-    "वाङचुक", "वाङचुकको", "वाङचुकले", "वाकयुद्ध",
+    "वाक", "वान", "वाट", "वाल", "विग", "वेभ", "वार्स", "वे", "विन", "वीक", "वेल",
 })
-_VA_INIT_W_PREFIX = ("वेबपेज", "वेबसाइट", "वेबिनार")
+_VA_INIT_W_PREFIX = (
+    "वेब", "वाटर", "वाइफ", "वाइपर", "वाइन", "वायर", "वायर्ड", "वाइल्ड",
+    "वाइड", "वालपेपर", "वासिङ", "वाङ", "विन्डो", "विन्डसिल्ड", "वेस्ट", "वेष्ट",
+    "वारेन", "वारेन्ट", "वार्ड", "वार्म", "वाकिङ", "वेल्डिङ", "वल्भ", "वल्ड",
+    "वर्ल्ड", "वल्र्ड", "वाट्स", "वाकयुद्ध", "वेलकम", "वेटर", "वेडिङ", "वालेट",
+    "विन्टर", "विकिपिड", "विलियम", "विल्सन", "वार्नर", "वालिङ",
+    "वर्क", "वाइफाइ", "वाईफाइ", "वाईफाई", "विकेट", "वीकेन्ड", "वेट",
+)
+_VA_MED_ENG_STEMS = (
+    "वेयर", "वर्ड", "वार्ड", "वर्क", "वाइड", "वाच", "वाटर", "वेब", "विन्ड",
+    "वाट",
+)
+_VA_MED_ENG_TAIL = ("वेस्ट", "वेष्ट")
+_VA_WEEKDAY_PREFIX = (
+    "आइत", "आईत", "सोम", "मंगल", "मङ्गल", "बुध", "बिही", "बिहि", "शुक्र", "शनि",
+)
+_VA_ALL_VOWELS = frozenset({
+    "\u093e", "\u093f", "\u0940", "\u0941", "\u0942", "\u0943", "\u0944",
+    "\u0947", "\u0948", "\u094b", "\u094c",
+    "\u0905", "\u0906", "\u0907", "\u0908", "\u0909", "\u090a", "\u090b",
+    "\u090f", "\u0910", "\u0913", "\u0914",
+})
 
-# Word-level rule exceptions that must stay /b/ despite an R1/R6 shape
-# match (Gold-adjudicated; only the empirically load-bearing entries —
-# empty-R0 classification is identical for all other candidate words):
-#   दूतावास — -वास family but b (user ruling 2026-09-12)
-#   तस्वीर  — स्व conjunct but Persian tasvir, b
-# Productive attachments inherit the stem decision (R0 is a stem
-# exception, not a surface-string exception): दूतावासको/दूतावासमा/
-# दूतावासहरू all stay /b/, exactly like तस्वीरको. Compounds that are not
-# productive attachments (e.g. दूतावास+गाउँ) are NOT covered here; they
-# fall to the ordinary cascade.
+# Word-level /b/ exceptions against R1/R3 shapes (Gold-adjudicated stem-level):
+#   दूतावास — -वास family but /b/ (owner ruling 2026-09-12)
+#   तस्वीर  — स्व conjunct but Persian tasvir, /b/
 _VA_RULE_B_EXCEPTIONS = frozenset({
     "दूतावास",
     "तस्वीर",
@@ -1764,10 +1773,7 @@ _VA_RULE_B_EXCEPTIONS = frozenset({
 
 def _va_rule_b_exception(word):
     """True when `word` is an R0 /b/ exception stem, or a productive
-    attachment of one (दूतावासको, तस्वीरहरू). The exception is a lexical
-    STEM decision, so grammatical attachment must not change the व
-    realization (canonical output cannot flip b->w merely by adding a
-    case marker)."""
+    attachment of one (दूतावासको, तस्वीरहरू)."""
     if word in _VA_RULE_B_EXCEPTIONS:
         return True
     for stem in _VA_RULE_B_EXCEPTIONS:
@@ -1782,26 +1788,18 @@ _VA_FRONT_MATRAS = frozenset({
     "\u0940",  # ी
     "\u0947",  # े
     "\u0948",  # ै
+    "\u0943",  # ृ
 })
 
-# R6b (owner ruling 2026-11-06): a vowel+वा sequence is /w/, NOT /b/, in
-# native phonology — "कुवा, खुवा, रुवा, मेवा are all pronounced as wa".
-# ONLY the two matras the owner named are promoted. Evidence (ear-backed rows
-# only: Gold + lexicon rows with phones_source=NATIVE), counting every word
-# carrying a <matra>वा shape:
-#     ु  -> 116 W / 1 B      े  -> 19 W / 2 B     ⇒ 135 W / 3 B overall
-# The other matras are deliberately NOT included: ि has 25 W / 13 B
-# (परिवार, अनिवार्य, सचिवालय ...), ा has 16 W / 2 B (दूतावास, आवागमन),
-# ी has 10 W / 2 B. Promoting those would trade real Gold /b/ rows for guesses.
+# R3a (owner ruling 2026-11-06): (ु/ू/े)+वा is /w/ in Standard Nepali
+# (कुवा, खुवा, रुवा, इनरूवा, मेवा, सेवा, सुरुवात, सरुवा, नेवार, जिम्मेवार, सुनुवाइ).
 _VA_W_MATRAS = frozenset((
     "\u0941",  # ु
+    "\u0942",  # ू
     "\u0947",  # े
 ))
 
-# The ONLY three attested /b/ rows carrying this shape. Prefix form (not exact
-# match) protects their spelling variants and morphological derivatives:
-# अनुवादक/अनुवादन/अनुवादित, बेवारिसे/बेवास्तापूर्ण, देवानगञ्जको. Verified:
-# zero attested /w/ rows start with any of these stems.
+# Attested /b/ stem exceptions to R3a ((ु/े)+वा).
 _VA_W_B_STEMS = frozenset((
     "अनुवाद",    # Gold  अनुवाद   a n u b a: d
     "बेवा",     # Gold  बेवारिस  b e b a: r i s
@@ -1810,8 +1808,7 @@ _VA_W_B_STEMS = frozenset((
 
 
 def _va_wa_b_exception(word):
-    """True when a <ु/े>वा word belongs to an attested /b/ stem family and
-    must keep /b/ despite R6b. Curated from evidence, never from engine output."""
+    """True when a <ु/े>वा word belongs to an attested /b/ stem family."""
     return any(word.startswith(s) for s in _VA_W_B_STEMS)
 
 
@@ -1824,134 +1821,138 @@ def _va_seq(cps, i, pat):
 
 def _va_tail_word_end(cps, i, pat):
     """True when `pat` matches at i AND the word ends at pat's tail —
-    allowing a FINAL virama (बलवान् = व+ा+न+्) or a productive attachment
-    after the tail (विश्वासको = वास + को; गोठवालाहरू = वाला + हरू).
-    Anything else is a compound continuation, NOT the suffix family
-    (सचिवालय = सचिव + आलय — the य is internal, so -वाल does not fire)."""
+    allowing a FINAL virama (बलवान्), a ZWNJ+attachment after a virama
+    (भगवान्‌को), or a productive attachment (विश्वासको, गोठवालाहरू).
+    Rejects mid-word vowel matras (सुकुमवासी) and consonant conjuncts
+    (भेटवार्ता)."""
     if not _va_seq(cps, i, pat):
         return False
     j = i + len(pat)
     if j >= len(cps):
         return True
     if cps[j] == VI_RAMA:
-        # allow ONLY a word-final virama (the halanta spelling of the
-        # suffix: -वान्); a mid-word virama starts a conjunct
-        return j + 1 >= len(cps)
+        if j + 1 >= len(cps):
+            return True
+        # Allow ZWNJ/ZWJ + productive postposition (भगवान्‌को), NOT a conjunct (भेटवार्ता)
+        if cps[j + 1] in ("\u200c", "\u200d"):
+            rest = "".join(cps[j + 1:]).replace("\u200c", "").replace("\u200d", "")
+            return not rest or _is_productive_attachment(rest)
+        return False
     rest = "".join(cps[j:]).replace("\u200c", "").replace("\u200d", "")
     if not rest:
         return True
+    if rest[0] in _VA_ALL_VOWELS:
+        return False
     if rest in _MORPH_PLURAL or rest in _MORPH_POSTPOSITIONS:
         return True
     if any(rest.startswith(p) for p in _POSTPOS_SET):
         return True
-    # Structured productive-attachment grammar (native ruling 2026-09-19,
-    # Torture Test): the whole-string prefix test above misses PLURAL-FIRST
-    # remainder chains, so -वाला fell back to /b/ before हरूसमेत / हरूको /
-    # हरूलाई (सरोकारवालाहरूसमेत). _is_productive_attachment already encodes
-    # plural+postposition and postposition+postposition combinations.
     return _is_productive_attachment(rest)
 
 
-# ---------------------------------------------------------------------------
-# व -> /w/ AS A RULE - TRIED AND REVERTED (owner directive 2026-09-28)
-# ---------------------------------------------------------------------------
-# A host-aware "loan व -> /w/" rule was implemented, measured, and REVERTED.
-# It cannot be made correct -- a linguistic reason, not a tuning one: in a
-# Devanagari loan the व spells English 'w' (winning), English 'v' (navigation),
-# OR English 'b' (business -> बिजनेस /b/), and native तत्सम व is /b/ too
-# (अधिवेशन, दस्तावेज, वामपन्थ). The ENDING carries no information about which,
-# so no end-anchored predicate can separate them.
-#
-# Evidence (tools/mine_loan_endings.py, lexicon bypassed -- the Gold ∪ corpus
-# neutrality diff CANNOT see this, because governed lexicon rows mask the rule):
-#   * best predicate (normalize.has_english_loan_ending) reproduced 146/152
-#     target rows but OVER-FIRED on 96 rows whose verified reading is /b/
-#     (अधिवेशन महाधिवेशन दस्तावेज वामपन्थ विजनेस ...), and UNDER-fired the 6
-#     medial-व loans (सफ्टवेर माइक्रोवेभ स्मार्टवाच ...).
-#   * rules._is_foreign_loan_host was worse: +4 native compounds
-#     (इन्टरनेटविहीन डिजिटलविरुद्ध पूर्वसर्वोच्च सर्वौच्च).
-#   * it broke Gold वीरगन्ज (/b/) and needed a per-word native guard.
-# The over-fires were masked ONLY by governed lexicon rows -- so the rule would
-# make CORRECTNESS DEPEND ON THE LEXICON, the opposite of shrinking it.
-# This is why the owner's 2026-09-09 ruling stands: /w/ knowledge lives in the
-# packaged lexicon (TOKEN_OVERRIDE / VA_EXCEPTION rows), one governed row per
-# word. Do not re-attempt without a word-level English-source signal.
-# ---------------------------------------------------------------------------
-
-
 def _classify_va(cps, i, tags=None):
-    """VA CASCADE V8: the deterministic rule-path realization of the व at
-    cps[i]. Returns 'b' or 'w'. Lexicon TOKEN_OVERRIDE rows take precedence
-    over this function via lexicon.process()."""
+    """VA CASCADE V9 (Clean 4-Rule Standard Nepali): deterministic rule-path
+    realization of the व at cps[i]. Returns 'b' or 'w'."""
     n = len(cps)
     prev = cps[i - 1] if i > 0 else None
     nxt = cps[i + 1] if i + 1 < n else None
     word = "".join(cps)
-    # R0 word-level exceptions (Gold-adjudicated b despite rule shape);
-    # productive attachments inherit the stem decision (दूतावासको -> b)
+    tail = word[i:]
+
+    # R0: Stem-level /b/ exceptions (दूतावास, तस्वीर)
     if _va_rule_b_exception(word):
         return "b"
-    # R1a र्व conjunct -> b (पूर्व सर्व गर्व निर्वाचन)
+
+    # R1: Conjunct C+्+व -> w (स्व, द्व, त्व, श्व, ध्व, न्व, ज्व, ह्व, क्व);
+    #     Reph र्व -> b (पूर्व, पर्वत, निर्वाचन), except English -वर्ड/-वार्ड/-वे (हार्वर्ड, नर्वे, सर्वे)
     if prev == VI_RAMA:
         if i >= 2 and cps[i - 2] == "\u0930":  # र
+            if tail.startswith(("वर्ड", "वार्ड")) or _va_tail_word_end(cps, i, ("\u0935", "\u0947")):
+                return "w"
             return "b"
-        # R1b other conjunct C्व -> w (स्व द्व त्व ज्व क्व ध्व ह्व श्व न्व)
         return "w"
-    # R2 pre-virama व् -> b (कर्तव्य भव्य तीव्र)
-    if nxt == VI_RAMA:
+
+    # R2: Hard-b structural positions:
+    #     coda व्+C (कर्तव्य, व्यापार), word-final व# (प्रभाव, सचिव), post-anusvara ंव (संविधान).
+    #     Note: chandrabindu ँ (ठाउँवाला, गाउँवाला) is vowel nasalization, not a nasal coda.
+    if nxt == VI_RAMA or nxt is None or prev == "\u0902":
         return "b"
-    # R3 word-initial -> b; English-w loan stems -> w
+
+    # R3b-early: Productive classifier -वटा works both standalone (वटा) & suffixed (दुईवटा)
+    if _va_tail_word_end(cps, i, ("\u0935", "\u091f", "\u093e")):  # (-)वटा
+        return "w"
+
+    # R4a: Word-initial व- -> b (native default); English w-loan stems -> w
     if i == 0:
-        if word in _VA_INIT_W_EXACT or \
-                any(word.startswith(p) for p in _VA_INIT_W_PREFIX):
+        if word in _VA_INIT_W_EXACT or word.startswith(_VA_INIT_W_PREFIX):
             return "w"
+        for stem in _VA_INIT_W_EXACT:
+            if word.startswith(stem) and _va_tail_word_end(cps, 0, tuple(stem)):
+                return "w"
         return "b"
-    # R4 medial /w/ families (V8 audit set)
-    if word in _VA_MEDIAL_W_EXACT:
+
+    # R4b: English medial w-loan stems (सफ्टवेयर, पासवर्ड, नेटवर्क, मेगावाट, हाइवे, फारवेस्ट, पावर, टावर, आवर)
+    if any(tail.startswith(s) for s in _VA_MED_ENG_STEMS):
         return "w"
-    # R5 व + front-vowel matra -> b
+    for s in _VA_MED_ENG_TAIL:
+        if _va_tail_word_end(cps, i, tuple(s)):
+            return "w"
+    # English -way / -ways (-वे: हाइवे, रनवे, सबवे, गेटवे, नर्वे, रेलवे, रोपवे, सर्वे, हुवावे)
+    if _va_tail_word_end(cps, i, ("\u0935", "\u0947")):
+        return "w"
+    if _va_tail_word_end(cps, i, ("\u0935", "\u0947", "\u091c")) and word.startswith(("एयरवेज", "हाइवेज", "वेज")):
+        return "w"
+    if tail.startswith("वर"):
+        if (i >= 2 and word[i - 2:i + 2] in ("पावर", "टावर")) or (
+            i == 1 and prev == "\u0906" and _va_tail_word_end(cps, i, ("\u0935", "\u0930"))
+        ):
+            return "w"
+
+    # R2b: Front-vowel / ṛ matra (ि/ी/े/ै/ृ) -> b (विकास, आवेदन, प्रवेश, नवीन, प्रवृत्ति)
     if nxt in _VA_FRONT_MATRAS:
         return "b"
-    # R6 native suffix families -> w (word-end or attachment tail)
-    if _va_tail_word_end(cps, i, ("\u0935", "\u093e", "\u0932", "\u093e")):  # -वाला
+
+    # R3a: Natural spoken (ु/े) + वा -> w (कुवा, मेवा, सेवा, सुरुवात, सरुवा, नेवार, जिम्मेवार)
+    if prev in _VA_W_MATRAS and nxt == "\u093e" and not _va_wa_b_exception(word):
         return "w"
-    if _va_tail_word_end(cps, i, ("\u0935", "\u093e", "\u0932")):           # -वाल(्)
-        return "w"
-    if _va_tail_word_end(cps, i, ("\u0935", "\u093e", "\u0928", "\u093e")):  # -वाना
-        return "w"
-    if _va_tail_word_end(cps, i, ("\u0935", "\u093e", "\u0928", "\u0940")):  # -वानी
-        return "w"
-    if _va_tail_word_end(cps, i, ("\u0935", "\u093e", "\u0928")):           # -वान(्)
-        return "w"
-    if _va_tail_word_end(cps, i, ("\u0935", "\u093e", "\u0930", "\u0940")):  # -वारी
-        return "w"
-    if _va_tail_word_end(cps, i, ("\u0935", "\u093e", "\u0938")):           # -वास
-        return "w"
-    if _va_tail_word_end(cps, i, ("\u0935", "\u091f", "\u093e")):            # -वटा
-        return "w"
-    if prev == "\u0941" and nxt == "\u093e":  # -ुवा family
-        j = i + 2
-        if j >= n:
+
+    # R3b: Productive native w-suffixes (word-end, attachment, or compound stem)
+    for pat in (
+        ("\u0935", "\u093e", "\u0932", "\u093e"),  # -वाला
+        ("\u0935", "\u093e", "\u0932"),            # -वाल(्)
+        ("\u0935", "\u093e", "\u0928", "\u093e"),  # -वाना
+        ("\u0935", "\u093e", "\u0928", "\u0940"),  # -वानी
+        ("\u0935", "\u093e", "\u0928"),            # -वान(्)
+        ("\u0935", "\u093e", "\u0930", "\u0940"),  # -वारी
+        ("\u0935", "\u093e", "\u0938"),            # -वास
+        ("\u0935", "\u0924"),                      # -वत् (with final virama via _va_tail_word_end)
+    ):
+        if _va_tail_word_end(cps, i, pat):
+            # -वत only when virama-final (-वत्: आत्मवत्, यथावत्)
+            if pat == ("\u0935", "\u0924") and not (i + 2 < n and cps[i + 2] == VI_RAMA):
+                continue
             return "w"
-        rest = "".join(cps[j:]).replace("\u200c", "").replace("\u200d", "")
-        # STRUCTURED attachment test (NOT prefix): 'कोट' must not count as
-        # postposition 'को' (नुवाकोट -> nubaaT), while सरुवाको/सरुवाहरू do.
-        if _is_productive_attachment(rest):
-            return "w"
-    # R6b (owner ruling 2026-11-06) — vowel+वा is /w/ EVEN MEDIALLY.
-    # The old R6 fired only at word end or before a productive attachment, so
-    # झरुवारासीमा read *jh a r u b a: r a: s i m a: and the rule path of
-    # जिम्मेवार / नेवार / सुनुवाइ / देवान्स read /b/ — the latter were hidden by
-    # GOLD_DERIVED / NATIVE pins (gate blind-spot 9). Pure rule-path capture
-    # over 27,026 व-words: 784 rows move /b/→/w/, 17 attested /w/ rows repaired,
-    # 0 attested /b/ rows broken; every exception family stays /b/.
-    if prev in _VA_W_MATRAS and nxt == "\u093e" and \
-            not _va_wa_b_exception(word):
+    # Compound stems of -वान/-वाल (भगवान्‌को, भगवानचन्द्र, सिलवालजी)
+    if tail.startswith("वान") and i >= 2 and word[i - 2:i] == "भग":
         return "w"
-    # R7 अव- prefix -> w (user ruling 2026-09-12)
+    if tail.startswith("वाल") and tail[3:] in ("जी", "ज्यू"):
+        return "w"
+    # Post-consonantal -वार (उम्मेदवार, तलवार, सलवार — excluding weekdays आइतवार..शनिवार)
+    if (prev not in _VA_ALL_VOWELS
+            and _va_tail_word_end(cps, i, ("\u0935", "\u093e", "\u0930"))
+            and not word[:i].endswith(_VA_WEEKDAY_PREFIX)):
+        return "w"
+    # Productive nominalizer -ावट (गिरावट, चुहावट, बनावट, सजावट, मिलावट)
+    if prev == "\u093e" and _va_tail_word_end(cps, i, ("\u0935", "\u091f")):
+        return "w"
+
+    # R3c: अव- prefix (अवसर, अवस्था, अवगत, अवधि, अवरुद्ध, अवलोकन) & -अवस्था (वृद्धावस्था)
     if prev == "\u0905" and i == 1:
         return "w"
-    # R8 default -> b
+    if tail.startswith("वस्था") and prev in ("\u0905", "\u093e"):
+        return "w"
+
+    # R5: Default -> b
     return "b"
 
 
@@ -2156,6 +2157,51 @@ def _apply_phonetic_cleanup(tokens):
 
 
 
+# Negative verb prefix (न-) root-onset protection: in Standard Nepali negative
+# verbs (न+गराउनु, न+गराउने, न+चलाऊ, न+लगाउँदा, न+डराउनुहोस्, न+चलेकाले),
+# the consonant at i=1 is the verb root's initial onset and MUST retain its
+# inherent schwa (na-garaaunu, NOT *nagraaunu).
+_NEG_VERB_TAILS = (
+    "\u093e\u0909\u0928\u0947",        # ाउने
+    "\u093e\u0909\u0901\u0926\u093e",  # ाउँदा
+    "\u093e\u0909\u0901\u091b",        # ाउँछ
+    "\u093e\u0909\u0901\u091b\u0928\u094d",  # ाउँछन्
+    "\u093e\u0909\u0928\u0941",        # ाउनु
+    "\u093e\u0909\u0928\u0941\u0939\u094b\u0938\u094d",  # ाउनुहोस्
+    "\u093e\u0909\u0928\u0941\u0939\u094b\u0932\u093e",  # ाउनुहोला
+    "\u093e\u0909\u0928",              # ाउन
+    "\u093e\u090a",                    # ाऊ
+    "\u093e\u090f",                    # ाए
+    "\u093e\u090f\u0901",              # ाएँ
+    "\u093e\u090f\u0928",              # ाएन
+    "\u093e\u090f\u0930",              # ाएर
+    "\u093e\u0908",                    # ाई
+    "\u093e\u0907",                    # ाइ
+    "\u093e\u0907\u0915\u0928",        # ाइकन
+    "\u093e\u0907\u090f",              # ाइए
+    "\u093e\u0907\u092f\u094b",        # ाइयो
+    "\u0947\u0915\u093e\u0932\u0947",  # ेकाले
+    "\u0947\u0915\u093e",              # ेका
+    "\u0947\u0915\u094b",              # ेको
+    "\u0947\u0915\u0940",              # ेकी
+    "\u0947\u092a\u091b\u093f",        # ेपछि
+    "\u0947\u0930",                    # ेर
+    "\u0947\u0928",                    # ेन
+    "\u0947\u0928\u0928\u094d",        # ेनन्
+)
+
+
+def _is_neg_verb_root_onset(cps, i, word=None):
+    """True when cps[i] (i==1) is the root-initial consonant after the Nepali
+    negative verb prefix न- (e.g. ग in नगराउनु, ल in नलगाउँदा, च in नचलाऊ)."""
+    if i != 1 or len(cps) < 5 or cps[0] != "\u0928":
+        return False
+    w = word if word is not None else "".join(cps)
+    if "\u093e\u0907\u0926\u093f" in w[2:]:  # -ाइदिने/-ाइदिनु/-ाइदिए/-ाइदियो/-ाइदिन्छ
+        return True
+    return w.endswith(_NEG_VERB_TAILS)
+
+
 def _ohala_internal_schwa(cps, i, _ohala_boundary):
     """
     Ohala internal schwa deletion: a live consonant followed by a
@@ -2182,6 +2228,8 @@ def _ohala_internal_schwa(cps, i, _ohala_boundary):
     # Check if current position has a live consonant
     if i < 0 or i >= n or cps[i] not in CONSONANT_BASE:
         return False  # Not a consonant we can delete schwa from
+    if _is_neg_verb_root_onset(cps, i):
+        return False
     # Module 1 liquid-onset guard: when the consonant BEFORE this liquid
     # carries its OWN matra, the liquid is a syllable ONSET and keeps its /a/
     # (नियमावली -> niyamaawali, हरियाली -> hariyaali). Without this guard the
@@ -2477,6 +2525,14 @@ def _medial_coda_schwa(cps, i, join_idx=None, foreign=False, tatsama=False,
     # caller (_segmental_loop) instead of being rebuilt at every position.
     _w = word if word is not None else "".join(cps)
 
+    # Negative verb prefix (न-) root-initial onset protection (नलगाउँदा, नगराउनु)
+    if _is_neg_verb_root_onset(cps, i, _w):
+        return False
+    # Tatsama निर- (निस्-/निर्- + अ-) prefix boundary: र keeps its inherent /a/
+    # (निरंकुश -> nirankush, निरपेक्ष -> nirapekshya, निरन्तर -> nirantar).
+    if i == 2 and _w.startswith("निर"):
+        return False
+
     # (3b) Symmetry guard (native ruling 2026-09-19): in an EXACT-copy
     # reduplication X+X, only the FIRST copy's final consonant may close (the
     # CVC.CVC coda rhythm); the second copy must mirror the first, so a
@@ -2490,16 +2546,17 @@ def _medial_coda_schwa(cps, i, join_idx=None, foreign=False, tatsama=False,
     # --- Dhakal morphology Phase 2 (2026-09-19): upasarga boundary ---------
     # Prakritibhava: prefixation does NOT change the root, so a recognized
     # tatsama upasarga protects its own final inherent /a/ at the prefix-root
-    # boundary (सहपाठी, पुनर्निर्माण, अन्तर्जातीय). The prefix list lives in
-    # morphology.UPASARGA (single declarative source).
-    from . import morphology as _morph
-    _pfx = _morph.prefix_of(_w)
-    if _pfx is not None and i < len(_pfx):
-        _is_tat = (_pfx in _morph.DOUBLE_PREFIXES) or \
-            _morph.UPASARGA_REGISTRY.get(_pfx, {}).get("is_tatsama", False)
-        if _is_tat and not any(_is_consonant_base(cps[j])
-                               for j in range(i + 1, len(_pfx))):
-            return False
+    # boundary (सहपाठी, पुनर्निर्माण, अन्तर्जातीय). Skip when foreign=True so
+    # English loans like अपग्रेड ("up-grade") aren't mistaken for Sanskrit अप-.
+    if not foreign:
+        from . import morphology as _morph
+        _pfx = _morph.prefix_of(_w)
+        if _pfx is not None and i < len(_pfx):
+            _is_tat = (_pfx in _morph.DOUBLE_PREFIXES) or \
+                _morph.UPASARGA_REGISTRY.get(_pfx, {}).get("is_tatsama", False)
+            if _is_tat and not any(_is_consonant_base(cps[j])
+                                   for j in range(i + 1, len(_pfx))):
+                return False
 
     # (4) Joined full reduplication fires FIRST (before the following-
     # consonant guard): the CVC.CVC coda rhythm is purely STRUCTURAL, so it
@@ -2651,6 +2708,22 @@ def _medial_coda_schwa(cps, i, join_idx=None, foreign=False, tatsama=False,
                 rest = "".join(cps[c2_pos + 2:])
                 if not rest or _is_productive_attachment(rest):
                     return False
+            # Standard Nepali medial-व schwa retention (Gold 16/16, 0 regressions):
+            #   - व्यव-/व्याव- (वि+अव: व्यवसाय, व्यवहार, व्यवस्था, व्यावसायिक, व्यावहारिक)
+            #   - -ावना/-ावनी (भावना, सम्भावना, संभावना, प्रस्तावना, चेतावनी)
+            #   - -ावधि (पदावधि, समयावधि, कार्यावधि)
+            #   - देवता (देवता, देवीदेवता, देवीदेवतालाई)
+            if i >= 2 and cps[i - 2] == VI_RAMA and cps[i - 1] == "\u092f":
+                return False
+            if i >= 3 and cps[i - 3] == VI_RAMA and cps[i - 2] == "\u092f" and cps[i - 1] == "\u093e":
+                return False
+            if i >= 1 and cps[i - 1] == "\u093e":
+                if c2 == "\u0928" and c2_pos + 1 < n and cps[c2_pos + 1] in ("\u093e", "\u0940"):
+                    return False
+                if _w[i:].startswith("वधि"):
+                    return False
+            if i >= 2 and _w[i - 2:i + 3] == "देवता":
+                return False
             return True
     # (2b) -तः ablative suffix (native authority 2026-08-09; revised against the
     # authoritative Gold 2026-08-11): the Tatsama suffix -तः (visarga-ending
@@ -2795,9 +2868,12 @@ _LETTER_NAME_UNITS = (
                #     Measured: 45 corpus words repaired, 0 native words and 0
                #     Gold rows touched — audit/measure_ai_unit_20261011.py.)
     "एक्स",    # X
+    "क्यू",    # Q (long ū)
     "क्यु",    # Q
+    "डब्ल्यू",  # W (long ū — डब्ल्यूएचओ = W-H-O)
     "डब्ल्यु",  # W
     "वाई",     # Y
+    "वाइ",     # Y (short i)
     "जेड",     # Z
     "ओ",       # O
     "एच",      # H
@@ -2817,7 +2893,9 @@ _LETTER_NAME_UNITS = (
     "भी",      # B / V (both spellings occur: भीएफएक्स = BFX, भीआईपी = BIP)
     "बी",      # B
     "वी",      # V
+    "यू",      # U (long ū — एमओयू = M-O-U)
     "यु",      # U
+    "ई",       # E (एनईए = N-E-A, एसईई = S-E-E, ईआईए = E-I-A)
     "ए",       # A
 )
 
@@ -3939,6 +4017,10 @@ def _segmental_loop(cps, n, out, tags, retain, is_postposition,
                 _ws_final = _word
                 if _ws_final in _ANUSVARA_LEXICAL_OVERRIDES:
                     out.append(_ANUSVARA_LEXICAL_OVERRIDES[_ws_final])
+                elif _ws_final == "\u0938\u0902":
+                    # Abbreviation सं. (वि.सं. = विक्रम संवत् -> bi sam, not bi sa~).
+                    # Handled ONLY word-finally so it cannot match medial सं* words.
+                    out.append("m")
                 # Check if previous token is a diphthong or long vowel
                 elif out:
                     prev = out[-1]
@@ -4026,6 +4108,11 @@ def _segmental_loop(cps, n, out, tags, retain, is_postposition,
                         if len(_k) > i and word_surface.startswith(_k):
                             _ov = _ANUSVARA_LEXICAL_OVERRIDES[_k]
                             break
+                if _ov is None and i >= 2 and cps[i - 2] == "\u0938" and cps[i - 1] == "\u093f" \
+                        and i + 1 < n and cps[i + 1] == "\u0939":
+                    # Any compound containing "सिंह" (बहादुरसिंह, विक्रमसिंह, भूपालमानसिंह,
+                    # अमरसिंह, नरसिंह): ं inside सिंह is always spoken velar /ng/.
+                    _ov = "ng"
                 if _ov is not None:
                     nasal = _ov
                 # LONG-VOWEL ं = ँ-PRONUNCIATION (user ruling 2026-09-10):
@@ -4477,9 +4564,11 @@ def _compound_joins(s, cps):
                         # Live-final hosts (glide य in लोकप्रिय, aspirate ख in
                         # सुख) KEEP their peak at the join (लोकप्रियता ->
                         # lokapriyatā, सुखता -> sukhatā) — _host_drops_at_join
-                        # already encodes this, so the ता branch must NOT force
-                        # an override. Native review (2026-08-08).
-                        pass
+                        # already encodes this. Exception: देव+ता (देवता,
+                        # देवतालाई, देवीदेवतालाई, कुलदेवता) ALWAYS keeps /a/
+                        # (Gold: d e b a t a:).
+                        if _host.endswith("देव"):
+                            host_drops[_join] = False
                     _remaining = _host
                     matched = True
                     break

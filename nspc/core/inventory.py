@@ -7,7 +7,7 @@ single source of truth for phone tokens. Every emitted token MUST be a member
 of this set; adapters translate canonical tokens -> engine-specific symbols,
 they never invent new tokens.
 
-WHAT COLLAPSED (and why — spoken Kathmandu Nepali):
+WHAT COLLAPSED (and why — spoken Standard Nepali):
   श ष स -> s   Spoken Nepali has ONE sibilant /s/. The palatal /ʃ/ and
                retroflex /ʂ/ of Sanskrit are written differently but
                pronounced identically (देश = दोष = दोस्-). We keep ONE token.

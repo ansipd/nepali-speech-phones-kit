@@ -101,7 +101,8 @@ RETAIN_FINAL = {"पुस्तकालय", "अर्थशास्त्�
 #   ता    वीरता -> veerta, मानवता -> maanabtaa      (abstract-noun suffix)
 # NOTE (2026-08-13): तः stays in SUFFIX_RETAIN_SET for the त schwa retention.
 # The visarga ः itself is silent per NSPC Visarga Policy — no H is emitted.
-SUFFIX_RETAIN_SET = {"सर्ग", "स्थ", "कन", "तः", "ता"}
+#   ंश    अंश -> ansa, वंश -> bansa, अधिकांश -> adhikaansa, सारांश -> saaraamsa
+SUFFIX_RETAIN_SET = {"सर्ग", "स्थ", "कन", "तः", "ता", "\u0902\u0936"}
 
 # -एर/-ेर converb (participle) stems (2026-09-11 compound/join review).
 # Corpus-attested X+ेर forms whose gold phones RETAIN the final /a/
@@ -419,6 +420,10 @@ def u5(orth, tags):
     if orth.endswith(_SUFFIX_RETAIN_TUPLE):
         for _suf in _SUFFIX_RETAIN_TUPLE:
             if orth.endswith(_suf):
+                # Sanskrit -लोकन nouns (अवलोकन, पुनरावलोकन, आत्मावलोकन) drop
+                # final /a/ (-lokan), unlike Nepali -कन converbs/infinitives.
+                if _suf == "कन" and orth.endswith("लोकन"):
+                    continue
                 return ("C6-SR", True, "suffix-forced retain (R5.5) -%s -> RETAIN" % _suf)
     if orth in HALANTA_FINAL:
         return ("C6-H", False, "confirmed traditional halanta (exception) -> DELETE")
@@ -500,7 +505,11 @@ def ground_truth(orth, tags):
     if _eff.endswith("य") and not has_virama(_eff):
         return True
     if orth.endswith(_SUFFIX_RETAIN_TUPLE):
-        return True
+        for _suf in _SUFFIX_RETAIN_TUPLE:
+            if orth.endswith(_suf):
+                if _suf == "कन" and orth.endswith("लोकन"):
+                    continue
+                return True
     if orth in HALANTA_FINAL:
         return False
     if orth in RETAIN_FINAL:

@@ -109,11 +109,28 @@ def run():
             len(problems), problems[0][:120])
     checks.append(("lexicon + Gold schema", _schema_ok))
 
+    def _neural_ok():
+        from .core import neural_g2p as _ng
+        import os
+        m = _ng.default_model()
+        if m is None:
+            return False, "neural_g2p_v3.b64 bundle missing"
+        total_bytes = getattr(m, "total_bytes", None)
+        if total_bytes is None:
+            total_bytes = os.path.getsize(m.path)
+        sz_kb = total_bytes / 1024.0
+        n_models = len(getattr(m, "models", [m]))
+        return (m.n_params > 0 and m.version in (1, 2, 3)), (
+            "NSPC_NT%d models=%d params=%d size=%.1fKB int8=%s backend=%s"
+            % (m.version, n_models, m.n_params, sz_kb, m.is_int8, m.backend)
+        )
+    checks.append(("neural G2P transformer loads", _neural_ok))
+
     # Representative smoke words -> valid phones.
     def _smoke():
         bad = []
         for w in ("विकास", "अक्सर", "वा", "फिल्म", "पक्ष", "तिमी गर",
-                  "बसबाट ओर्लेर यहाँ बस"):
+                  "बसबाट ओर्लेर यहाँ बस", "अमरनाथ", "गुणस्तर"):
             recs = _text.phonemize_text(w)
             for r in recs:
                 for tok in r["tokens"]:
@@ -122,7 +139,7 @@ def run():
                                    % (r["text"], r["tokens"], tok))
         if bad:
             return False, "; ".join(bad[:3])
-        return True, "7 representative inputs -> valid canonical phones"
+        return True, "9 representative inputs -> valid canonical phones"
     checks.append(("smoke words valid", _smoke))
 
     all_ok = True

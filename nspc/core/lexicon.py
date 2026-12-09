@@ -27,6 +27,7 @@ from . import rules as _rules
 from . import resources as _res
 from . import schwa_scope as _schwa_scope
 from . import composition as _composition
+from . import neural_g2p as _neural
 # (2026-09-15, audit 3.3) u5 is now a single module-level import. It used to
 # be re-imported lazily at five call sites for no reason: lexicon -> u5_reference
 # -> rules is acyclic (rules does NOT import lexicon or u5_reference), so there
@@ -168,6 +169,44 @@ def _phonetic(tokens, mode):
     if mode == 'phonetic':
         return _rules._apply_phonetic_cleanup(tokens)
     return tokens
+
+
+from .numbers import CARDINALS_0_99 as _CARDINALS_0_99
+
+_CLOSED_CARDINAL_WORDS = frozenset(_CARDINALS_0_99.values())
+
+
+def _maybe_neural_refine(s, tokens, tags, eval_mode, override, use_neural,
+                         steps=None):
+    """Optionally refine rule-path phones using the NSPC Tiny Neural Transformer.
+
+    Only fires on normal production rule-fallback paths (never overrides CLR
+    sentence-context heteronyms, verified lexicon entries, closed-class Nepali
+    cardinal number words, lexical/relational host compositions, or non-NORMAL
+    leakage-free rule-evaluation modes).
+    Returns (tokens, tags).
+    """
+    if eval_mode != "NORMAL" or override is not None:
+        return tokens, tags
+    if s in _CLOSED_CARDINAL_WORDS:
+        return tokens, tags
+    if steps and any(
+        st.startswith(("lexical_host", "relational_boundary:"))
+        for st in steps
+    ):
+        return tokens, tags
+    enabled = _neural.is_enabled() if use_neural is None else bool(use_neural)
+    if not enabled:
+        return tokens, tags
+    model = _neural.default_model()
+    if model is None:
+        return tokens, tags
+    ntoks, meta = model.refine_rule_phones(s, tokens)
+    if meta.get("changed"):
+        tags = dict(tags)
+        tags["neural_refined"] = True
+        return ntoks, tags
+    return tokens, tags
 
 # Seed runtime resource name (exported from data/lexicon_seed_source.xlsx).
 _SEED_RESOURCE = "seed_lexicon.tsv"
@@ -416,7 +455,7 @@ class Lexicon:
         return entry
 
     def process(self, word, mode='default', prev=None, nxt=None,
-                eval_mode="NORMAL", window=None):
+                eval_mode="NORMAL", window=None, use_neural=None):
         """Return (tokens, tags, branch, retain, source).
 
         source = 'lexicon' if found, else 'rule' (U5 fallback).
@@ -523,6 +562,10 @@ class Lexicon:
                     branch, retain, _ = override
                 else:
                     branch, retain, note = u5(s, tags)
+                tokens, tags = _maybe_neural_refine(
+                    s, tokens, tags, eval_mode, override, use_neural,
+                    steps=steps,
+                )
                 tokens = _phonetic(tokens, mode)
                 return (tokens, tags, branch, retain, "rule")
             if entry.get("tokens") is not None:
@@ -620,6 +663,10 @@ class Lexicon:
             branch, retain, _ = override
         else:
             branch, retain, note = u5(s, tags)
+        tokens, tags = _maybe_neural_refine(
+            s, tokens, tags, eval_mode, override, use_neural,
+            steps=steps,
+        )
         tokens = _phonetic(tokens, mode)
         return (tokens, tags, branch, retain, "rule")
 
@@ -639,10 +686,11 @@ def default():
 
 
 def process(word, mode='default', prev=None, nxt=None, eval_mode="NORMAL",
-            window=None):
+            window=None, use_neural=None):
     """Module-level convenience for lexicon.process. Accepts the same optional
     prev/nxt context arguments as the instance method so a single word can be
     resolved with CLR context exactly like an occurrence inside a sentence.
     eval_mode threads the leakage-free evaluation contract (N1 fix)."""
     return default().process(word, mode=mode, prev=prev, nxt=nxt,
-                             eval_mode=eval_mode, window=window)
+                             eval_mode=eval_mode, window=window,
+                             use_neural=use_neural)
