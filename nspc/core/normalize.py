@@ -330,6 +330,7 @@ _ENGLISH_LOAN_ENDINGS = (
     "\u092a\u093e\u0930\u094d\u0915",  # पार्क (-park): फुडपार्क, बसपार्क, ड्रिमपार्क
     "\u0935\u0930\u094d\u0915",        # वर्क (-work): नेटवर्क, फ्रेमवर्क, होमवर्क, फिल्डवर्क
     "\u092e\u093e\u0930\u094d\u0915",  # मार्क (-mark): डेनमार्क, ट्रेडमार्क, बुकमार्क, वाटरमार्क
+    "\u0915\u094d\u0930\u093f\u092a\u094d\u0938\u0928",  # क्रिप्सन (-cription): सब्सक्रिप्सन, प्रेसक्रिप्सन, डिस्क्रिप्सन
 )
 # Rejected destructive candidates (owner directive 2026-09-19), NOT added:
 #   -ली/-अल्ली (नेपाली, खाली, जङ्गली), -इक (दैनिक, आर्थिक, सामाजिक),
@@ -740,7 +741,10 @@ def ends_in_verb_suffix(s):
         stem_cps = list(stem)
         if not stem_cps:
             return False
-        if len(stem_cps) >= 5 and VI_RAMA not in stem_cps:
+        # Only English letter-name acronyms ending in एन (एनआरएन, ओआरएसएन, सिएनएन)
+        # are non-verbs; genuine long compound verbs (गरिदिएन, पठाइदिएन, देखाइएन,
+        # थाहापाएर, पछुताएर) must retain their final inherent /a/.
+        if s.endswith(("आरएन", "एसएन", "एनएन", "एमएन", "एलएन", "एफएन")):
             return False
         return True
     if cps[-2] == _EE_AI_MATRA and cps[-1] == "\u0928":
@@ -1016,7 +1020,7 @@ def verb_final_live(word):
         stem_cps = list(stem)
         if not stem_cps:
             return False
-        if len(stem_cps) >= 5 and VI_RAMA not in stem_cps:
+        if NFC(word).endswith(("आरएन", "एसएन", "एनएन", "एमएन", "एलएन", "एफएन")):
             return False
         return True
     if cps[-2] == _EE_AI_MATRA and cps[-1] == "\u0928":

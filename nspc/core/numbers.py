@@ -269,11 +269,18 @@ _OPAQUE_RE = re.compile(r"[०-९0-9]+(?:[-\u2013\u2014/\.][०-९0-9]+)+")
 _ZONES = "मेची|कोशी|सगरमाथा|जनकपुर|बागमती|नारायणी|गण्डकी|धवलागिरी|धौलागिरी|लुम्बिनी|राप्ती|भेरी|कर्णाली|सेती|महाकाली|मे|को|स|ज|बा|ना|ग|ध|लु|रा|भे|क|से|म"
 _PROVINCES = r"बागमती|गण्डकी|लुम्बिनी|कर्णाली|सुदूरपश्चिम|कोशी|मधेश|प्रदेश\s*[०-९0-9]+"
 
-# Old system: Zone (1-2 chars) + space + Lot (1-3 digits) + space + Type (1-2 chars) + space + Number (1-4 digits)
-_OLD_PLATE_RE = re.compile(rf"({_ZONES})\s+([०-९0-9]{{1,3}})\s+([^\s०-९0-9]{{1,4}})\s+([०-९0-9]{{1,4}})")
+# Old system: Zone (standalone token) + space + Lot (1-3 digits) + space + Type (1-2 chars) + space + Number (1-4 digits)
+_OLD_PLATE_RE = re.compile(rf"(?<!\S)({_ZONES})\s+([०-९0-9]{{1,3}})\s+([^\s०-९0-9]{{1,3}})\s+([०-९0-9]{{1,4}})(?!\S)")
 
-# New system: Province + optional "प्रदेश" + space + Lot (with optional dash) + space + Type + space + Number
-_NEW_PLATE_RE = re.compile(rf"((?:{_PROVINCES})(?:\s+प्रदेश)?)\s+([०-९0-9]{{2,3}}(?:-[०-९0-9]{{2,3}})?)\s+([^\s०-९0-9]{{1,4}})\s+([०-९0-9]{{1,4}})")
+# New system: Province (standalone token) + optional "प्रदेश" + space + Lot (with optional dash) + space + Type + space + Number
+_NEW_PLATE_RE = re.compile(rf"(?<!\S)((?:{_PROVINCES})(?:\s+प्रदेश)?)\s+([०-९0-9]{{2,3}}(?:-[०-९0-9]{{2,3}})?)\s+([^\s०-९0-9]{{1,3}})\s+([०-९0-9]{{1,4}})(?!\S)")
+
+# Common Nepali quantity/unit words that can follow a number after a zone/province
+# name (e.g. "बागमती २ लाख ५० हजार", "कोशी १० सय ५") and are NEVER vehicle plate types.
+_PLATE_NON_TYPE_WORDS = frozenset({
+    "सय", "हजार", "लाख", "करोड", "अर्ब", "खर्ब", "वटा", "जना", "वर्ष", "साल",
+    "दिन", "गते", "बजे", "वडा", "अंक", "भाग", "किलो", "तला", "र", "वा", "मा",
+})
 
 # Thousand-separators / grouping marks to strip before parsing. Nepali uses
 # the lakh/crore comma system (1,50,000) which must be removed so the math
@@ -669,11 +676,15 @@ def normalize_numbers_in_text(text, formal=False):
 
     # Vehicle number plates FIRST, so they are not consumed by the normal digit matcher.
     def _new_plate_replacer(m):
+        if m.group(3) in _PLATE_NON_TYPE_WORDS:
+            return m.group(0)
         lot = " ".join(verbalize_digit_by_digit(m.group(2)))
         num = " ".join(verbalize_digit_by_digit(m.group(4)))
         return f"{m.group(1)} {lot} {m.group(3)} {num}"
-        
+
     def _old_plate_replacer(m):
+        if m.group(3) in _PLATE_NON_TYPE_WORDS:
+            return m.group(0)
         lot = " ".join(verbalize_digit_by_digit(m.group(2)))
         num = " ".join(verbalize_digit_by_digit(m.group(4)))
         return f"{m.group(1)} {lot} {m.group(3)} {num}"

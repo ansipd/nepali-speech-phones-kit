@@ -80,7 +80,7 @@ _NO_INSERT_EXACT_VIB = frozenset((
 _NO_INSERT_PREFIX_TAILS = (
     "नाथ", "सिंह", "सामान", "सम्म", "हरू", "हरु", "भन्दा", "बाट", "देखि",
     "तिर", "तर्फ", "सँग", "संग", "बिना", "विना", "बारे", "बाहेक", "माथि", "भित्र",
-    "मात्र", "मुक्त", "युक्त", "रूप", "रुप", "मारा", "क्षेत्र", "पर्ने", "पालुवा",
+    "मात्र", "मुक्त", "युक्त", "रूप", "रुप", "मारा", "क्षेत्र", "पर्ने", "पालुवा", "कोट", "घाटा",
 )
 
 # Standard Nepali grammatical verb/participle endings where final inherent /a/
@@ -567,6 +567,17 @@ def _refine_with_predictor(
             p_val = 1
         # Standard Nepali verb-final schwa guard (-ेन/-एन/-िन/-इन/-ेर/-एर/-ुन/-उन)
         elif keep_verb_final and cidx == last_sw_idx and r_val == 1 and p_val == 0:
+            p_val = 1
+        # Conjunct-र guard: never drop schwa on ्+र (राष्ट्रविरोधी, केन्द्रबिन्दु)
+        # unless followed by य (ट्रयाक/ग्र्याजुएट), which rules already handle.
+        elif (
+            r_val == 1
+            and p_val == 0
+            and cidx >= 2
+            and s[cidx] == "र"
+            and s[cidx - 1] == "\u094d"
+            and not (cidx + 1 < len(s) and s[cidx + 1] == "य")
+        ):
             p_val = 1
         elif p_val != r_val:
             marg = m_drop if r_val == 1 else m_ins

@@ -384,20 +384,15 @@ _ANUSVARA_LEXICAL_OVERRIDES = {
     # ध्वंस family (user ruling n; matches sibling विध्वंश n)
     "ध्वंस": "n",             # LEXICAL_ROOT
     "ध्वंसात्मक": "n",        # DERIVATIONAL
-    # सारांश family (stays m — ा+ं+श tatsama, user ruling 2026-09-10).
-    # The long-matva ं->ँ rule below would nasalize ा+ं+श; सारांश is a
-    # ruled-m tatsama (lexicon pins the bare form; these override pins
-    # cover the inflections). Cf. अधिकांश/लाभांश n above.
-    "सारांश": "m",           # LEXICAL_ROOT (lexicon-pinned; belt+braces)
-    "सारांशको": "m",         # INFLECTIONAL (genitive)
-    "सारांशका": "m",         # INFLECTIONAL (plural genitive)
-    "सारांशमा": "m",         # INFLECTIONAL (locative)
-    "सारांशले": "m",         # INFLECTIONAL (ergative)
-    "सारांशलाई": "m",        # INFLECTIONAL (dative)
-    # वाक्यांश: same ा+ं+श tatsama environment as सारांश — stays m
-    # (conservative — no अंश n-propagation), protected from the
-    # long-vowel ं->ँ rule below.
-    "वाक्यांश": "m",          # LEXICAL_ROOT (वाक्य + अंश)
+    # सारांश / वाक्यांश family (owner ruling 2026-12-09: spoken dental n,
+    # matching अंश/वंश/अधिकांश/लाभांश/कंस/हंस -> -nsa).
+    "सारांश": "n",           # LEXICAL_ROOT (sa:ra:nsa)
+    "सारांशको": "n",         # INFLECTIONAL (genitive)
+    "सारांशका": "n",         # INFLECTIONAL (plural genitive)
+    "सारांशमा": "n",         # INFLECTIONAL (locative)
+    "सारांशले": "n",         # INFLECTIONAL (ergative)
+    "सारांशलाई": "n",        # INFLECTIONAL (dative)
+    "वाक्यांश": "n",          # LEXICAL_ROOT (वाक्य + अंश -> ba:kya:nsa)
     # खोंच (user ruling 2026-09-10): ो+ं+च — real-ं word (khonch),
     # NOT a ँ-misspelling. Lexical pin; the ो+ं rule would nasalize.
     "खोंच": "n",              # LEXICAL_ROOT
@@ -839,6 +834,20 @@ _COMPOUND_SUFFIXES = {
     # pre-existing output. Screened: Gold 3566/3566, 0 diffs on the 29,910-
     # output behaviour baseline.
     "सम्बन्धी",
+    # Hard-test verified productive compound suffixes (0 Gold collisions):
+    "कोट", "सञ्चार", "संचार", "निर्वाचन", "बिक्री", "दौड", "थर",
+    "जङ्घा", "जंघा", "नीतिज्ञ", "पुञ्ज", "पुंज",
+    "कप", "टप", "शप", "सप", "अप",
+    # Batch 2 derivational/loan suffixes (0 Gold collisions):
+    "विरोधी", "रहित", "विहीन", "बिहीन", "परक", "मार्क",
+    # Batch 4 legal/medical/scientific/financial compound second elements (0 Gold collisions):
+    "विद्", "प्रणाली", "घाटा", "संश्लेषण", "वृद्धि", "शास्त्री",
+    "डाइअक्साइड", "बैंक", "राष्ट्र", "गृह", "संस्कृति", "हिंसा",
+    "संस्था", "संसार",
+    # Batch 5 modern hybrid English-Nepali loan second elements (0 Gold collisions):
+    "स्ट्रिम", "स्टोर", "कोड", "सफ्ट", "टु",
+    # Strict-test verified compound second elements (0 Gold collisions):
+    "कल्याण", "पख", "डेभलपमेन्ट", "डेभलपर", "क्राइम", "ड्राइभ",
 }
 
 # ---- English-loan compound second elements ----------------------------------
@@ -1055,7 +1064,7 @@ _COMPOUND_HOST_DROP = {"वाला", "वाल",
 # dead-final "s r a m" and still drops: श्रममन्त्री -> s r a m m a n t r i);
 # native rhyming/reduplicative pairs (भेटघाट, लुटपाट) are NOT in this set and
 # keep the R7 close.
-_TATSAMA_OPEN_HEADS = {"गृह", "जन"}
+_TATSAMA_OPEN_HEADS = {"गृह", "जन", "द्रुत"}
 
 # Host-PRESERVE at a पार्क join (native ruling 2026-09-03, loan-suffix
 # gate): the बस of a बसपार्क compound KEEPS its inherent /a/ even when
@@ -1902,6 +1911,9 @@ def _classify_va(cps, i, tags=None):
         return "w"
     if _va_tail_word_end(cps, i, ("\u0935", "\u0947", "\u091c")) and word.startswith(("एयरवेज", "हाइवेज", "वेज")):
         return "w"
+    # English -well / -wel (-वेल: फेयरवेल, गुडवेल, ट्युबवेल, म्याक्सवेल, टावेल, हनिवेल, ओरवेल)
+    if _va_tail_word_end(cps, i, ("\u0935", "\u0947", "\u0932")) and not word.startswith(("नोवेल", "रुवेल")):
+        return "w"
     if tail.startswith("वर"):
         if (i >= 2 and word[i - 2:i + 2] in ("पावर", "टावर")) or (
             i == 1 and prev == "\u0906" and _va_tail_word_end(cps, i, ("\u0935", "\u0930"))
@@ -2429,6 +2441,7 @@ _LOAN_CLUSTERS = {
     ("प", "ग"),  # अपग्रेड -> ap-greD (upgrade: प closes before ग)
     ("ट", "फ"),  # प्लेटफर्म -> pleT-pharm (platform: ट closes before फ)
     ("ड", "ब"),  # ब्रोडब्यान्ड -> broD-bya:nD (broadband: ड closes before ब)
+    ("स", "क"),  # सब्सक्रिप्सन / प्रेसक्रिप्सन / डिस्क्रिप्सन (foreign-gated)
 }
 
 # Loan compound boundary clusters: fire when the word contains an English
@@ -2516,6 +2529,15 @@ def _medial_coda_schwa(cps, i, join_idx=None, foreign=False, tatsama=False,
     n = len(cps)
     if i <= 0 or i >= n - 1:
         return False
+    # English loan 'develop*' (डेभलप, डेभलपर, डेभलपमेन्ट, वेबडेभलपमेन्ट):
+    # fires even when develop* is the second member after a compound join_idx.
+    if cps[i] == "\u092d" and i >= 2 and cps[i - 2] == "\u0921" and cps[i - 1] == "\u0947" \
+            and i + 2 < n and cps[i + 1] == "\u0932" and cps[i + 2] == "\u092a":
+        return True
+    if cps[i] == "\u092a" and i >= 4 and cps[i - 4] == "\u0921" and cps[i - 3] == "\u0947" \
+            and cps[i - 2] == "\u092d" and cps[i - 1] == "\u0932" \
+            and i + 2 < n and cps[i + 1] == "\u092e" and cps[i + 2] == "\u0947":
+        return True
     if join_idx is not None and join_idx >= 0 and i >= join_idx:
         return False
     if cps[i] not in CONSONANT_BASE:
@@ -2532,6 +2554,14 @@ def _medial_coda_schwa(cps, i, join_idx=None, foreign=False, tatsama=False,
     # (निरंकुश -> nirankush, निरपेक्ष -> nirapekshya, निरन्तर -> nirantar).
     if i == 2 and _w.startswith("निर"):
         return False
+    # Standard Nepali verb stem बदलि* (बदलिन, बदलिनु, बदलिने, बदलियो, बदलिनसक्छ):
+    # syncopate द's inherent /a/ (badli-), preserving Gold's बदलिँदो (badali~do).
+    if i == 1 and _w.startswith("बदलि") and _w != "बदलिँदो":
+        return True
+    # रोजगार stem syncope (Gold: रोजगार = r o j g a: r, स्वरोजगारमा = s w a r o j g a: r m a:):
+    # ज drops its schwa before गार in रोजगार, बेरोजगार, स्वरोजगार, रोजगारमुखी, रोजगारमूलक.
+    if cps[i] == "\u091c" and i >= 2 and _w[i - 2:i + 4] == "रोजगार":
+        return True
 
     # (3b) Symmetry guard (native ruling 2026-09-19): in an EXACT-copy
     # reduplication X+X, only the FIRST copy's final consonant may close (the
@@ -2625,6 +2655,11 @@ def _medial_coda_schwa(cps, i, join_idx=None, foreign=False, tatsama=False,
         # /a/ — the same liveness mirror as the (ड,र) guard.
         if (cps[i], c2) == ("\u092d", "\u0930") and \
                 not _next_char_is_vowel(cps, c2_pos):
+            return False
+        # EXCEPT (स,फ): when फ is dead (फ्+ट in सफ्ट, माइक्रोसफ्ट, सफ्टवेयर, सफ्टकपी),
+        # स is the sole syllable nucleus of 'soft' and MUST keep its /a/.
+        if (cps[i], c2) == ("\u0938", "\u092b") and \
+                c2_pos + 1 < n and cps[c2_pos + 1] == VI_RAMA:
             return False
         return True
 
@@ -2799,6 +2834,11 @@ def _medial_coda_schwa(cps, i, join_idx=None, foreign=False, tatsama=False,
             if c2_pos + 2 < n and cps[c2_pos + 1] == "\u0919" \
                     and cps[c2_pos + 2] == VI_RAMA:
                 return False
+            # Infinitive verb -न + modal auxiliary सक्* / सके* (बदलिनसक्छ,
+            # बदलिनसक्दैन, सकिनसक्छ, मिसिनसक्छ, उभिनसक्छ): -न keeps its /a/.
+            _tail_s = _w[c2_pos:]
+            if _tail_s.startswith(("सक्", "सके")):
+                return False
         return True
     # (4) Joined full reduplication (CVC.CVC): the first copy's final consonant
     # closes the first syllable and is a coda (थरथर -> tharthar, बारबार ->
@@ -2850,6 +2890,12 @@ _LETTER_ACRONYM_SET = {
     # GOLD_DERIVED lexicon pin; listing it here makes that structural.
     "आईपीएल",
     "एनटिए",
+    # Batch 5 two-letter consonant-closing acronyms (0 Gold collisions):
+    "एमडी",       # MD
+    "एमपी",       # MP
+    "एफएम",       # FM
+    "एचडी",       # HD
+    "एलसी",       # LC
 }
 
 # Devanagari letter-names of the Latin alphabet, LONGEST-FIRST so the
@@ -2872,6 +2918,7 @@ _LETTER_NAME_UNITS = (
     "क्यु",    # Q
     "डब्ल्यू",  # W (long ū — डब्ल्यूएचओ = W-H-O)
     "डब्ल्यु",  # W
+    "डब्लु",    # W (short variant — डब्लुएचओ, डब्लुटीओ)
     "वाई",     # Y
     "वाइ",     # Y (short i)
     "जेड",     # Z
@@ -2884,15 +2931,23 @@ _LETTER_NAME_UNITS = (
     "एस",      # S
     "आर",      # R
     "सी",      # C
+    "सि",      # C (short i — एनआइसि, आइसीसी variants)
     "पी",      # P
+    "पि",      # P (short i — एपिआई, एनपिओ)
     "टी",      # T
+    "टि",      # T (short i — एनटिए, आइटी variants)
     "डी",      # D
+    "डि",      # D (short i — एफडिआइ, युएनडिपी)
     "जी",      # G
+    "जि",      # G (short i — एनजिओ)
     "के",      # K
     "जे",      # J
     "भी",      # B / V (both spellings occur: भीएफएक्स = BFX, भीआईपी = BIP)
+    "भि",      # B / V (short i)
     "बी",      # B
+    "बि",      # B (short i — एसबिआई, एनबिआई)
     "वी",      # V
+    "वि",      # V (short i)
     "यू",      # U (long ū — एमओयू = M-O-U)
     "यु",      # U
     "ई",       # E (एनईए = N-E-A, एसईई = S-E-E, ईआईए = E-I-A)
@@ -3069,7 +3124,7 @@ def _is_joined_reduplication(cps, i, word=None):
     # rhythm belongs to the stem (ghargharmai = ghar-ghar-mai, first copy
     # still closes).
     _s = word if word is not None else "".join(cps)
-    for _p in sorted(_POSTPOS_SET, key=len, reverse=True):
+    for _p in sorted(_POSTPOS_SET | {"हरू", "हरु"}, key=len, reverse=True):
         if len(_p) < len(_s) and _s.endswith(_p):
             _stem = _s[:-len(_p)]
             if len(_stem) >= 4:
@@ -3081,7 +3136,18 @@ def _is_joined_reduplication(cps, i, word=None):
 def _joined_redup_core(cps, i):
     """Half-split copy check on the exact cps given (no postposition logic)."""
     n = len(cps)
-    if n < 4 or n % 2 != 0:
+    if n < 4:
+        return False
+    # Vowel-ablaut CVC+CVC echo pairs (C₁[V₁]C₂ + C₁[V₂]C₂ with bare C₂):
+    # ठीकठाक, टिकटक, चुपचाप, फलफूल, हिपहप, चिटचाट, पिटपाट (0 Gold collisions).
+    # Checked before `n % 2 != 0` because asymmetric vowel pairs like टिकटक (len 5)
+    # have odd codepoint length.
+    if VI_RAMA not in cps:
+        _cs = [idx for idx, ch in enumerate(cps) if _is_consonant_base(ch)]
+        if len(_cs) == 4 and i == _cs[1] and _cs[1] + 1 == _cs[2] and \
+                cps[_cs[0]] == cps[_cs[2]] and cps[_cs[1]] == cps[_cs[3]]:
+            return True
+    if n % 2 != 0:
         return False
     half = n // 2
     if i != half - 1:
@@ -3341,6 +3407,9 @@ def _is_foreign_loan_host(word):
     if (len(_w_cps) >= 3 and _w_cps[-1] == "\u091a"
             and _w_cps[-2] == VI_RAMA
             and word not in _NATIVE_CH_END_EXCLUDE):
+        return True
+    # English coda hosts ending in स्क (डेस्कटप) or क्ड (लिंक्डइन) drop at join.
+    if word.endswith(("डेस्क", "डिस्क", "क्ड", "ल्ड")):
         return True
     from .lexicon import default as _default_lex
     _ent = _default_lex().lookup(word)
@@ -3654,7 +3723,20 @@ def _segmental_loop(cps, n, out, tags, retain, is_postposition,
             # the trailing 'a' we would otherwise have emitted so the matra
             # (handled in step 4) supplies the vowel instead.
             nxt = cps[i + len(ckey)] if i + len(ckey) < n else None
-            if nxt is not None and _is_matra(nxt) and tokens and tokens[-1] == "a":
+            # Common spelling variant श्रृ (श्र + ृ = शृ): emit single 's' before
+            # 'ri' instead of double-r 's r ri' (श्रृङ्खला, श्रृंगार, श्रृजना).
+            if ckey == ("\u0936", "\u094d", "\u0930") and nxt == "\u0943":
+                tokens = ["s"]
+            elif nxt is not None and _is_matra(nxt) and tokens and tokens[-1] == "a":
+                tokens.pop()
+            # Conjunct followed by independent अ/आ/ऋ replaces trailing /a/ (स्ट्यान्डअप -> s T y a: n D a p).
+            elif i > 0 and nxt in ("\u0905", "\u0906", "\u090b") and tokens and tokens[-1] == "a":
+                tokens.pop()
+            # English loan conjunct (क्ड/ल्ट/न्ड/प्ट) + -इन (लिंक्डइन, बिल्टइन, अप्टइन).
+            elif i > 0 and nxt == "\u0907" and _word[i + len(ckey):].startswith("इन") and \
+                    ckey in (("\u0915", "\u094d", "\u0921"), ("\u0932", "\u094d", "\u091f"),
+                             ("\u0928", "\u094d", "\u0921"), ("\u092a", "\u094d", "\u091f")) and \
+                    tokens and tokens[-1] == "a":
                 tokens.pop()
             # Fix (2026-08-09): when the conjunct's final member is itself DEAD
             # (a virama + consonant follows, e.g. न्ड् in झुन्ड्याइएको -> ड्+य),
@@ -3806,8 +3888,11 @@ def _segmental_loop(cps, n, out, tags, retain, is_postposition,
                 # (n a a: u n e, not n a: u n e). Medial compound joins
                 # (गैरआवासीय, घरआँगन, वनअधिकार) have i > 0 and stay unchanged.
                 if i > 0 and nxt in ("\u0905", "\u0906", "\u090b"):
-                    i += 1
-                    continue
+                    # सह + अ* (सहअध्यक्ष, सहअस्तित्व, सहअनुदान, सहअभियुक्त):
+                    # सह keeps its /a/ before independent अ -> s a h a a...
+                    if not (nxt == "\u0905" and _word[:i + 1] == "सह"):
+                        i += 1
+                        continue
                 # इ/ई (U+0907/U+0908) / उ/ऊ (U+0909/U+090A) after a live
                 # consonant base RETAIN the inherent /a/ (native ruling
                 # 2026-09-19, Torture Test fix #1): भ+इ -> "bh a i" (bhaireko),
@@ -3817,6 +3902,13 @@ def _segmental_loop(cps, n, out, tags, retain, is_postposition,
                 # genuine compound boundaries where the old delete is kept.
                 if nxt in ("\u0907", "\u0908", "\u0909", "\u090a") and \
                         _word in _INDEP_VOWEL_DELETE:
+                    i += 1
+                    continue
+                # English phrasal-verb -इन compounds (साइनइन, चेकइन, लगइन, ड्राइभइन, प्लगइन,
+                # लिंक्डइन, बिल्टइन, अप्टइन): host-final consonant closes directly into 'in'.
+                if i > 0 and nxt == "\u0907" and _word[i + 1:].startswith("इन") and (
+                        _word[:i + 1] in ("साइन", "चेक", "लग", "ड्राइभ", "प्लग", "ड्रप", "ट्युन")
+                        or (cps[i - 1] == VI_RAMA and cps[i] in ("\u0921", "\u091f"))):
                     i += 1
                     continue
             # live consonant with inherent /a/ UNLESS it is the FINAL consonant
@@ -4113,6 +4205,22 @@ def _segmental_loop(cps, n, out, tags, retain, is_postposition,
                     # Any compound containing "सिंह" (बहादुरसिंह, विक्रमसिंह, भूपालमानसिंह,
                     # अमरसिंह, नरसिंह): ं inside सिंह is always spoken velar /ng/.
                     _ov = "ng"
+                elif _ov is None and i >= 1 and (
+                    word_surface[i - 1:].startswith(("संस्था", "संसार", "संस्कृत", "संस्कार"))
+                    or (i >= 2 and word_surface[i - 2:].startswith("हिंसा"))
+                ):
+                    # Compound-internal संस्था/संसार/संस्कृत/संस्कार/हिंसा
+                    # (सहकारीसंस्था, संघसंस्था, शिक्षणसंस्था, लोकसंस्कृति, महिलाहिंसा,
+                    # घरेलुहिंसा, यौनहिंसा): keep spoken dental /n/ in the second element.
+                    _ov = "n"
+                elif _ov is None and i + 2 == n and (
+                    cps[i + 1] == "\u0936"
+                    or (cps[i + 1] == "\u0938" and i > 0 and _is_consonant_base(cps[i - 1]))
+                ):
+                    # Word-final ंश (अंश, वंश, सारांश, अधिकांश, लाभांश, वाक्यांश) and
+                    # short-अ ंस (कंस, हंस, राजहंस, परमहंस): spoken dental /n/
+                    # (owner ruling 2026-12-09). Long-matra ंस (सांस/बांस) stays nasalized.
+                    _ov = "n"
                 if _ov is not None:
                     nasal = _ov
                 # LONG-VOWEL ं = ँ-PRONUNCIATION (user ruling 2026-09-10):
@@ -4314,6 +4422,10 @@ def _compound_joins(s, cps):
                     _blocked = True
                     break
             if _blocked:
+                if _host.endswith(("लाई", "लाइ")) and suf in ("पनि", "नै", "समेत", "लगायत", "मात्र", "मात्रै"):
+                    _remaining = _host
+                    matched = True
+                    break
                 matched = False
                 break  # skip this suffix, don't record join
             join_idxs.add(_join)
@@ -4483,6 +4595,12 @@ def _compound_joins(s, cps):
                     if suf == "मान" and _remaining in _MAN_NOT_COMPOUND:
                         continue
                     _host = _remaining[:len(_remaining) - len(suf)]
+                    # असफल/असफलता/असफलताको is prefix अ- + सफल, NOT compound अस + फल.
+                    if suf == "फल" and _host == "अस":
+                        continue
+                    # परराष्ट्र keeps open पर- head (Gold: p a r a r a: s T r a).
+                    if suf == "राष्ट्र" and _host == "पर":
+                        continue
                     # स्थित (owner ruling 2026-11-06): productive ONLY after an
                     # ATTESTED STANDALONE host. "ललित पुर स्थित" is three joined
                     # WORDS; उप/अनुप/व्यव/अव्यव are bound Sanskrit PREFIXES, not
@@ -4510,6 +4628,10 @@ def _compound_joins(s, cps):
                             _blocked = True
                             break
                     if _blocked:
+                        if _host.endswith(("लाई", "लाइ")) and suf in ("समेत", "लगायत"):
+                            _remaining = _host
+                            matched = True
+                            break
                         continue
                     join_idxs.add(_join)
                     host_drops[_join] = _host_drops_at_join(_host, _join)
@@ -4599,7 +4721,25 @@ def _compound_joins(s, cps):
             _gj = _general_decomposable_join(_remaining)
             if _gj >= 0 and _gj not in join_idxs:
                 join_idxs.add(_gj)
-                host_drops[_gj] = True
+                host_drops[_gj] = _remaining[:_gj + 1] not in _TATSAMA_OPEN_HEADS
+            # Systemic dead-final English loan compound prefixes (9/9 Gold hits
+            # verified closed, 0 collisions): closes prefix-final bare consonant
+            # on unseen joined tech/English compounds (वेबडेभलपमेन्ट, वेबब्राउजर,
+            # साइबरक्राइम, साइबरहमला, गुगलड्राइभ, गुगलम्याप, डिजिटलपेमेन्ट,
+            # मोबाइलफोन, स्मार्टसिटी, सोसलमिडिया, क्लाउडस्टोरेज, पावरब्याङ्क).
+            for _lp in (
+                "वेब", "साइबर", "गुगल", "मोबाइल", "डिजिटल", "स्मार्ट", "सोसल",
+                "अनलाइन", "अफलाइन", "क्लाउड", "पावर", "एक्सेल", "ग्लोबल",
+                "भर्चुअल", "ओपन", "फुल", "हाफ", "सर्ट", "ब्लक", "लाइभ",
+            ):
+                if _remaining.startswith(_lp) and len(_remaining) >= len(_lp) + 2 \
+                        and _is_consonant_base(_remaining[len(_lp)]):
+                    _lp_j = len(_lp) - 1
+                    if _lp_j not in join_idxs and _is_consonant_base(_remaining[_lp_j]):
+                        join_idxs.add(_lp_j)
+                        host_drops[_lp_j] = True
+                        _foreign_host = True
+                    break
             break
 
     # --- Curated compound joins (Gemini review #3, user-authorized) ----------

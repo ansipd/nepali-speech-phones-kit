@@ -101,8 +101,9 @@ RETAIN_FINAL = {"पुस्तकालय", "अर्थशास्त्�
 #   ता    वीरता -> veerta, मानवता -> maanabtaa      (abstract-noun suffix)
 # NOTE (2026-08-13): तः stays in SUFFIX_RETAIN_SET for the त schwa retention.
 # The visarga ः itself is silent per NSPC Visarga Policy — no H is emitted.
-#   ंश    अंश -> ansa, वंश -> bansa, अधिकांश -> adhikaansa, सारांश -> saaraamsa
-SUFFIX_RETAIN_SET = {"सर्ग", "स्थ", "कन", "तः", "ता", "\u0902\u0936"}
+#   ंश/ंस अंश -> ansa, वंश -> bansa, सारांश -> saaraansa, कंस -> kansa, हंस -> hansa
+#   गृह   सभागृह -> sabha:griha, कारागृह -> ka:ra:griha, हरितगृह -> haritgriha
+SUFFIX_RETAIN_SET = {"सर्ग", "स्थ", "कन", "तः", "ता", "\u0902\u0936", "\u0902\u0938", "गृह"}
 
 # -एर/-ेर converb (participle) stems (2026-09-11 compound/join review).
 # Corpus-attested X+ेर forms whose gold phones RETAIN the final /a/
@@ -340,8 +341,8 @@ def u5(orth, tags):
     if tags.get("conjunct"):
         if tags.get("lneg") or orth in L_NEG:
             return ("C1-Lneg", False, "conjunct + L_neg (Newar/surname) -> DELETE")
-        if orth.endswith(("न्ज", "न्जा", "ञ्ज")):
-            return ("C5", False, "foreign -न्ज/-ञ्ज conjunct-final loan -> DELETE")
+        if orth.endswith(("न्ज", "न्जा", "गञ्ज")):
+            return ("C5", False, "foreign -न्ज/-गञ्ज conjunct-final loan -> DELETE")
         if tags.get("foreign") and not tags.get("donor_schwa"):
             return ("C5", False, "foreign loan ending in conjunct -> DELETE (donor)")
         return ("C1", True, "conjunct-final -> RETAIN (phonotactic)")
@@ -424,6 +425,10 @@ def u5(orth, tags):
                 # final /a/ (-lokan), unlike Nepali -कन converbs/infinitives.
                 if _suf == "कन" and orth.endswith("लोकन"):
                     continue
+                if _suf == "\u0902\u0938" and len(orth) >= 3 and orth[-3] in (
+                    "\u093e", "\u0940", "\u0942", "\u0947", "\u0948", "\u094b", "\u094c"
+                ):
+                    continue
                 return ("C6-SR", True, "suffix-forced retain (R5.5) -%s -> RETAIN" % _suf)
     if orth in HALANTA_FINAL:
         return ("C6-H", False, "confirmed traditional halanta (exception) -> DELETE")
@@ -466,7 +471,7 @@ def ground_truth(orth, tags):
     if tags.get("conjunct"):
         if tags.get("lneg") or orth in L_NEG:
             return False
-        if orth.endswith(("न्ज", "न्जा", "ञ्ज")):
+        if orth.endswith(("न्ज", "न्जा", "गञ्ज")):
             return False
         if tags.get("foreign") and not tags.get("donor_schwa"):
             return False
@@ -508,6 +513,10 @@ def ground_truth(orth, tags):
         for _suf in _SUFFIX_RETAIN_TUPLE:
             if orth.endswith(_suf):
                 if _suf == "कन" and orth.endswith("लोकन"):
+                    continue
+                if _suf == "\u0902\u0938" and len(orth) >= 3 and orth[-3] in (
+                    "\u093e", "\u0940", "\u0942", "\u0947", "\u0948", "\u094b", "\u094c"
+                ):
                     continue
                 return True
     if orth in HALANTA_FINAL:

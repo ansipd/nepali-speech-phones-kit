@@ -280,6 +280,56 @@ def test_standard_nepali_error_regressions():
         "फाइभजी": "ph a: i bh j i",
         "बजी": "b a j i",
         "च्याटजीपीटी": "c y a: T j i p i T i",
+        # Round 4: 337-word hard test fixes (all systemic)
+        "द्रुतमार्ग": "d r u t a m a: r g a",
+        "द्रुतगति": "d r u t a g a t i",
+        "द्रुत": "d r u t",
+        "गरिदिएन": "g a r i d i e n a",
+        "भनिदिएन": "bh a n i d i e n a",
+        "पठाइदिएन": "p a Th a: i d i e n a",
+        "देखाइदिएन": "d e kh a: i d i e n a",
+        "देखाइएन": "d e kh a: i e n a",
+        "पछुताएर": "p a ch u t a: e r a",
+        "एनआरएन": "e n a: r e n",
+        "बदलिन": "b a d l i n a",
+        "बदलिनु": "b a d l i n u",
+        "बदलिने": "b a d l i n e",
+        "बदलिनसक्छ": "b a d l i n a s a k ch a",
+        "बदलिनसक्दैन": "b a d l i n a s a k d ai n a",
+        "बदलिँदो": "b a d a l i~ d o",
+        "सकिनसक्छ": "s a k i n a s a k ch a",
+        "मिसिनसक्छ": "m i s i n a s a k ch a",
+        "असफल": "a s a ph a l",
+        "असफलता": "a s a ph a l t a:",
+        "राजनीतिज्ञ": "r a: j n i t i g y a",
+        "किरणपुञ्ज": "k i r a N p u n j a",
+        "श्रृङ्खला": "s ri ng kh a l a:",
+        "श्रृंखला": "s ri ng kh a l a:",
+        "श्रृंगार": "s ri ng g a: r",
+        "आमसञ्चार": "a: m s a n c a: r",
+        "आमनिर्वाचन": "a: m n i r b a: c a n",
+        "खरिदबिक्री": "kh a r i d b i k r i",
+        "भागदौड": "bh a: g d au D",
+        "ठीकठाक": "Th i k Th a: k",
+        "टिकटक": "T i k T a k",
+        "टिकटकमा": "T i k T a k m a:",
+        "पाँचथर": "p a:~ c th a r",
+        "जाजरकोट": "j a: j a r k o T",
+        "कञ्चनजङ्घा": "k a n c a n j a ng gh a:",
+        "स्ट्यान्डअप": "s T y a: n D a p",
+        "लिंक्डइन": "l i ng k D i n",
+        "साइनइन": "s a: i n i n",
+        "वर्ल्डकप": "w a r l D k a p",
+        "डेस्कटप": "D e s k T a p",
+        "सब्सक्रिप्सन": "s a b s k r i p s a n",
+        "प्रेसक्रिप्सन": "p r e s k r i p s a n",
+        "फेयरवेल": "ph e y a r w e l",
+        "वर्क": "w a r k",
+        "वर्कशप": "w a r k s a p",
+        "वर्कसप": "w a r k s a p",
+        "माइक्रोसफ्ट": "m a: i k r o s a ph T",
+        "संभवतः": "s a m bh a b a t a",
+        "संभावना": "s a m bh a: b a n a:",
     }
     for word, want in expected.items():
         got = " ".join(lx.process(word, use_neural=True)[0])
@@ -289,4 +339,107 @@ def test_standard_nepali_error_regressions():
     assert m is not None
     assert " ".join(m.phonemize_word("अज्ञातवास")[0]) == "a g y a: t w a: s"
     assert " ".join(m.phonemize_word("संभावना")[0]) == "s a m bh a: b a n a:"
+
+
+def test_batches_1_to_5_regressions():
+    """Autonomous stress-test Batches 1-5 regression guards."""
+    from nspc.core import numbers as _num
+
+    # Batch 1: License plates must NOT hijack adjacent Nepali currency/quantity phrases
+    assert _num.normalize_numbers_in_text("आज १ करोड २५ लाख ५० हजार ५ सय") == (
+        "आज एक करोड पच्चिस लाख पचास हजार पाँच सय"
+    )
+    assert _num.normalize_numbers_in_text("बागमती १ करोड २५ लाख") == (
+        "बागमती एक करोड पच्चिस लाख"
+    )
+    assert "एक दुई तीन चार" in _num.normalize_numbers_in_text("बा २ प १२३४")
+    assert "पाँच छ सात आठ" in _num.normalize_numbers_in_text("बागमती प्रदेश ०२-०३४ प ५६७८")
+
+    lx = _lex.default()
+    expected = {
+        # Batch 2: deep morphology, stacked postpositions, रोजगार syncope, echo plurals
+        "रोजगारमुखी": "r o j g a: r m u kh i",
+        "रोजगारमूलक": "r o j g a: r m u l a k",
+        "बेरोजगार": "b e r o j g a: r",
+        "राष्ट्रविरोधी": "r a: s T r a b i r o dh i",
+        "दोषरहित": "d o s r a h i t",
+        "अर्थविहीन": "a r th a b i h i n",
+        "सूचनापरक": "s u c a n a: p a r a k",
+        "ल्यान्डमार्क": "l y a: n D m a: r k",
+        "ठीकठाकहरू": "Th i k Th a: k h a r u",
+        "टिकटकहरू": "T i k T a k h a r u",
+        "नागरिकहरूलाईसमेत": "n a: g a r i k h a r u l a: i s a m e t",
+        "नागरिकहरूलाईपनि": "n a: g a r i k h a r u l a: i p a n i",
+        # Batch 3: complex passive/causative/modal/honorific verbs
+        "गरिँदैछ": "g a r i~ d ai ch a",
+        "बदलिनुपर्दछ": "b a d l i n u p a r d a ch a",
+        "गर्नसक्नेछैन": "g a r n a s a k n e ch ai n a",
+        "आइपुगेन": "a: i p u g e n a",
+        "नखानुहोस्": "n a kh a: n u h o s",
+        # Batch 4: legal/medical/scientific/financial compounds + compound-internal anusvara n + *गृह
+        "कानुनविद्": "k a: n u n b i d",
+        "पाचनप्रणाली": "p a: c a n p r a N a: l i",
+        "निर्वाचनप्रणाली": "n i r b a: c a n p r a N a: l i",
+        "व्यापारघाटा": "b y a: p a: r gh a: T a:",
+        "बजेटघाटा": "b a j e T gh a: T a:",
+        "प्रकाशसंश्लेषण": "p r a k a: s s a m s l e s a N",
+        "आर्थिकवृद्धिदर": "a: r th i k b ri d dh i d a r",
+        "राजनीतिशास्त्री": "r a: j n i t i s a: s t r i",
+        "कार्बनडाइअक्साइड": "k a: r b a n D a: i a k s a: i D",
+        "नेपालराष्ट्रबैंक": "n e p a: l r a: s T r a b ai ng k",
+        "परराष्ट्र": "p a r a r a: s T r a",
+        "हरितगृह": "h a r i t g ri h a",
+        "सभागृह": "s a bh a: g ri h a",
+        "कारागृह": "k a: r a: g ri h a",
+        "सहकारीसंस्था": "s a h a k a: r i s a n s th a:",
+        "शिक्षणसंस्था": "s i k ch y a N s a n s th a:",
+        "लोकसंस्कृति": "l o k s a n s k ri t i",
+        "महिलाहिंसा": "m a h i l a: h i n s a:",
+        "यौनहिंसा": "y au n h i n s a:",
+        # Batch 5: short-i acronyms, 2-letter acronyms, hybrid loans, audited AUTO lexicon rows
+        "एसबिआई": "e s b i a: i",
+        "एनआइसि": "e n a: i s i",
+        "एपिआई": "e p i a: i",
+        "एफडिआइ": "e ph D i a: i",
+        "डब्लुएचओ": "D a b l u e c o",
+        "एमडी": "e m D i",
+        "एमडीले": "e m D i l e",
+        "एफएममा": "e ph e m m a:",
+        "लाइभस्ट्रिम": "l a: i bh s T r i m",
+        "एपस्टोर": "e p s T o r",
+        "क्यूआरकोड": "k y u a: r k o D",
+        "प्लसटु": "p l a s T u",
+        "माइक्रोसफ्टमा": "m a: i k r o s a ph T m a:",
+        "माइक्रोसफ्टको": "m a: i k r o s a ph T k o",
+        "माइक्रोसफ्टले": "m a: i k r o s a ph T l e",
+        "माइक्रोसफ्टद्वारा": "m a: i k r o s a ph T d w a: r a:",
+        "एनसफ्ट": "e n s a ph T",
+        "फिनसफ्ट": "ph i n s a ph T",
+        "पिपुलसफ्ट": "p i p u l s a ph T",
+        "वर्कस्टेशन": "w a r k s T e s a n",
+        "वर्कबेन्च": "w a r k b e n c",
+        # Strict-test owner rulings (2026-12-09)
+        "सहअस्तित्व": "s a h a a s t i t w a",
+        "सहअध्यक्ष": "s a h a a dh y a k ch y a",
+        "सहअनुदान": "s a h a a n u d a: n",
+        "समाजकल्याण": "s a m a: j k a l y a: N",
+        "बालकल्याण": "b a: l k a l y a: N",
+        "कंस": "k a n s a",
+        "हंस": "h a n s a",
+        "सारांश": "s a: r a: n s a",
+        "अंश": "a n s a",
+        "वंश": "b a n s a",
+        "अधिकांश": "a dh i k a: n s a",
+        "वाक्यांश": "b a: k y a: n s a",
+        "वेबडेभलपमेन्ट": "w e b D e bh l a p m e n T",
+        "डेभलपमेन्ट": "D e bh l a p m e n T",
+        "डेभलपर": "D e bh l a p a r",
+        "साइबरक्राइम": "s a: i b a r k r a: i m",
+        "गुगलड्राइभ": "g u g a l D r a: i bh",
+        "गुगलम्याप": "g u g a l m y a: p",
+        "डिजिटलपेमेन्ट": "D i j i T a l p e m e n T",
+    }
+    for word, want in expected.items():
+        got = " ".join(lx.process(word, use_neural=True)[0])
+        assert got == want, f"{word}: got {got!r}, want {want!r}"
 
