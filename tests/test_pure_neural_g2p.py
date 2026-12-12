@@ -120,7 +120,9 @@ class TestPureNeuralG2P(unittest.TestCase):
             "पिउन": "p i u n a",
             "जिउन": "j i u n a",
             "सिउन": "s i u n a",
+            "छुन": "ch u n a",
             "मालवेर": "m a: l w e r",
+            "स्पाइवेर": "s p a: i w e r",
             "फर्मवेर": "ph a r m w e r",
             "चेकपोस्ट": "c e k p o s T",
             "ब्याङ्क": "b y a: ng k",
@@ -133,6 +135,38 @@ class TestPureNeuralG2P(unittest.TestCase):
         for w, exp in expected.items():
             got = " ".join(self.model.phonemize_word(w))
             self.assertEqual(got, exp, f"Mismatch for {w}: got {got!r}, expected {exp!r}")
+
+    def test_sentence_context_homographs(self) -> None:
+        """Pure neural 3-word context Conformer must disambiguate 2-character homographs in sentences."""
+        cases = [
+            ("मीठो धुन बज्यो।", "धुन", "dh u n"),
+            ("हात धुन गएँ।", "धुन", "dh u n a"),
+            ("बाँसुरीको धुन सुन्दा राम्रो लाग्छ।", "धुन", "dh u n"),
+            ("भाँडा धुन सकियो।", "धुन", "dh u n a"),
+            ("आय कर तिर्नुपर्छ।", "कर", "k a r"),
+            ("यो काम कर।", "कर", "k a r a"),
+            ("शुद्ध सुन महँगो छ।", "सुन", "s u n"),
+            ("मेरो कुरा सुन।", "सुन", "s u n a"),
+            ("रात्रि बस आयो।", "बस", "b a s"),
+            ("यहाँ चुपचाप बस।", "बस", "b a s a"),
+            ("प्रहरी बल प्रयोग भयो।", "बल", "b a l"),
+            ("आगो बल।", "बल", "b a l a"),
+            ("अर्काको भर पर्छ।", "भर", "bh a r"),
+            ("पानी भर।", "भर", "bh a r a"),
+            ("आजको दिन रमाइलो छ।", "दिन", "d i n"),
+            ("पैसा दिन गएँ।", "दिन", "d i n a"),
+            ("चराको पर खस्यो।", "पर", "p a r"),
+            ("उहाँ पर बस्नुहुन्छ।", "पर", "p a r a"),
+            ("उनी रुन थालिन्।", "रुन", "r u n a"),
+            ("आगो छुन पाइँदैन।", "छुन", "ch u n a"),
+        ]
+        for sent, target, exp in cases:
+            out = dict(self.model.phonemize_sentence(sent))
+            self.assertIn(target, out, f"Target {target!r} missing in sentence {sent!r}")
+            got = " ".join(out[target])
+            self.assertEqual(
+                got, exp, f"Homograph mismatch for {target!r} in {sent!r}: got {got!r}, expected {exp!r}"
+            )
 
     def test_numerals_hyphens_and_long_words(self) -> None:
         """Numerals/ordinals, decimals, times, abbreviations, decomposed vowels, Latin/mixed, and >48-char inputs."""

@@ -32,6 +32,7 @@ from . import pure_neural_subword as _pns
 _CORE_DIR = os.path.dirname(os.path.abspath(__file__))
 _DATA_DIR = os.path.join(os.path.dirname(_CORE_DIR), "data")
 _DEFAULT_BUNDLE_PATH = os.path.join(_DATA_DIR, "pure_neural_g2p_v1.b64")
+_DEFAULT_CONTEXT_BUNDLE_PATH = os.path.join(_DATA_DIR, "pure_neural_context_v1.b64")
 _KERNEL_SO_PATH = os.path.join(_CORE_DIR, "_pure_neural_kernel.so")
 
 _SQRT_2_OVER_PI = 0.7978845608028654
@@ -439,6 +440,22 @@ class PureNeuralG2PEnsemble:
     def phonemize_word(self, word: str) -> List[str]:
         return _phonemize_with_predictor(self, word)
 
+    def phonemize_word_in_context(
+        self,
+        word: str,
+        prev_word: str = "",
+        next_word: str = "",
+        context_model: Optional[Union[PureNeuralG2PModel, PureNeuralG2PEnsemble]] = None,
+    ) -> List[str]:
+        return _phonemize_in_context(self, word, prev_word, next_word, context_model)
+
+    def phonemize_sentence(
+        self,
+        text: str,
+        context_model: Optional[Union[PureNeuralG2PModel, PureNeuralG2PEnsemble]] = None,
+    ) -> List[Tuple[str, List[str]]]:
+        return _phonemize_sentence_with_predictor(self, text, context_model)
+
 
 def _argmax(vals: Sequence[float]) -> int:
     best_i = 0
@@ -611,9 +628,45 @@ def _preprocess_token_to_words(word: str) -> List[str]:
     return out
 
 
+def _softmax3(vals: Sequence[float]) -> Tuple[float, float, float]:
+    m = max(vals[0], vals[1], vals[2])
+    e0 = math.exp(vals[0] - m)
+    e1 = math.exp(vals[1] - m)
+    e2 = math.exp(vals[2] - m)
+    s = e0 + e1 + e2
+    return (e0 / s, e1 / s, e2 / s)
+
+
+def _context_center_schwa_logits(
+    ctx_predictor: Union[PureNeuralG2PModel, PureNeuralG2PEnsemble],
+    prev_word: str,
+    target_s: str,
+    next_word: str,
+) -> Optional[List[List[float]]]:
+    p_clean = _pna.clean_word(prev_word)[-12:] if prev_word else ""
+    n_clean = _pna.clean_word(next_word)[:12] if next_word else ""
+    win = p_clean + "." + target_s + "." + n_clean
+    if len(win) > _pna.MAX_WORD_LEN:
+        budget = _pna.MAX_WORD_LEN - len(target_s) - 2
+        if budget < 0:
+            return None
+        lp = budget // 2
+        ln = budget - lp
+        p_clean = p_clean[-lp:] if lp > 0 else ""
+        n_clean = n_clean[:ln] if ln > 0 else ""
+        win = p_clean + "." + target_s + "." + n_clean
+    cids, feats = _pna.build_pure_features(win)
+    sw, _, _, _ = ctx_predictor.forward_logits(cids, feats)
+    st = len(p_clean) + 1
+    return sw[st:st + len(target_s)]
+
+
 def _phonemize_single_devanagari(
     predictor: Union[PureNeuralG2PModel, PureNeuralG2PEnsemble],
     s: str,
+    prev_word: str = "",
+    next_word: str = "",
+    context_model: Optional[Union[PureNeuralG2PModel, PureNeuralG2PEnsemble]] = None,
 ) -> List[str]:
     if not s or len(s) > _pna.MAX_WORD_LEN:
         return []
@@ -627,6 +680,21 @@ def _phonemize_single_devanagari(
             pad = [0.0] * _pns.NUM_SUBWORD_FEATURES
             feats = [f + pad for f in feats]
     l_sw, l_va, l_nas, l_alt = predictor.forward_logits(char_ids, feats)
+    if (
+        context_model is not None
+        and (prev_word or next_word)
+        and 2 <= len(s) <= 4
+        and s[-1] in _pna.CONS
+    ):
+        c_full = _context_center_schwa_logits(context_model, prev_word, s, next_word)
+        c_null = _context_center_schwa_logits(context_model, "", s, "")
+        if c_full is not None and c_null is not None:
+            t = len(s) - 1
+            pf = _softmax3(c_full[t])
+            pn = _softmax3(c_null[t])
+            shift = max(abs(pf[0] - pn[0]), abs(pf[1] - pn[1]), abs(pf[2] - pn[2]))
+            if (shift >= 0.50 and max(pf) >= 0.80) or (len(s) <= 3 and pf[1] >= 0.94):
+                l_sw[t] = c_full[t]
     sw_p = [_argmax(row) for row in l_sw]
     va_p = [_argmax(row) for row in l_va]
     nas_p = [_argmax(row) for row in l_nas]
@@ -649,7 +717,67 @@ def _phonemize_with_predictor(
     return out
 
 
+def _phonemize_in_context(
+    predictor: Union[PureNeuralG2PModel, PureNeuralG2PEnsemble],
+    word: str,
+    prev_word: str = "",
+    next_word: str = "",
+    context_model: Optional[Union[PureNeuralG2PModel, PureNeuralG2PEnsemble]] = None,
+) -> List[str]:
+    pieces = _preprocess_token_to_words(word)
+    if not pieces:
+        return []
+    ctx = context_model if context_model is not None else default_pure_neural_context_model()
+    if len(pieces) == 1:
+        return _phonemize_single_devanagari(predictor, pieces[0], prev_word, next_word, ctx)
+    out: List[str] = []
+    for i, p in enumerate(pieces):
+        lp = pieces[i - 1] if i > 0 else prev_word
+        rp = pieces[i + 1] if i + 1 < len(pieces) else next_word
+        out.extend(_phonemize_single_devanagari(predictor, p, lp, rp, ctx))
+    return out
+
+
+_CLAUSE_BREAK_RE = re.compile(r"[।॥,!?;:\n]+")
+_STRIP_EDGE_PUNCT = "।॥,‘’'\"?!;()[]{}"
+
+
+def _phonemize_sentence_with_predictor(
+    predictor: Union[PureNeuralG2PModel, PureNeuralG2PEnsemble],
+    text: str,
+    context_model: Optional[Union[PureNeuralG2PModel, PureNeuralG2PEnsemble]] = None,
+) -> List[Tuple[str, List[str]]]:
+    """Phonemize a Nepali sentence/paragraph using 3-word neural context windows per clause."""
+    ctx = context_model if context_model is not None else default_pure_neural_context_model()
+    results: List[Tuple[str, List[str]]] = []
+    # Split on clause/sentence boundaries (keeping digits like १०:३० and १,००,००० intact!)
+    raw_tokens = text.split()
+    cleaned_stream: List[Tuple[str, bool, bool]] = []
+    for tok in raw_tokens:
+        lead_break = bool(tok and tok[0] in "‘’'\"([{")
+        trail_break = bool(tok and tok[-1] in "।॥,!?;")
+        core = tok.strip(_STRIP_EDGE_PUNCT)
+        if core:
+            cleaned_stream.append((core, lead_break, trail_break))
+    n = len(cleaned_stream)
+    for i, (core, lead_break, trail_break) in enumerate(cleaned_stream):
+        prev_w = ""
+        if i > 0 and not lead_break and not cleaned_stream[i - 1][2]:
+            prev_pieces = _preprocess_token_to_words(cleaned_stream[i - 1][0])
+            if prev_pieces:
+                prev_w = prev_pieces[-1]
+        next_w = ""
+        if i + 1 < n and not trail_break and not cleaned_stream[i + 1][1]:
+            next_pieces = _preprocess_token_to_words(cleaned_stream[i + 1][0])
+            if next_pieces:
+                next_w = next_pieces[0]
+        phones = _phonemize_in_context(predictor, core, prev_w, next_w, ctx)
+        results.append((core, phones))
+    return results
+
+
 _CACHED_PN: Optional[Union[PureNeuralG2PModel, PureNeuralG2PEnsemble]] = None
+_CACHED_CTX: Optional[Union[PureNeuralG2PModel, PureNeuralG2PEnsemble]] = None
 _PN_LOCK = threading.Lock()
 
 
@@ -666,3 +794,26 @@ def default_pure_neural_model(
                 shards = unpack_ensemble_bundle(_DEFAULT_BUNDLE_PATH)
                 _CACHED_PN = PureNeuralG2PEnsemble(shards)
     return _CACHED_PN
+
+
+def default_pure_neural_context_model(
+    bundle_path: Optional[str] = None,
+) -> Optional[Union[PureNeuralG2PModel, PureNeuralG2PEnsemble]]:
+    global _CACHED_CTX
+    if bundle_path is not None:
+        shards = unpack_ensemble_bundle(bundle_path)
+        return PureNeuralG2PEnsemble(shards)
+    if _CACHED_CTX is None:
+        with _PN_LOCK:
+            if _CACHED_CTX is None and os.path.exists(_DEFAULT_CONTEXT_BUNDLE_PATH):
+                shards = unpack_ensemble_bundle(_DEFAULT_CONTEXT_BUNDLE_PATH)
+                _CACHED_CTX = PureNeuralG2PEnsemble(shards)
+    return _CACHED_CTX
+
+
+def phonemize_sentence_pure_neural(text: str) -> List[Tuple[str, List[str]]]:
+    """Convenience entry point: context-aware pure neural G2P for a full Nepali sentence."""
+    model = default_pure_neural_model()
+    if model is None:
+        return []
+    return model.phonemize_sentence(text)
