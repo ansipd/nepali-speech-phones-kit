@@ -25,6 +25,7 @@ import threading
 import zlib
 from typing import Dict, List, Optional, Sequence, Tuple, Union
 
+from . import inventory as _inventory
 from . import mixed_script as _mixed_script
 from . import pure_neural_align as _pna
 from . import pure_neural_subword as _pns
@@ -393,6 +394,9 @@ class PureNeuralG2PModel:
     def phonemize_word(self, word: str) -> List[str]:
         return _phonemize_with_predictor(self, word)
 
+    def phonemize_word_ipa(self, word: str) -> str:
+        return _inventory.to_ipa(self.phonemize_word(word))
+
 
 class PureNeuralG2PEnsemble:
     """Logit-averaged ensemble of `NSPC_PN1` Pure Neural Conformer G2P models."""
@@ -440,6 +444,9 @@ class PureNeuralG2PEnsemble:
     def phonemize_word(self, word: str) -> List[str]:
         return _phonemize_with_predictor(self, word)
 
+    def phonemize_word_ipa(self, word: str) -> str:
+        return _inventory.to_ipa(self.phonemize_word(word))
+
     def phonemize_word_in_context(
         self,
         word: str,
@@ -456,6 +463,13 @@ class PureNeuralG2PEnsemble:
     ) -> List[Tuple[str, List[str]]]:
         return _phonemize_sentence_with_predictor(self, text, context_model)
 
+    def phonemize_sentence_ipa(
+        self,
+        text: str,
+        context_model: Optional[Union[PureNeuralG2PModel, PureNeuralG2PEnsemble]] = None,
+    ) -> List[Tuple[str, str]]:
+        return [(tok, _inventory.to_ipa(ph)) for tok, ph in self.phonemize_sentence(text, context_model)]
+
 
 def _argmax(vals: Sequence[float]) -> int:
     best_i = 0
@@ -469,10 +483,27 @@ def _argmax(vals: Sequence[float]) -> int:
 
 _ROMAN_RE = re.compile(r"[A-Za-z]")
 _COMMA_NUM_RE = re.compile(r"[0-9\u0966-\u096f]+(?:,[0-9\u0966-\u096f]{2,3})+")
+_RUPEE_PREFIX_RE = re.compile(r"(?:रु\.?|रू\.?|₹)\s*(?=[0-9\u0966-\u096f])")
+_CURRENCY_SYM_MAP: Dict[str, str] = {
+    "$": "डलर", "£": "पाउन्ड", "€": "युरो", "¥": "येन", "₩": "वोन",
+}
+_CURRENCY_PRE_RE = re.compile(r"([$£€¥₩])\s*(?=[0-9\u0966-\u096f])")
+_CURRENCY_SUF_RE = re.compile(r"(?<=[0-9\u0966-\u096f])\s*([$£€¥₩])")
+_SIGNED_LEAD_RE = re.compile(r"^([+\-\u2212])(?=[0-9\u0966-\u096f])")
+_LANDLINE_RE = re.compile(
+    r"(?<![0-9\u0966-\u096f])([0\u0966][0-9\u0966-\u096f]{1,2})[-\u2013\u2014]([0-9\u0966-\u096f]{6,7})(?![0-9\u0966-\u096f])"
+)
+_MOBILE_RE = re.compile(
+    r"(?<![0-9\u0966-\u096f])([9\u096f][0-9\u0966-\u096f]{2})[-\u2013\u2014]?([0-9\u0966-\u096f]{7})(?![0-9\u0966-\u096f])"
+)
+_FRACTION_RE = re.compile(
+    r"(?<![0-9\u0966-\u096f/])([0-9\u0966-\u096f]{1,4})/([0-9\u0966-\u096f]{1,4})(?![0-9\u0966-\u096f/])"
+)
+_PERCENT_RE = re.compile(r"([0-9\u0966-\u096f]+(?:\.[0-9\u0966-\u096f]+)?)%")
 _DECIMAL_RE = re.compile(r"([0-9\u0966-\u096f]+)\.([0-9\u0966-\u096f]+)")
 _TIME_RE = re.compile(r"(?<![0-9\u0966-\u096f])([0-9\u0966-\u096f]{1,2}):([0-9\u0966-\u096f]{2})(?![0-9\u0966-\u096f:])")
 _DIGIT_RUN_RE = re.compile(r"[0-9\u0966-\u096f]+")
-_TOKEN_SPLIT_RE = re.compile(r"[\s\-\u2013\u2014./,;:|()\[\]{}‘’'\"?!।॥]+")
+_TOKEN_SPLIT_RE = re.compile(r"[\s\-\u2013\u2014./,;:|()\[\]{}‘’'\"?!।॥+%$£€¥₩₹]+")
 _DEV_COMBINING = frozenset(
     "\u0901\u0902\u0903\u093c\u093e\u093f\u0940\u0941\u0942\u0943\u0944"
     "\u0945\u0947\u0948\u0949\u094b\u094c\u094d"
@@ -562,28 +593,88 @@ def _split_long_devanagari(s: str, max_len: int = _pna.MAX_WORD_LEN) -> List[str
     return chunks
 
 
-def _expand_structured_numbers(raw: str) -> str:
-    """Normalize comma-grouped numbers, decimals, and HH:MM times into Devanagari words."""
+def _expand_structured_numbers(raw: str, followed_by_baje: bool = False) -> str:
+    """Normalize currency, signs, phone numbers, times, fractions, percentages, and decimals into Devanagari words."""
     # 1) Strip thousands commas inside Indian/Western formatted numbers (e.g. १,००,००० -> १०००००)
     s = _COMMA_NUM_RE.sub(lambda m: m.group(0).replace(",", ""), raw)
 
-    # 2) Expand HH:MM times (e.g. १०:३० -> दस बजेर तीस, १०:०० -> दस बजे)
+    # 2) Currency prefixes/symbols (रु.५०० -> रुपैयाँ ५००, $100 -> डलर 100)
+    s = _RUPEE_PREFIX_RE.sub(" रुपैयाँ ", s)
+    s = _CURRENCY_PRE_RE.sub(lambda m: " " + _CURRENCY_SYM_MAP[m.group(1)] + " ", s)
+    s = _CURRENCY_SUF_RE.sub(lambda m: " " + _CURRENCY_SYM_MAP[m.group(1)] + " ", s)
+
+    # 3) Leading numeric sign (+९७७ -> प्लस ९७७, -५ -> माइनस ५, -१२.५ -> माइनस १२.५)
+    s = _SIGNED_LEAD_RE.sub(
+        lambda m: "प्लस " if m.group(1) == "+" else "माइनस ",
+        s.lstrip(),
+    )
+
+    # 4) Landline phone numbers with leading zero (e.g. ०१-४२२१२३४ -> शून्य एक चार दुई ...)
+    def _rep_landline(m: re.Match) -> str:
+        words = _digits_to_single_words(m.group(1)) + _digits_to_single_words(m.group(2))
+        return " " + " ".join(words) + " "
+
+    s = _LANDLINE_RE.sub(_rep_landline, s)
+
+    # 5) 10-digit Nepali mobile numbers starting with ९/9 (e.g. ९८४१२३४५६७ -> नौ आठ चार ...)
+    def _rep_mobile(m: re.Match) -> str:
+        words = _digits_to_single_words(m.group(1)) + _digits_to_single_words(m.group(2))
+        return " " + " ".join(words) + " "
+
+    s = _MOBILE_RE.sub(_rep_mobile, s)
+
+    # 6) Expand HH:MM times (avoid duplicate बजे when followed by token "बजे")
     def _rep_time(m: re.Match) -> str:
         h = _digits_to_int(m.group(1))
         mn = _digits_to_int(m.group(2))
         if h <= 24 and mn < 60:
             words = _nepali_int_to_words(h)
-            if mn == 0:
-                words.append("बजे")
+            if followed_by_baje:
+                if mn > 0:
+                    words.extend(_nepali_int_to_words(mn))
             else:
-                words.append("बजेर")
-                words.extend(_nepali_int_to_words(mn))
+                if mn == 0:
+                    words.append("बजे")
+                else:
+                    words.append("बजेर")
+                    words.extend(_nepali_int_to_words(mn))
             return " " + " ".join(words) + " "
         return m.group(0)
 
     s = _TIME_RE.sub(_rep_time, s)
 
-    # 3) Expand decimal numbers (e.g. २.५ -> दुई दशमलव पाँच)
+    # 7) Fractions (२/३ -> दुई बट्टा तीन) vs consecutive fiscal years (२०८१/८२ -> दुई हजार एकासी बयासी)
+    def _rep_fraction(m: re.Match) -> str:
+        a_s, b_s = m.group(1), m.group(2)
+        a_v, b_v = _digits_to_int(a_s), _digits_to_int(b_s)
+        is_fiscal = False
+        if len(a_s) in (2, 4) and len(b_s) in (2, 3, 4):
+            if len(b_s) in (2, 3):
+                is_fiscal = (a_v % 100 + 1) % 100 == b_v % 100
+            elif len(a_s) == 4 and len(b_s) == 4:
+                is_fiscal = (a_v + 1 == b_v)
+        lw = _nepali_int_to_words(a_v)
+        rw = _nepali_int_to_words(b_v)
+        if is_fiscal:
+            return " " + " ".join(lw + rw) + " "
+        return " " + " ".join(lw + ["बट्टा"] + rw) + " "
+
+    s = _FRACTION_RE.sub(_rep_fraction, s)
+
+    # 8) Percentages (७५% -> पचहत्तर प्रतिशत, १२.५% -> बाह्र दशमलव पाँच प्रतिशत)
+    def _rep_percent(m: re.Match) -> str:
+        num = m.group(1)
+        if "." in num:
+            ip, fp = num.split(".", 1)
+            words = _nepali_int_to_words(_digits_to_int(ip)) + ["दशमलव"] + _digits_to_single_words(fp)
+        else:
+            words = _nepali_int_to_words(_digits_to_int(num))
+        words.append("प्रतिशत")
+        return " " + " ".join(words) + " "
+
+    s = _PERCENT_RE.sub(_rep_percent, s)
+
+    # 9) Expand decimal numbers (e.g. २.५ -> दुई दशमलव पाँच)
     def _rep_dec(m: re.Match) -> str:
         words = _nepali_int_to_words(_digits_to_int(m.group(1)))
         words.append("दशमलव")
@@ -594,15 +685,15 @@ def _expand_structured_numbers(raw: str) -> str:
     return s
 
 
-def _preprocess_token_to_words(word: str) -> List[str]:
-    """Transliterate Latin runs if present, expand numbers/times/decimals, split hyphens/dots, chunk >48 chars."""
+def _preprocess_token_to_words(word: str, followed_by_baje: bool = False) -> List[str]:
+    """Transliterate Latin runs if present, expand numbers/symbols/phones/times/decimals, split hyphens/dots, chunk >48 chars."""
     raw = word.strip()
     if not raw:
         return []
     if _ROMAN_RE.search(raw):
         raw = _mixed_script.normalize_mixed_script(raw)
     if _DIGIT_RUN_RE.search(raw):
-        raw = _expand_structured_numbers(raw)
+        raw = _expand_structured_numbers(raw, followed_by_baje=followed_by_baje)
     out: List[str] = []
     for part in _TOKEN_SPLIT_RE.split(raw):
         if not part:
@@ -628,6 +719,14 @@ def _preprocess_token_to_words(word: str) -> List[str]:
     return out
 
 
+def _softmax2(vals: Sequence[float]) -> Tuple[float, float]:
+    m = vals[0] if vals[0] >= vals[1] else vals[1]
+    e0 = math.exp(vals[0] - m)
+    e1 = math.exp(vals[1] - m)
+    s = e0 + e1
+    return (e0 / s, e1 / s)
+
+
 def _softmax3(vals: Sequence[float]) -> Tuple[float, float, float]:
     m = max(vals[0], vals[1], vals[2])
     e0 = math.exp(vals[0] - m)
@@ -637,28 +736,60 @@ def _softmax3(vals: Sequence[float]) -> Tuple[float, float, float]:
     return (e0 / s, e1 / s, e2 / s)
 
 
-def _context_center_schwa_logits(
-    ctx_predictor: Union[PureNeuralG2PModel, PureNeuralG2PEnsemble],
-    prev_word: str,
+def _pack_context_window(
     target_s: str,
-    next_word: str,
-) -> Optional[List[List[float]]]:
-    p_clean = _pna.clean_word(prev_word)[-12:] if prev_word else ""
-    n_clean = _pna.clean_word(next_word)[:12] if next_word else ""
-    win = p_clean + "." + target_s + "." + n_clean
-    if len(win) > _pna.MAX_WORD_LEN:
-        budget = _pna.MAX_WORD_LEN - len(target_s) - 2
-        if budget < 0:
-            return None
+    prev1: str = "",
+    next1: str = "",
+    prev2: str = "",
+    next2: str = "",
+) -> Optional[Tuple[str, int]]:
+    """Pack up to 5 clause words [prev2.prev1.target.next1.next2] within MAX_WORD_LEN."""
+    p1 = _pna.clean_word(prev1)[-10:] if prev1 else ""
+    n1 = _pna.clean_word(next1)[:10] if next1 else ""
+    p2 = _pna.clean_word(prev2)[-8:] if prev2 else ""
+    n2 = _pna.clean_word(next2)[:8] if next2 else ""
+    budget = _pna.MAX_WORD_LEN - len(target_s) - 2
+    if budget < 0:
+        return None
+    if len(p1) + len(n1) > budget:
         lp = budget // 2
         ln = budget - lp
-        p_clean = p_clean[-lp:] if lp > 0 else ""
-        n_clean = n_clean[:ln] if ln > 0 else ""
-        win = p_clean + "." + target_s + "." + n_clean
+        p1 = p1[-lp:] if lp > 0 else ""
+        n1 = n1[:ln] if ln > 0 else ""
+        left, right = p1, n1
+    else:
+        rem = budget - len(p1) - len(n1)
+        left, right = p1, n1
+        if p2 and rem >= 3:
+            cap_p2 = max(2, rem // 2 - 1) if n2 else (rem - 1)
+            use_p2 = p2[-min(len(p2), cap_p2):]
+            if len(use_p2) + 1 <= rem:
+                left = (use_p2 + "." + left) if left else use_p2
+                rem -= len(use_p2) + 1
+        if n2 and rem >= 3:
+            use_n2 = n2[:min(len(n2), rem - 1)]
+            if len(use_n2) + 1 <= rem:
+                right = (right + "." + use_n2) if right else use_n2
+    win = left + "." + target_s + "." + right
+    return win, len(left) + 1
+
+
+def _context_center_logits(
+    ctx_predictor: Union[PureNeuralG2PModel, PureNeuralG2PEnsemble],
+    target_s: str,
+    prev1: str = "",
+    next1: str = "",
+    prev2: str = "",
+    next2: str = "",
+) -> Optional[Tuple[List[List[float]], List[List[float]]]]:
+    packed = _pack_context_window(target_s, prev1, next1, prev2, next2)
+    if packed is None:
+        return None
+    win, st = packed
     cids, feats = _pna.build_pure_features(win)
-    sw, _, _, _ = ctx_predictor.forward_logits(cids, feats)
-    st = len(p_clean) + 1
-    return sw[st:st + len(target_s)]
+    sw, va, _, _ = ctx_predictor.forward_logits(cids, feats)
+    en = st + len(target_s)
+    return sw[st:en], va[st:en]
 
 
 def _phonemize_single_devanagari(
@@ -667,6 +798,8 @@ def _phonemize_single_devanagari(
     prev_word: str = "",
     next_word: str = "",
     context_model: Optional[Union[PureNeuralG2PModel, PureNeuralG2PEnsemble]] = None,
+    prev2_word: str = "",
+    next2_word: str = "",
 ) -> List[str]:
     if not s or len(s) > _pna.MAX_WORD_LEN:
         return []
@@ -680,21 +813,33 @@ def _phonemize_single_devanagari(
             pad = [0.0] * _pns.NUM_SUBWORD_FEATURES
             feats = [f + pad for f in feats]
     l_sw, l_va, l_nas, l_alt = predictor.forward_logits(char_ids, feats)
+    has_ctx = bool(prev_word or next_word or prev2_word or next2_word)
     if (
         context_model is not None
-        and (prev_word or next_word)
+        and has_ctx
         and 2 <= len(s) <= 4
-        and s[-1] in _pna.CONS
+        and (s[-1] in _pna.CONS or "व" in s)
     ):
-        c_full = _context_center_schwa_logits(context_model, prev_word, s, next_word)
-        c_null = _context_center_schwa_logits(context_model, "", s, "")
+        c_full = _context_center_logits(context_model, s, prev_word, next_word, prev2_word, next2_word)
+        c_null = _context_center_logits(context_model, s)
         if c_full is not None and c_null is not None:
-            t = len(s) - 1
-            pf = _softmax3(c_full[t])
-            pn = _softmax3(c_null[t])
-            shift = max(abs(pf[0] - pn[0]), abs(pf[1] - pn[1]), abs(pf[2] - pn[2]))
-            if (shift >= 0.50 and max(pf) >= 0.80) or (len(s) <= 3 and pf[1] >= 0.94):
-                l_sw[t] = c_full[t]
+            sw_full, va_full = c_full
+            sw_null, va_null = c_null
+            if s[-1] in _pna.CONS:
+                t = len(s) - 1
+                pf = _softmax3(sw_full[t])
+                pn = _softmax3(sw_null[t])
+                shift = max(abs(pf[0] - pn[0]), abs(pf[1] - pn[1]), abs(pf[2] - pn[2]))
+                if (shift >= 0.50 and max(pf) >= 0.85) or (len(s) <= 3 and pf[1] >= 0.95):
+                    l_sw[t] = sw_full[t]
+            if "व" in s:
+                for j, ch in enumerate(s):
+                    if ch == "व":
+                        pf_v = _softmax2(va_full[j])
+                        pn_v = _softmax2(va_null[j])
+                        shift_v = abs(pf_v[1] - pn_v[1])
+                        if shift_v >= 0.50 and max(pf_v) >= 0.85:
+                            l_va[j] = va_full[j]
     sw_p = [_argmax(row) for row in l_sw]
     va_p = [_argmax(row) for row in l_va]
     nas_p = [_argmax(row) for row in l_nas]
@@ -723,18 +868,25 @@ def _phonemize_in_context(
     prev_word: str = "",
     next_word: str = "",
     context_model: Optional[Union[PureNeuralG2PModel, PureNeuralG2PEnsemble]] = None,
+    followed_by_baje: bool = False,
+    prev2_word: str = "",
+    next2_word: str = "",
 ) -> List[str]:
-    pieces = _preprocess_token_to_words(word)
+    pieces = _preprocess_token_to_words(word, followed_by_baje=followed_by_baje)
     if not pieces:
         return []
     ctx = context_model if context_model is not None else default_pure_neural_context_model()
     if len(pieces) == 1:
-        return _phonemize_single_devanagari(predictor, pieces[0], prev_word, next_word, ctx)
+        return _phonemize_single_devanagari(
+            predictor, pieces[0], prev_word, next_word, ctx, prev2_word=prev2_word, next2_word=next2_word
+        )
     out: List[str] = []
     for i, p in enumerate(pieces):
         lp = pieces[i - 1] if i > 0 else prev_word
+        lp2 = pieces[i - 2] if i > 1 else (prev_word if i == 1 else prev2_word)
         rp = pieces[i + 1] if i + 1 < len(pieces) else next_word
-        out.extend(_phonemize_single_devanagari(predictor, p, lp, rp, ctx))
+        rp2 = pieces[i + 2] if i + 2 < len(pieces) else (next_word if i + 1 == len(pieces) - 1 else next2_word)
+        out.extend(_phonemize_single_devanagari(predictor, p, lp, rp, ctx, prev2_word=lp2, next2_word=rp2))
     return out
 
 
@@ -747,10 +899,9 @@ def _phonemize_sentence_with_predictor(
     text: str,
     context_model: Optional[Union[PureNeuralG2PModel, PureNeuralG2PEnsemble]] = None,
 ) -> List[Tuple[str, List[str]]]:
-    """Phonemize a Nepali sentence/paragraph using 3-word neural context windows per clause."""
+    """Phonemize a Nepali sentence/paragraph using 5-word clause-aware neural context windows."""
     ctx = context_model if context_model is not None else default_pure_neural_context_model()
     results: List[Tuple[str, List[str]]] = []
-    # Split on clause/sentence boundaries (keeping digits like १०:३० and १,००,००० intact!)
     raw_tokens = text.split()
     cleaned_stream: List[Tuple[str, bool, bool]] = []
     for tok in raw_tokens:
@@ -760,18 +911,39 @@ def _phonemize_sentence_with_predictor(
         if core:
             cleaned_stream.append((core, lead_break, trail_break))
     n = len(cleaned_stream)
+    preprocessed: List[List[str]] = [_preprocess_token_to_words(c[0]) for c in cleaned_stream]
     for i, (core, lead_break, trail_break) in enumerate(cleaned_stream):
         prev_w = ""
+        prev2_w = ""
         if i > 0 and not lead_break and not cleaned_stream[i - 1][2]:
-            prev_pieces = _preprocess_token_to_words(cleaned_stream[i - 1][0])
-            if prev_pieces:
-                prev_w = prev_pieces[-1]
+            if preprocessed[i - 1]:
+                prev_w = preprocessed[i - 1][-1]
+            if i > 1 and not cleaned_stream[i - 1][1] and not cleaned_stream[i - 2][2]:
+                if preprocessed[i - 2]:
+                    prev2_w = preprocessed[i - 2][-1]
         next_w = ""
+        next2_w = ""
+        next_raw = ""
         if i + 1 < n and not trail_break and not cleaned_stream[i + 1][1]:
-            next_pieces = _preprocess_token_to_words(cleaned_stream[i + 1][0])
-            if next_pieces:
-                next_w = next_pieces[0]
-        phones = _phonemize_in_context(predictor, core, prev_w, next_w, ctx)
+            next_raw = cleaned_stream[i + 1][0]
+            if preprocessed[i + 1]:
+                next_w = preprocessed[i + 1][0]
+            if i + 2 < n and not cleaned_stream[i + 1][2] and not cleaned_stream[i + 2][1]:
+                if preprocessed[i + 2]:
+                    next2_w = preprocessed[i + 2][0]
+        # Sentence-level lookahead:
+        # 1) Standalone "रु." / "रू." immediately before a number -> "रुपैयाँ"
+        eff_core = core
+        if core in ("रु.", "रू.", "रु", "रू") and next_raw and _DIGIT_RUN_RE.match(next_raw):
+            eff_core = "रुपैयाँ"
+        # 2) HH:MM immediately before "बजे" -> omit redundant "बजे"/"बजेर"
+        followed_by_baje = (next_raw == "बजे")
+        phones = _phonemize_in_context(
+            predictor, eff_core, prev_w, next_w, ctx,
+            followed_by_baje=followed_by_baje,
+            prev2_word=prev2_w,
+            next2_word=next2_w,
+        )
         results.append((core, phones))
     return results
 
@@ -817,3 +989,11 @@ def phonemize_sentence_pure_neural(text: str) -> List[Tuple[str, List[str]]]:
     if model is None:
         return []
     return model.phonemize_sentence(text)
+
+
+def phonemize_sentence_pure_neural_ipa(text: str) -> List[Tuple[str, str]]:
+    """Convenience entry point: context-aware pure neural IPA for a full Nepali sentence."""
+    model = default_pure_neural_model()
+    if model is None:
+        return []
+    return model.phonemize_sentence_ipa(text)

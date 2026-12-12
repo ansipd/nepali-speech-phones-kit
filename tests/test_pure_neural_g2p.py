@@ -159,6 +159,19 @@ class TestPureNeuralG2P(unittest.TestCase):
             ("उहाँ पर बस्नुहुन्छ।", "पर", "p a r a"),
             ("उनी रुन थालिन्।", "रुन", "r u n a"),
             ("आगो छुन पाइँदैन।", "छुन", "ch u n a"),
+            # V2 5-word + dual-head (schwa + va) upgrades:
+            ("तिमी अब चुपचाप बस र मेरो कुरा सुन।", "बस", "b a s a"),
+            ("तिमी अब चुपचाप बस र मेरो कुरा सुन।", "सुन", "s u n a"),
+            ("छिटो पानी भर र भित्र आऊ।", "भर", "bh a r a"),
+            ("उनको लेख पत्रिकामा छापियो।", "लेख", "l e kh"),
+            ("यहाँ नाम लेख।", "लेख", "l e kh a"),
+            ("कापीमा उत्तर लेख र देखाऊ।", "लेख", "l e kh a"),
+            ("अलि वर आऊ।", "वर", "w a r a"),
+            ("अलि वर सर्नुहोस्।", "वर", "w a r a"),
+            ("दुलहा वर आयो।", "वर", "b a r"),
+            ("बिहेमा वर र बधू आए।", "वर", "b a r"),
+            ("ऊ नडराई अघि सर।", "सर", "s a r a"),
+            ("हाम्रो सर विद्यालय आउनुभयो।", "सर", "s a r"),
         ]
         for sent, target, exp in cases:
             out = dict(self.model.phonemize_sentence(sent))
@@ -168,8 +181,37 @@ class TestPureNeuralG2P(unittest.TestCase):
                 got, exp, f"Homograph mismatch for {target!r} in {sent!r}: got {got!r}, expected {exp!r}"
             )
 
+    def test_v6_unseen_compounds_and_loans(self) -> None:
+        """Word Core V6 generalization on English loan compounds, conjunct clusters, -वासी, and जन+vowel."""
+        expected = {
+            "स्मार्टवाच": "s m a: r T w a: c",
+            "भ्वाइसमेल": "bh w a: i s m e l",
+            "भ्वाइसकल": "bh w a: i s k a l",
+            "अन्डरग्राउन्ड": "a n D a r g r a: u n D",
+            "मास्टरप्लान": "m a: s T a r p l a: n",
+            "हेलिकप्टर": "h e l i k a p T a r",
+            "देशवासी": "d e s b a: s i",
+            "नगरवासी": "n a g a r b a: s i",
+            "नेपालवासी": "n e p a: l b a: s i",
+            "वनवासी": "b a n b a: s i",
+            "स्वर्गवासी": "s w a r g a b a: s i",
+            "जनआन्दोलन": "j a n a a: n d o l a n",
+            "जनअधिकार": "j a n a a dh i k a: r",
+            "जनअपेक्षा": "j a n a a p e k ch y a:",
+            "जनउभार": "j a n a u bh a: r",
+            "जनएकता": "j a n a e k t a:",
+            "उपआयुक्त": "u p a a: y u k t a",
+            "नवआगन्तुक": "n a b a a: g a n t u k",
+            "स्वअध्ययन": "s w a a dh y a y a n",
+        }
+        for w, exp in expected.items():
+            got = " ".join(self.model.phonemize_word(w))
+            self.assertEqual(got, exp, f"V6 unseen mismatch for {w}: got {got!r}, expected {exp!r}")
+
     def test_numerals_hyphens_and_long_words(self) -> None:
-        """Numerals/ordinals, decimals, times, abbreviations, decomposed vowels, Latin/mixed, and >48-char inputs."""
+        """Numerals/ordinals, decimals, times, symbols, phones, fractions, Indic names, and >48-char inputs."""
+        from nspc.core import inventory
+
         expected = {
             "१४औँ": "c au dh a au~",
             "३१औँ": "e k t t i s au~",
@@ -180,19 +222,48 @@ class TestPureNeuralG2P(unittest.TestCase):
             "२.५": "d u i d a s a m a l a b p a:~ c",
             "१०:३०": "d a s b a j e r a t i s",
             "१०:००": "d a s b a j e",
+            "७५%": "p a c a h a t t a r p r a t i s a t",
+            "१२.५%": "b a: h r a d a s a m a l a b p a:~ c p r a t i s a t",
+            "-५": "m a: i n a s p a:~ c",
+            "-१२.५": "m a: i n a s b a: h r a d a s a m a l a b p a:~ c",
+            "+९७७": "p l a s n au s a y a s a t h a t t a r",
+            "रु.५००": "r u p ai y a:~ p a:~ c s a y a",
+            "रु.१,००,०००": "r u p ai y a:~ e k l a: kh",
+            "रू.२५०": "r u p ai y a:~ d u i s a y a p a c a: s",
+            "$100": "D a l a r e k s a y a",
+            "९८४१२३४५६७": "n au a: Th c a: r e k d u i t i n c a: r p a:~ c ch a s a: t",
+            "०१-४२२१२३४": "s u n y a e k c a: r d u i d u i e k d u i t i n c a: r",
+            "२/३": "d u i b a T T a: t i n",
+            "२०८१/८२": "d u i h a j a: r e k a: s i b a y a: s i",
+            "२०८१-०५-१२": "d u i h a j a: r e k a: s i p a:~ c b a: h r a",
             "एन.आर.एन.": "e n a: r e n",
             "डा.": "D a:",
             "अाइल्यान्ड": "a: i l y a: n D",
             "अोर्लिन्स": "o r l i n s",
             "Laxmi": "l a k s m i",
             "bank": "b ai ng k",
+            "Ghimire": "gh i m i r e",
+            "Adhikari": "a dh i k a: r i",
+            "Dhungana": "Dh u ng g a: n a:",
+            "Koirala": "k o i r a: l a:",
             "COVID-19": "k o bh i D u n n a: i s",
             "खेल-कुद": "kh e l k u d",
             "काठमाडौँ-पोखरा": "k a: Th m a: D au~ p o kh a r a:",
         }
         for w, exp in expected.items():
-            got = " ".join(self.model.phonemize_word(w))
+            toks = self.model.phonemize_word(w)
+            self.assertTrue(inventory.validate_sequence(toks), f"Invalid phone token in {w}: {toks}")
+            got = " ".join(toks)
             self.assertEqual(got, exp, f"Mismatch for {w}: got {got!r}, expected {exp!r}")
+
+        # Sentence-level lookahead: no duplicate बजे, standalone रु. -> रुपैयाँ, and valid IPA output
+        s_baje = dict(self.model.phonemize_sentence("बैठक १०:३० बजे सुरु हुन्छ।"))
+        self.assertEqual(" ".join(s_baje["१०:३०"]), "d a s t i s")
+        self.assertEqual(" ".join(s_baje["बजे"]), "b a j e")
+        s_ru = dict(self.model.phonemize_sentence("मूल्य रु. ५०० हो।"))
+        self.assertEqual(" ".join(s_ru["रु."]), "r u p ai y a:~")
+        ipa_pair = dict(self.model.phonemize_sentence_ipa("अलि वर आऊ।"))
+        self.assertEqual(ipa_pair["वर"], "w ə r ə")
 
         long_word = "नेपालराष्ट्रियविश्वविद्यालयअनुसन्धानकेन्द्रप्रमुखहरू"
         self.assertGreater(len(long_word), pna.MAX_WORD_LEN)

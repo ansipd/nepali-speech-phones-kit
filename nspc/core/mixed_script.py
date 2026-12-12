@@ -491,6 +491,271 @@ def _rule_transliterate(roman):
     return result + tail
 
 
+# ---------------------------------------------------------------------------
+# Tier 2b-Indic: Nepali / Indic Romanized proper-noun detector & phonetic
+# transliterator.
+#
+# Prevents Nepali surnames and place names (e.g. Ghimire, Adhikari, Bhattarai,
+# Gurung, Tamang, Pokhrel, Koirala, Dhungana, Lalitpur) from being mangled by
+# English silent-e / non-aspirated heuristics (e.g. Ghimire -> *गाइमाइर).
+# ---------------------------------------------------------------------------
+_INDIC_EXACT = {
+    "ghimire": "घिमिरे",
+    "adhikari": "अधिकारी",
+    "bhattarai": "भट्टराई",
+    "koirala": "कोइराला",
+    "pokhrel": "पोखरेल",
+    "pokharel": "पोखरेल",
+    "paudel": "पौडेल",
+    "poudel": "पौडेल",
+    "gurung": "गुरुङ",
+    "tamang": "तामाङ",
+    "shrestha": "श्रेष्ठ",
+    "thapa": "थापा",
+    "karki": "कार्की",
+    "khadka": "खड्का",
+    "basnet": "बस्नेत",
+    "bista": "बिष्ट",
+    "dahal": "दहाल",
+    "deuba": "देउवा",
+    "oli": "ओली",
+    "prachanda": "प्रचण्ड",
+    "neupane": "न्यौपाने",
+    "acharya": "आचार्य",
+    "subedi": "सुबेदी",
+    "regmi": "रेग्मी",
+    "parajuli": "पराजुली",
+    "rijal": "रिजाल",
+    "baral": "बराल",
+    "sapkota": "सापकोटा",
+    "kafle": "काफ्ले",
+    "lamsal": "लम्साल",
+    "pandey": "पाण्डे",
+    "joshi": "जोशी",
+    "bhatta": "भट्ट",
+    "bhandari": "भण्डारी",
+    "gautam": "गौतम",
+    "aryal": "अर्याल",
+    "khanal": "खनाल",
+    "gyawali": "ज्ञवाली",
+    "chalise": "चालिसे",
+    "dhakal": "ढकाल",
+    "dhungana": "ढुङ्गाना",
+    "dhungel": "ढुङ्गेल",
+    "devkota": "देवकोटा",
+    "maharjan": "महर्जन",
+    "tuladhar": "तुलाधर",
+    "shakya": "शाक्य",
+    "manandhar": "मानन्धर",
+    "pradhan": "प्रधान",
+    "maskey": "मास्के",
+    "sherpa": "शेर्पा",
+    "magar": "मगर",
+    "limbu": "लिम्बू",
+    "tharu": "थारू",
+    "yadav": "यादव",
+    "chaudhary": "चौधरी",
+    "chhetri": "छेत्री",
+    "kshetri": "क्षत्री",
+    "khatiwada": "खतिवडा",
+    "lamichhane": "लामिछाने",
+    "timalsina": "तिमल्सिना",
+    "timsina": "तिम्सिना",
+    "upreti": "उप्रेती",
+    "sigdel": "सिग्देल",
+    "silwal": "सिलवाल",
+    "wagle": "वाग्ले",
+    "luitel": "लुइँटेल",
+    "kandel": "कँडेल",
+    "sharma": "शर्मा",
+    "tiwari": "तिवारी",
+    "mishra": "मिश्र",
+    "gorkha": "गोर्खा",
+    "lalitpur": "ललितपुर",
+    "bhaktapur": "भक्तपुर",
+    "biratnagar": "विराटनगर",
+    "birgunj": "वीरगञ्ज",
+    "dharan": "धरान",
+    "butwal": "बुटवल",
+    "hetauda": "हेटौँडा",
+    "janakpur": "जनकपुर",
+    "nepalgunj": "नेपालगञ्ज",
+    "dhangadhi": "धनगढी",
+    "chitwan": "चितवन",
+    "mustang": "मुस्ताङ",
+    "manang": "मनाङ",
+    "ilam": "इलाम",
+    "jhapa": "झापा",
+    "morang": "मोरङ",
+    "kaski": "कास्की",
+    "palpa": "पाल्पा",
+    "surkhet": "सुर्खेत",
+    "jumla": "जुम्ला",
+    "dolpa": "डोल्पा",
+    "okhaldhunga": "ओखलढुङ्गा",
+    "sindhupalchok": "सिन्धुपाल्चोक",
+    "solukhumbu": "सोलुखुम्बु",
+}
+
+# English words containing bh/dh/gh/kh/jh that must NOT trigger Indic fallback.
+_NON_INDIC_WORDS = frozenset({
+    "ghost", "ghosts", "ghetto", "ghoul", "spaghetti", "yogurt", "yoghurt",
+    "khaki", "kiosk", "adhere", "adhesion", "adhesive", "abhor", "abhorrent",
+    "subhead", "clubhouse", "redhead", "godhead", "boldhead", "hardhead",
+    "ahead", "behind", "behold", "childhood", "neighborhood", "neighbourhood",
+    "likelihood", "falsehood", "adulthood", "brotherhood", "motherhood",
+    "fatherhood", "boyhood", "girlhood", "widowhood", "knighthood", "priesthood",
+    "livelihood", "shorthand", "backhand", "forehand", "beforehand", "underhand",
+    "secondhand", "firsthand", "righthand", "lefthand", "farmhouse", "warehouse",
+    "courthouse", "lighthouse", "greenhouse", "penthouse", "boathouse", "townhouse",
+    "workhouse", "schoolhouse", "guardhouse", "madhouse", "bathhouse", "powerhouse",
+    "birdhouse", "treehouse", "doghouse", "playhouse", "outhouse", "roughhouse",
+    "slaughterhouse", "greenhouse", "blockhouse", "gatehouse", "steakhouse",
+    "coffeehouse", "teahouse", "clubhouse", "roadhouse", "watchhouse",
+    "rough", "tough", "enough", "cough", "laugh", "dough", "though", "through",
+    "thought", "bought", "brought", "fought", "sought", "ought", "nought",
+    "caught", "taught", "daughter", "slaughter", "naughty", "haughty",
+    "high", "sigh", "thigh", "nigh", "light", "night", "right", "sight",
+    "might", "fight", "tight", "bright", "flight", "fright", "plight", "slight",
+    "height", "weight", "eight", "freight", "neighbor", "neighbour", "weigh",
+    "sleigh", "straight", "delight", "midnight", "tonight", "sunlight", "daylight",
+    "highlight", "spotlight", "insight", "oversight", "copyright", "outright",
+    "upright", "alright", "fortnight", "playwright", "birthright",
+    "afghan", "yoghurt", "buddha", "gandhi",
+})
+
+_INDIC_ASP_RE = re.compile(r"(?:^|[^a-z])(?:bh|dh|gh|jh|kh|chh)|(?:bh|dh|jh|kh|chh)[aeiou]")
+_INDIC_SUFFIX_RE = re.compile(
+    r"(?:ire|ari|ani|ala|ung|ang|pur|kot|nagar|gadhi|gunj|gaun|khola|bazar|chowk|tola|tarai|himal)$"
+)
+_INDIC_CONS_DIGRAPHS = [
+    ("chh", "छ"), ("ksh", "क्ष"), ("gya", "ज्ञ"), ("gy", "ज्ञ"),
+    ("kh", "ख"), ("gh", "घ"), ("ch", "च"), ("jh", "झ"),
+    ("th", "थ"), ("dh", "ध"), ("ph", "फ"), ("bh", "भ"),
+    ("sh", "श"), ("ng", "ङ"), ("tr", "त्र"),
+]
+_INDIC_CONS_SINGLE = {
+    "k": "क", "g": "ग", "c": "च", "j": "ज", "z": "ज",
+    "t": "त", "d": "द", "n": "न", "p": "प", "b": "ब",
+    "f": "फ", "m": "म", "y": "य", "r": "र", "l": "ल",
+    "v": "व", "w": "व", "s": "स", "h": "ह", "q": "क",
+}
+_INDIC_VOWELS = [
+    ("aa", ("ा", "आ")),
+    ("ai", ("ै", "ऐ")),
+    ("au", ("ौ", "औ")),
+    ("ee", ("ी", "ई")),
+    ("ii", ("ी", "ई")),
+    ("oo", ("ू", "ऊ")),
+    ("uu", ("ू", "ऊ")),
+    ("a", ("", "अ")),
+    ("i", ("ि", "इ")),
+    ("u", ("ु", "उ")),
+    ("e", ("े", "ए")),
+    ("o", ("ो", "ओ")),
+]
+
+
+def _looks_indic_roman(roman):
+    """Heuristic check: does an unknown Roman token look like a Romanized Nepali/Indic name?"""
+    if _all_caps(roman) or not roman.isalpha() or len(roman) < 4:
+        return False
+    s = roman.lower()
+    if s in _NON_INDIC_WORDS:
+        return False
+    # Exclude English -gh/-ght/-ough words and English -ing/-tion/-ment/-ness/-less/-ous words
+    if "ght" in s or "ough" in s or "eigh" in s or "igh" in s:
+        return False
+    if s.endswith(("ing", "tion", "sion", "ment", "ness", "less", "ous", "ful", "able", "ible", "ship")):
+        return False
+    if _INDIC_ASP_RE.search(s):
+        return True
+    # Only trigger suffix heuristic on capitalized proper nouns (e.g. Adhikari, Lalitpur, Mustang)
+    if roman[0].isupper() and _INDIC_SUFFIX_RE.search(s):
+        return True
+    return False
+
+
+def _indic_transliterate(roman):
+    """Phonetic Indic Roman -> Devanagari transliterator (no English silent-e stripping)."""
+    s = roman.lower()
+    out = []
+    state = "start"  # "cons" | "vowel" | "other"
+    i = 0
+    n = len(s)
+    while i < n:
+        ch = s[i]
+        if not ch.isalpha():
+            out.append(ch)
+            state = "other"
+            i += 1
+            continue
+        # Special nasal before velar/labial/dental consonant: ngk/ngg -> ङ्क/ङ्ग
+        if s.startswith("ng", i) and i + 2 < n and s[i + 2] in "kg":
+            if state == "cons":
+                out.append(_HALANT)
+            out.append("ङ")
+            state = "cons"
+            i += 2
+            continue
+        # Consonant digraphs
+        matched_c = None
+        used = 0
+        for key, dev in _INDIC_CONS_DIGRAPHS:
+            if s.startswith(key, i):
+                matched_c = dev
+                used = len(key)
+                break
+        if matched_c is None and ch in _INDIC_CONS_SINGLE:
+            if i + 1 < n and s[i + 1] == ch and ch not in "h":
+                matched_c = _INDIC_CONS_SINGLE[ch] + _HALANT + _INDIC_CONS_SINGLE[ch]
+                used = 2
+            else:
+                matched_c = _INDIC_CONS_SINGLE[ch]
+                used = 1
+        if matched_c is not None:
+            if state == "cons":
+                out.append(_HALANT)
+            out.append(matched_c)
+            state = "cons"
+            i += used
+            continue
+        # Vowels
+        matched_v = None
+        vlen = 0
+        for key, pair in _INDIC_VOWELS:
+            if s.startswith(key, i):
+                matched_v = (key, pair)
+                vlen = len(key)
+                break
+        if matched_v is not None:
+            vkey, (matra, indep) = matched_v
+            if state == "cons":
+                if vkey == "a" and i == n - 1:
+                    # Word-final -a in Nepali Romanized names after single consonant is long ा
+                    # (e.g., Thapa -> थापा, Koirala -> कोइराला, Gorkha -> गोर्खा)
+                    if len(out) >= 2 and out[-2] != _HALANT:
+                        out.append("ा")
+                else:
+                    out.append(matra)
+            else:
+                out.append(indep)
+            state = "vowel"
+            i += vlen
+            continue
+        # Fallback for x or unknown
+        if ch == "x":
+            if state == "cons":
+                out.append(_HALANT)
+            out.append("क्स")
+            state = "cons"
+        else:
+            out.append(_LETTER_NAMES.get(ch, ""))
+            state = "vowel"
+        i += 1
+    return "".join(out)
+
+
 def transliterate_roman(roman):
     """THE single Roman -> Devanagari entry point.
 
@@ -500,9 +765,13 @@ def transliterate_roman(roman):
     key = roman.lower()
     if key in ENGLISH:
         return ENGLISH[key]
+    if not _all_caps(roman) and key in _INDIC_EXACT:
+        return _INDIC_EXACT[key]
     ml = _indicxlit_transliterate(roman)
     if ml:
         return ml
+    if _looks_indic_roman(roman):
+        return _indic_transliterate(roman)
     return _rule_transliterate(roman)
 
 
