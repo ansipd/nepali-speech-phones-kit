@@ -103,8 +103,21 @@ ALT_TABLES: Dict[str, Tuple[Tuple[str, ...], ...]] = {
 
 
 def clean_word(word: str) -> str:
-    """Strip invisible Unicode joiners and normalize nukta forms purely at Unicode level."""
+    """Strip invisible Unicode joiners and normalize decomposed vowels/nukta purely at Unicode level."""
     s = word.strip().replace("\u200c", "").replace("\u200d", "")
+    # Canonicalize visually-decomposed Devanagari independent vowels (e.g. अ+ा -> आ, अ+ो -> ओ)
+    s = (
+        s.replace("\u0905\u093e", "\u0906")  # अ + ा -> आ
+         .replace("\u0905\u094b", "\u0913")  # अ + ो -> ओ
+         .replace("\u0905\u094c", "\u0914")  # अ + ौ -> औ
+         .replace("\u0905\u0947", "\u090f")  # अ + े -> ए
+         .replace("\u0905\u0948", "\u0910")  # अ + ै -> ऐ
+         .replace("\u090f\u0947", "\u0910")  # ए + े -> ऐ
+         .replace("\u0906\u094b", "\u0913")  # आ + ो -> ओ
+         .replace("\u0906\u094c", "\u0914")  # आ + ौ -> औ
+         .replace("\u0905\u0945", "\u090f")  # अ + ॅ -> ए
+         .replace("\u0905\u0949", "\u0913")  # अ + ॉ -> ओ
+    )
     # Pure Unicode compatibility decomposition for nukta letters if present
     s = (
         s.replace("\u0958", "क").replace("\u0959", "ख").replace("\u095a", "ग")

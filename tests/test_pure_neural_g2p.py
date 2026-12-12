@@ -115,19 +115,44 @@ class TestPureNeuralG2P(unittest.TestCase):
             "वियरेबलबाट": "w i y a r e b a l b a: T a",
             "विलियम्सले": "w i l i y a m s l e",
             "नववर्ष": "n a b a b a r s a",
+            "नवजीवन": "n a b a j i b a n",
+            "नवलपरासी": "n a w a l p a r a: s i",
+            "पिउन": "p i u n a",
+            "जिउन": "j i u n a",
+            "सिउन": "s i u n a",
+            "मालवेर": "m a: l w e r",
+            "फर्मवेर": "ph a r m w e r",
+            "चेकपोस्ट": "c e k p o s T",
+            "ब्याङ्क": "b y a: ng k",
+            "रिजर्भ": "r i j a r bh",
+            "अङ्क": "a ng k a",
+            "सन्दर्भ": "s a n d a r bh a",
+            "हंस": "h a n s a",
+            "दंश": "d a n s a",
         }
         for w, exp in expected.items():
             got = " ".join(self.model.phonemize_word(w))
             self.assertEqual(got, exp, f"Mismatch for {w}: got {got!r}, expected {exp!r}")
 
     def test_numerals_hyphens_and_long_words(self) -> None:
-        """Numerals/ordinals, hyphenated tokens, and >48-char inputs must decode cleanly."""
+        """Numerals/ordinals, decimals, times, abbreviations, decomposed vowels, Latin/mixed, and >48-char inputs."""
         expected = {
             "१४औँ": "c au dh a au~",
             "३१औँ": "e k t t i s au~",
             "१५औँ": "p a n dh r a au~",
             "२०८१": "d u i h a j a: r e k a: s i",
             "१००को": "e k s a y a k o",
+            "१,००,०००": "e k l a: kh",
+            "२.५": "d u i d a s a m a l a b p a:~ c",
+            "१०:३०": "d a s b a j e r a t i s",
+            "१०:००": "d a s b a j e",
+            "एन.आर.एन.": "e n a: r e n",
+            "डा.": "D a:",
+            "अाइल्यान्ड": "a: i l y a: n D",
+            "अोर्लिन्स": "o r l i n s",
+            "Laxmi": "l a k s m i",
+            "bank": "b ai ng k",
+            "COVID-19": "k o bh i D u n n a: i s",
             "खेल-कुद": "kh e l k u d",
             "काठमाडौँ-पोखरा": "k a: Th m a: D au~ p o kh a r a:",
         }

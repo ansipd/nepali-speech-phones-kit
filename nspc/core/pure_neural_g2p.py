@@ -25,6 +25,7 @@ import threading
 import zlib
 from typing import Dict, List, Optional, Sequence, Tuple, Union
 
+from . import mixed_script as _mixed_script
 from . import pure_neural_align as _pna
 from . import pure_neural_subword as _pns
 
@@ -449,8 +450,12 @@ def _argmax(vals: Sequence[float]) -> int:
     return best_i
 
 
+_ROMAN_RE = re.compile(r"[A-Za-z]")
+_COMMA_NUM_RE = re.compile(r"[0-9\u0966-\u096f]+(?:,[0-9\u0966-\u096f]{2,3})+")
+_DECIMAL_RE = re.compile(r"([0-9\u0966-\u096f]+)\.([0-9\u0966-\u096f]+)")
+_TIME_RE = re.compile(r"(?<![0-9\u0966-\u096f])([0-9\u0966-\u096f]{1,2}):([0-9\u0966-\u096f]{2})(?![0-9\u0966-\u096f:])")
 _DIGIT_RUN_RE = re.compile(r"[0-9\u0966-\u096f]+")
-_HYPHEN_SPLIT_RE = re.compile(r"[\s\-\u2013\u2014]+")
+_TOKEN_SPLIT_RE = re.compile(r"[\s\-\u2013\u2014./,;:|()\[\]{}‘’'\"?!।॥]+")
 _DEV_COMBINING = frozenset(
     "\u0901\u0902\u0903\u093c\u093e\u093f\u0940\u0941\u0942\u0943\u0944"
     "\u0945\u0947\u0948\u0949\u094b\u094c\u094d"
@@ -483,14 +488,34 @@ def _digits_to_int(raw: str) -> int:
     return val
 
 
+def _digits_to_single_words(raw: str) -> List[str]:
+    out: List[str] = []
+    for ch in raw:
+        o = ord(ch)
+        if 0x0966 <= o <= 0x096F:
+            out.append(_NEPALI_NUM_WORDS[o - 0x0966])
+        elif 0x30 <= o <= 0x39:
+            out.append(_NEPALI_NUM_WORDS[o - 0x30])
+    return out
+
+
 def _nepali_int_to_words(n: int) -> List[str]:
     """Expand a non-negative integer into standard Nepali Devanagari number words."""
     if n < 0:
         return []
     if n < 100:
         return [_NEPALI_NUM_WORDS[n]]
+    if n >= 10**13:
+        return _digits_to_single_words(str(n))
     out: List[str] = []
-    for unit, name in ((10**9, "अर्ब"), (10**7, "करोड"), (10**5, "लाख"), (10**3, "हजार"), (10**2, "सय")):
+    for unit, name in (
+        (10**11, "खर्ब"),
+        (10**9, "अर्ब"),
+        (10**7, "करोड"),
+        (10**5, "लाख"),
+        (10**3, "हजार"),
+        (10**2, "सय"),
+    ):
         if n >= unit:
             q, n = divmod(n, unit)
             out.extend(_nepali_int_to_words(q))
@@ -520,13 +545,49 @@ def _split_long_devanagari(s: str, max_len: int = _pna.MAX_WORD_LEN) -> List[str
     return chunks
 
 
+def _expand_structured_numbers(raw: str) -> str:
+    """Normalize comma-grouped numbers, decimals, and HH:MM times into Devanagari words."""
+    # 1) Strip thousands commas inside Indian/Western formatted numbers (e.g. १,००,००० -> १०००००)
+    s = _COMMA_NUM_RE.sub(lambda m: m.group(0).replace(",", ""), raw)
+
+    # 2) Expand HH:MM times (e.g. १०:३० -> दस बजेर तीस, १०:०० -> दस बजे)
+    def _rep_time(m: re.Match) -> str:
+        h = _digits_to_int(m.group(1))
+        mn = _digits_to_int(m.group(2))
+        if h <= 24 and mn < 60:
+            words = _nepali_int_to_words(h)
+            if mn == 0:
+                words.append("बजे")
+            else:
+                words.append("बजेर")
+                words.extend(_nepali_int_to_words(mn))
+            return " " + " ".join(words) + " "
+        return m.group(0)
+
+    s = _TIME_RE.sub(_rep_time, s)
+
+    # 3) Expand decimal numbers (e.g. २.५ -> दुई दशमलव पाँच)
+    def _rep_dec(m: re.Match) -> str:
+        words = _nepali_int_to_words(_digits_to_int(m.group(1)))
+        words.append("दशमलव")
+        words.extend(_digits_to_single_words(m.group(2)))
+        return " " + " ".join(words) + " "
+
+    s = _DECIMAL_RE.sub(_rep_dec, s)
+    return s
+
+
 def _preprocess_token_to_words(word: str) -> List[str]:
-    """Split hyphens, expand numerals to Devanagari words, and chunk >48-char inputs."""
+    """Transliterate Latin runs if present, expand numbers/times/decimals, split hyphens/dots, chunk >48 chars."""
     raw = word.strip()
     if not raw:
         return []
+    if _ROMAN_RE.search(raw):
+        raw = _mixed_script.normalize_mixed_script(raw)
+    if _DIGIT_RUN_RE.search(raw):
+        raw = _expand_structured_numbers(raw)
     out: List[str] = []
-    for part in _HYPHEN_SPLIT_RE.split(raw):
+    for part in _TOKEN_SPLIT_RE.split(raw):
         if not part:
             continue
         if not _DIGIT_RUN_RE.search(part):
