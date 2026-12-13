@@ -102,9 +102,14 @@ ALT_TABLES: Dict[str, Tuple[Tuple[str, ...], ...]] = {
 }
 
 
+_INVISIBLE_CHARS = frozenset(
+    "\u00ad\u200b\u200c\u200d\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069\ufeff"
+)
+
+
 def clean_word(word: str) -> str:
-    """Strip invisible Unicode joiners and normalize decomposed vowels/nukta purely at Unicode level."""
-    s = word.strip().replace("\u200c", "").replace("\u200d", "")
+    """Strip invisible Unicode joiners/BOM/ZWSP/bidi markers and normalize decomposed vowels/nukta purely at Unicode level."""
+    s = "".join(ch for ch in word.strip() if ch not in _INVISIBLE_CHARS)
     # Canonicalize visually-decomposed Devanagari independent vowels (e.g. अ+ा -> आ, अ+ो -> ओ)
     s = (
         s.replace("\u0905\u093e", "\u0906")  # अ + ा -> आ

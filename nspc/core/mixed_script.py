@@ -193,6 +193,75 @@ WHITELIST = {
     "problem": "प्रोब्लम",
     "project": "प्रोजेक्ट",
     "meeting": "मिटिङ",
+    "http": "एच टी टी पी",
+    "https": "एच टी टी पी एस",
+    "www": "डब्ल्यु डब्ल्यु डब्ल्यु",
+    "com": "कम",
+    "org": "ओ आर जी",
+    "gov": "गभ",
+    "edu": "इडियु",
+    "net": "नेट",
+    "np": "एन पी",
+    "info": "इन्फो",
+    "usb": "यु एस बी",
+    "gpt": "जी पी टी",
+    "ai": "ए आइ",
+    "ceo": "सी ई ओ",
+    "it": "आइ टी",
+    "pdf": "पी डी एफ",
+    "sms": "एस एम एस",
+    "mbbs": "एम बी बी एस",
+    "nrb": "एन आर बी",
+    "npr": "एन पी आर",
+    "usd": "यु एस डी",
+    "eur": "युरो",
+    "balen": "बालेन",
+    "shah": "शाह",
+    "gmail": "जीमेल",
+    "python": "पाइथन",
+    "chatgpt": "च्याट जी पी टी",
+    "ios": "आइ ओ एस",
+    "macbook": "म्याकबुक",
+    "khalti": "खल्ती",
+    "esewa": "ई सेवा",
+    "ktm": "के टी एम",
+    "ekantipur": "ई कान्तिपुर",
+    "id": "आइ डी",
+    "js": "जे एस",
+    "sql": "एस क्यु एल",
+    "api": "ए पी आइ",
+    "html": "एच टी एम एल",
+    "css": "सी एस एस",
+    "node": "नोड",
+    "mbps": "एम बी पी एस",
+    "gbps": "जी बी पी एस",
+    "kbps": "के बी पी एस",
+    "ghz": "गीगाहर्ज",
+    "mhz": "मेगाहर्ज",
+    "khz": "किलोहर्ज",
+    "hz": "हर्ज",
+    "gb": "जी बी",
+    "mb": "एम बी",
+    "tb": "टी बी",
+    "kb": "के बी",
+    "mp": "एम पी",
+    "vat": "भ्याट",
+    "pan": "प्यान",
+    "sim": "सिम",
+    "lang": "ल्याङ",
+    "ne": "एन ई",
+}
+
+# Case-sensitive SI units so uppercase acronyms like CM (Chief Minister) and ML (Machine Learning)
+# are NEVER misread as centimeter/milliliter.
+_CASE_SENSITIVE_UNITS = {
+    "ml": "मिलिलिटर",
+    "mL": "मिलिलिटर",
+    "mg": "मिलिग्राम",
+    "kg": "किलोग्राम",
+    "km": "किलोमिटर",
+    "cm": "सेन्टिमिटर",
+    "mm": "मिलिमिटर",
 }
 
 # Tier 1b: GENERAL English-loanword dictionary (non-brand, everyday/technical
@@ -414,11 +483,11 @@ def _all_caps(s):
 def _rule_transliterate(roman):
     """Read a Roman token as English and return a Devanagari string.
 
-    Acronyms are read as letter names. Ordinary words go through the
-    grapheme reader above. Non-letters (digits, punctuation) inside the token
-    are preserved verbatim.
+    Acronyms and single technical letters are read as letter names. Ordinary
+    words go through the grapheme reader above. Non-letters (digits,
+    punctuation) inside the token are preserved verbatim.
     """
-    if _all_caps(roman):
+    if _all_caps(roman) or (len(roman) == 1 and roman.isalpha()):
         return " ".join(_LETTER_NAMES.get(c.lower(), c) for c in roman
                         if c.isalpha())
 
@@ -457,8 +526,7 @@ def _rule_transliterate(roman):
             if state == "cons":
                 out.append(_HALANT)
             out.append(dev)
-            # A collapsed doubled consonant closes its own syllable.
-            state = "vowel" if used == 2 and dev not in ("ज्ज",) else "cons"
+            state = "cons"
             i += used
             continue
         key, parts = _match_vowel(s, i)
@@ -595,6 +663,212 @@ _INDIC_EXACT = {
     "okhaldhunga": "ओखलढुङ्गा",
     "sindhupalchok": "सिन्धुपाल्चोक",
     "solukhumbu": "सोलुखुम्बु",
+    # Expanded common Nepali surnames & 77-district / major-town proper nouns
+    "poudyal": "पौड्याल",
+    "paudyal": "पौड्याल",
+    "budhathoki": "बुढाथोकी",
+    "phuyal": "फुयाल",
+    "pudasaini": "पुडासैनी",
+    "niraula": "निरौला",
+    "chapagain": "चापागाईँ",
+    "sedhai": "सेढाईँ",
+    "sedhain": "सेढाईँ",
+    "humagain": "हुमागाईँ",
+    "marahatta": "मरहट्टा",
+    "gajurel": "गजुरेल",
+    "sitaula": "सिटौला",
+    "baskota": "बास्कोटा",
+    "ranjitkar": "रञ्जितकार",
+    "bajracharya": "बज्राचार्य",
+    "karmacharya": "कर्माचार्य",
+    "rajbhandari": "राजभण्डारी",
+    "bhatta": "भट्ट",
+    "rijal": "रिजाल",
+    "pokhrel": "पोखरेल",
+    "gautam": "गौतम",
+    "thakuri": "ठकुरी",
+    "kunwar": "कुँवर",
+    "bohora": "बोहरा",
+    "bohara": "बोहरा",
+    "rawat": "रावत",
+    "rawal": "रावल",
+    "khadgi": "खड्गी",
+    "shahi": "शाही",
+    "mahato": "महतो",
+    "mandal": "मण्डल",
+    "jha": "झा",
+    "thakur": "ठाकुर",
+    "sah": "साह",
+    "saha": "साह",
+    "karn": "कर्ण",
+    "karna": "कर्ण",
+    "rai": "राई",
+    "sunuwar": "सुनुवार",
+    "chepang": "चेपाङ",
+    "newar": "नेवार",
+    "tansen": "तानसेन",
+    "besisahar": "बेसीसहर",
+    "jomsom": "जोमसोम",
+    "syangja": "स्याङ्जा",
+    "tanahun": "तनहुँ",
+    "tanahu": "तनहुँ",
+    "lamjung": "लमजुङ",
+    "dhading": "धादिङ",
+    "rasuwa": "रसुवा",
+    "ramechhap": "रामेछाप",
+    "taplejung": "ताप्लेजुङ",
+    "sankhuwasabha": "संखुवासभा",
+    "arghakhanchi": "अर्घाखाँची",
+    "pyuthan": "प्युठान",
+    "jajarkot": "जाजरकोट",
+    "doti": "डोटी",
+    "baitadi": "बैतडी",
+    "darchula": "दार्चुला",
+    "bhojpur": "भोजपुर",
+    "dhankuta": "धनकुटा",
+    "khotang": "खोटाङ",
+    "panchthar": "पाँचथर",
+    "sunsari": "सुनसरी",
+    "terhathum": "तेह्रथुम",
+    "udayapur": "उदयपुर",
+    "bara": "बारा",
+    "dhanusha": "धनुषा",
+    "mahottari": "महोत्तरी",
+    "parsa": "पर्सा",
+    "rautahat": "रौतहट",
+    "saptari": "सप्तरी",
+    "sarlahi": "सर्लाही",
+    "siraha": "सिराहा",
+    "dolakha": "दोलखा",
+    "kavre": "काभ्रे",
+    "kavrepalanchok": "काभ्रेपलाञ्चोक",
+    "makwanpur": "मकवानपुर",
+    "nuwakot": "नुवाकोट",
+    "sindhuli": "सिन्धुली",
+    "baglung": "बागलुङ",
+    "myagdi": "म्याग्दी",
+    "nawalpur": "नवलपुर",
+    "nawalparasi": "नवलपरासी",
+    "parbat": "पर्वत",
+    "banke": "बाँके",
+    "bardiya": "बर्दिया",
+    "dang": "दाङ",
+    "gulmi": "गुल्मी",
+    "kapilvastu": "कपिलवस्तु",
+    "parasi": "परासी",
+    "rolpa": "रोल्पा",
+    "rukum": "रुकुम",
+    "rupandehi": "रुपन्देही",
+    "dailekh": "दैलेख",
+    "humla": "हुम्ला",
+    "kalikot": "कालिकोट",
+    "mugu": "मुगु",
+    "salyan": "सल्यान",
+    "achham": "अछाम",
+    "bajhang": "बझाङ",
+    "bajura": "बाजुरा",
+    "dadeldhura": "डडेलधुरा",
+    "kailali": "कैलाली",
+    "kanchanpur": "कञ्चनपुर",
+    # Additional Nepali surnames & major municipalities/towns
+    "bhattachan": "भट्टाचन",
+    "gauchan": "गौचन",
+    "sherchan": "शेरचन",
+    "thakali": "थकाली",
+    "lama": "लामा",
+    "prasai": "प्रसाईँ",
+    "mainali": "मैनाली",
+    "rimal": "रिमाल",
+    "khatri": "खत्री",
+    "dhamala": "धमला",
+    "dhami": "धामी",
+    "lohani": "लोहनी",
+    "osti": "ओस्ती",
+    "gnawali": "ज्ञवाली",
+    "pathak": "पाठक",
+    "pangeni": "पङ्गेनी",
+    "pageni": "पङ्गेनी",
+    "banjade": "बन्जाडे",
+    "bhusal": "भुसाल",
+    "belbase": "बेलबासे",
+    "panthi": "पन्थी",
+    "awasthi": "अवस्थी",
+    "chaulagain": "चौलागाईँ",
+    "thapaliya": "थपलिया",
+    "baniya": "बनियाँ",
+    "prajapati": "प्रजापति",
+    "suwal": "सुवाल",
+    "shilpakar": "शिल्पकार",
+    "chitrakar": "चित्रकार",
+    "tamrakar": "ताम्राकार",
+    "kansakar": "कंसाकार",
+    "itahari": "इटहरी",
+    "damak": "दमक",
+    "birtamode": "बिर्तामोड",
+    "birtamod": "बिर्तामोड",
+    "lahan": "लहान",
+    "rajbiraj": "राजविराज",
+    "tulsipur": "तुलसीपुर",
+    "ghorahi": "घोराही",
+    "tikapur": "टीकापुर",
+    "mahendranagar": "महेन्द्रनगर",
+    "dhulikhel": "धुलिखेल",
+    "banepa": "बनेपा",
+    "panauti": "पनौती",
+    "phidim": "फिदिम",
+    "sandhikharka": "सन्धिखर्क",
+    "tamghas": "तम्घास",
+    "waling": "वालिङ",
+    "banskota": "बाँस्कोटा",
+    "pahari": "पहरी",
+    "pahadi": "पहाडी",
+    "bhetwal": "भेटवाल",
+    # Major Nepali landmarks, peaks, rivers, surnames, & common Romanized Nepali words
+    "phewa": "फेवा",
+    "annapurna": "अन्नपूर्ण",
+    "gandaki": "गण्डकी",
+    "sagarmatha": "सगरमाथा",
+    "machhapuchhre": "माछापुच्छ्रे",
+    "dhaulagiri": "धौलागिरि",
+    "langtang": "लाङटाङ",
+    "pashupatinath": "पशुपतिनाथ",
+    "swayambhunath": "स्वयम्भूनाथ",
+    "boudhanath": "बौद्धनाथ",
+    "bagmati": "बागमती",
+    "karnali": "कर्णाली",
+    "narayani": "नारायणी",
+    "trishuli": "त्रिशूली",
+    "rara": "रारा",
+    "malla": "मल्ल",
+    "rana": "राणा",
+    "amatya": "अमात्य",
+    "namaste": "नमस्ते",
+    "dhanyabad": "धन्यवाद",
+    "tapai": "तपाईँ",
+    "aaja": "आज",
+    "kasto": "कस्तो",
+    "sathi": "साथी",
+    "mausam": "मौसम",
+    "ramro": "राम्रो",
+    "bholi": "भोलि",
+    "chha": "छ",
+    "janchhu": "जान्छु",
+    "mero": "मेरो",
+    "ghar": "घर",
+    "naam": "नाम",
+    "kattel": "कट्टेल",
+    "jaisi": "जैसी",
+    "wasti": "वस्ती",
+    "chautara": "चौतारा",
+    "charikot": "चरिकोट",
+    "dipayal": "दिपायल",
+    "amargadhi": "अमरगढी",
+    "putalibazar": "पुतलीबजार",
+    "gaighat": "गाईघाट",
+    "inaruwa": "इनरुवा",
+    "bhadrapur": "भद्रपुर",
+    "gaur": "गौर",
+    "kalaiya": "कलैया",
 }
 
 # English words containing bh/dh/gh/kh/jh that must NOT trigger Indic fallback.
@@ -624,9 +898,12 @@ _NON_INDIC_WORDS = frozenset({
     "afghan", "yoghurt", "buddha", "gandhi",
 })
 
-_INDIC_ASP_RE = re.compile(r"(?:^|[^a-z])(?:bh|dh|gh|jh|kh|chh)|(?:bh|dh|jh|kh|chh)[aeiou]")
+_INDIC_ASP_RE = re.compile(r"(?:^|[^a-z])(?:bh|dh|gh|jh|kh|chh)|(?:bh|dh|jh|kh|chh)[aeiouyrw]")
 _INDIC_SUFFIX_RE = re.compile(
-    r"(?:ire|ari|ani|ala|ung|ang|pur|kot|nagar|gadhi|gunj|gaun|khola|bazar|chowk|tola|tarai|himal)$"
+    r"(?:ire|ari|ani|ala|ali|ung|ang|pur|kot|nagar|gadhi|gunj|gaun|khola|bazar|chowk|tola|tarai|himal|"
+    r"yal|wal|rel|del|gel|sel|hel|nel|ain|aini|aula|kota|kar|charya|bhandari|sahar|sabha|jung|"
+    r"chhap|khanchi|than|tadi|chula|gadi|hatta|wada|sina|chhane|thoki|saini|gain|harka|danda|"
+    r"bhanjyang|besi|pokhari|daha|pani|dhura|lali|chham|bura|hang|chan|khel|pati|swar|dham|ghas|mode|uti)$"
 )
 _INDIC_CONS_DIGRAPHS = [
     ("chh", "छ"), ("ksh", "क्ष"), ("gya", "ज्ञ"), ("gy", "ज्ञ"),
@@ -644,6 +921,7 @@ _INDIC_VOWELS = [
     ("aa", ("ा", "आ")),
     ("ai", ("ै", "ऐ")),
     ("au", ("ौ", "औ")),
+    ("ou", ("ौ", "औ")),
     ("ee", ("ी", "ई")),
     ("ii", ("ी", "ई")),
     ("oo", ("ू", "ऊ")),
@@ -690,13 +968,21 @@ def _indic_transliterate(roman):
             state = "other"
             i += 1
             continue
-        # Special nasal before velar/labial/dental consonant: ngk/ngg -> ङ्क/ङ्ग
-        if s.startswith("ng", i) and i + 2 < n and s[i + 2] in "kg":
+        # Special nasal before velar/palatal consonant: ngk/ngg/ngj/ngc -> ङ्क/ङ्ग/ङ्ज/ङ्च
+        if s.startswith("ng", i) and i + 2 < n and s[i + 2] in "kgjc":
             if state == "cons":
                 out.append(_HALANT)
             out.append("ङ")
             state = "cons"
             i += 2
+            continue
+        # Avoid splitting s+h inside Nepali "...sahar" (Besisahar -> बेसीसहर, not *बेसीशर)
+        if s.startswith("sahar", i):
+            if state == "cons":
+                out.append(_HALANT)
+            out.append("सहर")
+            state = "cons"
+            i += 5
             continue
         # Consonant digraphs
         matched_c = None
@@ -736,10 +1022,15 @@ def _indic_transliterate(roman):
                     # (e.g., Thapa -> थापा, Koirala -> कोइराला, Gorkha -> गोर्खा)
                     if len(out) >= 2 and out[-2] != _HALANT:
                         out.append("ा")
+                elif vkey == "a" and i + 2 < n and s[i + 1 : i + 3] in ("ry", "ch", "sh", "la", "ga", "pa", "ka", "da", "ta", "na", "ra", "wa"):
+                    # Keep inherent schwa unless preceded by double-a; avoid duplicate 'a a'
+                    out.append(matra)
                 else:
                     out.append(matra)
             else:
-                out.append(indep)
+                # Prevent duplicate 'अ' immediately after inherent vowel
+                if not (vkey == "a" and out and out[-1] == "अ"):
+                    out.append(indep)
             state = "vowel"
             i += vlen
             continue
@@ -762,6 +1053,8 @@ def transliterate_roman(roman):
     One lookup table (ENGLISH) and one fallback converter are used by BOTH
     the sentence path and the single-word path, so the answer never depends
     on how the word arrived. Case-insensitive; returns Devanagari."""
+    if roman in _CASE_SENSITIVE_UNITS:
+        return _CASE_SENSITIVE_UNITS[roman]
     key = roman.lower()
     if key in ENGLISH:
         return ENGLISH[key]
@@ -775,18 +1068,41 @@ def transliterate_roman(roman):
     return _rule_transliterate(roman)
 
 
+_HYPHEN_COMPOUND_RE = re.compile(r"(?i)wi-fi|e-mail|hi-fi|e-sewa|km/h|c\+\+|c#|node\.js")
+_HYPHEN_COMPOUNDS = {
+    "wi-fi": "वाइफाइ",
+    "e-mail": "इमेल",
+    "hi-fi": "हाइफाइ",
+    "e-sewa": "ई सेवा",
+    "km/h": "किलोमिटर प्रति घण्टा",
+    "c++": "सी प्लस प्लस",
+    "c#": "सी सार्प",
+    "node.js": "नोड जे एस",
+}
+_CAMEL_SPLIT_RE = re.compile(r"(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
+
+
 def _transliterate_mixed_runs(token):
     """Transliterate ONLY the Roman runs inside a mixed token; Devanagari,
     digits, and punctuation pass through untouched. Without this, a token like
     बजार(NEPSE) or ECLको would be treated as a single Roman word and the whole
     thing rule-transliterated (बजार(णएप्सए, एच्लको) — mangling the Devanagari
     and missing the WHITELIST/LOANWORDS lookup for the Roman part."""
+    token = _HYPHEN_COMPOUND_RE.sub(lambda m: _HYPHEN_COMPOUNDS[m.group(0).lower()], token)
     out = []
     pos = 0
     for m in _ROMAN_RUN_RE.finditer(token):
         if m.start() > pos:
             out.append(token[pos:m.start()])
-        out.append(transliterate_roman(m.group(0)))
+        run = m.group(0)
+        low = run.lower()
+        if run in _CASE_SENSITIVE_UNITS or low in ENGLISH or (not _all_caps(run) and low in _INDIC_EXACT):
+            out.append(transliterate_roman(run))
+        elif _CAMEL_SPLIT_RE.search(run):
+            parts = _CAMEL_SPLIT_RE.split(run)
+            out.append(" ".join(transliterate_roman(p) for p in parts if p))
+        else:
+            out.append(transliterate_roman(run))
         pos = m.end()
     if pos < len(token):
         out.append(token[pos:])
