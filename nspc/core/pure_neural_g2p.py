@@ -522,8 +522,15 @@ _MOBILE_RE = re.compile(
     r"(?<![0-9\u0966-\u096f])([9\u096f][0-9\u0966-\u096f]{2,3})[-\u2013\u2014]?([0-9\u0966-\u096f]{6,7})(?![0-9\u0966-\u096f])"
 )
 _RANGE_RE = re.compile(
-    r"(?<![0-9\u0966-\u096f\-\u2013\u2014])([0-9\u0966-\u096f]{1,5})[\-\u2013]([0-9\u0966-\u096f]{1,5})(?![0-9\u0966-\u096f\-\u2013\u2014])"
+    r"(?<![0-9\u0966-\u096f\-\u2013\u2014])([0-9\u0966-\u096f]{1,5})[\-\u2013\u2014]([0-9\u0966-\u096f]{1,5})(?![0-9\u0966-\u096f\-\u2013\u2014])"
 )
+_SCI_NOTATION_RE = re.compile(
+    r"(?<![A-Za-z0-9\u0966-\u096f])([0-9\u0966-\u096f]+(?:\.[0-9\u0966-\u096f]+)?)[eE]([+\-\u2212])?([0-9\u0966-\u096f]+)(?![A-Za-z0-9\u0966-\u096f])"
+)
+_PM_LEAD_RE = re.compile(r"^±\s*(?=[0-9\u0966-\u096f])")
+_SUBSCRIPT_DIGIT_RE = re.compile(r"[\u2080-\u2089]")
+_GRADE_BLOOD_RE = re.compile(r"^(AB|[A-FO])([+\-\u2212])$")
+_M_POWER_RE = re.compile(r"(?<![A-Za-z])m([²³])")
 _MATH_OP_RE = re.compile(
     r"(?<=[0-9\u0966-\u096fA-Za-z²³])\s*([+=×÷*^])\s*(?=[0-9\u0966-\u096fA-Za-z])"
 )
@@ -554,7 +561,7 @@ _DECIMAL_RE = re.compile(r"([0-9\u0966-\u096f]+)\.([0-9\u0966-\u096f]+)")
 _TIME_RE = re.compile(r"(?<![0-9\u0966-\u096f])([0-9\u0966-\u096f]{1,2}):([0-9\u0966-\u096f]{2})(?![0-9\u0966-\u096f:])")
 _DIGIT_RUN_RE = re.compile(r"[0-9\u0966-\u096f]+")
 _PHONE_NEXT_RE = re.compile(r"^[09\u0966\u096f][0-9\u0966-\u096f\-]{7,12}$")
-_TOKEN_SPLIT_RE = re.compile(r"[\s\-\u2013\u2014./,;:|()\[\]{}‘’'\"?!।॥+%$£€¥₩₹@_=×÷°#&*^~≈<>²³]+")
+_TOKEN_SPLIT_RE = re.compile(r"[\s\-\u2013\u2014./,;:|()\[\]{}‘’'\"?!।॥+%$£€¥₩₹@_=×÷°#&*^~≈±<>²³]+")
 _DEV_COMBINING = frozenset(
     "\u0901\u0902\u0903\u093c\u093e\u093f\u0940\u0941\u0942\u0943\u0944"
     "\u0945\u0947\u0948\u0949\u094b\u094c\u094d"
@@ -568,8 +575,17 @@ _MATH_OP_WORDS: Dict[str, str] = {
     "×": "गुणा", "*": "गुणा", "÷": "भाग", "^": "पावर",
 }
 _STANDALONE_SYM_WORDS: Dict[str, str] = {
-    "+": "प्लस", "=": "बराबर", "×": "गुणा", "÷": "भाग",
+    "+": "प्लस", "=": "बराबर", "×": "गुणा", "÷": "भाग", "±": "प्लस माइनस",
     ">=": "बढी वा बराबर", "<=": "कम वा बराबर", "≈": "लगभग", "~": "लगभग",
+}
+_ROMAN_NUM_PREFIXES = frozenset({
+    "भाग", "अध्याय", "कक्षा", "खण्ड", "धारा", "अनुसूची", "पृष्ठ", "अङ्क", "अंक", "संस्करण", "स्तर", "तह", "चरण",
+})
+_ROMAN_NUM_MAP: Dict[str, str] = {
+    "I": "एक", "II": "दुई", "III": "तीन", "IV": "चार", "V": "पाँच",
+    "VI": "छ", "VII": "सात", "VIII": "आठ", "IX": "नौ", "X": "दस",
+    "XI": "एघार", "XII": "बाह्र", "XIII": "तेह्र", "XIV": "चौध", "XV": "पन्ध्र",
+    "XVI": "सोह्र", "XVII": "सत्र", "XVIII": "अठार", "XIX": "उन्नाइस", "XX": "बीस",
 }
 
 # Standard Nepali orthographic cardinal number spellings (0..99).
@@ -716,12 +732,20 @@ def _expand_structured_numbers(raw: str, followed_by_baje: bool = False) -> str:
         if tot_d >= 9:
             return " " + " ".join(_digits_to_single_words(g1 + g2 + g3)) + " "
 
-    # 6) Leading numeric sign (+९७७ -> प्लस ९७७, -५ -> माइनस ५, ~500 / ≈100 -> लगभग ५००)
+    # 6) Leading numeric sign (±5 -> प्लस माइनस ५, +९७७ -> प्लस ९७७, -५ -> माइनस ५, ~500 / ≈100 -> लगभग ५००)
+    s = _PM_LEAD_RE.sub("प्लस माइनस ", s.lstrip())
     s = _APPROX_LEAD_RE.sub("लगभग ", s.lstrip())
     s = _SIGNED_LEAD_RE.sub(
         lambda m: "प्लस " if m.group(1) == "+" else "माइनस ",
         s.lstrip(),
     )
+    # 6b) Scientific notation (1.5e-3 -> 1.5 इ माइनस 3, 3.0E+8 -> 3.0 इ प्लस 8)
+    def _rep_sci(m: re.Match) -> str:
+        mant, sgn, exp = m.group(1), m.group(2), m.group(3)
+        sgn_w = " प्लस " if sgn == "+" else (" माइनस " if sgn in ("-", "\u2212") else " ")
+        return f" {mant} इ{sgn_w}{exp} "
+
+    s = _SCI_NOTATION_RE.sub(_rep_sci, s)
 
     # 7) Landline phone numbers with leading zero (e.g. ०१-४२२१२३४ -> शून्य एक चार दुई ...)
     def _rep_landline(m: re.Match) -> str:
@@ -896,16 +920,35 @@ def _preprocess_token_to_words(word: str, followed_by_baje: bool = False) -> Lis
                 return f"{lhs} {rhs}"
 
             raw = _SLASH_UNIT_RE.sub(_rep_dev_slash, raw)
+        # Unicode subscript digits (CO₂ -> CO दुई, H₂O -> H दुई O)
+        if _SUBSCRIPT_DIGIT_RE.search(raw):
+            raw = _SUBSCRIPT_DIGIT_RE.sub(
+                lambda m: " " + _NEPALI_NUM_WORDS[ord(m.group(0)) - 0x2080] + " ", raw
+            )
+        # Single-letter grades / blood types (A+, B-, AB+, O-)
+        m_gb = _GRADE_BLOOD_RE.match(raw)
+        if m_gb:
+            letters = " ".join(_mixed_script.transliterate_roman(ch) for ch in m_gb.group(1))
+            sgn_w = "प्लस" if m_gb.group(2) == "+" else "माइनस"
+            raw = f"{letters} {sgn_w}"
+        # Square/cubic meters (m² -> मिटर स्क्वायर, m³ -> मिटर क्युब)
+        if "²" in raw or "³" in raw:
+            raw = _M_POWER_RE.sub(
+                lambda m: " मिटर स्क्वायर " if m.group(1) == "²" else " मिटर क्युब ", raw
+            )
         # Superscript powers (x² -> x स्क्वायर, x³ -> x क्युब)
         if "²" in raw:
             raw = raw.replace("²", " स्क्वायर ")
         if "³" in raw:
             raw = raw.replace("³", " क्युब ")
-        # Standalone comparison/math operator tokens (+, =, >=, <=, ≈, ~)
+        # Nepali abbreviation नं. -> नम्बर
+        if raw in ("नं.", "न."):
+            raw = "नम्बर"
+        # Standalone comparison/math operator tokens (+, =, ±, >=, <=, ≈, ~)
         if raw in _STANDALONE_SYM_WORDS:
             raw = _STANDALONE_SYM_WORDS[raw]
         # Run structured number/symbol/temp/ordinal/currency expansion BEFORE Roman transliteration
-        # so °C, 1st/2nd/3rd, Rs.500, NRs.1000, IPv4, etc. are never mangled by English letter rules.
+        # so °C, 1st/2nd/3rd, Rs.500, NRs.1000, IPv4, 1.5e-3, ±5%, etc. are never mangled by English letter rules.
         if _DIGIT_RUN_RE.search(raw):
             raw = _expand_structured_numbers(raw, followed_by_baje=followed_by_baje)
         else:
@@ -1109,8 +1152,26 @@ def _phonemize_in_context(
 
 
 _CLAUSE_BREAK_RE = re.compile(r"[।॥,!?;:\n]+")
-_STRIP_EDGE_PUNCT = "।॥,‘’'\"“”?!;()[]{}"
+_STRIP_EDGE_PUNCT = "।॥,‘’'\"“”?!;:()[]{}"
 _CLOSING_QUOTES = "‘’'\"“”)]}"
+_GLUED_SPLIT_RE = re.compile(r"([?!;।॥])(?=\S)|(?<=\S)([(\[{])|([)\]}])(?=\S)")
+_DEV_COLON_SPLIT_RE = re.compile(r"(?<=[\u0900-\u0965\u0970-\u097f]):(?=[\u0900-\u0965\u0970-\u097f])")
+
+
+def _split_glued_tokens(text: str) -> List[str]:
+    """Split whitespace tokens while separating glued interior punctuation (preserving URLs/emails/times)."""
+    out: List[str] = []
+    for tok in text.split():
+        if _URL_RE.match(tok) or _WWW_URL_RE.match(tok) or _EMAIL_RE.match(tok):
+            out.append(tok)
+            continue
+        s = _GLUED_SPLIT_RE.sub(
+            lambda m: (m.group(1) + " ") if m.group(1) else ((" " + m.group(2)) if m.group(2) else (m.group(3) + " ")),
+            tok,
+        )
+        s = _DEV_COLON_SPLIT_RE.sub(": ", s)
+        out.extend(s.split())
+    return out
 
 
 def _phonemize_sentence_with_predictor(
@@ -1121,7 +1182,7 @@ def _phonemize_sentence_with_predictor(
     """Phonemize a Nepali sentence/paragraph using 5-word clause-aware neural context windows."""
     ctx = context_model if context_model is not None else default_pure_neural_context_model()
     results: List[Tuple[str, List[str]]] = []
-    raw_tokens = text.split()
+    raw_tokens = _split_glued_tokens(text)
     # (core, lead_break, trail_break, comma_end, excl_end)
     cleaned_stream: List[Tuple[str, bool, bool, bool, bool]] = []
     for tok in raw_tokens:
@@ -1129,7 +1190,7 @@ def _phonemize_sentence_with_predictor(
         # Inspect trailing punctuation even when wrapped inside closing quotes (e.g. '"चुपचाप सुन!"', '"यहाँ बस"')
         tok_no_q = tok.rstrip(_CLOSING_QUOTES)
         has_close_q = len(tok_no_q) < len(tok)
-        trail_break = bool((tok_no_q and tok_no_q[-1] in "।॥,!?;") or has_close_q)
+        trail_break = bool((tok_no_q and tok_no_q[-1] in "।॥,!?;:") or has_close_q)
         comma_end = bool(tok_no_q and tok_no_q[-1] == ",")
         excl_end = bool(tok_no_q and tok_no_q[-1] == "!")
         core = tok.strip(_STRIP_EDGE_PUNCT)
@@ -1178,7 +1239,10 @@ def _phonemize_sentence_with_predictor(
         # 3) Standalone lowercase "m" immediately after a number (e.g. "500 m") -> "मिटर"
         elif core == "m" and prev_raw and _DIGIT_RUN_RE.search(prev_raw):
             eff_core = "मिटर"
-        # 4) HH:MM immediately before "बजे" -> omit redundant "बजे"/"बजेर"
+        # 4) Roman numerals (I..XX) immediately after Nepali structural nouns (भाग IV, कक्षा X, अध्याय IX)
+        elif core in _ROMAN_NUM_MAP and prev_raw in _ROMAN_NUM_PREFIXES:
+            eff_core = _ROMAN_NUM_MAP[core]
+        # 5) HH:MM immediately before "बजे" -> omit redundant "बजे"/"बजेर"
         followed_by_baje = (next_raw == "बजे")
         phones = _phonemize_in_context(
             predictor, eff_core, prev_w, next_w, ctx,

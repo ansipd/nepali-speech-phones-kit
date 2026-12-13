@@ -1047,6 +1047,15 @@ def _indic_transliterate(roman):
     return "".join(out)
 
 
+_HONORIFICS = {
+    "dr": "डाक्टर",
+    "mr": "मिस्टर",
+    "mrs": "मिसेस",
+    "ms": "मिस",
+    "prof": "प्रोफेसर",
+}
+
+
 def transliterate_roman(roman):
     """THE single Roman -> Devanagari entry point.
 
@@ -1056,6 +1065,8 @@ def transliterate_roman(roman):
     if roman in _CASE_SENSITIVE_UNITS:
         return _CASE_SENSITIVE_UNITS[roman]
     key = roman.lower()
+    if not _all_caps(roman) and key in _HONORIFICS:
+        return _HONORIFICS[key]
     if key in ENGLISH:
         return ENGLISH[key]
     if not _all_caps(roman) and key in _INDIC_EXACT:
@@ -1068,13 +1079,19 @@ def transliterate_roman(roman):
     return _rule_transliterate(roman)
 
 
-_HYPHEN_COMPOUND_RE = re.compile(r"(?i)wi-fi|e-mail|hi-fi|e-sewa|km/h|c\+\+|c#|node\.js")
+_HYPHEN_COMPOUND_RE = re.compile(
+    r"(?i)(?<![A-Za-z])(?:wi-fi|e-mail|hi-fi|e-sewa|km/hr|km/h|km/l|m/sec|m/s|c\+\+|c#|node\.js)(?![A-Za-z])"
+)
 _HYPHEN_COMPOUNDS = {
     "wi-fi": "वाइफाइ",
     "e-mail": "इमेल",
     "hi-fi": "हाइफाइ",
     "e-sewa": "ई सेवा",
     "km/h": "किलोमिटर प्रति घण्टा",
+    "km/hr": "किलोमिटर प्रति घण्टा",
+    "km/l": "किलोमिटर प्रति लिटर",
+    "m/s": "मिटर प्रति सेकेन्ड",
+    "m/sec": "मिटर प्रति सेकेन्ड",
     "c++": "सी प्लस प्लस",
     "c#": "सी सार्प",
     "node.js": "नोड जे एस",

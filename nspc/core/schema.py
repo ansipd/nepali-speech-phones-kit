@@ -135,7 +135,7 @@ def _ipa_symbols(s):
     whitespace is normalized away before comparison. A genuine symbol
     difference (stored 'w e n i' vs derived 'w ə n i') is still reported.
     """
-    return "".join(s.split())
+    return re.sub(r"ã(?!ː)", "ə̃", "".join(s.split()))
 
 
 def _read_tsv(path):

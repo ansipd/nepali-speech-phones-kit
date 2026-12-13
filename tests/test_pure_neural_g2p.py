@@ -304,7 +304,7 @@ class TestPureNeuralG2P(unittest.TestCase):
             "अक्षमता": "a ch y a m a t a:",
             "अक्षरशः": "a ch y a r a s a",
             "इन्फ्लुएन्सर": "i n ph l u e n s a r",
-            "वाग्ले": "b a: g l e",
+            "वाग्ले": "w a: g l e",
             "फर्क": "ph a r k a",
         }
         for w, exp in v7_words.items():
@@ -369,7 +369,7 @@ class TestPureNeuralG2P(unittest.TestCase):
             "अनपेक्षित": "a n a p e ch y i t",
             "अपेक्षित": "a p e ch y i t",
             "उपेक्षित": "u p e ch y i t",
-            "वाग्लेजी": "b a: g l e j i",
+            "वाग्लेजी": "w a: g l e j i",
             "वाल्मिकी": "b a: l m i k i",
             "व्यारेजका": "b y a: r e j k a:",
             "ड़": "D a",
@@ -515,6 +515,114 @@ class TestPureNeuralG2P(unittest.TestCase):
             out = self.model.phonemize_sentence(raw)
             got = " | ".join(" ".join(p) for _, p in out)
             self.assertEqual(got, exp, f"V9 front-end mismatch for {raw!r}: got {got!r}, expected {exp!r}")
+
+    def test_v10_and_context_v6_stress_fixes(self) -> None:
+        """V10 Word Core, Context V6 (VSO imperatives, infinitives, particles, hard negatives), Front-End & IPA fixes."""
+        v10_words = {
+            "स्पेशलिष्ट": "s p e s a l i s T",
+            "जर्नलिष्ट": "j a r n a l i s T",
+            "आर्टिष्ट": "a: r T i s T",
+            "साइन्टिष्ट": "s a: i n T i s T",
+            "टुरिष्ट": "T u r i s T",
+            "डेन्टिष्ट": "D e n T i s T",
+            "लिष्ट": "l i s T",
+            "अप्थाल्मोलोजिष्ट": "a p th a: l m o l o j i s T",
+            "फ्रस्ट": "ph r a s T",
+            "क्रस्ट": "k r a s T",
+            "पर्माफ्रस्ट": "p a r m a: ph r a s T",
+            "फर्म": "ph a r m",
+            "किंग": "k i ng",
+            "धर्म": "dh a r m a",
+            "कष्ट": "k a s T a",
+            "ब्रह्माण्ड": "b r a h m a: N D a",
+            "ग्रन्थ": "g r a n th a",
+            "गुरुग्रन्थ": "g u r u g r a n th a",
+            "दौडन": "d au D a n a",
+            "बेखबर": "b e kh a b a r",
+            "बेकसुर": "b e k a s u r",
+            "बदनाम": "b a d n a: m",
+            "नेटवर्किङ": "n e T w a r k i ng",
+            "मिडफिल्डर": "m i D ph i l D a r",
+            "कर्नरकिक": "k a r n a r k i k",
+            "एक्सचेञ्ज": "e k s c e n j",
+            "वर्ल्डलिंकद्वारा": "w a r l D l i ng k d w a: r a:",
+            "झिमझिम": "jh i m jh i m",
+            "खचमच": "kh a c m a c",
+            "इटहरी": "i T a h a r i",
+            "वाग्ले": "w a: g l e",
+            "विस्की": "w i s k i",
+            "वल्लो": "w a l l o",
+            "वल्तिर": "w a l t i r a",
+            "श्रृङ्खला": "s ri ng kh a l a:",
+            "तीक्ष्ण": "t i ch N a",
+        }
+        for w, exp in v10_words.items():
+            got = " ".join(self.model.phonemize_word(w))
+            self.assertEqual(got, exp, f"V10 word mismatch for {w}: got {got!r}, expected {exp!r}")
+
+        v6_ctx = [
+            ("बस तिमी यहाँ।", 0, "b a s a"),
+            ("सुन मेरो कुरा।", 0, "s u n a"),
+            ("हेर त्यो दृश्य।", 0, "h e r a"),
+            ("रोक त्यो गाडी।", 0, "r o k a"),
+            ("खोल यो ढोका।", 0, "kh o l a"),
+            ("राख त्यो झोला।", 0, "r a: kh a"),
+            ("भन साँचो कुरा।", 0, "bh a n a"),
+            ("पढ राम्ररी।", 0, "p a Dh a"),
+            ("तिम्रो कुरा खास।", 2, "kh a: s"),
+            ("दुवै रङ समान।", 2, "s a m a: n"),
+            ("सबै कुरा ठिक।", 2, "Th i k"),
+            ("१/२ भाग, ३/४ कप।", 1, "bh a: g"),
+            ("C# कोड।", 1, "k o D"),
+            ("भात खान आऊ।", 1, "kh a: n a"),
+            ("पानी खान मन लाग्यो।", 1, "kh a: n a"),
+            ("कोइला खान बन्द भयो।", 1, "kh a: n"),
+            ("घर जान सकिनँ।", 1, "j a: n a"),
+            ("तिमी घर जान तयार छौ?", 2, "j a: n a"),
+            ("मेरो जान बच्यो।", 1, "j a: n"),
+            ("ऊ दौडन थाल्यो।", 1, "d au D a n a"),
+            ("ढोका खोल है।", 1, "kh o l a"),
+            ("किताब पढ त।", 1, "p a Dh a"),
+            ("मेरो मान राख।", 1, "m a: n"),
+            ("मेरो मान राख।", 2, "r a: kh a"),
+        ]
+        for sent, idx, exp in v6_ctx:
+            out = self.model.phonemize_sentence(sent)
+            got = " ".join(out[idx][1])
+            self.assertEqual(got, exp, f"V6 context mismatch in {sent!r}[{idx}]: got {got!r}, expected {exp!r}")
+
+        v10_fe = {
+            "CO₂": "s i o d u i",
+            "H₂O": "e c d u i o",
+            "1.5e-3": "e k d a s a m a l a b p a:~ c i m a: i n a s t i n",
+            "±5%": "p l a s m a: i n a s p a:~ c p r a t i s a t",
+            "10 m/s": "d a s | m i T a r p r a t i s e k e n D",
+            "m²": "m i T a r s k w a: y a r",
+            "A+": "e p l a s",
+            "B-": "b i m a: i n a s",
+            "Dr. Sharma": "D a: k T a r | s a r m a:",
+            "Mr. Thapa": "m i s T a r | th a: p a:",
+            "Mrs. Gurung": "m i s e s | g u r u ng",
+            "Prof. Rai": "p r o ph e s a r | r a: i",
+            "वडा नं. ३२": "w a D a: | n a m b a r | b a t t i s",
+            "१०—२०": "d a s d e kh i b i s",
+            "भाग IV": "bh a: g | c a: r",
+            "कक्षा X": "k a k ch y a: | d a s",
+            "अध्याय IX": "a dh y a: y a | n au",
+            "नेपाल(काठमाडौँ)": "n e p a: l | k a: Th m a: D au~",
+            "काठमाडौँ:नेपाल": "k a: Th m a: D au~ | n e p a: l",
+            "के?किन?कहाँ?": "k e | k i n a | k a h a:~",
+        }
+        for raw, exp in v10_fe.items():
+            out = self.model.phonemize_sentence(raw)
+            got = " | ".join(" ".join(p) for _, p in out)
+            self.assertEqual(got, exp, f"V10 front-end mismatch for {raw!r}: got {got!r}, expected {exp!r}")
+
+        # IPA mapping consistency: a~ -> ə̃ and ri -> r i
+        ipa = dict(self.model.phonemize_sentence_ipa("अँध्यारो ऋषि सकिनँ।"))
+        self.assertEqual(ipa["अँध्यारो"], "ə̃ d̪ʱ j aː r o")
+        self.assertEqual(ipa["ऋषि"], "r i s i")
+        self.assertEqual(ipa["सकिनँ"], "s ə k i n ə̃")
 
     def test_authoritative_gold_accuracy(self) -> None:
         """Production pure neural ensemble should exceed 99.5% on authoritative Gold words."""

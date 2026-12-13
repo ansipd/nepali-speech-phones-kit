@@ -123,9 +123,10 @@ def clean_word(word: str) -> str:
          .replace("\u0905\u0945", "\u090f")  # अ + ॅ -> ए
          .replace("\u0905\u0949", "\u0913")  # अ + ॉ -> ओ
     )
-    # Pure Unicode compatibility decomposition for nukta letters if present
+    # Pure Unicode compatibility decomposition for nukta letters & visually identical श्रृ -> शृ
     s = (
-        s.replace("\u0958", "क").replace("\u0959", "ख").replace("\u095a", "ग")
+        s.replace("\u0936\u094d\u0930\u0943", "\u0936\u0943")  # श्रृ -> शृ
+         .replace("\u0958", "क").replace("\u0959", "ख").replace("\u095a", "ग")
          .replace("\u095b", "ज").replace("\u095c", "ड").replace("\u095d", "ढ")
          .replace("\u095e", "फ").replace("\u095f", "य").replace("\u093c", "")
          .replace("\u0945", "े").replace("\u0949", "ो")
