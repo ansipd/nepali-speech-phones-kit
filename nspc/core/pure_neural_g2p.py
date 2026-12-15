@@ -1316,6 +1316,13 @@ _GLUED_COMMA_RE = re.compile(r"(?<=[\u0900-\u0965\u0970-\u097fA-Za-z]),(?=[\u090
 _GLUED_DASH_ELLIPSIS_RE = re.compile(
     r"(?<=[\u0900-\u0965\u0970-\u097f])(\u2014|\u2013|\.\.\.|…)(?=[\u0900-\u0965\u0970-\u097f])"
 )
+_SPACED_UNITS_AFTER_NUM = {
+    "m": "मिटर", "km": "किलोमिटर", "cm": "सेन्टिमिटर", "mm": "मिलिमिटर",
+    "kg": "किलोग्राम", "gm": "ग्राम", "mg": "मिलिग्राम", "ml": "मिलिलिटर",
+    "MW": "मेगावाट", "kW": "किलोवाट", "GW": "गिगावाट",
+    "GB": "जिबी", "MB": "एमबी", "KB": "केबी", "TB": "टिबी",
+    "Hz": "हर्ज", "MHz": "मेगाहर्ज", "GHz": "गिगाहर्ज",
+}
 
 
 def _split_glued_tokens(text: str) -> List[str]:
@@ -1386,7 +1393,7 @@ def _phonemize_sentence_with_predictor(
         #   next_w = "-" AND next2_w = first word after the comma so Context V5 distinguishes lists vs imperatives!
         if excl_end and not next_w:
             next_w = "-"
-        elif not prev_w and not next_w and comma_end:
+        elif not next_w and comma_end:
             next_w = "-"
             if i + 1 < n and preprocessed[i + 1]:
                 next2_w = preprocessed[i + 1][0]
@@ -1398,9 +1405,9 @@ def _phonemize_sentence_with_predictor(
         # 2) Country code "+977" / "+९७७" immediately before a phone number -> digit-by-digit ("प्लस नौ सात सात")
         elif core.startswith("+") and len(core) <= 5 and _DIGIT_RUN_RE.fullmatch(core[1:]) and next_raw and _PHONE_NEXT_RE.match(next_raw):
             eff_core = "प्लस " + " ".join(_digits_to_single_words(core[1:]))
-        # 3) Standalone lowercase "m" immediately after a number (e.g. "500 m") -> "मिटर"
-        elif core == "m" and prev_raw and _DIGIT_RUN_RE.search(prev_raw):
-            eff_core = "मिटर"
+        # 3) Standalone metric/power/storage unit immediately after a number (e.g. "500 m", "456 MW", "16 GB")
+        elif core in _SPACED_UNITS_AFTER_NUM and prev_raw and _DIGIT_RUN_RE.search(prev_raw):
+            eff_core = _SPACED_UNITS_AFTER_NUM[core]
         # 4) Roman numerals (I..XX) immediately after Nepali structural/historical nouns (भाग IV, कक्षा X, विश्वयुद्ध II, राजा वीरेन्द्र II)
         elif core in _ROMAN_NUM_MAP and (
             prev_raw in _ROMAN_NUM_PREFIXES

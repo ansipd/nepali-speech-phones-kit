@@ -1043,6 +1043,63 @@ class TestPureNeuralG2P(unittest.TestCase):
             got = " | ".join(" ".join(p) for _, p in out)
             self.assertEqual(got, exp, f"V25 front-end/mixed-script mismatch for {raw!r}: got {got!r}, expected {exp!r}")
 
+    def test_v26_context_v18_and_wild_text_fixes(self) -> None:
+        """Final polish: Word Core V26 (-जनक/-दायक/-मूलक/-पूर्वक/-वाचक/-हीन + postpositions), Context V18 (adverb-initial imperatives, conjunct-final stability, mid-clause noun-list comma, SOV adverb imperatives), and Mixed-Script/Front-End wild-text fixes."""
+        v26_words = {
+            "चिन्ताजनकले": "c i n t a: j a n a k l e",
+            "आश्चर्यजनकले": "a: s c a r y a j a n a k l e",
+            "लाभदायकले": "l a: bh d a: y a k l e",
+            "सचेतनामूलकले": "s a c e t a n a: m u l a k l e",
+            "ध्यानपूर्वकले": "dh y a: n p u r b a k l e",
+            "भाववाचकले": "bh a: b b a: c a k l e",
+            "आधारहीनले": "a: dh a: r h i n l e",
+            "मेगावाट": "m e g a: w a: T",
+        }
+        for w, exp in v26_words.items():
+            got = " ".join(self.model.phonemize_word(w))
+            self.assertEqual(got, exp, f"V26 word mismatch for {w}: got {got!r}, expected {exp!r}")
+
+        v18_ctx = [
+            ("खेल आज क्रिकेट चौरमा।", 0, "kh e l a"),
+            ("खेल अहिले चेस कोठामा।", 0, "kh e l a"),
+            ("खेल आज सुरु भयो।", 0, "kh e l"),
+            ("प्रतिबद्धता व्यक्त गर्नुभयो।", 1, "b y a k t a"),
+            ("Wi-Fi network सुस्त भएकोले काम रोकियो।", 2, "s u s t a"),
+            ("बाटोमा बस, ट्रक र मोटरसाइकल गुड्छन्।", 1, "b a s"),
+            ("अलि वर आऊ त।", 1, "w a r a"),
+            ("नागरिकताको प्रतिलिपि पनि सँगै राख।", 4, "r a: kh a"),
+            ("सबै साथीहरू मिलेर बिस्तारै सार।", 4, "s a: r a"),
+            ("QR code र mobile wallet लोकप्रिय छन्।", 1, "k o D"),
+            ("गर्मी भयो, तर बाहिरको हावा चिसो छ।", 2, "t a r a"),
+        ]
+        for sent, idx, exp in v18_ctx:
+            out = self.model.phonemize_sentence(sent)
+            got = " ".join(out[idx][1])
+            self.assertEqual(got, exp, f"V18 context mismatch in {sent!r}[{idx}]: got {got!r}, expected {exp!r}")
+
+        v26_fe = {
+            "karyalayatira": "k a: r y a: l a y a t i r a",
+            "gharsamma": "gh a r s a m m a",
+            "deshbhitra": "d e s bh i t r a",
+            "ghartala": "gh a r t a l a",
+            "prashasandwara": "p r a s a: s a n d w a: r a:",
+            "karyalayama": "k a: r y a: l a y a m a:",
+            "Excel": "e k s e l",
+            "mutual": "m y u c u a l",
+            "virtual": "bh a r c u a l",
+            "gateway": "g e T w e",
+            "cache": "k y a: s",
+            "layer": "l e y a r",
+            "two-factor": "T u ph y a: k T a r",
+            "bhetiyo": "bh e T i y o",
+            "sewa": "s e w a:",
+            "४५६ MW बिजुली": "c a: r s a y a ch a p a n n a | m e g a: w a: T | b i j u l i",
+        }
+        for raw, exp in v26_fe.items():
+            out = self.model.phonemize_sentence(raw)
+            got = " | ".join(" ".join(p) for _, p in out)
+            self.assertEqual(got, exp, f"V26 front-end/mixed-script mismatch for {raw!r}: got {got!r}, expected {exp!r}")
+
     def test_authoritative_gold_accuracy(self) -> None:
         """Production pure neural ensemble should exceed 99.5% on authoritative Gold words."""
         gold_path = os.path.join(ROOT, "public", "assets", "aistudio", "gold_4741f1a2.tsv")

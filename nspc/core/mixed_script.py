@@ -590,12 +590,14 @@ _TAILS = [
     ("asion", "ेजन"), ("esion", "िजन"), ("ision", "िजन"), ("osion", "ोजन"), ("usion", "्युजन"),
     ("sion", "सन"),
     ("ssure", "सर"), ("ture", "चर"), ("sure", "जर"),
+    ("tual", "चुअल"), ("sual", "जुअल"),
     ("cial", "सल"), ("tial", "सल"),
     ("ious", "ियस"), ("eous", "ियस"),
     ("stle", "सल"), ("sten", "सन"),
+    ("ayer", "ेयर"), ("ache", "ेक"),
     ("ment", "मेन्ट"), ("ness", "नेस"), ("less", "लेस"),
     ("tive", "टिभ"), ("sive", "सिभ"),
-    ("que", "क"), ("dge", "ज"),
+    ("que", "क"), ("dge", "ज"), ("way", "वे"),
     ("nge", "न्ज"), ("nce", "न्स"), ("rce", "र्स"), ("rge", "र्ज"), ("rse", "र्स"),
     ("lve", "ल्भ"), ("rve", "र्भ"),
     ("ful", "फुल"), ("ing", "िङ"), ("ly", "ली"), ("ous", "स"),
@@ -605,12 +607,12 @@ _TAILS = [
 ]
 _SHORT_STEM_TAILS = frozenset({
     "ble", "ple", "tle", "dle", "cle", "gle", "kle", "fle", "zle",
-    "que", "dge", "stle", "sten",
+    "que", "dge", "stle", "sten", "tual", "sual", "ayer", "way", "ache",
     "rce", "rge", "rse", "rve", "nce", "nge", "lve",
     "tion", "sion", "tive", "sive", "ing",
 })
 _CONS_JOIN_TAILS = frozenset({
-    "tion", "sion", "ture", "sure", "cial", "tial",
+    "tion", "sion", "ture", "sure", "tual", "sual", "cial", "tial",
     "ment", "ness", "less", "tive", "sive", "ful", "ly",
     "ble", "ple", "tle", "dle", "cle", "gle", "kle", "fle", "zle",
 })
@@ -688,6 +690,12 @@ def _consonant_at(s, i, word_start, orig=None):
         if after_ng and (after_ng in _AEIOU or after_ng in ("l", "r")):
             return "ङ्ग", 2
         return "ङ", 2
+    # English 'xc' before e/i/y -> single क्स (Excel, except, excite, exceed, excess, excellent)
+    if s.startswith("xc", i) and i + 2 < len(ref) and ref[i + 2] in "eiy":
+        return "क्स", 2
+    # Word-final -nc (not soft c) -> ङ्क (sync, async, zinc, franc)
+    if s.startswith("nc", i) and i + 2 == len(s) and (i + 2 >= len(ref) or ref[i + 2] not in "eiy"):
+        return "ङ्क", 2
     for key, dev in _CONS_DIGRAPHS:
         if s.startswith(key, i):
             return dev, len(key)
@@ -741,6 +749,8 @@ def _rule_transliterate(roman):
         return "वन"
     if s == "once":
         return "वन्स"
+    if s == "two":
+        return "टु"
     if s == "through":
         return "थ्रु"
     if s == "enough":
@@ -756,7 +766,9 @@ def _rule_transliterate(roman):
             continue
         if ending == "er" and s.endswith(("ther", "ver")):
             continue
-        min_stem = 1 if ending == "ation" else (2 if ending in _SHORT_STEM_TAILS else 3)
+        if ending == "ache" and not s.endswith(("headache", "backache", "toothache", "earache", "heartache", "bellyache", "stomachache")):
+            continue
+        min_stem = 1 if ending in ("ation", "ayer", "sual") else (2 if ending in _SHORT_STEM_TAILS else 3)
         if s.endswith(ending) and len(s) >= len(ending) + min_stem:
             tail = dev
             tail_key = ending
@@ -765,10 +777,15 @@ def _rule_transliterate(roman):
             if ending in _SHORT_STEM_TAILS and len(ending) == 3 and ending.endswith("le") and s and s[-1] == ending[0]:
                 s = s[:-1]
             break
+    # French-origin final -che (cache, niche, quiche, mustache, panache, avalanche) -> श
+    if not tail and len(s) >= 5 and s.endswith("che") and not s.endswith("yche"):
+        tail = "श"
+        tail_key = "che"
+        s = s[:-3]
 
     # Silent final -e (note, cake, time) and consonant+"le" (little, table).
     magic_idx = -1
-    if not tail and len(s) > 2 and s.endswith("e"):
+    if (not tail or tail_key == "way") and len(s) > 2 and s.endswith("e"):
         if s[-2] not in _AEIOU and (s[-3] in _AEIOU or s.endswith("le")):
             s = s[:-1]
             for k in range(len(s) - 1, -1, -1):
@@ -929,6 +946,7 @@ def _rule_transliterate(roman):
             parts = [("ा", "आ")]
         elif key == "a" and i != magic_idx and (
             is_doubled_le
+            or (len(rem_s) == 0 and tail_key == "che")
             or rem_s.startswith(("ck", "ct", "nk", "mp", "nd", "sh", "tch"))
             or orig[nxt_idx:].startswith(("ct", "ck", "nk", "mp", "nd", "sh", "tch"))
         ):
@@ -956,9 +974,13 @@ def _rule_transliterate(roman):
                 or orig == "both"
             ):
                 parts = [("", "अ")]
+        elif key == "u" and len(rem_s) == 0 and tail_key in ("tual", "sual", "ture") and (i == 0 or s[i - 1] not in "rlj"):
+            parts = [(_HALANT + "यु", "यु")]
         elif key == "u" and i != magic_idx and is_closed and not r_ctrl:
             if orig not in _SHORT_OO_U_STUFF and not orig.endswith(("put", "full", "pull", "push", "bush")):
                 parts = [("", "अ")]
+        elif key == "y" and is_closed:
+            parts = [("ि", "इ")]
         elif key == "o" and orig in ("do", "doing", "to", "into", "onto", "who", "whom", "whose", "move", "prove"):
             if orig in ("do", "doing") or (orig == "who" and i == n - 1):
                 parts = [("ु", "उ")]
@@ -1561,6 +1583,9 @@ _INDIC_EXACT = {
     "mathi": "माथि",
     "maathi": "माथि",
     "tala": "तल",
+    "tira": "तिर",
+    "nira": "निर",
+    "dwara": "द्वारा",
     "bhitra": "भित्र",
     "bahira": "बाहिर",
     "baahira": "बाहिर",
@@ -1635,6 +1660,7 @@ _INDIC_EXACT = {
     "shanti": "शान्ति",
     "swasthya": "स्वास्थ्य",
     "shiksha": "शिक्षा",
+    "sewa": "सेवा",
     "sarkar": "सरकार",
     "samaj": "समाज",
     "janta": "जनता",
@@ -1940,7 +1966,7 @@ def _indic_transliterate(roman):
                         len(out) >= 2
                         and out[-2] != _HALANT
                         and out[-1] not in ("त्र", "क्ष", "ज्ञ")
-                        and not s.endswith(("chha", "daina", "sanga", "samma", "bhanda", "laya"))
+                        and not s.endswith(("chha", "daina", "sanga", "samma", "bhanda", "laya", "tira", "bhitra", "bahira", "tala", "bata", "nira"))
                     ):
                         out.append("ा")
                 elif vkey == "a" and i + 2 < n and s[i + 1 : i + 3] in ("ry", "ch", "sh", "la", "ga", "pa", "ka", "da", "ta", "na", "ra", "wa"):
@@ -1986,9 +2012,11 @@ _HONORIFICS = {
 
 _NEPALI_NOMINAL_SUFFIXES = [
     ("harusanga", "हरूसँग"), ("harusamma", "हरूसम्म"), ("harubata", "हरूबाट"),
+    ("harubhitra", "हरूभित्र"), ("harudwara", "हरूद्वारा"), ("harutira", "हरूतिर"),
     ("harulai", "हरूलाई"), ("haruko", "हरूको"), ("harule", "हरूले"), ("haruma", "हरूमा"),
-    ("haru", "हरू"), ("sanga", "सँग"), ("samma", "सम्म"), ("dekhi", "देखि"),
-    ("bata", "बाट"), ("lai", "लाई"),
+    ("haru", "हरू"), ("bhitra", "भित्र"), ("bahira", "बाहिर"), ("dwara", "द्वारा"),
+    ("sanga", "सँग"), ("samma", "सम्म"), ("dekhi", "देखि"), ("mathi", "माथि"),
+    ("bata", "बाट"), ("tira", "तिर"), ("tala", "तल"), ("nira", "निर"), ("lai", "लाई"),
 ]
 _NEPALI_SHORT_CASE_SUFFIXES = [
     ("ma", "मा"), ("le", "ले"), ("ko", "को"), ("ka", "का"), ("ki", "की"),
@@ -2025,8 +2053,12 @@ _NEPALI_VERB_CONS_INFL = [
 ]
 _NEPALI_VERB_VOWEL_INFL = [
     ("iraheko", ("िरहेको", "इरहेको")),
+    ("iyenan", ("िएनन्", "इएनन्")),
+    ("inchhan", ("िन्छन्", "इन्छन्")),
     ("inchha", ("िन्छ", "इन्छ")),
     ("idaina", ("िँदैन", "इँदैन")),
+    ("iyeko", ("िएको", "इएको")),
+    ("iyo", ("ियो", "इयो")),
     ("enan", ("ेनन्", "एनन्")),
     ("enau", ("ेनौ", "एनौ")),
     ("ena", ("ेन", "एन")),
