@@ -624,6 +624,425 @@ class TestPureNeuralG2P(unittest.TestCase):
         self.assertEqual(ipa["ऋषि"], "r i s i")
         self.assertEqual(ipa["सकिनँ"], "s ə k i n ə̃")
 
+    def test_v11_and_context_v7_stress_fixes(self) -> None:
+        """V11 Word Core, Context V7 (neg imperatives, cognates, infinitives, zero w->b leakage), Front-End & Mixed-Script."""
+        v11_words = {
+            "ॐ": "o m",
+            "नमः": "n a m a",
+            "आर्म": "a: r m",
+            "वर्क": "w a r k",
+            "वर्कसप": "w a r k s a p",
+            "कस्टमर": "k a s T a m a r",
+            "कर्जदार": "k a r j a d a: r",
+            "स्वावलम्बी": "s w a: w a l a m b i",
+            "अनभिज्ञ": "a n a bh i g y a",
+            "भारद्वाज": "bh a: r a d w a: j",
+            "ढेर": "Dh e r",
+            "प्राइभेट": "p r a: i bh e T",
+            "फेवाताल": "ph e w a: t a: l",
+            "वाशिंगटन": "w a: s i ng T a n",
+            "मृग": "m ri g",
+        }
+        for w, exp in v11_words.items():
+            got = " ".join(self.model.phonemize_word(w))
+            self.assertEqual(got, exp, f"V11 word mismatch for {w}: got {got!r}, expected {exp!r}")
+
+        v7_ctx = [
+            # Negative imperatives
+            ("त्यो नलेख।", 1, "n a l e kh a"),
+            ("ठूलो स्वरमा नबोल।", 2, "n a b o l a"),
+            ("आशा नछोड।", 1, "n a ch o D a"),
+            ("सडकमा नखेल।", 1, "n a kh e l a"),
+            ("गलत कुरा नसुन।", 2, "n a s u n a"),
+            # Broad imperatives
+            ("तिमी अब सुत।", 2, "s u t a"),
+            ("तल झर।", 1, "jh a r a"),
+            ("प्रश्न सोध।", 1, "s o dh a"),
+            ("यो हात समात।", 2, "s a m a: t a"),
+            ("किताब खोज।", 1, "kh o j a"),
+            ("बत्ती बाल।", 1, "b a: l a"),
+            ("उसको बाल कालो छ।", 1, "b a: l"),
+            # Cognate objects / double homographs
+            ("राम्रो खेल खेल।", 1, "kh e l"),
+            ("राम्रो खेल खेल।", 2, "kh e l a"),
+            ("नयाँ खोज खोज।", 1, "kh o j"),
+            ("नयाँ खोज खोज।", 2, "kh o j a"),
+            ("यो खोल खोल।", 1, "kh o l"),
+            ("यो खोल खोल।", 2, "kh o l a"),
+            ("बस भित्र बस।", 0, "b a s"),
+            ("बस भित्र बस।", 2, "b a s a"),
+            ("सुनको कुरा सुन।", 2, "s u n a"),
+            ("धेरै दिन दिन सकिँदैन।", 1, "d i n"),
+            ("धेरै दिन दिन सकिँदैन।", 2, "d i n a"),
+            # Infinitives vs nouns & homographs
+            ("लुगा धुन पर्छ।", 1, "dh u n a"),
+            ("अन्तिम दिन आयो।", 1, "d i n"),
+            ("शाहरुख खान आए।", 1, "kh a: n"),
+            ("दूधको तर मीठो छ।", 1, "t a r"),
+            ("वर पर बस।", 0, "w a r a"),
+            ("वर पर बस।", 1, "p a r a"),
+            ("वर पर बस।", 2, "b a s a"),
+            ("जोड र घटाउ सिकें।", 0, "j o D"),
+            # Zero w->b leakage on multi-char व words
+            ("हाम्रो जीवन सुन्दर छ।", 1, "j i w a n"),
+            ("वार्ड नम्बर पाँच।", 0, "w a: r D"),
+            ("वारेन बफेट धनी छन्।", 0, "w a: r e n"),
+        ]
+        for sent, idx, exp in v7_ctx:
+            out = self.model.phonemize_sentence(sent)
+            got = " ".join(out[idx][1])
+            self.assertEqual(got, exp, f"V7 context mismatch in {sent!r}[{idx}]: got {got!r}, expected {exp!r}")
+
+        v11_fe = {
+            ".5": "d a s a m a l a b p a:~ c",
+            "-.5": "m a: i n a s d a s a m a l a b p a:~ c",
+            "x²+y²=z²": "e k s s k w a: y a r p l a s w a: i s k w a: y a r b a r a: b a r j e D s k w a: y a r",
+            "2³=8": "d u i k y u b b a r a: b a r a: Th",
+            "3.14×10⁸": "t i n d a s a m a l a b e k c a: r g u N a: d a s p a: w a r a: Th",
+            "10⁻³": "d a s p a: w a r m a: i n a s t i n",
+            "≥18": "b a Dh i w a: b a r a: b a r a Th a: r a",
+            "≤50": "k a m w a: b a r a: b a r p a c a: s",
+            "≠0": "b a r a: b a r n a bh a e k o s u n y a",
+            "R&D": "a: r e n D D i",
+            "F#": "e ph s a: r p",
+            "180 µg/m³": "e k s a y a a s i | m a: i k r o g r a: m p r a t i m i T a r k y u b",
+            "100kWh": "e k s a y a k i l o w a: T a: w a r",
+            "500MW": "p a:~ c s a y a m e g a: w a: T",
+            "220V": "d u i s a y a b i s bh o l T",
+            "५कि.मि.": "p a:~ c k i l o m i T a r",
+            "मो.नं.": "m o b a: i l n a m b a r",
+            "PM₁₀": "p i e m d a s",
+            "NaCl": "e n e s i e l",
+            "CaCO₃": "s i e s i o t i n",
+            "१औं": "p a h i l o",
+            "२औं": "d o s r o",
+            "३औं": "t e s r o",
+            "४औं": "c au th o",
+            "विश्वयुद्ध II": "b i s w a y u d dh a | d u i",
+            "राजा वीरेन्द्र II": "r a: j a: | b i r e n d r a | d u i",
+            "नेपाल,भारत,चीन": "n e p a: l | bh a: r a t | c i n",
+            "नेपाल—भारत": "n e p a: l | bh a: r a t",
+            "Pvt. Ltd.": "p r a: i bh e T | l i m i T e D",
+            "No. 5": "n a m b a r | p a:~ c",
+            "Machine Learning": "m e s i n | l a r n i ng",
+            "engineering": "i n j i n i y a r i ng",
+            "change": "c e n j",
+            "admission": "e D m i s a n",
+            "e-commerce": "i k a m a r s",
+            "macOS": "m y a: k o e s",
+            "NASAको": "n a: s a: k o",
+            "SaaS": "s y a: s",
+            "ra": "r a",
+            "Sabai": "s a b ai",
+            "thik": "Th i k",
+            "sundar": "s u n d a r",
+            "desh": "d e s",
+        }
+        for raw, exp in v11_fe.items():
+            out = self.model.phonemize_sentence(raw)
+            got = " | ".join(" ".join(p) for _, p in out)
+            self.assertEqual(got, exp, f"V11 front-end mismatch for {raw!r}: got {got!r}, expected {exp!r}")
+
+    def test_v12_and_context_v8_stress_fixes(self) -> None:
+        """V12 Word Core (anusvara homorganic assimilation, व्ह-, -प्रुफ, infinitives, compounds), Context V8, Front-End & Mixed-Script."""
+        v12_words = {
+            # Anusvara homorganic assimilation across retroflex, palatal, dental, labial (including unseen derivatives)
+            "मंच": "m a n c a",
+            "घंटा": "gh a N T a:",
+            "झंडा": "jh a N D a:",
+            "पंडित": "p a N D i t",
+            "खंड": "kh a N D a",
+            "दंड": "d a N D a",
+            "अंडा": "a N D a:",
+            "ठंडा": "Th a N D a:",
+            "संजोग": "s a n j o g",
+            "संत": "s a n t a",
+            "सुंदर": "s u n d a r",
+            "आनंद": "a: n a n d a",
+            "कंप": "k a m p a",
+            "प्रारंभ": "p r a: r a m bh a",
+            "स्तंभ": "s t a m bh a",
+            "प्रचंडता": "p r a c a N D a t a:",
+            "मंजूरी": "m a n j u r i",
+            "सुंदरता": "s u n d a r t a:",
+            # व्ह- loans, -प्रुफ, -एन्ड, -वेयर
+            "व्हाट्सएप": "w h a: T s e p",
+            "व्हाइट": "w h a: i T",
+            "व्हेल": "w h e l",
+            "व्हिस्की": "w h i s k i",
+            "फायरप्रुफ": "ph a: y a r p r u ph",
+            "बुलेटप्रुफ": "b u l e T p r u ph",
+            "विकएन्ड": "w i k e n D",
+            "फ्रन्टएन्ड": "ph r a n T e n D",
+            "ग्रेडिएन्ट": "g r e D i e n T",
+            "र्यान्समवेयर": "r y a: n s a m w e r",
+            # Conjunct-stem & passive -न infinitives, imperatives, echo compounds & visarga
+            "सम्झन": "s a m jh a n a",
+            "बिर्सन": "b i r s a n a",
+            "उत्रन": "u t r a n a",
+            "सुध्रन": "s u dh r a n a",
+            "बिग्रन": "b i g r a n a",
+            "जोगिन": "j o g i n a",
+            "भेटिन": "bh e T i n a",
+            "बदलिन": "b a d a l i n a",
+            "बिर्स": "b i r s a",
+            "झस्कन": "jh a s k a n a",
+            "भागदौड": "bh a: g d au D",
+            "सोधपुछ": "s o dh p u ch",
+            "रहनसहन": "r a h a n s a h a n",
+            "बोलचाल": "b o l c a: l",
+            "देखरेख": "d e kh r e kh",
+            "हेरचाह": "h e r c a: h a",
+            "खोजतलास": "kh o j t a l a: s",
+            "निःसन्देह": "n i s a n d e h a",
+        }
+        for w, exp in v12_words.items():
+            got = " ".join(self.model.phonemize_word(w))
+            self.assertEqual(got, exp, f"V12 word mismatch for {w}: got {got!r}, expected {exp!r}")
+
+        v8_ctx = [
+            ("दिन भर काम गरें।", 1, "bh a r"),
+            ("खान बस्न राम्रो व्यवस्था छ।", 0, "kh a: n a"),
+            ("उसको जालमा नपर।", 2, "n a p a r a"),
+            ("अब बस, धेरै भयो।", 1, "b a s"),
+            ("यो खेल जित।", 2, "j i t a"),
+            ("नेपालको जित भयो।", 1, "j i t"),
+            ("यो कुरा नबिर्स।", 2, "n a b i r s a"),
+            ("नयाँ खोज।", 1, "kh o j"),
+            ("लामो दौड।", 1, "d au D"),
+            ("हार नमान।", 0, "h a: r"),
+            ("हार नमान।", 1, "n a m a: n a"),
+        ]
+        for sent, idx, exp in v8_ctx:
+            out = self.model.phonemize_sentence(sent)
+            got = " ".join(out[idx][1])
+            self.assertEqual(got, exp, f"V8 context mismatch in {sent!r}[{idx}]: got {got!r}, expected {exp!r}")
+
+        v12_fe = {
+            "120fps": "e k s a y a b i s e ph p i e s",
+            "18+": "a Th a: r a p l a s",
+            "100+": "e k s a y a p l a s",
+            "IPv4": "a: i p i bh i c a: r",
+            "IPv6": "a: i p i bh i ch a",
+            "२०८१.०५.१२": "d u i h a j a: r e k a: s i p a:~ c b a: h r a",
+            "2026.12.13": "d u i h a j a: r ch a b b i s b a: h r a t e h r a",
+            "v2.5.1": "bh i d u i D a T p a:~ c D a T e k",
+            "Maile": "m ai l e",
+            "Timilai": "t i m i l a: i",
+            "Tapaiko": "t a p a: i~ k o",
+            "baje": "b a j e",
+            "rahechha": "r a h e ch a",
+            "sanchai": "s a n c ai",
+            "laliguras": "l a: l i g u r a:~ s",
+            "Raut": "r a: u t",
+            "Tilicho": "t i l i c o",
+            "Dahal": "d a: h a: l",
+            "future": "ph y u c a r",
+            "measure": "m e j a r",
+            "pressure": "p r e s a r",
+            "division": "D i bh i j a n",
+            "explosion": "e k s p l o j a n",
+            "essential": "e s e n s a l",
+            "critique": "k r i T i k",
+            "bridge": "b r i j",
+            "knowledge": "n a l e j",
+            "table": "T e b a l",
+            "little": "l i T a l",
+            "please": "p l i j",
+            "backup": "b y a: k a p",
+            "hardware": "h a: r D w e r",
+            "psychology": "s a: i k o l o j i",
+        }
+        for raw, exp in v12_fe.items():
+            out = self.model.phonemize_sentence(raw)
+            got = " | ".join(" ".join(p) for _, p in out)
+            self.assertEqual(got, exp, f"V12 front-end/mixed-script mismatch for {raw!r}: got {got!r}, expected {exp!r}")
+
+    def test_v13_and_context_v9_stress_fixes(self) -> None:
+        """V13 Word Core (पुनर्+vowel, -दार/-दाता/-शाली, गैर+, डाय-, -जम्पिङ/-डम), Context V9, Front-End & Romanized Nepali."""
+        v13_words = {
+            "पुनरागमन": "p u n a r a: g a m a n",
+            "पुनरावेदन": "p u n a r a: b e d a n",
+            "पुनरावलोकन": "p u n a r a: b a l o k a n",
+            "पुनर्मूल्याङ्कन": "p u n a r m u l y a: ng k a n a",
+            "मतदार": "m a t d a: r",
+            "मतदाता": "m a t d a: t a:",
+            "गौरवशाली": "g au r a b s a: l i",
+            "प्रभावशाली": "p r a bh a: b s a: l i",
+            "गैरआवासीय": "g ai r a: w a: s i y a",
+            "डायग्नोस्टिक": "D a: y a g n o s T i k",
+            "डायग्नोसिस": "D a: y a g n o s i s",
+            "डायबिटिज": "D a: y a b i T i j",
+            "डायलाइसिस": "D a: y a l a: i s i s",
+            "बन्जीजम्पिङ": "b a n j i j a m p i ng",
+            "एम्सटर्डम": "e m s T a r D a m",
+            "रोटर्डम": "r o T a r D a m",
+            "फ्रिडम": "ph r i D a m",
+            "किङडम": "k i ng D a m",
+            "विजडम": "b i j D a m",
+            "पुनरागमनले": "p u n a r a: g a m a n l e",
+            "किङडममा": "k i ng D a m m a:",
+        }
+        for w, exp in v13_words.items():
+            got = " ".join(self.model.phonemize_word(w))
+            self.assertEqual(got, exp, f"V13 word mismatch for {w}: got {got!r}, expected {exp!r}")
+
+        v9_ctx = [
+            ("चियामा चिनी हाल।", 2, "h a: l a"),
+            ("खेतमा मल हाल।", 2, "h a: l a"),
+            ("तरकारीमा नुन हाल।", 2, "h a: l a"),
+            ("अचारमा तेल हाल।", 2, "h a: l a"),
+            ("मेरो हाल ठिक छ।", 1, "h a: l"),
+            ("देशको हाल के छ?", 1, "h a: l"),
+            ("नियम पाल।", 1, "p a: l a"),
+            ("पाल टाँगेर बस्यौँ।", 0, "p a: l"),
+            ("कापी निकाल र नाम लेख।", 1, "n i k a: l a"),
+            ("चुप लाग र पाठ पढ।", 1, "l a: g a"),
+            ("आफ्नो काममा लाग।", 2, "l a: g a"),
+        ]
+        for sent, idx, exp in v9_ctx:
+            out = self.model.phonemize_sentence(sent)
+            got = " ".join(out[idx][1])
+            self.assertEqual(got, exp, f"V9 context mismatch in {sent!r}[{idx}]: got {got!r}, expected {exp!r}")
+
+        v13_fe = {
+            "10:00-12:00": "d a s b a j e d e kh i b a: h r a b a j e",
+            "९:३०–११:३०": "n au b a j e r a t i s d e kh i e gh a: r a b a j e r a t i s",
+            "10:00-12:00 बजे": "d a s b a j e d e kh i b a: h r a | b a j e",
+            "300,000 km/s": "t i n l a: kh | k i l o m i T a r p r a t i s e k e n D",
+            "₹500/kg": "r u p ai y a:~ p a:~ c s a y a p r a t i k i l o g r a: m",
+            "Rs. 100/km": "r u p ai y a:~ | e k s a y a p r a t i k i l o m i T a r",
+            "रु. ५००/महिना": "r u p ai y a:~ | p a:~ c s a y a p r a t i m a h i n a:",
+            "E=mc²": "i b a r a: b a r e m s i s k w a: y a r",
+            "Fe₂O₃": "e ph i d u i o t i n",
+            "CaCO₃": "s i e s i o t i n",
+            "SAARC UNESCO UNICEF FIFA": "s a: r k | y u n e s k o | y u n i s e ph | ph i ph a:",
+            "8GB RAM र PIN": "a: Th j i b i | r y a: m | r a | p i n",
+            "Ram le kitab padhyo": "r a: m | l e | k i t a: b | p a Dh y o",
+            "e-banking real-time open-source end-to-end": "i b ai ng k i ng | r i y a l T a: i m | o p a n s o r s | e n D T u e n D",
+            "usle tyasaile ahile hundaina": "u s l e | t y a s ai l e | a h i l e | h u~ d ai n a",
+            "kheldaina gharsamma": "kh e l d ai n a | gh a r s a m m a",
+        }
+        for raw, exp in v13_fe.items():
+            out = self.model.phonemize_sentence(raw)
+            got = " | ".join(" ".join(p) for _, p in out)
+            self.assertEqual(got, exp, f"V13 front-end/mixed-script mismatch for {raw!r}: got {got!r}, expected {exp!r}")
+
+    def test_v16_and_context_v11_stress_fixes(self) -> None:
+        """V16 Word Core (clean retroflex ण्ट/ण्ड loans, CVCVC+ता, -पन, -हीनता, -रूपमा, -स्तर, -ञ्ज), Context V11, and Front-End/Romanized morphology."""
+        v16_words = {
+            "पेमेण्ट": "p e m e N T",
+            "एलीमेण्ट": "e l i m e N T",
+            "ट्यालेण्ट": "T y a: l e N T",
+            "म्यानेजमेण्ट": "m y a: n e j m e N T",
+            "आइल्याण्ड": "a: i l y a: N D",
+            "कपटता": "k a p a T t a:",
+            "निकटता": "n i k a T t a:",
+            "तटस्थता": "t a T a s th a t a:",
+            "दयाहीनता": "d a y a: h i n t a:",
+            "आर्थिकरूपमा": "a: r th i k r u p m a:",
+            "सांस्कृतिकस्तर": "s a: n s k ri t i k s t a r",
+            "दिगोपन": "d i g o p a n",
+            "सतहत्तर": "s a t h a t t a r",
+            "दशमलव": "d a s a m a l a b",
+        }
+        for w, exp in v16_words.items():
+            got = " ".join(self.model.phonemize_word(w))
+            self.assertEqual(got, exp, f"V16 word mismatch for {w}: got {got!r}, expected {exp!r}")
+
+        v11_ctx = [
+            ("ओपन डोर", 1, "D o r"),
+            ("आउटडोर गेम", 1, "g e m"),
+            ("फुटबल गेम", 1, "g e m"),
+            ("स्कुल बस", 1, "b a s"),
+            ("घर बस", 1, "b a s a"),
+            ("यहाँ बस", 1, "b a s a"),
+            ("बस, धेरै बेर भयो।", 0, "b a s"),
+            ("सरकारी निर्णयमा रोक लाग्यो।", 2, "r o k"),
+            ("वैज्ञानिक खोज सफल भयो।", 1, "kh o j"),
+            ("सबै पाहुनाहरू खान थाले।", 2, "kh a: n a"),
+        ]
+        for sent, idx, exp in v11_ctx:
+            out = self.model.phonemize_sentence(sent)
+            got = " ".join(out[idx][1])
+            self.assertEqual(got, exp, f"V11 context mismatch in {sent!r}[{idx}]: got {got!r}, expected {exp!r}")
+
+        v16_fe = {
+            "open door": "o p a n | D o r",
+            "outdoor game": "a: u T D o r | g e m",
+            "pokharabata kathmandusamma": "p o kh a r a: b a: T a | k a: Th m a: D au~ s a m m a",
+            "usle kitab lekhera pathayo": "u s l e | k i t a: b | l e kh e r a | p a Th a: y o",
+            "F=ma": "e ph b a r a: b a r e m e",
+            "p=mv": "p i b a r a: b a r e m bh i",
+            "E=hf": "i b a r a: b a r e c e ph",
+        }
+        for raw, exp in v16_fe.items():
+            out = self.model.phonemize_sentence(raw)
+            got = " | ".join(" ".join(p) for _, p in out)
+            self.assertEqual(got, exp, f"V16 front-end/mixed-script mismatch for {raw!r}: got {got!r}, expected {exp!r}")
+
+    def test_v25_and_context_v16_phase2_fixes(self) -> None:
+        """Phase-2 hardening: Word Core V25 (loan prefixes+postpositions, CVC-CVC reduplication, -नामा/-मय/-पति/-पसल, -ग्रन्थमा, क्षा+CVCV), Context V16 (VSO/adverb-SOV imperatives, comma noun lists, 2-word loan EOS stability), and Mixed-Script (r-controlled, o-as-ʌ, hard-g, silent-e soft c/g, -ng/-nk, doubled -le, Romanized tatsama+case)."""
+        v25_words = {
+            "इनबिल्ट": "i n b i l T",
+            "इनबक्सतिर": "i n b a k s t i r a",
+            "रिटर्नबाट": "r i T a r n b a: T a",
+            "अन्डरवर्ल्ड": "a n D a r w a r l D",
+            "अन्डरस्ट्यान्ड": "a n D a r s T y a: n D",
+            "अन्डरस्कोर": "a n D a r s k o r",
+            "टपटक": "T a p T a k",
+            "तम्तरजम्तर": "t a m t a r j a m t a r",
+            "हस्याङफस्याङ": "h a s y a: ng ph a s y a: ng",
+            "मञ्जुरनामा": "m a n j u r n a: m a:",
+            "कण्टकमय": "k a N T a k m a y a",
+            "कैलाशपति": "k ai l a: s p a t i",
+            "वेदग्रन्थमा": "b e d g r a n th a m a:",
+            "महापन्थमा": "m a h a: p a n th a m a:",
+            "चश्मापसलमा": "c a s m a: p a s a l m a:",
+            "आँपबगैँचामा": "a:~ p b a g ai~ c a: m a:",
+            "रक्षाकवचले": "r a k ch y a: k a b a c l e",
+        }
+        for w, exp in v25_words.items():
+            got = " ".join(self.model.phonemize_word(w))
+            self.assertEqual(got, exp, f"V25 word mismatch for {w}: got {got!r}, expected {exp!r}")
+
+        v16_ctx = [
+            ("खोल त्यो बाकस छिटो।", 0, "kh o l a"),
+            ("खोल त्यो बाकस छिटो।", 2, "b a: k a s"),
+            ("गर त्यो काम अहिल्यै।", 0, "g a r a"),
+            ("मेरो खातामा पैसा छिटो भर।", 4, "bh a r a"),
+            ("सुन, चाँदी र हीरा महँगो हुन्छ।", 0, "s u n"),
+            ("सुन, म तिमीलाई नयाँ खबर भन्छु।", 0, "s u n a"),
+            ("छिटो घर हिँड।", 2, "h i~ D a"),
+        ]
+        for sent, idx, exp in v16_ctx:
+            out = self.model.phonemize_sentence(sent)
+            got = " ".join(out[idx][1])
+            self.assertEqual(got, exp, f"V16 context mismatch in {sent!r}[{idx}]: got {got!r}, expected {exp!r}")
+
+        v25_fe = {
+            "third floor": "th a r D | ph l o r",
+            "front door": "ph r a n T | D o r",
+            "curly girl": "k a r l i | g a r l",
+            "purple curve": "p a r p a l | k a r bh",
+            "verbal nerve": "bh a r b a l | n a r bh",
+            "action plan": "e k s a n | p l a: n",
+            "summer lunch": "s a m a r | l a n c",
+            "rough tough": "r a ph | T a ph",
+            "cool place": "k u l | p l e s",
+            "front page": "ph r a n T | p e j",
+            "strong king": "s T r a ng | k i ng",
+            "pink drink": "p i ng k | D r i ng k",
+            "hard battle": "h a: r D | b y a: T a l",
+            "karyalayabata": "k a: r y a: l a y a b a: T a",
+            "prashasanle": "p r a s a: s a n l e",
+            "swasthyama": "s w a: s th y a m a:",
+        }
+        for raw, exp in v25_fe.items():
+            out = self.model.phonemize_sentence(raw)
+            got = " | ".join(" ".join(p) for _, p in out)
+            self.assertEqual(got, exp, f"V25 front-end/mixed-script mismatch for {raw!r}: got {got!r}, expected {exp!r}")
+
     def test_authoritative_gold_accuracy(self) -> None:
         """Production pure neural ensemble should exceed 99.5% on authoritative Gold words."""
         gold_path = os.path.join(ROOT, "public", "assets", "aistudio", "gold_4741f1a2.tsv")

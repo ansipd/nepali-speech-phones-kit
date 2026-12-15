@@ -514,7 +514,7 @@ _CC_PHONE_RE = re.compile(
 _MULTI_DASH_PHONE_RE = re.compile(
     r"^([0-9\u0966-\u096f]{2,4})[-\u2013\u2014]([0-9\u0966-\u096f]{2,3})[-\u2013\u2014]([0-9\u0966-\u096f]{4,6})$"
 )
-_SIGNED_LEAD_RE = re.compile(r"^([+\-\u2212])(?=[0-9\u0966-\u096f])")
+_SIGNED_LEAD_RE = re.compile(r"^([+\-\u2212])(?=[0-9\u0966-\u096f]|\.[0-9\u0966-\u096f])")
 _LANDLINE_RE = re.compile(
     r"(?<![0-9\u0966-\u096f])([0\u0966][0-9\u0966-\u096f]{1,2})[-\u2013\u2014]([0-9\u0966-\u096f]{6,7})(?![0-9\u0966-\u096f])"
 )
@@ -528,17 +528,80 @@ _SCI_NOTATION_RE = re.compile(
     r"(?<![A-Za-z0-9\u0966-\u096f])([0-9\u0966-\u096f]+(?:\.[0-9\u0966-\u096f]+)?)[eE]([+\-\u2212])?([0-9\u0966-\u096f]+)(?![A-Za-z0-9\u0966-\u096f])"
 )
 _PM_LEAD_RE = re.compile(r"^±\s*(?=[0-9\u0966-\u096f])")
-_SUBSCRIPT_DIGIT_RE = re.compile(r"[\u2080-\u2089]")
+_CMP_LEAD_RE = re.compile(r"^(≥|≤|≠|>=|<=|!=)\s*(?=[0-9\u0966-\u096fA-Za-z])")
+_CMP_WORDS: Dict[str, str] = {
+    "≥": "बढी वा बराबर", ">=": "बढी वा बराबर",
+    "≤": "कम वा बराबर", "<=": "कम वा बराबर",
+    "≠": "बराबर नभएको", "!=": "बराबर नभएको",
+}
+_SUBSCRIPT_RUN_RE = re.compile(r"[\u2080-\u2089]+")
+_CHEM_ELEM_RE = re.compile(r"([A-Z][a-z])(?=[A-Z\u2080-\u2089]|$)")
+_SUP_DIGIT_MAP: Dict[str, str] = {
+    "\u2070": "0", "\u00b9": "1", "\u00b2": "2", "\u00b3": "3",
+    "\u2074": "4", "\u2075": "5", "\u2076": "6", "\u2077": "7", "\u2078": "8", "\u2079": "9",
+}
+_SUP_POWER_RE = re.compile(r"([\u207b])?([\u2070\u00b9\u00b2\u00b3\u2074-\u2079]+)")
 _GRADE_BLOOD_RE = re.compile(r"^(AB|[A-FO])([+\-\u2212])$")
-_M_POWER_RE = re.compile(r"(?<![A-Za-z])m([²³])")
-_MATH_OP_RE = re.compile(
-    r"(?<=[0-9\u0966-\u096fA-Za-z²³])\s*([+=×÷*^])\s*(?=[0-9\u0966-\u096fA-Za-z])"
+_UNIT_POWER_RE = re.compile(r"(?<![A-Za-z])(km|cm|mm|ft|m)([²³])")
+_UNIT_POWER_MAP: Dict[str, str] = {
+    "km": "किलोमिटर", "cm": "सेन्टिमिटर", "mm": "मिलिमिटर", "ft": "फिट", "m": "मिटर",
+}
+_ALG_VAR_POWER_RE = re.compile(r"(?<![A-Za-z])([b-df-hj-np-tv-z]{2})([²³])")
+_MICRO_UNIT_RE = re.compile(r"[\u00b5\u03bc](g/m[³3]|g|m|l|L|s)(?![A-Za-z])")
+_MICRO_UNIT_MAP: Dict[str, str] = {
+    "g/m³": "माइक्रोग्राम प्रति मिटर क्युब",
+    "g/m3": "माइक्रोग्राम प्रति मिटर क्युब",
+    "g": "माइक्रोग्राम",
+    "m": "माइक्रोमिटर",
+    "l": "माइक्रोलिटर",
+    "L": "माइक्रोलिटर",
+    "s": "माइक्रोसेकेन्ड",
+}
+_NUM_SI_UNIT_RE = re.compile(
+    r"(?<=[0-9\u0966-\u096f])(kWh|MWh|GWh|kW|MW|GW|fps|rpm|mph|psi|W|V|A)(?![A-Za-z])"
 )
+_NUM_SI_UNIT_MAP: Dict[str, str] = {
+    "kWh": "किलोवाट आवर", "MWh": "मेगावाट आवर", "GWh": "गीगावाट आवर",
+    "kW": "किलोवाट", "MW": "मेगावाट", "GW": "गीगावाट",
+    "fps": "एफ पी एस", "rpm": "आर पी एम", "mph": "माइल प्रति घण्टा", "psi": "पी एस आइ",
+    "W": "वाट", "V": "भोल्ट", "A": "एम्पियर",
+}
+_IPV_VER_RE = re.compile(r"\bIPv([46])\b")
+_DOT_DATE_RE = re.compile(
+    r"(?<![0-9\u0966-\u096f\.])([12\u0967\u0968][0-9\u0966-\u096f]{3})\.([0-9\u0966-\u096f]{1,2})\.([0-9\u0966-\u096f]{1,2})(?![0-9\u0966-\u096f\.])"
+)
+_NUM_TRAIL_PLUS_RE = re.compile(r"(?<=[0-9\u0966-\u096f])\+(?![0-9\u0966-\u096fA-Za-z+])")
+_DEV_SI_ABBR_RE = re.compile(
+    r"(कि\.मि\.|मि\.मि\.|से\.मि\.|कि\.ग्रा\.|मि\.लि\.|मो\.नं\.)"
+)
+_DEV_SI_ABBR_MAP: Dict[str, str] = {
+    "कि.मि.": "किलोमिटर", "मि.मि.": "मिलिमिटर", "से.मि.": "सेन्टिमिटर",
+    "कि.ग्रा.": "किलोग्राम", "मि.लि.": "मिलिलिटर", "मो.नं.": "मोबाइल नम्बर",
+}
+_DEV_LITRE_RE = re.compile(r"(?<=[0-9\u0966-\u096f])लि\.")
+_DEV_ORD_14_RE = re.compile(r"(?<![0-9\u0966-\u096f])([१२३४])(औं|औँ)(?![\u0900-\u097f])")
+_AMP_BETWEEN_RE = re.compile(r"(?<=[A-Za-z0-9\u0900-\u097f])&(?=[A-Za-z0-9\u0900-\u097f])")
+_MATH_OP_RE = re.compile(
+    r"(?<=[0-9\u0966-\u096fA-Za-z\u2070\u00b9\u00b2\u00b3\u2074-\u2079])\s*([+=×÷*^])\s*(?=[0-9\u0966-\u096fA-Za-z])"
+)
+_EQ_VAR_PROD_RE = re.compile(r"^([A-Za-z])=([A-Za-z]{2,3})(?=[²³]|$)")
 _MATH_MINUS_EQ_RE = re.compile(
-    r"(?<=[0-9\u0966-\u096fA-Za-z])\s*([\-\u2212])\s*(?=[0-9\u0966-\u096fA-Za-z].*=)"
+    r"(?<=[0-9\u0966-\u096fA-Za-z\u2070\u00b9\u00b2\u00b3\u2074-\u2079])\s*([\-\u2212])\s*(?=[0-9\u0966-\u096fA-Za-z].*=)"
 )
 _APPROX_LEAD_RE = re.compile(r"^([~≈])\s*(?=[0-9\u0966-\u096f])")
 _SLASH_UNIT_RE = re.compile(r"([\u0900-\u0965\u0970-\u097f]+)/([\u0900-\u0965\u0970-\u097f]+)")
+_NUM_SLASH_DEV_UNIT_RE = re.compile(r"(?<=[0-9\u0966-\u096f])/([\u0900-\u0965\u0970-\u097f]+)")
+_LATIN_RATE_UNIT_MAP: Dict[str, str] = {
+    "kg": "किलोग्राम", "g": "ग्राम", "gm": "ग्राम", "mg": "मिलिग्राम",
+    "km": "किलोमिटर", "m": "मिटर", "cm": "सेन्टिमिटर", "mm": "मिलिमिटर",
+    "l": "लिटर", "L": "लिटर", "ml": "मिलिलिटर", "mL": "मिलिलिटर",
+    "hr": "घण्टा", "h": "घण्टा", "min": "मिनेट", "s": "सेकेन्ड", "sec": "सेकेन्ड",
+    "day": "दिन", "month": "महिना", "mo": "महिना", "yr": "वर्ष", "year": "वर्ष",
+    "sqft": "स्क्वायर फिट", "ft": "फिट", "unit": "युनिट", "pcs": "पिस", "pc": "पिस",
+}
+_NUM_SLASH_LATIN_UNIT_RE = re.compile(
+    r"(?<=[0-9\u0966-\u096f])/(kg|gm|mg|km|cm|mm|mL|ml|hr|min|sec|day|month|mo|year|yr|sqft|ft|unit|pcs|pc|g|m|l|L|h|s)(?![A-Za-z])"
+)
 _RATE_DENOM_UNITS = frozenset({
     "घण्टा", "घन्टा", "सेकेन्ड", "मिनेट", "लिटर", "केजी", "किलो", "ग्राम",
     "मिटर", "किमी", "किलोमिटर", "हेक्टर", "व्यक्ति", "युनिट", "इकाइ",
@@ -547,6 +610,9 @@ _RATE_DENOM_UNITS = frozenset({
 _RATE_NUM_UNITS = frozenset({
     "रुपैयाँ", "रु", "डलर", "किमी", "किलोमिटर", "मिटर", "केजी", "किलो", "लिटर", "ग्राम", "युनिट", "मेगावाट",
 })
+_TIME_RANGE_RE = re.compile(
+    r"(?<![0-9\u0966-\u096f:])([0-9\u0966-\u096f]{1,2}):([0-9\u0966-\u096f]{2})\s*[\-\u2013\u2014]\s*([0-9\u0966-\u096f]{1,2}):([0-9\u0966-\u096f]{2})(?![0-9\u0966-\u096f:])"
+)
 _TIME_HMS_RE = re.compile(
     r"(?<![0-9\u0966-\u096f])([0-9\u0966-\u096f]{1,2}):([0-9\u0966-\u096f]{2}):([0-9\u0966-\u096f]{2})(?![0-9\u0966-\u096f:])"
 )
@@ -558,10 +624,11 @@ _FRACTION_RE = re.compile(
 )
 _PERCENT_RE = re.compile(r"([0-9\u0966-\u096f]+(?:\.[0-9\u0966-\u096f]+)?)%")
 _DECIMAL_RE = re.compile(r"([0-9\u0966-\u096f]+)\.([0-9\u0966-\u096f]+)")
+_LEAD_DECIMAL_RE = re.compile(r"(?<![0-9\u0966-\u096fA-Za-z])\.([0-9\u0966-\u096f]+)")
 _TIME_RE = re.compile(r"(?<![0-9\u0966-\u096f])([0-9\u0966-\u096f]{1,2}):([0-9\u0966-\u096f]{2})(?![0-9\u0966-\u096f:])")
 _DIGIT_RUN_RE = re.compile(r"[0-9\u0966-\u096f]+")
 _PHONE_NEXT_RE = re.compile(r"^[09\u0966\u096f][0-9\u0966-\u096f\-]{7,12}$")
-_TOKEN_SPLIT_RE = re.compile(r"[\s\-\u2013\u2014./,;:|()\[\]{}‘’'\"?!।॥+%$£€¥₩₹@_=×÷°#&*^~≈±<>²³]+")
+_TOKEN_SPLIT_RE = re.compile(r"[\s\u200b\-\u2013\u2014./,;:|()\[\]{}‘’'\"?!।॥+%$£€¥₩₹@_=×÷°#&*^~≈±<>≥≤≠²³\u2070\u00b9\u2074-\u2079\u0970]+")
 _DEV_COMBINING = frozenset(
     "\u0901\u0902\u0903\u093c\u093e\u093f\u0940\u0941\u0942\u0943\u0944"
     "\u0945\u0947\u0948\u0949\u094b\u094c\u094d"
@@ -576,11 +643,15 @@ _MATH_OP_WORDS: Dict[str, str] = {
 }
 _STANDALONE_SYM_WORDS: Dict[str, str] = {
     "+": "प्लस", "=": "बराबर", "×": "गुणा", "÷": "भाग", "±": "प्लस माइनस",
-    ">=": "बढी वा बराबर", "<=": "कम वा बराबर", "≈": "लगभग", "~": "लगभग",
+    "&": "एन्ड", ">=": "बढी वा बराबर", "<=": "कम वा बराबर",
+    "≥": "बढी वा बराबर", "≤": "कम वा बराबर", "≠": "बराबर नभएको", "!=": "बराबर नभएको",
+    "≈": "लगभग", "~": "लगभग",
 }
 _ROMAN_NUM_PREFIXES = frozenset({
-    "भाग", "अध्याय", "कक्षा", "खण्ड", "धारा", "अनुसूची", "पृष्ठ", "अङ्क", "अंक", "संस्करण", "स्तर", "तह", "चरण",
+    "भाग", "अध्याय", "कक्षा", "खण्ड", "धारा", "अनुसूची", "पृष्ठ", "अङ्क", "अंक",
+    "संस्करण", "स्तर", "तह", "चरण", "श्रेणी", "विश्वयुद्ध", "युद्ध", "सत्र", "पर्व", "राजा", "रानी",
 })
+_ROMAN_NUM_PREV2_TITLES = frozenset({"राजा", "महाराजा", "सम्राट", "रानी", "विश्वयुद्ध"})
 _ROMAN_NUM_MAP: Dict[str, str] = {
     "I": "एक", "II": "दुई", "III": "तीन", "IV": "चार", "V": "पाँच",
     "VI": "छ", "VII": "सात", "VIII": "आठ", "IX": "नौ", "X": "दस",
@@ -674,12 +745,20 @@ def _split_long_devanagari(s: str, max_len: int = _pna.MAX_WORD_LEN) -> List[str
 
 def _expand_structured_numbers(raw: str, followed_by_baje: bool = False) -> str:
     """Normalize currency, temps, signs, phone numbers, times, fractions, ranges, math, percentages, and decimals into Devanagari words."""
-    # 0) IPv4 addresses (192.168.1.1) and 3-part versions (v2.5.1)
+    # 0) Dot-separated Nepali BS/AD dates (२०८१.०५.१२, 2026.12.13), IPv4 addresses, and 3-part versions
+    def _rep_dot_date(m: re.Match) -> str:
+        yy, mm, dd = _digits_to_int(m.group(1)), _digits_to_int(m.group(2)), _digits_to_int(m.group(3))
+        if 1 <= mm <= 12 and 1 <= dd <= 32:
+            words = _nepali_int_to_words(yy) + _nepali_int_to_words(mm) + _nepali_int_to_words(dd)
+            return " " + " ".join(words) + " "
+        return m.group(0)
+
     def _rep_dotted(m: re.Match) -> str:
         parts = [" ".join(_nepali_int_to_words(_digits_to_int(g))) for g in m.groups()]
         return " " + " डट ".join(parts) + " "
 
-    s = _IPV4_RE.sub(_rep_dotted, raw)
+    s = _DOT_DATE_RE.sub(_rep_dot_date, raw)
+    s = _IPV4_RE.sub(_rep_dotted, s)
     s = _SEMVER_RE.sub(_rep_dotted, s)
 
     # 1) Strip thousands commas inside Indian/Western formatted numbers (e.g. १,००,००० -> १०००००)
@@ -732,7 +811,8 @@ def _expand_structured_numbers(raw: str, followed_by_baje: bool = False) -> str:
         if tot_d >= 9:
             return " " + " ".join(_digits_to_single_words(g1 + g2 + g3)) + " "
 
-    # 6) Leading numeric sign (±5 -> प्लस माइनस ५, +९७७ -> प्लस ९७७, -५ -> माइनस ५, ~500 / ≈100 -> लगभग ५००)
+    # 6) Leading numeric sign / comparator (≥18, ≤50, ≠0, ±5, ~500 / ≈100, +९७७, -५)
+    s = _CMP_LEAD_RE.sub(lambda m: _CMP_WORDS[m.group(1)] + " ", s.lstrip())
     s = _PM_LEAD_RE.sub("प्लस माइनस ", s.lstrip())
     s = _APPROX_LEAD_RE.sub("लगभग ", s.lstrip())
     s = _SIGNED_LEAD_RE.sub(
@@ -781,22 +861,37 @@ def _expand_structured_numbers(raw: str, followed_by_baje: bool = False) -> str:
 
     s = _TIME_HMS_RE.sub(_rep_time_hms, s)
 
+    # 9b) Expand HH:MM-HH:MM time ranges with "देखि" BEFORE single-time expansion
+    def _fmt_hm(h: int, mn: int, omit_baje: bool) -> List[str]:
+        words = _nepali_int_to_words(h)
+        if omit_baje:
+            if mn > 0:
+                words.extend(_nepali_int_to_words(mn))
+        else:
+            if mn == 0:
+                words.append("बजे")
+            else:
+                words.append("बजेर")
+                words.extend(_nepali_int_to_words(mn))
+        return words
+
+    def _rep_time_range(m: re.Match) -> str:
+        h1, m1 = _digits_to_int(m.group(1)), _digits_to_int(m.group(2))
+        h2, m2 = _digits_to_int(m.group(3)), _digits_to_int(m.group(4))
+        if h1 <= 24 and m1 < 60 and h2 <= 24 and m2 < 60:
+            w1 = _fmt_hm(h1, m1, False)
+            w2 = _fmt_hm(h2, m2, followed_by_baje)
+            return " " + " ".join(w1 + ["देखि"] + w2) + " "
+        return m.group(0)
+
+    s = _TIME_RANGE_RE.sub(_rep_time_range, s)
+
     # 10) Expand HH:MM times (avoid duplicate बजे when followed by token "बजे") and 1-digit ratios (2:3, 16:9)
     def _rep_time(m: re.Match) -> str:
         h = _digits_to_int(m.group(1))
         mn = _digits_to_int(m.group(2))
         if h <= 24 and mn < 60:
-            words = _nepali_int_to_words(h)
-            if followed_by_baje:
-                if mn > 0:
-                    words.extend(_nepali_int_to_words(mn))
-            else:
-                if mn == 0:
-                    words.append("बजे")
-                else:
-                    words.append("बजेर")
-                    words.extend(_nepali_int_to_words(mn))
-            return " " + " ".join(words) + " "
+            return " " + " ".join(_fmt_hm(h, mn, followed_by_baje)) + " "
         return m.group(0)
 
     s = _TIME_RE.sub(_rep_time, s)
@@ -807,10 +902,11 @@ def _expand_structured_numbers(raw: str, followed_by_baje: bool = False) -> str:
         s,
     )
 
-    # 11) Inline math operators between numbers/variables (५+३=८, 100-50=50, 2x+3=7, 5*6=30, 10^6)
+    # 11) Inline math operators between numbers/variables (५+३=८, 100-50=50, 2x+3=7, 5*6=30, 10^6) & trailing numeric plus (18+, 100+)
     if "=" in s:
         s = _MATH_MINUS_EQ_RE.sub(" माइनस ", s)
     s = _MATH_OP_RE.sub(lambda m: " " + _MATH_OP_WORDS[m.group(1)] + " ", s)
+    s = _NUM_TRAIL_PLUS_RE.sub(" प्लस ", s)
 
     # 12) Numeric ranges (१०–१५, 10-20%, 1,000-2,000, २०८०-२०८१)
     def _rep_range(m: re.Match) -> str:
@@ -852,7 +948,7 @@ def _expand_structured_numbers(raw: str, followed_by_baje: bool = False) -> str:
 
     s = _PERCENT_RE.sub(_rep_percent, s)
 
-    # 15) Expand decimal numbers (e.g. २.५ -> दुई दशमलव पाँच)
+    # 15) Expand decimal numbers (e.g. २.५ -> दुई दशमलव पाँच, .5 -> दशमलव पाँच)
     def _rep_dec(m: re.Match) -> str:
         words = _nepali_int_to_words(_digits_to_int(m.group(1)))
         words.append("दशमलव")
@@ -860,6 +956,9 @@ def _expand_structured_numbers(raw: str, followed_by_baje: bool = False) -> str:
         return " " + " ".join(words) + " "
 
     s = _DECIMAL_RE.sub(_rep_dec, s)
+    s = _LEAD_DECIMAL_RE.sub(
+        lambda m: " दशमलव " + " ".join(_digits_to_single_words(m.group(1))) + " ", s
+    )
     return s
 
 
@@ -910,8 +1009,32 @@ def _preprocess_token_to_words(word: str, followed_by_baje: bool = False) -> Lis
     if url_exp is not None:
         raw = url_exp
     else:
-        # Unit-aware slash between Devanagari words: emit "प्रति" ONLY for rate units (e.g. किमी/घण्टा),
-        # NOT for ordinary paired words (आमा/बुबा, दिन/रात, हो/होइन).
+        # Normalize Devanagari abbreviation sign ॰ (U+0970) to '.'
+        if "\u0970" in raw:
+            raw = raw.replace("\u0970", ".")
+        # Micro SI units (µg/m³, µg, μm, µl, µs) before general slash/superscript rules
+        if "\u00b5" in raw or "\u03bc" in raw:
+            raw = _MICRO_UNIT_RE.sub(lambda m: " " + _MICRO_UNIT_MAP[m.group(1)] + " ", raw)
+        # Devanagari SI abbreviations & मो.नं. (५कि.मि., १००मि.मि., २०लि., मो.नं.)
+        if "." in raw:
+            raw = _DEV_SI_ABBR_RE.sub(lambda m: " " + _DEV_SI_ABBR_MAP[m.group(1)] + " ", raw)
+            raw = _DEV_LITRE_RE.sub(" लिटर ", raw)
+        # Devanagari ordinals १औं..४औं -> पहिलो..चौथो
+        if "औ" in raw:
+            raw = _DEV_ORD_14_RE.sub(
+                lambda m: " " + _NEPALI_ORD_WORDS[_digits_to_int(m.group(1))] + " ", raw
+            )
+        # IPv4 / IPv6 versioned protocol names
+        if "IPv" in raw:
+            raw = _IPV_VER_RE.sub(lambda m: f" आइ पी भी {m.group(1)} ", raw)
+        # Number-attached electrical/energy/rate SI units (220V, 50W, 100kW, 500MW, 100kWh, 10A, 120fps)
+        if _NUM_SI_UNIT_RE.search(raw):
+            raw = _NUM_SI_UNIT_RE.sub(lambda m: " " + _NUM_SI_UNIT_MAP[m.group(1)] + " ", raw)
+        # Ampersand between words/initialisms (R&D -> R एन्ड D, Q&A -> Q एन्ड A)
+        if "&" in raw:
+            raw = _AMP_BETWEEN_RE.sub(" एन्ड ", raw)
+        # Unit-aware slash between Devanagari words or after numbers: emit "प्रति" ONLY for rate units
+        # (e.g. किमी/घण्टा, ५००/महिना, ₹500/kg, 100/km), NOT for paired words (आमा/बुबा, दिन/रात, हो/होइन).
         if "/" in raw:
             def _rep_dev_slash(m: re.Match) -> str:
                 lhs, rhs = m.group(1), m.group(2)
@@ -920,43 +1043,76 @@ def _preprocess_token_to_words(word: str, followed_by_baje: bool = False) -> Lis
                 return f"{lhs} {rhs}"
 
             raw = _SLASH_UNIT_RE.sub(_rep_dev_slash, raw)
-        # Unicode subscript digits (CO₂ -> CO दुई, H₂O -> H दुई O)
-        if _SUBSCRIPT_DIGIT_RE.search(raw):
-            raw = _SUBSCRIPT_DIGIT_RE.sub(
-                lambda m: " " + _NEPALI_NUM_WORDS[ord(m.group(0)) - 0x2080] + " ", raw
+            raw = _NUM_SLASH_DEV_UNIT_RE.sub(
+                lambda m: f" प्रति {m.group(1)}" if (m.group(1) in _RATE_DENOM_UNITS or m.group(1) == "दिन") else m.group(0),
+                raw,
             )
+            raw = _NUM_SLASH_LATIN_UNIT_RE.sub(
+                lambda m: " प्रति " + _LATIN_RATE_UNIT_MAP[m.group(1)] + " ",
+                raw,
+            )
+        # Unicode subscript digit runs (CO₂ -> CO दुई, PM₁₀ -> PM दस, Fe₂O₃ -> एफ ई दुई ओ तीन)
+        if _SUBSCRIPT_RUN_RE.search(raw):
+            raw = _CHEM_ELEM_RE.sub(
+                lambda m: " " + " ".join(_mixed_script.transliterate_roman(ch) for ch in m.group(1)) + " ",
+                raw,
+            )
+            def _rep_sub(m: re.Match) -> str:
+                val = int("".join(str(ord(c) - 0x2080) for c in m.group(0)))
+                return " " + " ".join(_nepali_int_to_words(val)) + " "
+
+            raw = _SUBSCRIPT_RUN_RE.sub(_rep_sub, raw)
         # Single-letter grades / blood types (A+, B-, AB+, O-)
         m_gb = _GRADE_BLOOD_RE.match(raw)
         if m_gb:
             letters = " ".join(_mixed_script.transliterate_roman(ch) for ch in m_gb.group(1))
             sgn_w = "प्लस" if m_gb.group(2) == "+" else "माइनस"
             raw = f"{letters} {sgn_w}"
-        # Square/cubic meters (m² -> मिटर स्क्वायर, m³ -> मिटर क्युब)
-        if "²" in raw or "³" in raw:
-            raw = _M_POWER_RE.sub(
-                lambda m: " मिटर स्क्वायर " if m.group(1) == "²" else " मिटर क्युब ", raw
-            )
-        # Superscript powers (x² -> x स्क्वायर, x³ -> x क्युब)
-        if "²" in raw:
-            raw = raw.replace("²", " स्क्वायर ")
-        if "³" in raw:
-            raw = raw.replace("³", " क्युब ")
         # Nepali abbreviation नं. -> नम्बर
         if raw in ("नं.", "न."):
             raw = "नम्बर"
-        # Standalone comparison/math operator tokens (+, =, ±, >=, <=, ≈, ~)
+        # Standalone comparison/math operator tokens (+, =, ±, >=, <=, ≥, ≤, ≠, ≈, ~, &)
         if raw in _STANDALONE_SYM_WORDS:
             raw = _STANDALONE_SYM_WORDS[raw]
+        # Run inline math operators BEFORE superscripts turn into Devanagari words (so x²+y²=z², 2³=8 keep + and =)
+        if "=" in raw:
+            m_eq = _EQ_VAR_PROD_RE.match(raw)
+            if m_eq:
+                lhs_w = _mixed_script.transliterate_roman(m_eq.group(1))
+                rhs_w = " ".join(_mixed_script.transliterate_roman(ch) for ch in m_eq.group(2))
+                raw = f"{lhs_w} बराबर {rhs_w}" + raw[m_eq.end():]
+            raw = _MATH_MINUS_EQ_RE.sub(" माइनस ", raw)
+        if _MATH_OP_RE.search(raw):
+            raw = _MATH_OP_RE.sub(lambda m: " " + _MATH_OP_WORDS[m.group(1)] + " ", raw)
+        # Square/cubic SI units (m² -> मिटर स्क्वायर, km² -> किलोमिटर स्क्वायर, m³ -> मिटर क्युब) & algebraic pairs (mc² -> एम सी स्क्वायर)
+        if "²" in raw or "³" in raw:
+            raw = _UNIT_POWER_RE.sub(
+                lambda m: f" {_UNIT_POWER_MAP[m.group(1)]} " + ("स्क्वायर " if m.group(2) == "²" else "क्युब "),
+                raw,
+            )
+            raw = _ALG_VAR_POWER_RE.sub(
+                lambda m: " " + " ".join(_mixed_script.transliterate_roman(ch) for ch in m.group(1))
+                + (" स्क्वायर " if m.group(2) == "²" else " क्युब "),
+                raw,
+            )
+        # General Unicode superscript powers (x² -> x स्क्वायर, 2³ -> 2 क्युब, 10⁸ -> 10 पावर आठ)
+        if _SUP_POWER_RE.search(raw):
+            def _rep_sup(m: re.Match) -> str:
+                neg = m.group(1) is not None
+                digs = "".join(_SUP_DIGIT_MAP[c] for c in m.group(2))
+                if not neg and digs == "2":
+                    return " स्क्वायर "
+                if not neg and digs == "3":
+                    return " क्युब "
+                val = int(digs)
+                neg_w = "माइनस " if neg else ""
+                return " पावर " + neg_w + " ".join(_nepali_int_to_words(val)) + " "
+
+            raw = _SUP_POWER_RE.sub(_rep_sup, raw)
         # Run structured number/symbol/temp/ordinal/currency expansion BEFORE Roman transliteration
-        # so °C, 1st/2nd/3rd, Rs.500, NRs.1000, IPv4, 1.5e-3, ±5%, etc. are never mangled by English letter rules.
+        # so °C, 1st/2nd/3rd, Rs.500, NRs.1000, IPv4, 1.5e-3, ±5%, ≥18, .5 etc. are never mangled by English letter rules.
         if _DIGIT_RUN_RE.search(raw):
             raw = _expand_structured_numbers(raw, followed_by_baje=followed_by_baje)
-        else:
-            # Inline algebraic math without digits (e.g. a+b=c, x+y=z)
-            if "=" in raw:
-                raw = _MATH_MINUS_EQ_RE.sub(" माइनस ", raw)
-            if _MATH_OP_RE.search(raw):
-                raw = _MATH_OP_RE.sub(lambda m: " " + _MATH_OP_WORDS[m.group(1)] + " ", raw)
         if _ROMAN_RE.search(raw):
             raw = _mixed_script.normalize_mixed_script(raw)
     out: List[str] = []
@@ -1097,13 +1253,13 @@ def _phonemize_single_devanagari(
                 shift = max(abs(pf[0] - pn[0]), abs(pf[1] - pn[1]), abs(pf[2] - pn[2]))
                 if shift >= 0.35 and max(pf) >= 0.88:
                     l_sw[t] = sw_full[t]
-            if "व" in s:
+            if "व" in s and len(s) == 2:
                 for j, ch in enumerate(s):
                     if ch == "व":
                         pf_v = _softmax2(va_full[j])
                         pn_v = _softmax2(va_null[j])
                         shift_v = abs(pf_v[1] - pn_v[1])
-                        if shift_v >= 0.35 and max(pf_v) >= 0.88:
+                        if shift_v >= 0.45 and max(pf_v) >= 0.94:
                             l_va[j] = va_full[j]
     sw_p = [_argmax(row) for row in l_sw]
     va_p = [_argmax(row) for row in l_va]
@@ -1152,14 +1308,18 @@ def _phonemize_in_context(
 
 
 _CLAUSE_BREAK_RE = re.compile(r"[।॥,!?;:\n]+")
-_STRIP_EDGE_PUNCT = "।॥,‘’'\"“”?!;:()[]{}"
-_CLOSING_QUOTES = "‘’'\"“”)]}"
+_STRIP_EDGE_PUNCT = "।॥,‘’'\"“”«»?!;:()[]{}"
+_CLOSING_QUOTES = "‘’'\"“”»)]}"
 _GLUED_SPLIT_RE = re.compile(r"([?!;।॥])(?=\S)|(?<=\S)([(\[{])|([)\]}])(?=\S)")
 _DEV_COLON_SPLIT_RE = re.compile(r"(?<=[\u0900-\u0965\u0970-\u097f]):(?=[\u0900-\u0965\u0970-\u097f])")
+_GLUED_COMMA_RE = re.compile(r"(?<=[\u0900-\u0965\u0970-\u097fA-Za-z]),(?=[\u0900-\u0965\u0970-\u097fA-Za-z])")
+_GLUED_DASH_ELLIPSIS_RE = re.compile(
+    r"(?<=[\u0900-\u0965\u0970-\u097f])(\u2014|\u2013|\.\.\.|…)(?=[\u0900-\u0965\u0970-\u097f])"
+)
 
 
 def _split_glued_tokens(text: str) -> List[str]:
-    """Split whitespace tokens while separating glued interior punctuation (preserving URLs/emails/times)."""
+    """Split whitespace tokens while separating glued interior punctuation (preserving URLs/emails/times/numbers)."""
     out: List[str] = []
     for tok in text.split():
         if _URL_RE.match(tok) or _WWW_URL_RE.match(tok) or _EMAIL_RE.match(tok):
@@ -1170,6 +1330,8 @@ def _split_glued_tokens(text: str) -> List[str]:
             tok,
         )
         s = _DEV_COLON_SPLIT_RE.sub(": ", s)
+        s = _GLUED_COMMA_RE.sub(", ", s)
+        s = _GLUED_DASH_ELLIPSIS_RE.sub(r" \1 ", s)
         out.extend(s.split())
     return out
 
@@ -1239,9 +1401,15 @@ def _phonemize_sentence_with_predictor(
         # 3) Standalone lowercase "m" immediately after a number (e.g. "500 m") -> "मिटर"
         elif core == "m" and prev_raw and _DIGIT_RUN_RE.search(prev_raw):
             eff_core = "मिटर"
-        # 4) Roman numerals (I..XX) immediately after Nepali structural nouns (भाग IV, कक्षा X, अध्याय IX)
-        elif core in _ROMAN_NUM_MAP and prev_raw in _ROMAN_NUM_PREFIXES:
+        # 4) Roman numerals (I..XX) immediately after Nepali structural/historical nouns (भाग IV, कक्षा X, विश्वयुद्ध II, राजा वीरेन्द्र II)
+        elif core in _ROMAN_NUM_MAP and (
+            prev_raw in _ROMAN_NUM_PREFIXES
+            or (i >= 2 and cleaned_stream[i - 2][0] in _ROMAN_NUM_PREV2_TITLES)
+        ):
             eff_core = _ROMAN_NUM_MAP[core]
+        # 5) English "No." immediately before a digit (e.g. "No. 5" -> "नम्बर पाँच")
+        elif core in ("No.", "no.") and next_raw and _DIGIT_RUN_RE.match(next_raw):
+            eff_core = "नम्बर"
         # 5) HH:MM immediately before "बजे" -> omit redundant "बजे"/"बजेर"
         followed_by_baje = (next_raw == "बजे")
         phones = _phonemize_in_context(
