@@ -399,3 +399,83 @@ word	verdict	reading	note	correction_of	ruled_date	ruled_by	source
 एमालेको	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
 कभर	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
 कवि	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+सरोकारवालाबीच	KEEP	s a r o k a: r w a: l a: b i c	automatic structural review: exact verified component composition; not a human listening claim		2026-12-21	automatic_rule_review	host=सरोकारवाला;suffix=बीच
+घटेको	KEEP	gh a T e k o	bounded case-marker confirmation with an authoritative Gold host; not a human listening verdict		2026-12-21	automatic_rule_review	gold_host=घटे;marker=को
+घरमा	KEEP	gh a r m a:	bounded case-marker confirmation with an authoritative Gold host; not a human listening verdict		2026-12-21	automatic_rule_review	gold_host=घर;marker=मा
+बजारको	KEEP	b a j a: r k o	bounded case-marker confirmation with an authoritative Gold host; not a human listening verdict		2026-12-21	automatic_rule_review	gold_host=बजार;marker=को
+शनिबारदेखि	KEEP	s a n i b a: r d e kh i	bounded case-marker confirmation with an authoritative Gold host; not a human listening verdict		2026-12-21	automatic_rule_review	gold_host=शनिबार;marker=देखि
+सदस्यको	KEEP	s a d a s y a k o	bounded case-marker confirmation with an authoritative Gold host; not a human listening verdict		2026-12-21	automatic_rule_review	gold_host=सदस्य;marker=को
+कार्यालयले	KEEP	k a: r y a: l a y a l e	bounded case-marker confirmation with an authoritative Gold host; not a human listening verdict		2026-12-21	automatic_rule_review	gold_host=कार्यालय;marker=ले
+गतेदेखि	KEEP	g a t e d e kh i	bounded case-marker confirmation with an authoritative Gold host; not a human listening verdict		2026-12-21	automatic_rule_review	gold_host=गते;marker=देखि
+घण्टाअगाडि	KEEP	gh a N T a: a g a: D i	bounded case-marker confirmation with an authoritative Gold host; not a human listening verdict		2026-12-21	automatic_rule_review	gold_host=घण्टा;marker=अगाडि
+डाक्टरको	KEEP	D a: k T a r k o	bounded case-marker confirmation with an authoritative Gold host; not a human listening verdict		2026-12-21	automatic_rule_review	gold_host=डाक्टर;marker=को
+तपाईंको	KEEP	t a p a: i~ k o	bounded case-marker confirmation with an authoritative Gold host; not a human listening verdict		2026-12-21	automatic_rule_review	gold_host=तपाईं;marker=को
+दर्शकको	KEEP	d a r s a k k o	bounded case-marker confirmation with an authoritative Gold host; not a human listening verdict		2026-12-21	automatic_rule_review	gold_host=दर्शक;marker=को
+पौडेलको	KEEP	p au D e l k o	bounded case-marker confirmation with an authoritative Gold host; not a human listening verdict		2026-12-21	automatic_rule_review	gold_host=पौडेल;marker=को
+बजारका	KEEP	b a j a: r k a:	bounded case-marker confirmation with an authoritative Gold host; not a human listening verdict		2026-12-21	automatic_rule_review	gold_host=बजार;marker=का
+लाइफको	KEEP	l a: i ph k o	bounded case-marker confirmation with an authoritative Gold host; not a human listening verdict		2026-12-21	automatic_rule_review	gold_host=लाइफ;marker=को
+हात्ती	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+आमाको	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+छौँ	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+कडा	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+खुल्यो	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+चुनाव	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+फरार	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+हेल्थ	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+कार्निभल	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+कृषिजन्य	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+चिन्ता	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+चीनमा	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+थिए	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+दशरथ	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+दोहोरो	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+नुहोस्	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+नेशनल	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+पढ्	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+फराकिलो	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+बढेको	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+बाँकी	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+बाढीपछिको	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+भिडियोसहित	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+मंसिरमा	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+मासिक	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+मेला	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+यौन	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+रुपैयाँसम्म	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+ल्यायो	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+विद्यार्थी	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+सहकारी	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+सिजन	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+सुधार्न	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+सुनिता	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+२०८१	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+अनि	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+आंशिक	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+आफ्ना	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+आयुक्त	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+इनर्जी	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+एमएडब्लू	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+किलो	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+किसान	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+खरेल	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+चौधरी	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+जयन्ती	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+जोगाउने	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+टोली	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+दीक्षित	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+न्यौपाने	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+पानी	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+पायो	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+पारिश्रमिक	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+पुँजी	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+फरेन्सिक	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+फल्ने	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+फाइदा	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+बिदा	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+माग्दै	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+मेगावाट	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+राजीनामा	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+वाग्लेले	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+२१०	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+७४६	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
+अर्काइभ	HOLD		no independent reviewed component analysis; no auto-pronunciation		2026-12-21	automatic_rule_review	unresolved_quarantine
