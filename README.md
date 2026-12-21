@@ -369,6 +369,12 @@ Before a continuous launch, run an actual read-only round and validate the
 rollback and staging tests. The new process owns an isolated checkout; never
 point the applying loop at a checkout containing unrelated work.
 
+Validated worker rounds may publish to the project's `main` as an explicit
+operation through `tools/publish_corpus_round.py`. Publication is never forced,
+verifies the remote SHA, requires an unchanged protected Gold/held-out baseline,
+and preserves the local validated commit on network, permission or divergence
+failures (`audit/automation/publication.json`).
+
 ## License
 
 MIT. See `LICENSE`.
