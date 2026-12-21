@@ -108,7 +108,7 @@ def test_c_l_schwa_guard():
         assert _tokens(w) == C_L_EXAMPLES[w], (w, _tokens(w))
 
 
-def test_silver_is_not_rewritten_by_routine_resolver():
+def test_silver_is_not_rewritten_by_routine_resolver(tmp_path):
     src = io.open(os.path.join(ROOT, "tools", "resolve_findings_auto.py"),
                   encoding="utf-8").read()
     assert "--apply-silver" in src
@@ -126,7 +126,8 @@ def test_silver_is_not_rewritten_by_routine_resolver():
     env = dict(os.environ, NSPC_DISABLE_NEURAL="1")
     res = subprocess.run([sys.executable,
                           os.path.join(ROOT, "tools", "forever_loop.py"),
-                          "--once", "--resume-corpus", corpus],
+                          "--once", "--resume-corpus", corpus,
+                          "--run-dir", str(tmp_path / "isolated_readonly_run")],
                          cwd=ROOT, env=env, capture_output=True,
                          text=True, encoding="utf-8", timeout=120)
     assert res.returncode == 0, res.stderr

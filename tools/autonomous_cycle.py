@@ -481,6 +481,7 @@ def main(argv=None):
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--apply-corrections", action="store_true")
     parser.add_argument("--resume-corpus", default="")
+    parser.add_argument("--run-dir", default="", help="separate runtime/state directory for an isolated readonly round")
     parser.add_argument("--limit", type=int, default=50)
     parser.add_argument("--max-pages", type=int, default=80)
     parser.add_argument("--pages-per-home", type=int, default=20)
@@ -490,6 +491,11 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.apply_corrections and not args.apply:
         parser.error("--apply-corrections requires --apply; by default it is audit-only")
+    if args.run_dir and args.apply:
+        parser.error("--run-dir is only for isolated readonly runs")
+    global RUN
+    if args.run_dir:
+        RUN = os.path.abspath(args.run_dir)
     if args.stop:
         atomic_text(STOP, "Orderly stop requested by owner/operator. Resume requires an explicit operator action.\n")
         state("STOP REQUESTED", stop=STOP)

@@ -497,15 +497,19 @@ def _build_gold_extended():
              "lexicon": 11, "numeral": 12, "auto_rule_confirmation": 12.5}
     out_rows = sorted(rows.values(), key=lambda r: (order.get(r[4], 13), r[0]))
     profile.write("review_rows_complete\n")
-    with io.open(OUT, "w", encoding="utf-8", newline="") as f:
+    tmp_path = out_file + ".tmp"
+    with io.open(tmp_path, "w", encoding="utf-8", newline="") as f:
         f.write("word\tphones\tipa\tword_type\tprovenance\tsource\tfreq\n")
         for r in out_rows:
             f.write("\t".join(r) + "\n")
+    os.replace(tmp_path, out_file)
 
-    with io.open(CONFLICTS, "w", encoding="utf-8", newline="\n") as f:
+    tmp_conflicts = CONFLICTS + ".tmp"
+    with io.open(tmp_conflicts, "w", encoding="utf-8", newline="\n") as f:
         f.write("word\towner_reading\treason\tsource\n")
         for c in conflicts:
             f.write("\t".join(c) + "\n")
+    os.replace(tmp_conflicts, CONFLICTS)
 
     print("total", len(out_rows))
     print("provenance", dict(Counter(r[4] for r in out_rows)))
