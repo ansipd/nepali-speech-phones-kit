@@ -79,7 +79,76 @@ def _inputs():
         yield s
 
 
-def main(argv=None):
+def _evaluate(s):
+    """Evaluate exactly the same three public API paths as the serial loop.
+
+    Returns preformatted failure strings so multiprocessing never has to
+    pickle arbitrary exception objects. There are no writes or shared state.
+    """
+    errors = []
+    try:
+        _nt.tokenize_with_numbers(s)
+    except Exception as e:                 # noqa: BLE001
+        errors.append(("tokenize", repr(s)[:60], repr(e)[:120]))
+    try:
+        recs = _text.phonemize_text(s)
+        for r in recs:
+            # the Latin channel has a documented ASCII letter-fallback;
+            # only the Devanagari channel must be inventory-closed.
+            if _LATIN.search(r["text"]):
+                continue
+            if not _inv.validate_sequence(r["tokens"]):
+                errors.append(("noncanonical", s, repr(r["tokens"])[:120]))
+    except Exception as e:                 # noqa: BLE001
+        errors.append(("phonemize", repr(s)[:60], repr(e)[:120]))
+    try:
+        _rules.segment(s)
+    except Exception as e:                 # noqa: BLE001
+        errors.append(("segment", repr(s)[:60], repr(e)[:120]))
+    return errors
+
+
+def _evaluate_parallel(cases, workers, fail, timeout):
+    """Run all cases in isolated processes, with bounded, owned cleanup."""
+    import concurrent.futures as _cf
+
+    pool = _cf.ProcessPoolExecutor(max_workers=workers)
+    count = 0
+
+    def stop(force=False):
+        if force:
+            # These are ONLY the children created by this fuzz invocation,
+            # never arbitrary processes matching a name or repository path.
+            for process in pool._processes.values():
+                if process.is_alive():
+                    process.terminate()
+        pool.shutdown(wait=True, cancel_futures=force)
+
+    try:
+        pending = {pool.submit(_evaluate, s): s for s in cases}
+        for future in _cf.as_completed(pending, timeout=timeout or None):
+            s = pending[future]
+            try:
+                errors = future.result()
+            except Exception as e:             # noqa: BLE001
+                fail("worker", s, e)
+                continue
+            for kind, s_repr, error_repr in errors:
+                fail(kind, s_repr, error_repr, preformatted=True)
+            count += 1
+    except _cf.TimeoutError as e:
+        # A global campaign deadline, not a per-case shortcut. Owned workers
+        # are terminated below, so a hang cannot leak into subsequent jobs.
+        fail("timeout", "worker pool", e)
+    except BaseException:
+        stop(force=True)
+        raise
+    else:
+        stop()
+    return count
+
+
+def main(argv=None, cases=None):
     """Run the fuzz campaign. Returns a process exit code: 0 = clean,
     1 = at least one crash/exception/non-canonical output. A positive
     ``--timeout`` arms a wall-clock watchdog (faulthandler) so a HANG aborts
@@ -94,47 +163,41 @@ def main(argv=None):
                          "thread stacks and exit non-zero (hang detection).")
     ap.add_argument("--fail-fast", action="store_true",
                     help="abort on the first crash (CI gate mode).")
+    ap.add_argument("--workers", type=int, default=1,
+                    help="isolated worker processes; 1 preserves the original "
+                         "sequential evaluator (default). All cases are run.")
     args = ap.parse_args(argv)
+    if args.workers < 1:
+        ap.error("--workers must be >= 1")
 
-    if args.timeout > 0:
+    if args.timeout > 0 and args.workers == 1:
         faulthandler.dump_traceback_later(args.timeout, exit=True)
 
     count = 0
     crashes = []
     t0 = time.time()
 
-    def fail(kind, s, e):
-        crashes.append((kind, repr(s)[:60], repr(e)[:120]))
+    def fail(kind, s, e, preformatted=False):
+        shown_s = s if preformatted else repr(s)[:60]
+        shown_e = e if preformatted else repr(e)[:120]
+        crashes.append((kind, shown_s, shown_e))
         if args.fail_fast:
-            print("CRASH [%s] %s -> %s" % (kind, repr(s)[:60], repr(e)[:120]))
+            print("CRASH [%s] %s -> %s" % (kind, shown_s, shown_e))
             print("RESULT: FAIL (fail-fast)")
-            if args.timeout > 0:
+            if args.timeout > 0 and args.workers == 1:
                 faulthandler.cancel_dump_traceback_later()
             sys.exit(1)
 
-    for s in _inputs():
-        count += 1
-        try:
-            _nt.tokenize_with_numbers(s)
-        except Exception as e:                 # noqa: BLE001
-            fail("tokenize", s, e)
-        try:
-            recs = _text.phonemize_text(s)
-            for r in recs:
-                # the Latin channel has a documented ASCII letter-fallback;
-                # only the Devanagari channel must be inventory-closed.
-                if _LATIN.search(r["text"]):
-                    continue
-                if not _inv.validate_sequence(r["tokens"]):
-                    fail("noncanonical", s, r["tokens"])
-        except Exception as e:                 # noqa: BLE001
-            fail("phonemize", s, e)
-        try:
-            _rules.segment(s)
-        except Exception as e:                 # noqa: BLE001
-            fail("segment", s, e)
+    if args.workers > 1:
+        count = _evaluate_parallel(cases if cases is not None else _inputs(),
+                                   args.workers, fail, args.timeout)
+    else:
+        for s in cases if cases is not None else _inputs():
+            count += 1
+            for kind, s_repr, error_repr in _evaluate(s):
+                fail(kind, s_repr, error_repr, preformatted=True)
 
-    if args.timeout > 0:
+    if args.timeout > 0 and args.workers == 1:
         faulthandler.cancel_dump_traceback_later()
     dt = time.time() - t0
     print("fuzz inputs: %d | elapsed: %.1fs | crashes: %d"

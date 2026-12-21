@@ -19,6 +19,10 @@ echo  NSPC local CI gate   (python: %PY%)
 echo ============================================================
 
 echo [1/2] Test suite...
+if not defined PYTEST_ADDOPTS (
+    "%PY%" -c "import xdist" >nul 2>&1
+    if not errorlevel 1 set "PYTEST_ADDOPTS=-n 8 --dist loadscope"
+)
 "%PY%" -m pytest -q
 if errorlevel 1 (
     echo.
@@ -27,7 +31,7 @@ if errorlevel 1 (
 )
 
 echo [2/2] Fuzz engine (fail-fast, 900s hang watchdog)...
-"%PY%" tools\fuzz_engine.py --fail-fast --timeout 900
+"%PY%" tools\fuzz_engine.py --fail-fast --timeout 900 --workers 8
 if errorlevel 1 (
     echo.
     echo RESULT: FAIL - fuzz engine detected a crash/hang. Commit blocked.

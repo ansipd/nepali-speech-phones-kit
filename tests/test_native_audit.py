@@ -79,9 +79,9 @@ AUDIT = [
     ("प्रायः", ["p", "r", "a:", "y", "a"], "C6-YR", "praaya (word-final ः silent; य keeps schwa via C6-YR)"),
     ("अन्ततः", ["a", "n", "t", "a", "t", "a"], "C6-SR", "antata (R5.5 -तः retains the त schwa; ः silent per NSPC Visarga Policy)"),
     # --- Google-review validated pronunciations (2026-08-09) ---
-    ("लक्ष्य", ["l", "a", "k", "ch", "y", "a"], "C6", "lachya (क्ष=[tʃʰ] aspirated; dead क्ष् closes before य — no schwa)"),
+    ("लक्ष्य", ["l", "a", "ch", "y", "a"], "C6", "lachya (क्ष=[tʃʰ] aspirated; dead क्ष् closes before य — no schwa)"),
     ("ग्र्याजुएट", ["g", "r", "y", "a:", "j", "u", "e", "T"], "C5", "gryājuet (ग्र्य = g+r+y cluster NOT broken)"),
-    ("महालक्ष्मी", ["m", "a", "h", "a:", "l", "a", "k", "ch", "m", "i"], "C6", "mahālachmi (क्ष्म = क्ष्+म, half-क्ष reduces to k ch before म; owner ruling 2026-09-25)"),
+    ("महालक्ष्मी", ["m", "a", "h", "a:", "l", "a", "ch", "m", "i"], "C6", "mahālachmi (क्ष्म = क्ष्+म, half-क्ष reduces to ch before म; owner ruling 2026-12-06)"),
     # --- प्रत्यय / compound second-element syncope (native review 2026-08-09) ---
     # In X+प्रत्यय compounds the host's final consonant closes as a coda at the
     # join (the /a/ drops): the host must be dead-final standalone. Validated

@@ -293,6 +293,17 @@ _ENGLISH_LOAN_ENDINGS = (
     # names). The only Gold words ending in न्ज are loans (गन्ज, नेपालगन्ज,
     # वीरगन्ज); native तatsama uses the palatal ञ्ज (मञ्जु, सञ्जय).
     "\u0928\u094d\u091c",        # न्ज (-nge/-nj): एक्सचेन्ज, नेपालगन्ज
+    # 2026-12-06 (owner ruling): word-final र्ज / ल्ज / ट्ज are loan codas
+    # (Persian/English); native and tatsama only use र्ज INTERNALLY (मार्जन,
+    # अर्जुन) and never word-finally. The owner ruled लाठीचार्ज = लाठी+चार्ज
+    # with NO final schwa and gave the same reading for कर्ज/दर्ज/मर्ज/लार्ज/
+    # डिस्चार्ज/हर्ज, वाल्ट्ज, भोल्ज, बाइकर्ज, मेघाहर्ज ("English loan does not
+    # retain the last schwa"). Gold screen: adding these changes exactly ONE
+    # Gold word — लाठीचार्ज, the row the owner amended the same day — and ten
+    # corpus words, every one a loan.
+    "\u0930\u094d\u091c",        # र्ज (rj): चार्ज, कर्ज, दर्ज, मर्ज, लार्ज
+    "\u0932\u094d\u091c",        # ल्ज (lj): भोल्ज
+    "\u091f\u094d\u091c",        # ट्ज (tj): वाल्ट्ज
     # 2026-09-20 (owner suggestion): -वेट (weight/wait) is a loan-only coda
     # (स्वेट is the only Gold word ending in वेट, already foreign) — useful for
     # future loans like प्राइवेट/हेवीवेट.
@@ -328,9 +339,6 @@ _ENGLISH_LOAN_ENDINGS = (
     # Gold screen (tools/_snap_engine.py diff): 3 Gold words end in पार्क
     # (पार्क, बसपार्क, ड्रिमपार्क), all already foreign loans.
     "\u092a\u093e\u0930\u094d\u0915",  # पार्क (-park): फुडपार्क, बसपार्क, ड्रिमपार्क
-    "\u0935\u0930\u094d\u0915",        # वर्क (-work): नेटवर्क, फ्रेमवर्क, होमवर्क, फिल्डवर्क
-    "\u092e\u093e\u0930\u094d\u0915",  # मार्क (-mark): डेनमार्क, ट्रेडमार्क, बुकमार्क, वाटरमार्क
-    "\u0915\u094d\u0930\u093f\u092a\u094d\u0938\u0928",  # क्रिप्सन (-cription): सब्सक्रिप्सन, प्रेसक्रिप्सन, डिस्क्रिप्सन
 )
 # Rejected destructive candidates (owner directive 2026-09-19), NOT added:
 #   -ली/-अल्ली (नेपाली, खाली, जङ्गली), -इक (दैनिक, आर्थिक, सामाजिक),
@@ -363,33 +371,31 @@ def has_foreign_orthography(s):
     return any(c in s for c in _FOREIGN_ORTHO_CHARS)
 
 
-_LOAN_POSTPOS_STRIP = (
-    "लाई", "लाइ", "बाट", "देखि", "सम्म", "सँग", "संग", "हरू", "हरु",
-    "मा", "को", "का", "की", "ले", "मै", "कै",
-)
+# Exact words introduced by the bounded Swar-English backport in
+# mixed_script.py. These marks carry NO independent pronunciation decision;
+# the normal loan phonology still owns it. Attached forms need separate
+# evidence before extending this allowlist.
+_SWAR_BACKPORT_EXACT_LOANS = frozenset({"फिडब्याक", "डेडलाइन"})
 
 
 def has_english_loan_ending(s):
-    """True when `s` (or its stem after stripping one productive postposition/plural)
-    ends in a high-specificity English loan ending (see _ENGLISH_LOAN_ENDINGS),
-    or carries a guaranteed-foreign orthographic character."""
+    """True for a guaranteed-foreign orthographic form or loan ending.
+
+    The two exact Swar backport spellings below are deliberately NOT a
+    generalized cluster heuristic or a suffix/attached-form rule. Their
+    foreign tag activates the EXISTING native-loan (ड,ल) / (ड,ब) cluster
+    handling, which was already used by ब्रोडब्यान्ड and मोडलिङ. Everything
+    else continues through the existing ending/orthography classifiers.
+    """
+    if s in _SWAR_BACKPORT_EXACT_LOANS:
+        return True
     if has_foreign_orthography(s):
         return True
     # Native guard (owner ruling 2026-09-19): तेज and its derivatives are
     # native, never a loan — even though the word ends in the ेज suffix.
     if s == "\u0924\u0947\u091c" or s.startswith("\u0924\u0947\u091c"):
         return False
-    if s not in _NATIVE_LOAN_ENDING_EXCLUDE and s.endswith(_ENGLISH_LOAN_ENDINGS):
-        return True
-    # Inflected English loanwords (फेसबुकमा, फेसबुकको, वारेन्टमा, रेस्टुरेन्टहरू):
-    # strip one trailing postposition/plural and test the loan stem.
-    for suf in _LOAN_POSTPOS_STRIP:
-        if len(s) > len(suf) + 2 and s.endswith(suf):
-            stem = s[:-len(suf)]
-            if stem not in _NATIVE_LOAN_ENDING_EXCLUDE and stem.endswith(_ENGLISH_LOAN_ENDINGS):
-                return True
-            break
-    return False
+    return s not in _NATIVE_LOAN_ENDING_EXCLUDE and s.endswith(_ENGLISH_LOAN_ENDINGS)
 
 
 # ---------------------------------------------------------------------------
@@ -596,6 +602,29 @@ def canonicalize(text):
     # (see audit/step1a_assessment_2026-09-28.md).
     if "\u093e\u0948" in s:
         s = s.replace("\u093e\u0948", "\u094c")
+    # Decomposed INDEPENDENT-vowel fold (owner approval 2026-12-05): some
+    # source text writes an independent vowel as <अ U+0905> + the dependent
+    # matra instead of the precomposed letter, e.g. अावश्यक = अ+ा+व... should
+    # be आवश्यक, अोहो = अ+ो+हो should be ओहो. A dependent matra can never
+    # legally follow an independent vowel in well-formed Devanagari, so the
+    # sequence is always malformed and the fold is safe. Gold contains ZERO
+    # words with this shape, so the fold cannot contradict Gold. This is the
+    # upstream half of the rule fix; without it the engine reads the two
+    # characters as two separate vowels (अावश्यक -> a a: ...).
+    if "\u0905" in s:
+        for _m, _v in (
+            ("\u093e", "\u0906"),  # ा -> आ
+            ("\u093f", "\u0907"),  # ि -> इ
+            ("\u0940", "\u0908"),  # ी -> ई
+            ("\u0941", "\u0909"),  # ु -> उ
+            ("\u0942", "\u090a"),  # ू -> ऊ
+            ("\u0943", "\u090b"),  # ृ -> ऋ
+            ("\u0947", "\u090f"),  # े -> ए
+            ("\u0948", "\u0910"),  # ै -> ऐ
+            ("\u094b", "\u0913"),  # ो -> ओ
+            ("\u094c", "\u0914"),  # ौ -> औ
+        ):
+            s = s.replace("\u0905" + _m, _v)
     # Spurious zero-width joiner (U+200D) — phonemically inert; strip it so
     # decomposed/ZWJ source variants normalize cleanly (e.g. गर्‍यौं->गर्यौं).
     if "\u200d" in s:
@@ -724,33 +753,28 @@ def ends_in_verb_suffix(s):
     # ends in virama (न्) -> verb negative/final (also caught by C0 dead-final)
     if cps[-1] == VI_RAMA:
         return True
-    # Present-negative verb -दैन (10/10 Gold: गर्दैन, हुँदैन, दिँदैन, सक्दैन, ...):
-    # passive & long stems like सकिँदैन/पाइँदैन/देखिँदैन/बताउँदैन must not be
-    # cut off by the generic stem-length guard below. No Nepali noun ends in दैन.
+    # Present-negative verb -दैन (10/10 Gold: गर्दैन, हुँदैन, दिँदैन, सक्दैन,
+    # ...): passive & long stems like सकिँदैन/पाइँदैन/देखिँदैन/बताउँदैन must not
+    # be cut off by the generic stem-length guard below. No Nepali noun ends in
+    # दैन. Ported from the sibling branch's 2026-12-04 fresh-crawl fix.
     if n >= 4 and s.endswith("\u0926\u0948\u0928"):
         return True
     # verb ending छ after a virama: न्+छ / त्+छ (भन्छ, सुत्छ, हुन्छ)
     if cps[-2] == VI_RAMA and cps[-1] == "\u091b":
         return True
-    # verb negative एन / converb एर: independent ए + (न|र) (भएन, गएर, आएर),
-    # plus genuine Nepali negative verbs ending in matra ै+न (छैन, हैन, सक्तैन;
-    # दैन is already handled above). Nouns/adjectives ending in -ैन/-ैर/ऐन/ऐर
-    # (ऐन, चैन, बेचैन, मैन, जैन, खैर, गैर, सैर) are NOT verbs.
-    if cps[-2] == _EE_INDEP and cps[-1] in _VERB_FINAL_LAST:
-        stem = s[:-2]
-        stem_cps = list(stem)
-        if not stem_cps:
-            return False
-        # Only English letter-name acronyms ending in एन (एनआरएन, ओआरएसएन, सिएनएन)
-        # are non-verbs; genuine long compound verbs (गरिदिएन, पठाइदिएन, देखाइएन,
-        # थाहापाएर, पछुताएर) must retain their final inherent /a/.
-        if s.endswith(("आरएन", "एसएन", "एनएन", "एमएन", "एलएन", "एफएन")):
-            return False
+    # verb negative एन/ऐन: ए/ै (INDEPENDENT vowel only) + (न|र)  e.g. भएन, सुतएन
+    # NOTE: matra े (U+0947) is intentionally excluded to avoid mistagging
+    # proper names like बालेन (बा+ले+न) as verbs. Only independent vowels
+    # ए (U+090F) and ऐ (U+0910/U+0948) trigger verb-final detection.
+    # Fix 5+ (stêm-aware guard): only register as verb if the stem before
+    # the final vowel+न/र is a registered/honoured verb stem OR is short
+    # (≤3 cps). Long stems like "डाउनलाइन" would never trip the verb gate.
+    if cps[-2] in (_EE_INDEP, _EE_AI_MATRA, _EE_AI_INDEP) and cps[-1] in _VERB_FINAL_LAST:
+        stem = s[:-2]  # strip the (ए/ऐ + न/र) ending
+        stem_cps = [c for c in stem if c not in (ANUSVARA, CHANDRABINDU)] if False else list(stem)
+        if len(stem_cps) >= 5 and VI_RAMA not in stem_cps:
+            return False  # long stem → proper noun, loanword, or compound
         return True
-    if cps[-2] == _EE_AI_MATRA and cps[-1] == "\u0928":
-        if s.endswith(("\u091b\u0948\u0928", "\u0939\u0948\u0928", "\u0924\u0948\u0928")):
-            return True
-        return False
     # verb negative एन with MATRA े (U+0947) + live न: e.g. रहेन (रह्+े+न).
     # The matra form is deliberately NOT handled by the generic ए/ऐ branch
     # (which only fires on INDEPENDENT ए/ऐ) because proper nouns like बालेन
@@ -780,8 +804,7 @@ def ends_in_verb_suffix(s):
             return True
         return False
     # infinitive उन (independent vowel उ + न). Short verbs like आउन (3 cps)
-    # must still be caught; exclude known non-verb nouns (साउन/फागुन) and
-    # English -own loans (टाउन/डाउन/क्राउन/ब्राउन/क्लाउन).
+    # must still be caught; only exclude known non-verb nouns like साउन (month).
     _NON_VERB_UN = {"साउन", "फागुन"}
     if cps[-2] == "\u0909" and cps[-1] == "\u0928" and s not in _NON_VERB_UN \
             and not _is_english_own_loan(s):
@@ -862,32 +885,26 @@ _VERB_NEG_STEMS = {
 # light" -> bālena) is NOT in the denylist; only stems with no standard verb
 # (नर्नु, काल्नु are not standard verbs) stay as proper-noun exceptions.
 _VERB_EN_MATRA_NOUN_STEMS = {
-    "नर", "काल", "लेनद", "भीमस", "छेत", "वार",
-    # Foreign/proper/adverb -ेन stems with no Nepali verb counterpart
-    "ब्रिट", "युक्र", "स्विड", "ह्याप", "ह्युम", "बार्ग", "ग्याल",
-    "जेनत", "टपट", "फर", "हुस", "हुस्स", "तानस", "भूप", "डट्प",
-    "आर्ज", "साङ्ज", "सेन्ज", "सेन्झ", "थुप्त",
+    "नर", "काल",
 }
-_EN_LOAN_CONJUNCTS = (
-    "\u0930\u094d\u0921",  # र्ड (गार्डेन, वार्डेन)
-    "\u0932\u094d\u0921",  # ल्ड (गोल्डेन)
-    "\u0928\u094d\u091f",  # न्ट (मेन्टेन, कन्टेन)
-    "\u0938\u094d\u091f",  # स्ट (सस्टेन, स्टेन)
-    "\u092a\u094d\u091f",  # प्ट (क्याप्टेन)
-)
 
 
 def _is_english_own_loan(word):
     """True for English -own loanwords (टाउन, डाउन, क्राउन, ब्राउन, क्लाउन)
     whose onset is a retroflex stop (ट/ड) or a C+्+(र|ल) cluster before ाउन.
-    Native Nepali -ाउन verbs (गाउन, पाउन, ल्याउन, भ्याउन, बनाउन) are untouched."""
+    Native Nepali -ाउन verbs (गाउन, पाउन, ल्याउन, भ्याउन, बनाउन) are untouched.
+
+    Ported from the sibling branch's 2026-12-04 fresh-crawl fix; the -ाउन
+    infinitive branch otherwise treats every ा+उ+न word as a live-final verb
+    and wrongly retains the final schwa of English loans (टाउन -> T a: u n a).
+    """
     if not word.endswith("\u093e\u0909\u0928"):  # ाउन
         return False
     onset = word[:-3]
-    if len(onset) == 1 and onset in ("\u091f", "\u0921"):  # ट, ड (टाउन, डाउन)
+    if len(onset) == 1 and onset in ("\u091f", "\u0921"):  # ट, ड
         return True
     if len(onset) == 3 and onset[1] == VI_RAMA and onset[2] in ("\u0930", "\u0932"):
-        # क्राउन, ब्राउन, क्लाउन, ड्राउन, ग्राउन (ल्याउन/भ्याउन have य -> untouched)
+        # क्राउन, ब्राउन, क्लाउन, ड्राउन, ग्राउन (ल्याउन/भ्याउन have य)
         return True
     return False
 
@@ -895,24 +912,18 @@ def _is_english_own_loan(word):
 def _stem_is_verb_negative_matra(stem):
     """Decide whether a stem written with matra-े+न (e.g. झरेन) is a genuine
     verb-negative. Default TRUE (productive suffix); exclude stems with NO
-    standard verb AND single-onset/cluster stems with no prior vowel
-    (e.g. पेन, चेन, स्पेन, स्टेन, स्ट्रेन, ह्वेन — Nepali past-negative -ेन
-    verbs always have a full syllable before the final consonant)."""
+    standard verb (नर्नु, काल्नु) AND single-onset stems with no prior vowel
+    (पेन, चेन, येन, केन, फेन, ट्रेन, प्लेन, क्रेन, ड्रेन — Nepali past-negative
+    -ेन verbs always have a syllable before the final consonant; monosyllabic
+    roots use independent ए: आएन, गएन, खाएन, दिएन, लिएन). बालेन still defaults
+    to the verb-negative bālena per the grammar > proper-noun policy."""
     if stem in _VERB_EN_MATRA_NOUN_STEMS:
         return False
-    # Single consonant (क, प, च, ...) or any pure zero-vowel consonant cluster
-    # onset (स्पेन, स्टेन, स्ट्रेन, ह्वेन, ट्रेन, प्लेन, क्रेन, ड्रेन): every
-    # consonant except the last is virama-linked (C ् C [् C]), so there is no
-    # syllable before the final consonant -> never a Nepali -ेन verb.
+    # Single consonant (क, प, च, य, ल, म, फ, स, ...) or single onset cluster
+    # (ट्र, प्ल, क्र, ड्र, ब्र, ग्र, स्य, श्य) -> noun/loan, never a -ेन verb.
     if len(stem) == 1:
         return False
-    if len(stem) % 2 == 1 and all(stem[idx] == VI_RAMA for idx in range(1, len(stem), 2)):
-        return False
-    # No Nepali verb root ends in भ/फ/व before -ेन (सेभेन, हेभेन, स्टिफेन, सेवेन)
-    # or contains an English retroflex loan conjunct (गार्डेन, गोल्डेन, मेन्टेन, क्याप्टेन).
-    if stem[-1] in ("\u092d", "\u092b", "\u0935"):  # भ, फ, व
-        return False
-    if any(cj in stem for cj in _EN_LOAN_CONJUNCTS):
+    if len(stem) == 3 and stem[1] == VI_RAMA and stem[2] in ("\u092f", "\u0930", "\u0932"):
         return False
     return True
 
@@ -1003,30 +1014,43 @@ def verb_final_live(word):
     # DELETE. No Nepali noun ends in भएन, so this is safe.
     if word.endswith("भएन"):
         return True
-    # Present-negative verb -दैन (10/10 Gold: गर्दैन, हुँदैन, दिँदैन, सक्दैन, ...):
-    # passive and causative stems (सकिँदैन, पाइँदैन, देखिँदैन, बताउँदैन, जानुहुँदैन)
-    # have >=5 stem codepoints without a virama and were wrongly rejected by the
-    # length guard below. No Nepali noun ends in दैन.
+    # Present-negative verb -दैन (10/10 Gold): passive and causative stems
+    # (सकिँदैन, पाइँदैन, देखिँदैन, बताउँदैन, जानुहुँदैन) have >=5 stem codepoints
+    # without a virama and were wrongly rejected by the length guard below.
+    # No Nepali noun ends in दैन. Ported from the sibling branch (2026-12-04).
     if n >= 4 and word.endswith("\u0926\u0948\u0928"):
         return True
     # live छ after a virama (न्+छ / त्+छ)
     if cps[-2] == VI_RAMA and cps[-1] == "\u091b":
         return True
-    # live न/र after independent ए (भएन, गएर, आएर), plus genuine negative verbs
-    # ending in ै+न (छैन, हैन, तैन; दैन handled above). Nouns/adjectives ending
-    # in -ैन/-ैर/ऐन/ऐर (ऐन, चैन, बेचैन, मैन, जैन, खैर, गैर, सैर) stay non-verb.
-    if cps[-2] == _EE_INDEP and cps[-1] in ("\u0930", "\u0928"):
+    # live न/र after ए/ऐ (independent vowel only)  e.g. भएन, छैन
+    # NOTE: matra े (U+0947) excluded — see ends_in_verb_suffix for rationale.
+    # NOTE (2026-09-07): छ excluded here — the ए/ै+छ shapes (गराउँदैछ,
+    # लगाउँदैछ) are progressive-participle+copula verbs whose final /a/
+    # retains via the dedicated live-final-छ branch BELOW, not via the
+    # stem-guarded भएन/छैन path (whose length guard wrongly rejected
+    # गराउँदैछ's 6-cps stem and dropped its final schwa to C6 DELETE).
+    if cps[-2] in (_EE_INDEP, _EE_AI_MATRA, _EE_AI_INDEP) and \
+            cps[-1] in ("\u0930", "\u0928"):
+        # Productive negative-verb suffix दैन / छैन (owner approval
+        # 2026-12-05): EVERY negative form keeps its final inherent /a/,
+        # regardless of stem length. The old stem-length guard (>=5 cps with
+        # no virama -> DELETE) was written to protect foreign loans, but it
+        # wrongly caught long verb stems: गराइँदैन, ठानिँदैन, दिइँदैन, सकिंदैन,
+        # चाहिँदैन, बदलिँदैन all lost the final a. Two independent sources:
+        #   * Gold: all 11 Gold -दैन/-छैन rows keep it (गर्दैन, हुँदैन, ...);
+        #   * Silver: the corpus -इँदैन forms (गरिँदैन, चाहिँदैन, ...) all
+        #     end `... d ai n a`.
+        # दैन/छैन is a bounded orthographic suffix (negative present + the
+        # copula negative); no Nepali noun ends in either, so this cannot
+        # over-fire. Other ै+न shapes (जैन, हैन) are untouched.
+        if word.endswith("\u0926\u0948\u0928") or word.endswith("\u091b\u0948\u0928"):
+            return True
         stem = NFC(word)[:-2]
         stem_cps = list(stem)
-        if not stem_cps:
-            return False
-        if NFC(word).endswith(("आरएन", "एसएन", "एनएन", "एमएन", "एलएन", "एफएन")):
+        if len(stem_cps) >= 5 and VI_RAMA not in stem_cps:
             return False
         return True
-    if cps[-2] == _EE_AI_MATRA and cps[-1] == "\u0928":
-        if word.endswith(("\u091b\u0948\u0928", "\u0939\u0948\u0928", "\u0924\u0948\u0928")):
-            return True
-        return False
     # live न after matra े (U+0947): e.g. रहेन (रह्+े+न) -> rahena.
     # Allowlist-gated (see ends_in_verb_suffix) so proper nouns stay non-verb.
     # Foreign loan guard: long stems (≥6 CPS) are likely foreign loans

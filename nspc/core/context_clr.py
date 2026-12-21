@@ -58,6 +58,13 @@ _IMP_FREQ = frozenset({
     "मिल", "राख", "कुद", "भन", "हेर",
 })
 
+# Isolated homograph surfaces whose owner-ruled default reading is the NOUN,
+# overriding the middle-polite imperative register default above. Only the
+# no-context case changes; every contextual branch still applies.
+#   2026-11-06 लुट -> luT (now governed in the lexicon)
+#   2026-12-05 खोज -> kh o j (owner ear ruling)
+_BARE_NOUN_DEFAULT = frozenset({"खोज"})
+
 _IMP_PREV_OBJECTS = (
     _LOCATION_WORDS
     | _OPENABLE_OBJECTS
@@ -129,6 +136,15 @@ def classify_context(surface, prev=None, nxt=None):
         return {"category": GENERIC_CLR_HIGH, "retain": False,
                 "branch": "C2-IMP",
                 "note": "intimate 2sg pronoun (तँ/त) + frequent-imperative stem -> intimate imperative DELETE"}
+    # Owner ruling 2026-12-05 (खोज): the ISOLATED surface is the noun
+    # "search" (kh o j), not the middle-polite imperative. This is the same
+    # shape as the 2026-11-06 लुट ruling — an owner-ear exception for one
+    # stem, not a change to the register default. Real imperatives still
+    # retain through the context branches below.
+    if n is None and p is None and s in _BARE_NOUN_DEFAULT:
+        return {"category": GENERIC_CLR_HIGH, "retain": False,
+                "branch": "C6",
+                "note": "owner-ruled isolated noun default (2026-12-05) -> DELETE"}
     if n is None and p not in DEMONSTRATIVES and s in _IMP_FREQ and p not in _INTIMATE:
         return {"category": GENERIC_CLR_HIGH, "retain": True,
                 "branch": "C2-IMP",

@@ -8,7 +8,9 @@ Native rulings (user, 2026-09-04): कुनै दोस्रो तत्व�
 गर्छ — खोर, घोर, फल, स्थल, थाप, छेक, गढी, चर्या, धुप, तीर्थ, वृक्ष, शील,
 पर्छ, हरा, राज, गायक, गार्ड, जसो close the host; शेर/सेन ALSO delete
 their own final schwa (शमशेर sham-sher, भीमसेन bhim-sen, होसेन hose-n);
-युवराज = yuba-raj preferred (राज blocked there); धनगढी = dhan-gadhi.
+राज keeps the HOST's own lexical vowel (owner re-audit 2026-12-05):
+गहत→gahat + राज = gahatraj, पदम→padam + राज = padamraj, but युव→yuba
++ राज = yubaraj and नव→naba + राज = nabaraj; धनगढी = dhan-gadhi.
 
 Families deliberately NOT added (deferred / already correct):
 - तन्त्र (गणतन्त्र RETAINS internal schwa), बद्ध (host schwa already
@@ -61,7 +63,7 @@ class F2GoldTargets(unittest.TestCase):
         self.assertEqual(phones("दिनचर्या"), "d i n c a r y a:")
         self.assertEqual(phones("दौडधुप"), "d au D dh u p")
         self.assertEqual(phones("राजतीर्थ"), "r a: j t i r th a")
-        self.assertEqual(phones("राजवृक्ष"), "r a: j b ri k ch y a")
+        self.assertEqual(phones("राजवृक्ष"), "r a: j b ri ch y a")
 
     def test_shil(self):
         self.assertEqual(phones("संवेदनशील"), "s a m b e d a n s i l")
@@ -74,11 +76,14 @@ class F2GoldTargets(unittest.TestCase):
         self.assertEqual(phones("बेलहरा"), "b e l h a r a:")
 
     def test_raj(self):
+        # OWNER RE-AUDIT 2026-12-05: राज keeps the HOST's own lexical vowel.
+        # गहत/पदम are independent words with no final schwa -> gahat/padam.
         self.assertEqual(phones("पदमराज"), "p a d a m r a: j")
         self.assertEqual(phones("गहतराज"), "g a h a t r a: j")
-        self.assertEqual(phones("नवराज"), "n a b r a: j")
-        # युवराज stays open (user: yuba-raj preferred)
+        # युव is bound (no standalone meaning) but pronounced yuba; नव is
+        # naba. Both keep the host vowel: yubaraj / nabaraj.
         self.assertEqual(phones("युवराज"), "y u b a r a: j")
+        self.assertEqual(phones("नवराज"), "n a b a r a: j")
 
     def test_gayak_gard_jaso(self):
         self.assertEqual(phones("पपगायक"), "p a p g a: y a k")
@@ -138,8 +143,10 @@ class F2Guards(unittest.TestCase):
         self.assertEqual(phones("महानगरीय"), "m a h a: n a g a r i y a")
 
     def test_sen_single_root_open(self):
-        # bare सेन keeps its final schwa (single root, not compound)
-        self.assertEqual(phones("सेन"), "s e n a")
+        # bare सेन is a surname/noun, not a verb-negative: the single-onset
+        # -ेन guard deletes the final schwa (Silver: सेन = s e n). The old
+        # pin enforced the pre-merge verb-negative retain behaviour.
+        self.assertEqual(phones("सेन"), "s e n")
 
     def test_khasto_unchanged(self):
         # खासगरी/यसैगरी pending user ruling — must stay OLD (open)

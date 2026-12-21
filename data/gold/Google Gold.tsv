@@ -23,7 +23,7 @@ word	phones	ipa
 अउमेलसका	a u m e l a s k a:	ə u m e l ə s k aː
 अकबर	a k b a r	ə k b ə r
 अकमल	a k a m a l	ə k ə m ə l
-अकल्यान्ड	a k a l y a: n D	ə k ə l j aː n ɖ ə
+अकल्यान्ड	a k l y a: n D	ə k l j aː n ɖ
 अकल्यान्डमा	a k a l y a: n D a m a:	ə k ə l j aː n ɖ ə m aː
 अकाउन्ट	a k a: u n T	ə k aː u n ʈ ə
 अकाट्य	a k a: T y a	ə k aː ʈ j ə
@@ -58,7 +58,7 @@ word	phones	ipa
 अख्तियार	a kh t i y a: r	ə kʰ t̪ i j aː r
 अगष्टमा	a g a s T a m a:	ə ɡ ə s ʈ ə m aː
 अगस्ट	a g a s T	ə ɡ ə s ʈ
-अगस्टमा	a g a s T a m a:	ə ɡ ə s ʈ ə m aː
+अगस्टमा	a g a s T m a:	ə ɡ ə s ʈ ə m aː
 अगस्त	a g a s t a	ə ɡ ə s t̪ ə
 अगाडि	a g a: D i	ə ɡ aː ɖ i
 अगाडिसम्म	a g a: D i s a m m a	ə ɡ aː ɖ i s ə m m ə
@@ -198,8 +198,8 @@ word	phones	ipa
 अधिवक्ता	a dh i b a k t a:	ə d̪ʱ i b ə k t̪ aː
 अधिवेशन	a dh i b e s a n	ə d̪ʱ i b e s ə n
 अधीन	a dh i n	ə d̪ʱ i n
-अध्यक्ष	a dh y a k ch y a	ə d̪ʱ j ə k tʃʰ j ə
-अध्यक्षको	a dh y a k ch y a k o	ə d̪ʱ j ə k tʃʰ j ə k o
+अध्यक्ष	a dh y a ch y a	ə d̪ʱ j ə tʃʰ j ə
+अध्यक्षको	a dh y a ch y a k o	ə d̪ʱ j ə k tʃʰ j ə k o
 अध्यक्षता	a dh y a k ch y a t a:	ə d̪ʱ j ə k tʃʰ j ə t̪ aː
 अध्ययन	a dh y a y a n	ə d̪ʱ j ə j ə n
 अध्ययनकर्ता	a dh y a y a n k a r t a:	ə d̪ʱ j ə j ə n k ə r t̪ aː
@@ -311,7 +311,7 @@ word	phones	ipa
 अन्तरार्ष्ट्रिय	a n t a r a: r s T r i y	ə n t̪ ə r aː r s ʈ r i j
 अन्तराल	a n t a r a: l	ə n t̪ ə r aː l
 अन्तराष्ट्रिय	a n t a r a: s T r i y	ə n t̪ ə r aː s ʈ r i j
-अन्तरिक्ष	a n t a r i k ch y a	ə n t̪ ə r i k tʃʰ j ə
+अन्तरिक्ष	a n t a r i ch y a	ə n t̪ ə r i tʃʰ j ə
 अन्तरिक्षउडान	a n t a r i k ch y a u D a: n	ə n t̪ ə r i k tʃʰ j ə u ɖ aː n
 अन्तर्क्रिया	a n t a r k r i y a:	ə n t̪ ə r k r i j aː
 अन्तर्गत	a n t a r g a t	ə n t̪ ə r ɡ ə t̪
@@ -485,7 +485,7 @@ word	phones	ipa
 अभिनन्दित	a bh i n a n d i t	ə bʱ i n ə n d̪ i t̪
 अभिनय	a bh i n a y a	ə bʱ i n ə j ə
 अभिनयकर्म	a bh i n a y a k a r m a	ə bʱ i n ə j ə k ə r m ə
-अभिनयको	a bh i n a y k o	ə bʱ i n ə j k o
+अभिनयको	a bh i n a y a k o	ə bʱ i n ə j k o
 अभिनययात्रा	a bh i n a y a y a: t r a:	ə bʱ i n ə j ə j aː t̪ r aː
 अभिनव	a bh i n a b	ə bʱ i n ə b
 अभिनवगुप्त	a bh i n a b a g u p t a	ə bʱ i n ə b ə ɡ u p t̪ ə
@@ -2134,8 +2134,8 @@ word	phones	ipa
 इजाजतपत्र	i j a: j a t p a t r a	i dʒ aː dʒ ə t̪ p ə t̪r ə
 इजाजतप्राप्त	i j a: j a t a p r a: p t a	i dʒ aː dʒ ə t̪ ə p r aː p t̪ ə
 इजिप्ट	i j i p T	i dʒ i p ʈ
-इजिप्टको	i j i p T a k o	i dʒ i p ʈ ə k o
-इजिप्टमा	i j i p T a m a:	i dʒ i p ʈ ə m aː
+इजिप्टको	i j i p T k o	i dʒ i p ʈ ə k o
+इजिप्टमा	i j i p T m a:	i dʒ i p ʈ ə m aː
 इजिप्टी	i j i p T i	i dʒ i p ʈ i
 इज्जत	i j j a t	i dʒ dʒ ə t̪
 इज्जतदार	i j j a t d a: r	i dʒ dʒ ə t̪ d̪ aː r
@@ -2355,7 +2355,7 @@ word	phones	ipa
 इमिग्रेन्ट	i m i g r e n T	i m i ɡ r e n ʈ ə
 इमिग्रेसन	i m i g r e s a n	i m i ɡ r e s ə n
 इमिरेट्स	i m i r e T s	i m i r e ʈ s
-इमिरेट्सको	i m i r e T s a k o	i m i r e ʈ s ə k o
+इमिरेट्सको	i m i r e T s k o	i m i r e ʈ s ə k o
 इमिलिया	i m i l i y a:	i m i l i j aː
 इमेज	i m e j	i m e dʒ
 इमेजिङ	i m e j i ng	i m e dʒ i ŋ
@@ -3158,11 +3158,11 @@ word	phones	ipa
 उपहास	u p a h a: s	u p ə ɦ aː s
 उपाधिविहीन	u p a: dh i b i h i n	u p aː d̪ʱ i b i ɦ i n
 उपाधिसँगै	u p a: dh i s a~ g ai	u p aː d̪ʱ i s ã ɡ aɪ
-उपाध्यक्ष	u p a: dh y a k ch y a	u p aː d̪ʱ j ə k tʃʰ j ə
+उपाध्यक्ष	u p a: dh y a ch y a	u p aː d̪ʱ j ə tʃʰ j ə
 उपाध्यक्षद्वय	u p a: dh y a k ch y a d w a y	u p aː d̪ʱ j ə k tʃʰ j ə d̪ w ə j
 उपाध्याय	u p a: dh y a: y	u p aː d̪ʱ j aː j
 उपाय	u p a: y a	u p aː j ə
-उपायद्वारा	u p a: y d w a: r a:	u p aː j d̪ w aː r aː
+उपायद्वारा	u p a: y a d w a: r a:	u p aː j d̪ w aː r aː
 उपायविहीन	u p a: y a b i h i n	u p aː j ə b i ɦ i n
 उपार्जन	u p a: r j a n	u p aː r dʒ ə n
 उपासक	u p a: s a k	u p aː s ə k
@@ -3434,7 +3434,7 @@ word	phones	ipa
 एकएक	e k e k	e k e k
 एककिलो	e k a k i l o	e k ə k i l o
 एककिसिम	e k a k i s i m	e k ə k i s i m
-एकक्षण	e k ch y a N	e k ə k tʃʰ j ə ɳ
+एकक्षण	e ch y a N	e k ə k tʃʰ j ə ɳ
 एकखाल	e k a kh a: l	e k ə kʰ aː l
 एकखुट्टे	e k a kh u T T e	e k ə kʰ u ʈ ʈ e
 एकचालिस	e k a c a: l i s	e k ə tʃ aː l i s
@@ -4212,12 +4212,12 @@ word	phones	ipa
 कक्रक्क	k a k r a k k a	k ə k r ə k k ə
 कक्रोच	k a k r o c	k ə k r o tʃ
 कक्लिया	k a k l i y a:	k ə k l i j aː
-कक्ष	k a k ch y a	k ə k tʃʰ j ə
+कक्ष	k a ch y a	k ə tʃʰ j ə
 कक्षा	k a k ch y a:	k ə k tʃʰ j aː
 कक्षाकोठा	k a k ch y a: k o Th a:	k ə k tʃʰ j aː k o ʈʰ aː
-कक्षाकोठाको	k a k ch a: k o Th a: k o	k ə k tʃʰ aː k o ʈʰ aː k o
+कक्षाकोठाको	k a k ch y a: k o Th a: k o	k ə k tʃʰ aː k o ʈʰ aː k o
 कक्षागत	k a k ch y a: g a t	k ə k tʃʰ j aː ɡ ə t̪
-कक्षामा	k a k ch a: m a:	k ə k tʃʰ aː m aː
+कक्षामा	k a k ch y a: m a:	k ə k tʃʰ aː m aː
 कखरा	k a kh a r a:	k ə kʰ ə r aː
 कङ्काल	k a ng k a: l	k ə ŋ k aː l
 कङ्क्रिट	k a ng k r i T	k ə ŋ k r i ʈ
@@ -4267,7 +4267,7 @@ word	phones	ipa
 कटाउने	k a T a: u n e	k ə ʈ aː u n e
 कटाए	k a T a: e	k ə ʈ aː e
 कटाएर	k a T a: e r	k ə ʈ aː e r
-कटाक्ष	k a T a: k ch y a	k ə ʈ aː k tʃʰ j ə
+कटाक्ष	k a T a: ch y a	k ə ʈ aː tʃʰ j ə
 कटान	k a T a: n	k ə ʈ aː n
 कटारी	k a T a: r i	k ə ʈ aː r i
 कटिङ	k a T i ng	k ə ʈ i ŋ
@@ -4338,7 +4338,7 @@ word	phones	ipa
 कतिजना	k a t i j a n a:	k ə t̪ i dʒ ə n aː
 कतिन्जेल	k a t i n j e l	k ə t̪ i n dʒ e l
 कतिपय	k a t i p a y a	k ə t̪ i p ə j ə
-कतिपयले	k a t i p a y l e	k ə t̪ i p ə j l e
+कतिपयले	k a t i p a y a l e	k ə t̪ i p ə j l e
 कतिबेला	k a t i b e l a:	k ə t̪ i b e l aː
 कतिवटा	k a t i b a T a:	k ə t̪ i b ə ʈ aː
 कतै	k a t ai	k ə t̪ aɪ
@@ -5121,9 +5121,9 @@ word	phones	ipa
 काठका	k a: Th k a:	k aː ʈʰ k aː
 काठपात	k a: Th a p a: t	k aː ʈʰ ə p aː t̪
 काठमाडौँ	k a: Th m a: D au~	k aː ʈʰ m aː ɖ aʊ̃
-काठमाडौँका	k a: Th a m a: D au~ k a:	k aː ʈʰ ə m aː ɖ aʊ̃ k aː
-काठमाडौँबाट	k a: Th a m a: D au~ b a: T a	k aː ʈʰ ə m aː ɖ aʊ̃ b aː ʈ ə
-काठमाडौँमा	k a: Th a m a: D au~ m a:	k aː ʈʰ ə m aː ɖ aʊ̃ m aː
+काठमाडौँका	k a: Th m a: D au~ k a:	k aː ʈʰ ə m aː ɖ aʊ̃ k aː
+काठमाडौँबाट	k a: Th m a: D au~ b a: T a	k aː ʈʰ ə m aː ɖ aʊ̃ b aː ʈ ə
+काठमाडौँमा	k a: Th m a: D au~ m a:	k aː ʈʰ ə m aː ɖ aʊ̃ m aː
 काठमाडौँस्थित	k a: Th a m a: D au~ s th i t	k aː ʈʰ ə m aː ɖ aʊ̃ s t̪ʰ i t̪
 काठमाडौं	k a: Th m a: D au~	k aː ʈʰ m aː ɖ aʊ̃
 काठमाण्डु	k a: Th a m a: N D u	k aː ʈʰ ə m aː ɳ ɖ u
@@ -5212,7 +5212,7 @@ word	phones	ipa
 कामतिर	k a: m t i r a	k aː m t̪ i r ə
 कामदत्त	k a: m a d a t t a	k aː m ə d̪ ə t̪ t̪ ə
 कामदार	k a: m d a: r	k aː m d̪ aː r
-कामदारका	k a: m a d a: r k a:	k aː m ə d̪ aː r k aː
+कामदारका	k a: m d a: r k a:	k aː m ə d̪ aː r k aː
 कामदारहरू	k a: m a d a: r h a r u	k aː m ə d̪ aː r ɦ ə r u
 कामदारहरूलाई	k a: m a d a: r a h a r u l a: i	k aː m ə d̪ aː r ə ɦ ə r u l aː i
 कामदेव	k a: m a d e b	k aː m ə d̪ e b
@@ -6412,7 +6412,7 @@ word	phones	ipa
 कोर्ने	k o r n e	k o r n e
 कोर्रा	k o r r a:	k o r r aː
 कोर्स	k o r s	k o r s
-कोर्सको	k o r s a k o	k o r s ə k o
+कोर्सको	k o r s k o	k o r s ə k o
 कोल	k o l	k o l
 कोलकता	k o l a k t a:	k o l ə k t̪ aː
 कोलकत्ता	k o l a k a t t a:	k o l ə k ə t̪ t̪ aː
@@ -6781,14 +6781,14 @@ word	phones	ipa
 क्षार	ch a: r	tʃʰ aː r
 क्षारसूत्र	ch a: r a s u t r a	tʃʰ aː r ə s u t̪ r ə
 क्षारीय	ch a: r i y a	tʃʰ aː r i j ə
-क्षितिज	ch y i t i j	tʃʰ i t̪ i dʒ
+क्षितिज	ch i t i j	tʃʰ i t̪ i dʒ
 क्षितिजा	ch i t i j a:	tʃʰ i t̪ i dʒ aː
 क्षीण	ch i N	tʃʰ i ɳ
 क्षीर	ch i r	tʃʰ i r
 क्षुद्र	ch u d r a	tʃʰ u d̪ r ə
 क्षुद्रग्रह	ch u d r a g r a h	tʃʰ u d̪ r ə ɡ r ə ɦ
 क्षुब्ध	ch u b dh a	tʃʰ u b d̪ʱ ə
-क्षेत्र	ch y e t r a	tʃʰ j e t̪ r ə
+क्षेत्र	ch e t r a	tʃʰ j e t̪ r ə
 क्षेत्रअन्तर्गत	ch e t r a a n t a r g a t	tʃʰ e t̪ r ə ə n t̪ ə r ɡ ə t̪
 क्षेत्रका	ch e t r a k a:	tʃʰ e t̪ r ə k aː
 क्षेत्रकी	ch e t r a k i	tʃʰ e t̪ r ə k i
@@ -6813,7 +6813,7 @@ word	phones	ipa
 क्षेत्रहरूमा	ch e t r a h a r u m a:	tʃʰ e t̪ r ə ɦ ə r u m aː
 क्षेत्राधिकार	ch e t r a: dh i k a: r	tʃʰ e t̪ r aː d̪ʱ i k aː r
 क्षेत्रीबाहुन	ch e t r i b a: h u n	tʃʰ e t̪ r i b aː ɦ u n
-क्षेत्रीय	ch y e t r i y a	tʃʰ j e t̪r i j ə
+क्षेत्रीय	ch e t r i y a	tʃʰ j e t̪r i j ə
 क्षेत्रीयकरण	ch e t r i y a k a r a N	tʃʰ e t̪ r i j ə k ə r ə ɳ
 क्षेत्रीयरूप	ch e t r i y a r u p	tʃʰ e t̪ r i j ə r u p
 क्षेत्रीयस्तर	ch e t r i y a s t a r	tʃʰ e t̪ r i j ə s t̪ ə r
@@ -7595,7 +7595,7 @@ word	phones	ipa
 खेरै	kh e r ai	kʰ e r aɪ
 खेल	kh e l	kʰ e l
 खेलकुद	kh e l k u d	kʰ e l k u d̪
-खेलकुदद्वारा	kh e l a k u d d w a: r a:	kʰ e l ə k u d̪ d̪ w aː r aː
+खेलकुदद्वारा	kh e l k u d d w a: r a:	kʰ e l ə k u d̪ d̪ w aː r aː
 खेलको	kh e l k o	kʰ e l k o
 खेलजीवन	kh e l j i b a n	kʰ e l dʒ i b ə n
 खेलबाड	kh e l a b a: D	kʰ e l ə b aː ɖ
@@ -8017,7 +8017,7 @@ word	phones	ipa
 गठनपूर्व	g a Th a n a p u r b a	ɡ ə ʈʰ ə n ə p u r b ə
 गठनप्रक्रिया	g a Th a n a p r a k r i y a:	ɡ ə ʈʰ ə n ə p r ə k r i j aː
 गठबन्धन	g a Th b a n dh a n	ɡ ə ʈʰ b ə n d̪ʱ ə n
-गठबन्धनद्वारा	g a Th a b a n dh a n d w a: r a:	ɡ ə ʈʰ ə b ə n d̪ʱ ə n d̪ w aː r aː
+गठबन्धनद्वारा	g a Th b a n dh a n d w a: r a:	ɡ ə ʈʰ ə b ə n d̪ʱ ə n d̪ w aː r aː
 गठित	g a Th i t	ɡ ə ʈʰ i t̪
 गठिया	g a Th i y a:	ɡ ə ʈʰ i j aː
 गठिलो	g a Th i l o	ɡ ə ʈʰ i l o
@@ -9765,7 +9765,7 @@ word	phones	ipa
 घरखर्च	gh a r kh a r c a	ɡʱ ə r kʰ ə r tʃ ə
 घरखेत	gh a r a kh e t	ɡʱ ə r ə kʰ e t̪
 घरघर	gh a r gh a r	ɡʱ ə r ɡʱ ə r
-घरघरसम्म	gh a r a gh a r s a m m a	ɡʱ ə r ə ɡʱ ə r s ə m m ə
+घरघरसम्म	gh a r gh a r s a m m a	ɡʱ ə r ə ɡʱ ə r s ə m m ə
 घरघरै	gh a r a gh a r ai	ɡʱ ə r ə ɡʱ ə r aɪ
 घरजग्गा	gh a r a j a g g a:	ɡʱ ə r ə dʒ ə ɡ ɡ aː
 घरजम	gh a r a j a m	ɡʱ ə r ə dʒ ə m
@@ -10390,9 +10390,9 @@ word	phones	ipa
 चल	c a l	tʃ ə l
 चलखेल	c a l a kh e l	tʃ ə l ə kʰ e l
 चलचित्र	c a l c i t r a	tʃ ə l tʃ i t̪r ə
-चलचित्रका	c a l a c i t r a k a:	tʃ ə l ə tʃ i t̪ r ə k aː
-चलचित्रकी	c a l a c i t r a k i	tʃ ə l ə tʃ i t̪ r ə k i
-चलचित्रमा	c a l a c i t r a m a:	tʃ ə l ə tʃ i t̪ r ə m aː
+चलचित्रका	c a l c i t r a k a:	tʃ ə l ə tʃ i t̪ r ə k aː
+चलचित्रकी	c a l c i t r a k i	tʃ ə l ə tʃ i t̪ r ə k i
+चलचित्रमा	c a l c i t r a m a:	tʃ ə l ə tʃ i t̪ r ə m aː
 चलचित्रहरू	c a l a c i t r a h a r u	tʃ ə l ə tʃ i t̪ r ə ɦ ə r u
 चलचित्रहरूको	c a l a c i t r a h a r u k o	tʃ ə l ə tʃ i t̪ r ə ɦ ə r u k o
 चलन	c a l a n	tʃ ə l ə n
@@ -12398,7 +12398,7 @@ word	phones	ipa
 जनलहर	j a n a l a h a r	dʒ ə n ə l ə ɦ ə r
 जनलोकपाल	j a n a l o k a p a: l	dʒ ə n ə l o k ə p aː l
 जनवर्गीय	j a n a b a r g i y a	dʒ ə n ə b ə r ɡ i j ə
-जनवाद	j a n b a: d	dʒ ə n b aː d̪
+जनवाद	j a n a b a: d	dʒ ə n b aː d̪
 जनविकास	j a n a b i k a: s	dʒ ə n ə b i k aː s
 जनविद्रोह	j a n a b i d r o h	dʒ ə n ə b i d̪ r o ɦ
 जनविश्वास	j a n a b i s w a: s	dʒ ə n ə b i s w aː s
@@ -12427,11 +12427,11 @@ word	phones	ipa
 जनसांस्कृतिक	j a n a s a: m s k ri t i k	dʒ ə n ə s aː m s k ri t̪ i k
 जनसागर	j a n a s a: g a r	dʒ ə n ə s aː ɡ ə r
 जनसाङ्ख्यिक	j a n a s a: ng kh y i k	dʒ ə n ə s aː ŋ kʰ j i k
-जनसाधारण	j a n s a: dh a: r a N	dʒ ə n s aː d̪ʱ aː r ə ɳ
+जनसाधारण	j a n a s a: dh a: r a N	dʒ ə n s aː d̪ʱ aː r ə ɳ
 जनसाधारणको	j a n a s a: dh a: r a N k o	dʒ ə n ə s aː d̪ʱ aː r ə ɳ k o
 जनसाधारणले	j a n a s a: dh a: r a N l e	dʒ ə n ə s aː d̪ʱ aː r ə ɳ l e
 जनसेना	j a n a s e n a:	dʒ ə n ə s e n aː
-जनसेवा	j a n s e b a:	dʒ ə n s e b aː
+जनसेवा	j a n a s e b a:	dʒ ə n s e b aː
 जनस्तर	j a n s t a r	dʒ ə n s t̪ ə r
 जनस्वयंसेवक	j a n a s w a y a m s e b a k	dʒ ə n ə s w ə j ə m s e b ə k
 जनस्वास्थ	j a n a s w a: s th a	dʒ ə n ə s w aː s t̪ʰ ə
@@ -12726,7 +12726,7 @@ word	phones	ipa
 जलकृष्ण	j a l a k ri s N a	dʒ ə l ə k ri s ɳ ə
 जलक्रिडा	j a l a k r i D a:	dʒ ə l ə k r i ɖ aː
 जलक्रीडा	j a l a k r i D a:	dʒ ə l ə k r i ɖ aː
-जलक्षेत्र	j a l ch y e t r a	dʒ ə l ə k tʃʰ e t̪ r ə
+जलक्षेत्र	j a l ch e t r a	dʒ ə l ə k tʃʰ e t̪ r ə
 जलगैँडा	j a l a g ai~ D a:	dʒ ə l ə ɡ aɪ̃ ɖ aː
 जलघोडा	j a l a gh o D a:	dʒ ə l ə ɡʱ o ɖ aː
 जलचक्र	j a l a c a k r a	dʒ ə l ə tʃ ə k r ə
@@ -12996,11 +12996,11 @@ word	phones	ipa
 जान	j a: n	dʒ aː n
 जानअन्जान	j a: n a a n j a: n	dʒ aː n ə ə n dʒ aː n
 जानकार	j a: n k a: r	dʒ aː n k aː r
-जानकारका	j a: n a k a: r k a:	dʒ aː n ə k aː r k aː
+जानकारका	j a: n k a: r k a:	dʒ aː n ə k aː r k aː
 जानकारहरूका	j a: n a k a: r a h a r u k a:	dʒ aː n ə k aː r ə ɦ ə r u k aː
 जानकारी	j a: n k a: r i	dʒ aː n k aː r i
 जानकारीबेगर	j a: n a k a: r i b e g a r	dʒ aː n ə k aː r i b e ɡ ə r
-जानकारीमा	j a: n a k a: r i m a:	dʒ aː n ə k aː r i m aː
+जानकारीमा	j a: n k a: r i m a:	dʒ aː n ə k aː r i m aː
 जानकारीमूलक	j a: n a k a: r i m u l a k	dʒ aː n ə k aː r i m u l ə k
 जानकारीविना	j a: n a k a: r i b i n a:	dʒ aː n ə k aː r i b i n aː
 जानकी	j a: n k i	dʒ aː n k i
@@ -13385,7 +13385,7 @@ word	phones	ipa
 जीवछ	j i b a ch a	dʒ i b ə tʃʰ
 जीवन	j i w a n	dʒ i b ə n
 जीवनकथा	j i w a n k a th a:	dʒ i b ə n ə k ə t̪ʰ aː
-जीवनका	j i b a n k a:	dʒ i b ə n k aː
+जीवनका	j i w a n k a:	dʒ i b ə n k aː
 जीवनकाल	j i b a n k a: l	dʒ i b ə n k aː l
 जीवनकुमार	j i b a n k u m a: r	dʒ i b ə n k u m aː r
 जीवनचक्र	j i b a n a c a k r a	dʒ i b ə n ə tʃ ə k r ə
@@ -13400,7 +13400,7 @@ word	phones	ipa
 जीवनमरण	j i b a n a m a r a N	dʒ i b ə n ə m ə r ə ɳ
 जीवनयात्रा	j i b a n a y a: t r a:	dʒ i b ə n ə j aː t̪ r aː
 जीवनयापन	j i b a n y a: p a n	dʒ i b ə n j aː p ə n
-जीवनयापनमा	j i b a n a y a: p a n m a:	dʒ i b ə n ə j aː p ə n m aː
+जीवनयापनमा	j i b a n y a: p a n m a:	dʒ i b ə n ə j aː p ə n m aː
 जीवनरक्षा	j i b a n a r a k ch a:	dʒ i b ə n ə r ə k tʃʰ aː
 जीवनराम	j i b a n a r a: m	dʒ i b ə n ə r aː m
 जीवनरेखा	j i b a n a r e kh a:	dʒ i b ə n ə r e kʰ aː
@@ -15002,11 +15002,11 @@ word	phones	ipa
 ट्रान्जेक्सन	T r a: n j e k s a n	ʈ r aː n dʒ e k s ə n
 ट्रान्स	T r a: n s	ʈ r aː n s ə
 ट्रान्सएसिया	T r a: n s a e s i y a:	ʈ r aː n s ə e s i j aː
-ट्रान्सजेन्डर	T r a: n s a j e n D a r	ʈ r aː n s ə dʒ e n ɖ ə r
+ट्रान्सजेन्डर	T r a: n s j e n D a r	ʈ r aː n s ə dʒ e n ɖ ə r
 ट्रान्सपोर्ट	T r a: n s p o r T	ʈ r aː n s ə p o r ʈ ə
 ट्रान्सपोर्टेसन	T r a: n s a p o r T e s a n	ʈ r aː n s ə p o r ʈ e s ə n
 ट्रान्सप्लान्ट	T r a: n s a p l a: n T a	ʈ r aː n s ə p l aː n ʈ ə
-ट्रान्सफर	T r a: n s a ph a r	ʈ r aː n s ə pʰ ə r
+ट्रान्सफर	T r a: n s ph a r	ʈ r aː n s ə pʰ ə r
 ट्रान्सफरमर	T r a: n s a ph a r a m a r	ʈ r aː n s ə pʰ ə r ə m ə r
 ट्रान्सफर्मर	T r a: n s a ph a r m a r	ʈ r aː n s ə pʰ ə r m ə r
 ट्रान्सफर्मिङ	T r a: n s a ph a r m i ng	ʈ r aː n s ə pʰ ə r m i ŋ
@@ -16136,7 +16136,7 @@ word	phones	ipa
 तकिया	t a k i y a:	t̪ ə k i j aː
 तक्मे	t a k m e	t̪ ə k m e
 तक्षक	t a k ch y a k	t̪ ə k tʃʰ j ə k
-तक्षण	t a k ch y a N	t̪ ə k tʃʰ j ə ɳ
+तक्षण	t a ch y a N	t̪ ə tʃʰ j ə ɳ
 तक्षबहाल	t a k ch y a b a h a: l	t̪ ə k tʃʰ j ə b ə ɦ aː l
 तक्षशिला	t a k ch y a s i l a:	t̪ ə k tʃʰ j ə s i l aː
 तक्षशीला	t a k ch y a s i l a:	t̪ ə k tʃʰ j ə s i l aː
@@ -16222,7 +16222,7 @@ word	phones	ipa
 तनावपूर्ण	t a n a: b a p u r N a	t̪ ə n aː b ə p u r ɳ ə
 तनावमुक्त	t a n a: b a m u k t a	t̪ ə n aː b ə m u k t̪ ə
 तनावयुक्त	t a n a: b a y u k t a	t̪ ə n aː b ə j u k t̪ ə
-तनावरहित	t a n a: b a r a h i t	t̪ ə n aː b ə r ə ɦ i t̪
+तनावरहित	t a n a: b r a h i t	t̪ ə n aː b ə r ə ɦ i t̪
 तनावै	t a n a: b ai	t̪ ə n aː b aɪ
 तन्कने	t a n k a n e	t̪ ə n k ə n e
 तन्काई	t a n k a: i	t̪ ə n k aː i
@@ -16310,7 +16310,7 @@ word	phones	ipa
 तर	t a r a	t̪ ə r ə
 तरकस	t a r a k a s	t̪ ə r ə k ə s
 तरकारीजन्य	t a r a k a: r i j a n y a	t̪ ə r ə k aː r i dʒ ə n j ə
-तरकारीमा	t a r a k a: r i m a:	t̪ ə r ə k aː r i m aː
+तरकारीमा	t a r k a: r i m a:	t̪ ə r ə k aː r i m aː
 तरखर	t a r a kh a r	t̪ ə r ə kʰ ə r
 तरङहरू	t a r a ng h a r u	t̪ ə r ə ŋ ɦ ə r u
 तरङ्ग	t a r a ng g a	t̪ ə r ə ŋ ɡ ə
@@ -16522,7 +16522,7 @@ word	phones	ipa
 तान्यो	t a: n y o	t̪ aː n j o
 ताप	t a: p	t̪ aː p
 तापक्रम	t a: p k r a m	t̪ aː p k r ə m
-तापक्रमसँग	t a: p a k r a m s a~ g a	t̪ aː p ə k r ə m s ã ɡ ə
+तापक्रमसँग	t a: p k r a m s a~ g a	t̪ aː p ə k r ə m s ã ɡ ə
 तापमान	t a: p m a: n	t̪ aː p m aː n
 तापायनिक	t a: p a: y a n i k	t̪ aː p aː j ə n i k
 तापिरहे	t a: p i r a h e	t̪ aː p i r ə ɦ e
@@ -16561,7 +16561,7 @@ word	phones	ipa
 तारन्तार	t a: r a n t a: r	t̪ aː r ə n t̪ aː r
 तारबार	t a: r a b a: r	t̪ aː r ə b aː r
 तारयुक्त	t a: r a y u k t a	t̪ aː r ə j u k t̪ ə
-ताररहित	t a: r a r a h i t	t̪ aː r ə r ə ɦ i t̪
+ताररहित	t a: r r a h i t	t̪ aː r ə r ə ɦ i t̪
 तारा	t a: r a:	t̪ aː r aː
 ताराको	t a: r a: k o	t̪ aː r aː k o
 तारागाउँ	t a: r a: g a: u~	t̪ aː r aː ɡ aː ũ
@@ -16808,7 +16808,7 @@ word	phones	ipa
 तिहारलगत्तै	t i h a: r a l a g a t t ai	t̪ i ɦ aː r ə l ə ɡ ə t̪ t̪ aɪ
 तिहारे	t i h a: r e	t̪ i ɦ aː r e
 ती	t i	t̪ i
-तीक्ष्ण	t i k ch y N a	t̪ i k tʃʰ j ə ɳ ə
+तीक्ष्ण	t i ch y N a	t̪ i k tʃʰ j ə ɳ ə
 तीज	t i j	t̪ i dʒ
 तीजगीत	t i j a g i t	t̪ i dʒ ə ɡ i t̪
 तीन	t i n	t̪ i n
@@ -17118,12 +17118,12 @@ word	phones	ipa
 त्यसताका	t y a s a t a: k a:	t̪ j ə s ə t̪ aː k aː
 त्यसदिन	t y a s a d i n	t̪ j ə s ə d̪ i n
 त्यसपछि	t y a s p a ch i	t̪ j ə s p ə tʃʰ i
-त्यसपछिका	t y a s a p a ch i k a:	t̪ j ə s ə p ə tʃʰ i k aː
+त्यसपछिका	t y a s p a ch i k a:	t̪ j ə s ə p ə tʃʰ i k aː
 त्यसपूर्व	t y a s a p u r b a	t̪ j ə s ə p u r b ə
 त्यसप्रकार	t y a s a p r a k a: r	t̪ j ə s ə p r ə k aː r
 त्यसबखत	t y a s a b a kh a t	t̪ j ə s ə b ə kʰ ə t̪
 त्यसबीच	t y a s b i c	t̪ j ə s b i tʃ
-त्यसबेला	t y a s a b e l a:	t̪ j ə s ə b e l aː
+त्यसबेला	t y a s b e l a:	t̪ j ə s ə b e l aː
 त्यसभन्दा	t y a s bh a n d a:	t̪ j ə s bʱ ə n d̪ aː
 त्यसमा	t y a s m a:	t̪ j ə s m aː
 त्यसमार्फत	t y a s m a: r ph a t	t̪ j ə s m aː r pʰ ə t̪
@@ -17496,7 +17496,7 @@ word	phones	ipa
 थिइन्	th i i n	t̪ʰ i i n
 थिए	th i e	t̪ʰ i e
 थिएँ	th i e~	t̪ʰ i ẽ
-थिएटरको	th i e T a r k o	t̪ʰ i e ʈ ə r k o
+थिएटरको	th i y e T a r k o	t̪ʰ i e ʈ ə r k o
 थिएन	th i e n a	t̪ʰ i j e n ə
 थिएनन्	th i e n a n	t̪ʰ i j e n ə n
 थिगर	th i g a r	t̪ʰ i ɡ ə r
@@ -17663,21 +17663,21 @@ word	phones	ipa
 दकार	d a k a: r	d̪ ə k aː r
 दकोकाकोला	d a k o k a: k o l a:	d̪ ə k o k aː k o l aː
 दक्खल	d a k kh a l	d̪ ə k kʰ ə l
-दक्ष	d a k ch y a	d̪ ə k tʃʰ j ə
-दक्षता	d a k ch y a t a:	d̪ ə k tʃʰ j ə t̪ aː
+दक्ष	d a ch y a	d̪ ə tʃʰ j ə
+दक्षता	d a ch y a t a:	d̪ ə tʃʰ j ə t̪ aː
 दक्षताप्राप्त	d a k ch y a t a: p r a: p t a	d̪ ə k tʃʰ j ə t̪ aː p r aː p t̪ ə
-दक्षिण	d a k ch y i N	d̪ ə k tʃʰ j i ɳ
+दक्षिण	d a ch i N	d̪ ə tʃʰ i ɳ
 दक्षिणएसिया	d a k ch i N a e s i y a:	d̪ ə k tʃʰ i ɳ ə e s i j aː
 दक्षिणकालीका	d a k ch i N a k a: l i k a:	d̪ ə k tʃʰ i ɳ ə k aː l i k aː
-दक्षिणको	d a k ch i N k o	d̪ ə k tʃʰ i ɳ k o
+दक्षिणको	d a ch i N k o	d̪ ə k tʃʰ i ɳ k o
 दक्षिणकोरिया	d a k ch i N a k o r i y a:	d̪ ə k tʃʰ i ɳ ə k o r i j aː
 दक्षिणकोरियाको	d a k ch i N a k o r i y a: k o	d̪ ə k tʃʰ i ɳ ə k o r i j aː k o
 दक्षिणतर्फ	d a k ch i N t a r ph a	d̪ ə k tʃʰ i ɳ t̪ ə r pʰ ə
 दक्षिणद्विप	d a k ch i N a d w i p	d̪ ə k tʃʰ i ɳ ə d̪ w i p
 दक्षिणपश्चिम	d a k ch i N p a s c i m	d̪ ə k tʃʰ i ɳ p ə s tʃ i m
 दक्षिणपूर्व	d a k ch i N a p u r b a	d̪ ə k tʃʰ i ɳ ə p u r b ə
-दक्षिणपूर्वी	d a k ch y i N p u r b i	d̪ ə k tʃʰ j i ɳ p u r b i
-दक्षिणमा	d a k ch i N m a:	d̪ ə k tʃʰ i ɳ m aː
+दक्षिणपूर्वी	d a ch i N p u r b i	d̪ ə tʃʰ i ɳ p u r b i
+दक्षिणमा	d a ch i N m a:	d̪ ə k tʃʰ i ɳ m aː
 दक्षिणा	d a k ch i N a:	d̪ ə k tʃʰ i ɳ aː
 दक्षिणायन	d a k ch i N a: y a n	d̪ ə k tʃʰ i ɳ aː j ə n
 दक्षिणास्वरूप	d a k ch i N a: s w a r u p	d̪ ə k tʃʰ i ɳ aː s w ə r u p
@@ -17786,11 +17786,11 @@ word	phones	ipa
 दरबाङ	d a r a b a: ng	d̪ ə r ə b aː ŋ
 दरबान	d a r a b a: n	d̪ ə r ə b aː n
 दरबार	d a r b a: r	d̪ ə r b aː r
-दरबारको	d a r a b a: r k o	d̪ ə r ə b aː r k o
+दरबारको	d a r b a: r k o	d̪ ə r ə b aː r k o
 दरबारक्षेत्र	d a r a b a: r a k ch e t r a	d̪ ə r ə b aː r ə k tʃʰ e t̪ r ə
-दरबारमा	d a r a b a: r m a:	d̪ ə r ə b aː r m aː
+दरबारमा	d a r b a: r m a:	d̪ ə r ə b aː r m aː
 दरबारमार्ग	d a r b a: r m a: r g a	d̪ ə r b aː r m aː r ɡ ə
-दरबारमार्गमा	d a r a b a: r a m a: r g a m a:	d̪ ə r ə b aː r ə m aː r ɡ ə m aː
+दरबारमार्गमा	d a r b a: r m a: r g a m a:	d̪ ə r ə b aː r ə m aː r ɡ ə m aː
 दरबारमार्गस्थित	d a r a b a: r a m a: r g a s th i t	d̪ ə r ə b aː r ə m aː r ɡ ə s t̪ʰ i t̪
 दरबारस्क्वायर	d a r a b a: r a s k w a: y a r	d̪ ə r ə b aː r ə s k w aː j ə r
 दरबारिया	d a r a b a: r i y a:	d̪ ə r ə b aː r i j aː
@@ -17979,7 +17979,7 @@ word	phones	ipa
 दाखिल	d a: kh i l	d̪ aː kʰ i l
 दाखिला	d a: kh i l a:	d̪ aː kʰ i l aː
 दाग	d a: g	d̪ aː ɡ
-दागरहित	d a: g a r a h i t	d̪ aː ɡ ə r ə ɦ i t̪
+दागरहित	d a: g r a h i t	d̪ aː ɡ ə r ə ɦ i t̪
 दागा	d a: g a:	d̪ aː ɡ aː
 दाङ	d a: ng	d̪ aː ŋ
 दाङदेखी	d a: ng a d e kh i	d̪ aː ŋ ə d̪ e kʰ i
@@ -19002,7 +19002,7 @@ word	phones	ipa
 दोष	d o s	d̪ o s
 दोषपूर्ण	d o s a p u r N a	d̪ o s ə p u r ɳ ə
 दोषमुक्त	d o s a m u k t a	d̪ o s ə m u k t̪ ə
-दोषरहित	d o s a r a h i t	d̪ o s ə r ə ɦ i t̪
+दोषरहित	d o s r a h i t	d̪ o s ə r ə ɦ i t̪
 दोषारोपण	d o s a: r o p a N	d̪ o s aː r o p ə ɳ
 दोसल्ला	d o s a l l a:	d̪ o s ə l l aː
 दोसाँध	d o s a:~ dh	d̪ o s ãː d̪ʱ
@@ -19117,7 +19117,7 @@ word	phones	ipa
 द्वितीया	d w i t i y a:	d̪ w i t̪ i j aː
 द्विप	d w i p	d̪ w i p
 द्विपको	d w i p k o	d̪ w i p k o
-द्विपक्षीय	d w i p a k ch y i y a	d̪ w i p ə k tʃʰ i j ə
+द्विपक्षीय	d w i p a ch i y a	d̪ w i p ə k tʃʰ i j ə
 द्विपमा	d w i p m a:	d̪ w i p m aː
 द्विपसमुह	d w i p a s a m u h	d̪ w i p ə s ə m u ɦ
 द्विविधा	d w i b i dh a:	d̪ w i b i d̪ʱ aː
@@ -19490,7 +19490,7 @@ word	phones	ipa
 धुवा	dh u b a:	d̪ʱ u b aː
 धुवाँ	dh u w a:~	d̪ʱ u b ãː
 धुवाँदार	dh u b a:~ d a: r	d̪ʱ u b ãː d̪ aː r
-धुवाँरहित	dh u b a:~ r a h i t	d̪ʱ u b ãː r ə ɦ i t̪
+धुवाँरहित	dh u w a:~ r a h i t	d̪ʱ u b ãː r ə ɦ i t̪
 धुवाइ	dh u b a: i	d̪ʱ u b aː i
 धुवाई	dh u b a: i	d̪ʱ u b aː i
 धुस्रोफुस्रो	dh u s r o ph u s r o	d̪ʱ u s r o pʰ u s r o
@@ -20314,8 +20314,8 @@ word	phones	ipa
 नभइरहे	n a bh a i r a h e	n ə bʱ ə i r ə ɦ e
 नभई	n a bh a i	n ə bʱ ə i
 नभए	n a bh a y e	n ə bʱ ə e
-नभएका	n a bh a e k a:	n ə bʱ ə e k aː
-नभएको	n a bh a e k o	n ə bʱ ə e k o
+नभएका	n a bh a y e k a:	n ə bʱ ə e k aː
+नभएको	n a bh a y e k o	n ə bʱ ə e k o
 नभएर	n a bh a e r	n ə bʱ ə e r
 नभएरै	n a bh a e r ai	n ə bʱ ə e r aɪ
 नभन	n a bh a n	n ə bʱ ə n
@@ -20636,7 +20636,7 @@ word	phones	ipa
 नवल	n a w a l	n ə w ə l
 नवलकिशोर	n a w a l k i s o r	n ə w ə l k i s o r
 नवलपरासी	n a w a l p a r a: s i	n ə w ə l p ə r aː s i
-नवलपरासीद्वारा	n a b a l a p a r a: s i d w a: r a:	n ə b ə l ə p ə r aː s i d̪ w aː r aː
+नवलपरासीद्वारा	n a w a l p a r a: s i d w a: r a:	n ə b ə l ə p ə r aː s i d̪ w aː r aː
 नवलपुर	n a w a l p u r	n ə w ə l p u r
 नववर्ष	n a b a b a r s a	n ə b ə b ə r s ə
 नवविवाहित	n a b a b i b a: h i t	n ə b ə b i b aː ɦ i t̪
@@ -21084,7 +21084,7 @@ word	phones	ipa
 निकम्मापन	n i k a m m a: p a n	n i k ə m m aː p ə n
 निकल	n i k a l	n i k ə l
 निकाय	n i k a: y a	n i k aː j ə
-निकायद्वारा	n i k a: y d w a: r a:	n i k aː j d̪ w aː r aː
+निकायद्वारा	n i k a: y a d w a: r a:	n i k aː j d̪ w aː r aː
 निकायभन्दा	n i k a: y bh a n d a:	n i k aː j bʱ ə n d̪ aː
 निकायहरूका	n i k a: y a h a r u k a:	n i k aː j ə ɦ ə r u k aː
 निकारागुवा	n i k a: r a: g u b a:	n i k aː r aː ɡ u b aː
@@ -21166,7 +21166,7 @@ word	phones	ipa
 निक्लियो	n i k l i y o	n i k l i j o
 निक्लेर	n i k l e r	n i k l e r
 निक्ल्यो	n i k l y o	n i k l j o
-निक्षेप	n i k ch y e p	n i k tʃʰ j e p
+निक्षेप	n i ch e p	n i tʃʰ e p
 निक्षेपकर्ता	n i k ch e p k a r t a:	n i k tʃʰ e p k ə r t̪ aː
 निक्षेपण	n i k ch e p a N	n i k tʃʰ e p ə ɳ
 निक्षेपीकरण	n i k ch e p i k a r a N	n i k tʃʰ e p i k ə r ə ɳ
@@ -21394,7 +21394,7 @@ word	phones	ipa
 निरन्तर	n i r a n t a r	n i r ə n t̪ ə r
 निरन्तरता	n i r a n t a r t a:	n i r ə n t̪ ə r t̪ aː
 निरपराध	n i r a p a r a: dh	n i r ə p ə r aː d̪ʱ
-निरपेक्ष	n i r a p e k ch y a	n i r ə p e k tʃʰ j ə
+निरपेक्ष	n i r a p e ch y a	n i r ə p e tʃʰ j ə
 निरपेक्षता	n i r a p e k ch y a t a:	n i r ə p e k tʃʰ j ə t̪ aː
 निरमाया	n i r a m a: y a:	n i r ə m aː j aː
 निरर्थक	n i r a r th a k	n i r ə r t̪ʰ ə k
@@ -21409,8 +21409,8 @@ word	phones	ipa
 निराशा	n i r a: s a:	n i r aː s aː
 निराशाजनक	n i r a: s a: j a n a k	n i r aː s aː dʒ ə n ə k
 निराहार	n i r a: h a: r	n i r aː ɦ aː r
-निरीक्षक	n i r i k ch y a k	n i r i k tʃʰ j ə k
-निरीक्षण	n i r i k ch y a N	n i r i k tʃʰ j ə ɳ
+निरीक्षक	n i r i ch y a k	n i r i tʃʰ j ə k
+निरीक्षण	n i r i ch y a N	n i r i tʃʰ j ə ɳ
 निरीह	n i r i h	n i r i ɦ
 निरीहता	n i r i h t a:	n i r i ɦ t̪ aː
 निरुक्त	n i r u k t a	n i r u k t̪ ə
@@ -21521,7 +21521,7 @@ word	phones	ipa
 निर्वाचक	n i r b a: c a k	n i r b aː tʃ ə k
 निर्वाचकगण	n i r b a: c a k a g a N	n i r b aː tʃ ə k ə ɡ ə ɳ
 निर्वाचन	n i r b a: c a n	n i r b aː tʃ ə n
-निर्वाचनक्षेत्र	n i r b a: c a n ch y e t r a	n i r b aː tʃ ə n ə k tʃʰ e t̪ r ə
+निर्वाचनक्षेत्र	n i r b a: c a n ch e t r a	n i r b aː tʃ ə n ə k tʃʰ e t̪ r ə
 निर्वाचनबाट	n i r b a: c a n b a: T a	n i r b aː tʃ ə n b aː ʈ ə
 निर्वाचनमा	n i r b a: c a n m a:	n i r b aː tʃ ə n m aː
 निर्वाचनलगत्तै	n i r b a: c a n a l a g a t t ai	n i r b aː tʃ ə n ə l ə ɡ ə t̪ t̪ aɪ
@@ -21611,7 +21611,7 @@ word	phones	ipa
 निष्ठावान्	n i s Th a: w a: n	n i s ʈʰ aː w aː n
 निष्ठुर	n i s Th u r	n i s ʈʰ u r
 निष्णात	n i s N a: t	n i s ɳ aː t̪
-निष्पक्ष	n i s p a k ch y a	n i s p ə k tʃʰ j ə
+निष्पक्ष	n i s p a ch y a	n i s p ə tʃʰ j ə
 निष्पक्षता	n i s p a k ch y a t a:	n i s p ə k tʃʰ j ə t̪ aː
 निष्पन्न	n i s p a n n a	n i s p ə n n ə
 निष्पादन	n i s p a: d a n	n i s p aː d̪ ə n
@@ -21900,7 +21900,7 @@ word	phones	ipa
 नेविसंघ	n e b i s a ng gh	n e b i s ə ŋ ɡʱ
 नेविसङ्घ	n e b i s a ng gh a	n e b i s ə ŋ ɡʱ ə
 नेसन	n e s a n	n e s ə n
-नेसनल	n e s a n a l	n e s ə n ə l
+नेसनल	n e s n a l	n e s ə n ə l
 नेसनवाइड	n e s a n a b a: i D	n e s ə n ə b aː i ɖ
 नेसन्स	n e s a n s	n e s ə n s ə
 नेस्टारी	n e s T a: r i	n e s ʈ aː r i
@@ -21985,7 +21985,7 @@ word	phones	ipa
 न्याना	n y a: n a:	n j aː n aː
 न्यानो	n y a: n o	n j aː n o
 न्याय	n y a: y a	n j aː j ə
-न्यायका	n y a: y k a:	n j aː j k aː
+न्यायका	n y a: y a k a:	n j aː j k aː
 न्यायपरिषद्	n y a: y a p a r i s a d	n j aː j ə p ə r i s ə d̪
 न्यायपालिका	n y a: y a p a: l i k a:	n j aː j ə p aː l i k aː
 न्यायपालिकाका	n y a: y a p a: l i k a: k a:	n j aː j ə p aː l i k aː k aː
@@ -22116,9 +22116,9 @@ word	phones	ipa
 पक्रेर	p a k r e r	p ə k r e r
 पक्र्यो	p a k r a y o	p ə k r ə j o
 पक्लिहवा	p a k l i h a b a:	p ə k l i ɦ ə b aː
-पक्ष	p a k ch y a	p ə k tʃʰ j ə
+पक्ष	p a ch y a	p ə tʃʰ j ə
 पक्षघात	p a k ch y a gh a: t	p ə k tʃʰ j ə ɡʱ aː t̪
-पक्षद्वारा	p a k ch y a d w a: r a:	p ə k tʃʰ j ə d̪ w aː r aː
+पक्षद्वारा	p a ch y a d w a: r a:	p ə k tʃʰ j ə d̪ w aː r aː
 पक्षधर	p a k ch y a dh a r	p ə k tʃʰ j ə d̪ʱ ə r
 पक्षधरता	p a k ch y a dh a r t a:	p ə k tʃʰ j ə d̪ʱ ə r t̪ aː
 पक्षपात	p a k ch y a p a: t	p ə k tʃʰ j ə p aː t̪
@@ -22126,7 +22126,7 @@ word	phones	ipa
 पक्षपोषक	p a k ch y a p o s a k	p ə k tʃʰ j ə p o s ə k
 पक्षपोषण	p a k ch y a p o s a N	p ə k tʃʰ j ə p o s ə ɳ
 पक्षराष्ट्र	p a k ch y a r a: s T r a	p ə k tʃʰ j ə r aː s ʈ r ə
-पक्षसँग	p a k ch y a s a~ g a	p ə k tʃʰ j ə s ã ɡ ə
+पक्षसँग	p a ch y a s a~ g a	p ə k tʃʰ j ə s ã ɡ ə
 पक्षहरूको	p a k ch y a h a r u k o	p ə k tʃʰ j ə ɦ ə r u k o
 पक्षाघात	p a k ch a: gh a: t	p ə k tʃʰ aː ɡʱ aː t̪
 पक्षीय	p a k ch i y a	p ə k tʃʰ i j ə
@@ -22826,7 +22826,7 @@ word	phones	ipa
 परिपूरक	p a r i p u r a k	p ə r i p u r ə k
 परिपूर्ण	p a r i p u r N a	p ə r i p u r ɳ ə
 परिप्रयोग	p a r i p r a y o g	p ə r i p r ə j o ɡ
-परिप्रेक्ष्य	p a r i p r e k ch y a	p ə r i p r e k tʃʰ j ə
+परिप्रेक्ष्य	p a r i p r e ch y a	p ə r i p r e tʃʰ j ə
 परिबन्द	p a r i b a n d a	p ə r i b ə n d̪ ə
 परिबन्ध	p a r i b a n dh a	p ə r i b ə n d̪ʱ ə
 परिभाषा	p a r i bh a: s a:	p ə r i bʱ aː s aː
@@ -22896,9 +22896,9 @@ word	phones	ipa
 परिहाल्यो	p a r i h a: l y o	p ə r i ɦ aː l j o
 परिहास	p a r i h a: s	p ə r i ɦ aː s
 परी	p a r i	p ə r i
-परीक्षक	p a r i k ch y a k	p ə r i k tʃʰ j ə k
-परीक्षण	p a r i k ch y a N	p ə r i k tʃʰ j ə ɳ
-परीक्षणका	p a r i k ch y a N k a:	p ə r i k tʃʰ j ə ɳ k aː
+परीक्षक	p a r i ch y a k	p ə r i tʃʰ j ə k
+परीक्षण	p a r i ch y a N	p ə r i tʃʰ j ə ɳ
+परीक्षणका	p a r i ch y a N k a:	p ə r i k tʃʰ j ə ɳ k aː
 परीक्षा	p a r i k ch y a:	p ə r i k tʃʰ j aː
 परीक्षाकेन्द्र	p a r i k ch a: k e n d r a	p ə r i k tʃʰ aː k e n d̪ r ə
 परीक्षाफल	p a r i k ch a: ph a l	p ə r i k tʃʰ aː pʰ ə l
@@ -22930,7 +22930,7 @@ word	phones	ipa
 परै	p a r ai	p ə r aɪ
 परैजाओस्	p a r ai j a: o s	p ə r aɪ dʒ aː o s
 परोइन	p a r o i n	p ə r o i n
-परोक्ष	p a r o k ch y a	p ə r o k tʃʰ j ə
+परोक्ष	p a r o ch y a	p ə r o tʃʰ j ə
 परोडि	p a r o D i	p ə r o ɖ i
 परोपकार	p a r o p k a: r	p ə r o p k aː r
 परोस्	p a r o s	p ə r o s
@@ -23056,7 +23056,7 @@ word	phones	ipa
 पर्यटनसम्बद्ध	p a r y a T a n a s a m b a d dh a	p ə r j ə ʈ ə n ə s ə m b ə d̪ d̪ʱ ə
 पर्यटनस्थल	p a r y a T a n s th a l	p ə r j ə ʈ ə n s t̪ʰ ə l
 पर्यन्त	p a r y a n t a	p ə r j ə n t̪ ə
-पर्यवेक्षक	p a r y a b e k ch y a k	p ə r j ə b e k tʃʰ j ə k
+पर्यवेक्षक	p a r y a b e ch y a k	p ə r j ə b e tʃʰ j ə k
 पर्यवेक्षण	p a r y a b e k ch y a N	p ə r j ə b e k tʃʰ j ə ɳ
 पर्याप्त	p a r y a: p t a	p ə r j aː p t̪ ə
 पर्याप्तता	p a r y a: p t a t a:	p ə r j aː p t̪ ə t̪ aː
@@ -23081,7 +23081,7 @@ word	phones	ipa
 पर्वाह	p a r b a: h	p ə r b aː ɦ
 पर्स	p a r s	p ə r s ə
 पर्सन	p a r s a n	p ə r s ə n
-पर्सनल	p a r s a n a l	p ə r s ə n ə l
+पर्सनल	p a r s n a l	p ə r s ə n ə l
 पर्सा	p a r s a:	p ə r s aː
 पर्सियन	p a r s i y a n	p ə r s i j ə n
 पर्सिया	p a r s i y a:	p ə r s i j aː
@@ -24874,7 +24874,7 @@ word	phones	ipa
 पोस्टकार्ड	p o s T k a: r D	p o s ʈ ə k aː r ɖ ə
 पोस्टपेड	p o s T a p e D	p o s ʈ ə p e ɖ
 पोस्टबहादुर	p o s T a b a h a: d u r	p o s ʈ ə b ə ɦ aː d̪ u r
-पोस्टमा	p o s T a m a:	p o s ʈ ə m aː
+पोस्टमा	p o s T m a:	p o s ʈ ə m aː
 पोस्टमार्टम	p o s T a m a: r T a m	p o s ʈ ə m aː r ʈ ə m
 पोस्टर	p o s T a r	p o s ʈ ə r
 पोस्टिङ	p o s T i ng	p o s ʈ i ŋ
@@ -25231,7 +25231,7 @@ word	phones	ipa
 प्रतीक्षित	p r a t i k ch i t	p r ə t̪ i k tʃʰ i t̪
 प्रतीत	p r a t i t	p r ə t̪ i t̪
 प्रतीतपत्र	p r a t i t p a t r a	p r ə t̪ i t̪ p ə t̪ r ə
-प्रत्यक्ष	p r a t y a k ch y a	p r ə t̪ j ə k tʃʰ j ə
+प्रत्यक्ष	p r a t y a ch y a	p r ə t̪ j ə tʃʰ j ə
 प्रत्यक्षतः	p r a t y a k ch y a t a	p r ə t̪ j ə k tʃʰ j ə t̪ ə
 प्रत्यक्षरूप	p r a t y a k ch y a r u p	p r ə t̪ j ə k tʃʰ j ə r u p
 प्रत्यक्षीकरण	p r a t y a k ch i k a r a N	p r ə t̪ j ə k tʃʰ i k ə r ə ɳ
@@ -25286,7 +25286,7 @@ word	phones	ipa
 प्रदूषक	p r a d u s a k	p r ə d̪ u s ə k
 प्रदूषण	p r a d u s a N	p r ə d̪ u s ə ɳ
 प्रदूषणमुक्त	p r a d u s a N a m u k t a	p r ə d̪ u s ə ɳ ə m u k t̪ ə
-प्रदूषणरहित	p r a d u s a N a r a h i t	p r ə d̪ u s ə ɳ ə r ə ɦ i t̪
+प्रदूषणरहित	p r a d u s a N r a h i t	p r ə d̪ u s ə ɳ ə r ə ɦ i t̪
 प्रदूषित	p r a d u s i t	p r ə d̪ u s i t̪
 प्रदेश	p r a d e s	p r ə d̪ e s
 प्रदेशभन्दा	p r a d e s bh a n d a:	p r ə d̪ e s bʱ ə n d̪ aː
@@ -25309,7 +25309,7 @@ word	phones	ipa
 प्रधानमन्त्रीत्व	p r a dh a: n a m a n t r i t w a	p r ə d̪ʱ aː n ə m ə n t̪ r i t̪ w ə
 प्रधानमन्त्रीत्वकाल	p r a dh a: n a m a n t r i t w a k a: l	p r ə d̪ʱ aː n ə m ə n t̪ r i t̪ w ə k aː l
 प्रधानमन्त्रीद्वय	p r a dh a: n a m a n t r i d w a y	p r ə d̪ʱ aː n ə m ə n t̪ r i d̪ w ə j
-प्रधानमन्त्रीद्वारा	p r a dh a: n a m a n t r i d w a: r a:	p r ə d̪ʱ aː n ə m ə n t̪ r i d̪ w aː r aː
+प्रधानमन्त्रीद्वारा	p r a dh a: n m a n t r i d w a: r a:	p r ə d̪ʱ aː n ə m ə n t̪ r i d̪ w aː r aː
 प्रधानमन्त्रीय	p r a dh a: n a m a n t r i y a	p r ə d̪ʱ aː n ə m ə n t̪ r i j ə
 प्रधानसँग	p r a dh a: n s a~ g a	p r ə d̪ʱ aː n s ã ɡ ə
 प्रधानसम्पादक	p r a dh a: n a s a m p a: d a k	p r ə d̪ʱ aː n ə s ə m p aː d̪ ə k
@@ -25362,7 +25362,7 @@ word	phones	ipa
 प्रमनि	p r a m a n i	p r ə m ə n i
 प्रमाण	p r a m a: N	p r ə m aː ɳ
 प्रमाणपत्र	p r a m a: N p a t r a	p r ə m aː ɳ p ə t̪ r ə
-प्रमाणपत्रमा	p r a m a: N a p a t r a m a:	p r ə m aː ɳ ə p ə t̪ r ə m aː
+प्रमाणपत्रमा	p r a m a: N p a t r a m a:	p r ə m aː ɳ ə p ə t̪ r ə m aː
 प्रमाणहरूका	p r a m a: N a h a r u k a:	p r ə m aː ɳ ə ɦ ə r u k aː
 प्रमाणिक	p r a m a: N i k	p r ə m aː ɳ i k
 प्रमाणिकरण	p r a m a: N i k a r a N	p r ə m aː ɳ i k ə r ə ɳ
@@ -26360,10 +26360,10 @@ word	phones	ipa
 फिल्डर	ph i l D a r	pʰ i l ɖ ə r
 फिल्डिङ	ph i l D i ng	pʰ i l ɖ i ŋ
 फिल्म	ph i l m	pʰ i l m
-फिल्मका	ph i l m a k a:	pʰ i l m ə k aː
+फिल्मका	ph i l m k a:	pʰ i l m ə k aː
 फिल्मप्रेमी	ph i l m a p r e m i	pʰ i l m ə p r e m i
 फिल्मफेयर	ph i l m a ph e y a r	pʰ i l m ə pʰ e j ə r
-फिल्ममा	ph i l m a m a:	pʰ i l m ə m aː
+फिल्ममा	ph i l m m a:	pʰ i l m ə m aː
 फिल्मयात्रा	ph i l m a y a: t r a:	pʰ i l m ə j aː t̪ r aː
 फिल्मवृत्त	ph i l m a b ri t t a	pʰ i l m ə b ri t̪ t̪ ə
 फिल्मस	ph i l m a s	pʰ i l m ə s
@@ -29743,7 +29743,7 @@ word	phones	ipa
 बोकेँ	b o k e~	b o k ẽ
 बोकेको	b o k e k o	b o k e k o
 बोकेन	b o k e n	b o k e n
-बोकेर	b o k e r	b o k e r
+बोकेर	b o k e r a	b o k e r
 बोकेरै	b o k e r ai	b o k e r aɪ
 बोकौँ	b o k au~	b o k aʊ̃
 बोक्	b o k	b o k
@@ -30142,7 +30142,7 @@ word	phones	ipa
 ब्रेट	b r e T	b r e ʈ
 ब्रेड	b r e D	b r e ɖ
 ब्रेन	b r e n	b r e n
-ब्रेनवास	b r e n a b a: s	b r e n ə b aː s
+ब्रेनवास	b r e n w a: s	b r e n ə b aː s
 ब्रेन्डन	b r e n D a n	b r e n ɖ ə n
 ब्रेन्डम	b r e n D a m	b r e n ɖ ə m
 ब्रेल	b r e l	b r e l
@@ -30399,10 +30399,10 @@ word	phones	ipa
 भट्टको	bh a T T a k o	bʱ ə ʈ ʈ ə k o
 भट्टचन	bh a T T a c a n	bʱ ə ʈ ʈ ə tʃ ə n
 भट्टराई	bh a T T r a: i	bʱ ə ʈ ʈ r aː i
-भट्टराईको	bh a T T a r a: i k o	bʱ ə ʈ ʈ ə r aː i k o
-भट्टराईद्वारा	bh a T T a r a: i d w a: r a:	bʱ ə ʈ ʈ ə r aː i d̪ w aː r aː
+भट्टराईको	bh a T T r a: i k o	bʱ ə ʈ ʈ ə r aː i k o
+भट्टराईद्वारा	bh a T T r a: i d w a: r a:	bʱ ə ʈ ʈ ə r aː i d̪ w aː r aː
 भट्टराईनिकट	bh a T T a r a: i n i k a T	bʱ ə ʈ ʈ ə r aː i n i k ə ʈ
-भट्टराईले	bh a T T a r a: i l e	bʱ ə ʈ ʈ ə r aː i l e
+भट्टराईले	bh a T T r a: i l e	bʱ ə ʈ ʈ ə r aː i l e
 भट्टले	bh a T T a l e	bʱ ə ʈ ʈ ə l e
 भट्टलोल्लट	bh a T T a l o l l a T	bʱ ə ʈ ʈ ə l o l l ə ʈ
 भट्टा	bh a T T a:	bʱ ə ʈ ʈ aː
@@ -30667,7 +30667,7 @@ word	phones	ipa
 भन्लिन्	bh a n l i n	bʱ ə n l i n
 भन्सार	bh a n s a: r	bʱ ə n s aː r
 भन्सारदर	bh a n s a: r a d a r	bʱ ə n s aː r ə d̪ ə r
-भन्साररहित	bh a n s a: r a r a h i t	bʱ ə n s aː r ə r ə ɦ i t̪
+भन्साररहित	bh a n s a: r r a h i t	bʱ ə n s aː r ə r ə ɦ i t̪
 भमरा	bh a m a r a:	bʱ ə m ə r aː
 भय	bh a y a	bʱ ə j ə
 भयंकर	bh a y a ng k a r	bʱ ə j ə ŋ k ə r
@@ -30965,7 +30965,7 @@ word	phones	ipa
 भारतदत्त	bh a: r a t a d a t t a	bʱ aː r ə t̪ ə d̪ ə t̪ t̪ ə
 भारतद्वारा	bh a: r a t d w a: r a:	bʱ aː r ə t̪ d̪ w aː r aː
 भारतपरस्त	bh a: r a t a p a r a s t a	bʱ aː r ə t̪ ə p ə r ə s t̪ ə
-भारतबाटै	bh a: r a t a b a: T ai	bʱ aː r ə t̪ ə b aː ʈ aɪ
+भारतबाटै	bh a: r a t b a: T ai	bʱ aː r ə t̪ ə b aː ʈ aɪ
 भारतभक्त	bh a: r a t a bh a k t a	bʱ aː r ə t̪ ə bʱ ə k t̪ ə
 भारतमा	bh a: r a t m a:	bʱ aː r ə t̪ m aː
 भारतलाई	bh a: r a t l a: i	bʱ aː r ə t̪ l aː i
@@ -31169,7 +31169,7 @@ word	phones	ipa
 भिमेश्वेर	bh i m e s w e r	bʱ i m e s w e r
 भियग्रा	bh i y a g r a:	bʱ i j ə ɡ r aː
 भियतनाम	bh i y a t n a: m	bʱ i j ə t̪ n aː m
-भियतनामको	bh i y a t a n a: m k o	bʱ i j ə t̪ ə n aː m k o
+भियतनामको	bh i y a t n a: m k o	bʱ i j ə t̪ ə n aː m k o
 भियना	bh i y a n a:	bʱ i j ə n aː
 भियनाको	bh i y a n a: k o	bʱ i j ə n aː k o
 भियाग्रा	bh i y a: g r a:	bʱ i j aː ɡ r aː
@@ -31212,7 +31212,7 @@ word	phones	ipa
 भीमशमशेर	bh i m a s a m s e r	bʱ i m ə s ə m s e r
 भीमसेन	bh i m s e n	bʱ i m s e n
 भीमसेनदास	bh i m a s e n a d a: s	bʱ i m ə s e n ə d̪ aː s
-भीमसेनले	bh i m a s e n l e	bʱ i m ə s e n l e
+भीमसेनले	bh i m s e n l e	bʱ i m ə s e n l e
 भीमसेनस्थान	bh i m a s e n a s th a: n	bʱ i m ə s e n ə s t̪ʰ aː n
 भीमार्जुन	bh i m a: r j u n	bʱ i m aː r dʒ u n
 भीर	bh i r	bʱ i r
@@ -31494,7 +31494,7 @@ word	phones	ipa
 भेदन	bh e d a n	bʱ e d̪ ə n
 भेदभाव	bh e d a bh a: b	bʱ e d̪ ə bʱ aː b
 भेदभावपूर्ण	bh e d a bh a: b a p u r N a	bʱ e d̪ ə bʱ aː b ə p u r ɳ ə
-भेदभावरहित	bh e d a bh a: b a r a h i t	bʱ e d̪ ə bʱ aː b ə r ə ɦ i t̪
+भेदभावरहित	bh e d a bh a: b r a h i t	bʱ e d̪ ə bʱ aː b ə r ə ɦ i t̪
 भेदास	bh e d a: s	bʱ e d̪ aː s
 भेन	bh e n	bʱ e n
 भेनस	bh e n a s	bʱ e n ə s
@@ -31737,7 +31737,7 @@ word	phones	ipa
 भ्रष्टाचार	bh r a s T a: c a: r	bʱ r ə s ʈ aː tʃ aː r
 भ्रष्टाचारजन्य	bh r a s T a: c a: r a j a n y a	bʱ r ə s ʈ aː tʃ aː r ə dʒ ə n j ə
 भ्रष्टाचारमुक्त	bh r a s T a: c a: r a m u k t a	bʱ r ə s ʈ aː tʃ aː r ə m u k t̪ ə
-भ्रष्टाचाररहित	bh r a s T a: c a: r a r a h i t	bʱ r ə s ʈ aː tʃ aː r ə r ə ɦ i t̪
+भ्रष्टाचाररहित	bh r a s T a: c a: r r a h i t	bʱ r ə s ʈ aː tʃ aː r ə r ə ɦ i t̪
 भ्रष्टाचारै	bh r a s T a: c a: r ai	bʱ r ə s ʈ aː tʃ aː r aɪ
 भ्रष्टीकरण	bh r a s T i k a r a N	bʱ r ə s ʈ i k ə r ə ɳ
 भ्राता	bh r a: t a:	bʱ r aː t̪ aː
@@ -31884,7 +31884,7 @@ word	phones	ipa
 मञ्च	m a n c	m ə n tʃ
 मञ्चद्वारा	m a n c d w a: r a:	m ə n tʃ ə d̪ w aː r aː
 मञ्चन	m a n c a n	m ə n tʃ ə n
-मञ्चमा	m a n c a m a:	m ə n tʃ ə m aː
+मञ्चमा	m a n c m a:	m ə n tʃ ə m aː
 मञ्चला	m a n c a l a:	m ə n tʃ ə l aː
 मञ्चित	m a n c i t	m ə n tʃ i t̪
 मञ्जिल	m a n j i l	m ə n dʒ i l
@@ -32609,7 +32609,7 @@ word	phones	ipa
 महानता	m a h a: n t a:	m ə ɦ aː n t̪ aː
 महानन्द	m a h a: n a n d a	m ə ɦ aː n ə n d̪ ə
 महानायक	m a h a: n a: y a k	m ə ɦ aː n aː j ə k
-महानिरीक्षक	m a h a: n i r i k ch y a k	m ə ɦ aː n i r i k tʃʰ j ə k
+महानिरीक्षक	m a h a: n i r i ch y a k	m ə ɦ aː n i r i tʃʰ j ə k
 महानिरीक्षकद्वय	m a h a: n i r i k ch y a k a d w a y	m ə ɦ aː n i r i k tʃʰ j ə k ə d̪ w ə j
 महानिर्देशक	m a h a: n i r d e s a k	m ə ɦ aː n i r d̪ e s ə k
 महानिर्देशनालय	m a h a: n i r d e s a n a: l a y a	m ə ɦ aː n i r d̪ e s ə n aː l ə j ə
@@ -32799,9 +32799,9 @@ word	phones	ipa
 माइक्रोम्याक्स	m a: i k r o m y a: k s a	m aː i k r o m j aː k s ə
 माइक्रोवाट	m a: i k r o b a: T	m aː i k r o b aː ʈ
 माइक्रोवेभ	m a: i k r o w e bh	m aː i k r o b e bʱ
-माइक्रोसफ्ट	m a: i k r o s ph T	m aː i k r o s ə pʰ ʈ ə
-माइक्रोसफ्टद्वारा	m a: i k r o s ph T d w a: r a:	m aː i k r o s ə pʰ ʈ ə d̪ w aː r aː
-माइक्रोसफ्टमा	m a: i k r o s ph T m a:	m aː i k r o s ə pʰ ʈ ə m aː
+माइक्रोसफ्ट	m a: i k r o s a ph T	m aː i k r o s ə pʰ ʈ ə
+माइक्रोसफ्टद्वारा	m a: i k r o s a ph T d w a: r a:	m aː i k r o s ə pʰ ʈ ə d̪ w aː r aː
+माइक्रोसफ्टमा	m a: i k r o s a ph T m a:	m aː i k r o s ə pʰ ʈ ə m aː
 माइक्रोस्कोप	m a: i k r o s k o p	m aː i k r o s k o p
 माइग्रेन	m a: i g r e n	m aː i ɡ r e n
 माइग्रेसन	m a: i g r e s a n	m aː i ɡ r e s ə n
@@ -33046,7 +33046,7 @@ word	phones	ipa
 मानवद्वारा	m a: n a b d w a: r a:	m aː n ə b d̪ w aː r aː
 मानवधर्म	m a: n a b dh a r m a	m aː n ə b d̪ʱ ə r m ə
 मानवनिर्मित	m a: n a b a n i r m i t	m aː n ə b ə n i r m i t̪
-मानवरहित	m a: n a b a r a h i t	m aː n ə b ə r ə ɦ i t̪
+मानवरहित	m a: n a b r a h i t	m aː n ə b ə r ə ɦ i t̪
 मानववाहक	m a: n a b a b a: h a k	m aː n ə b ə b aː ɦ ə k
 मानवविकास	m a: n a b a b i k a: s	m aː n ə b ə b i k aː s
 मानवशास्त्र	m a: n a b a s a: s t r a	m aː n ə b ə s aː s t̪ r ə
@@ -34261,7 +34261,7 @@ word	phones	ipa
 मैलो	m ai l o	m aɪ l o
 मोइस्चराइजर	m o i s c a r a: i j a r	m o i s tʃ ə r aː i dʒ ə r
 मोक्तान	m o k t a: n	m o k t̪ aː n
-मोक्ष	m o k ch y a	m o k tʃʰ j ə
+मोक्ष	m o ch y a	m o tʃʰ j ə
 मोक्षनाथ	m o k ch y a n a: th	m o k tʃʰ j ə n aː t̪ʰ
 मोच	m o c	m o tʃ
 मोचन	m o c a n	m o tʃ ə n
@@ -34927,9 +34927,9 @@ word	phones	ipa
 योगकुमार	y o g k u m a: r	j o ɡ k u m aː r
 योगदान	y o g d a: n	j o ɡ d̪ aː n
 योगदानकर्ता	y o g a d a: n k a r t a:	j o ɡ ə d̪ aː n k ə r t̪ aː
-योगदानका	y o g a d a: n k a:	j o ɡ ə d̪ aː n k aː
-योगदानको	y o g a d a: n k o	j o ɡ ə d̪ aː n k o
-योगदानलाई	y o g a d a: n l a: i	j o ɡ ə d̪ aː n l aː i
+योगदानका	y o g d a: n k a:	j o ɡ ə d̪ aː n k aː
+योगदानको	y o g d a: n k o	j o ɡ ə d̪ aː n k o
+योगदानलाई	y o g d a: n l a: i	j o ɡ ə d̪ aː n l aː i
 योगनरेन्द्र	y o g a n a r e n d r a	j o ɡ ə n ə r e n d̪ r ə
 योगनारायण	y o g a n a: r a: y a N	j o ɡ ə n aː r aː j ə ɳ
 योगपीठ	y o g a p i Th	j o ɡ ə p i ʈʰ
@@ -35663,8 +35663,8 @@ word	phones	ipa
 राजधर्म	r a: j dh a r m a	r aː dʒ d̪ʱ ə r m ə
 राजधानी	r a: j dh a: n i	r aː dʒ d̪ʱ aː n i
 राजधानीकेन्द्रित	r a: j a dh a: n i k e n d r i t	r aː dʒ ə d̪ʱ aː n i k e n d̪ r i t̪
-राजधानीको	r a: j a dh a: n i k o	r aː dʒ ə d̪ʱ aː n i k o
-राजधानीसँगै	r a: j a dh a: n i s a~ g ai	r aː dʒ ə d̪ʱ aː n i s ã ɡ aɪ
+राजधानीको	r a: j dh a: n i k o	r aː dʒ ə d̪ʱ aː n i k o
+राजधानीसँगै	r a: j dh a: n i s a~ g ai	r aː dʒ ə d̪ʱ aː n i s ã ɡ aɪ
 राजधोब	r a: j a dh o b	r aː dʒ ə d̪ʱ o b
 राजन	r a: j a n	r aː dʒ ə n
 राजनकुमार	r a: j a n k u m a: r	r aː dʒ ə n k u m aː r
@@ -35680,12 +35680,12 @@ word	phones	ipa
 राजनीतिककरण	r a: j a n i t i k a k a r a N	r aː dʒ ə n i t̪ i k ə k ə r ə ɳ
 राजनीतिकरण	r a: j a n i t i k a r a N	r aː dʒ ə n i t̪ i k ə r ə ɳ
 राजनीतिज्ञ	r a: j a n i t i g y a	r aː dʒ ə n i t̪ i ɡ j ə
-राजनीतिमा	r a: j a n i t i m a:	r aː dʒ ə n i t̪ i m aː
+राजनीतिमा	r a: j n i t i m a:	r aː dʒ ə n i t̪ i m aː
 राजनीतिशास्त्र	r a: j a n i t i s a: s t r a	r aː dʒ ə n i t̪ i s aː s t̪ r ə
 राजनीतीकरण	r a: j a n i t i k a r a N	r aː dʒ ə n i t̪ i k ə r ə ɳ
 राजनेता	r a: j a n e t a:	r aː dʒ ə n e t̪ aː
 राजनैतिक	r a: j a n ai t i k	r aː dʒ ə n aɪ t̪ i k
-राजपक्ष	r a: j p a k ch y a	r aː dʒ p ə k tʃʰ j ə
+राजपक्ष	r a: j p a ch y a	r aː dʒ p ə tʃʰ j ə
 राजपत्र	r a: j p a t r a	r aː dʒ p ə t̪ r ə
 राजपत्राङ्कित	r a: j a p a t r a: ng k i t	r aː dʒ ə p ə t̪ r aː ŋ k i t̪
 राजपथ	r a: j a p a th	r aː dʒ ə p ə t̪ʰ
@@ -35712,11 +35712,11 @@ word	phones	ipa
 राजमहल	r a: j a m a h a l	r aː dʒ ə m ə ɦ ə l
 राजमाता	r a: j a m a: t a:	r aː dʒ ə m aː t̪ aː
 राजमार्ग	r a: j m a: r g a	r aː dʒ m aː r ɡ ə
-राजमार्गबाट	r a: j a m a: r g a b a: T a	r aː dʒ ə m aː r ɡ ə b aː ʈ ə
-राजमार्गमा	r a: j a m a: r g a m a:	r aː dʒ ə m aː r ɡ ə m aː
-राजमार्गलाई	r a: j a m a: r g a l a: i	r aː dʒ ə m aː r ɡ ə l aː i
-राजमार्गले	r a: j a m a: r g a l e	r aː dʒ ə m aː r ɡ ə l e
-राजमार्गसँग	r a: j a m a: r g a s a~ g a	r aː dʒ ə m aː r ɡ ə s ã ɡ ə
+राजमार्गबाट	r a: j m a: r g a b a: T a	r aː dʒ ə m aː r ɡ ə b aː ʈ ə
+राजमार्गमा	r a: j m a: r g a m a:	r aː dʒ ə m aː r ɡ ə m aː
+राजमार्गलाई	r a: j m a: r g a l a: i	r aː dʒ ə m aː r ɡ ə l aː i
+राजमार्गले	r a: j m a: r g a l e	r aː dʒ ə m aː r ɡ ə l e
+राजमार्गसँग	r a: j m a: r g a s a~ g a	r aː dʒ ə m aː r ɡ ə s ã ɡ ə
 राजमार्गस्थित	r a: j a m a: r g a s th i t	r aː dʒ ə m aː r ɡ ə s t̪ʰ i t̪
 राजमुपा	r a: j a m u p a:	r aː dʒ ə m u p aː
 राजयोग	r a: j a y o g	r aː dʒ ə j o ɡ
@@ -35945,7 +35945,7 @@ word	phones	ipa
 रामराजाप्रसाद	r a: m a r a: j a: p r a s a: d	r aː m ə r aː dʒ aː p r ə s aː d̪
 रामराज्य	r a: m a r a: j y a	r aː m ə r aː dʒ j ə
 रामराम	r a: m a r a: m	r aː m ə r aː m
-रामलक्ष्मण	r a: m a l a k ch m a N	r aː m ə l ə k tʃʰ m ə ɳ
+रामलक्ष्मण	r a: m a l a ch m a N	r aː m ə l ə k tʃʰ m ə ɳ
 रामलाल	r a: m a l a: l	r aː m ə l aː l
 रामलिला	r a: m a l i l a:	r aː m ə l i l aː
 रामलीला	r a: m a l i l a:	r aː m ə l i l aː
@@ -36010,7 +36010,7 @@ word	phones	ipa
 राव	r a: b	r aː b
 रावण	r a: b a N	r aː b ə ɳ
 रावल	r a: w a l	r aː w ə l
-रावलको	r a: b a l k o	r aː b ə l k o
+रावलको	r a: w a l k o	r aː b ə l k o
 राशनभत्ता	r a: s a n a bh a t t a:	r aː s ə n ə bʱ ə t̪ t̪ aː
 राशिफल	r a: s i ph a l	r aː s i pʰ ə l
 राष्ट्र	r a: s T r a	r aː s ʈ r ə
@@ -36230,7 +36230,7 @@ word	phones	ipa
 रिलिफ	r i l i ph	r i l i pʰ
 रिलेटिभ	r i l e T i bh	r i l e ʈ i bʱ
 रिलेसन	r i l e s a n	r i l e s ə n
-रिलेसनसिप	r i l e s a n a s i p	r i l e s ə n ə s i p
+रिलेसनसिप	r i l e s a n s i p	r i l e s ə n ə s i p
 रिलेसन्स	r i l e s a n s	r i l e s ə n s ə
 रिलोडेड	r i l o D e D	r i l o ɖ e ɖ
 रिल्याक्स	r i l y a: k s	r i l j aː k s ə
@@ -36565,9 +36565,9 @@ word	phones	ipa
 रेस्टुँरा	r e s T u~ r a:	r e s ʈ ũ r aː
 रेस्टुराँ	r e s T u r a:~	r e s ʈ u r ãː
 रेस्टुरेन्ट	r e s T u r e n T	r e s ʈ u r e n ʈ
-रेस्टुरेन्टको	r e s T u r e n T a k o	r e s ʈ u r e n ʈ ə k o
-रेस्टुरेन्टमा	r e s T u r e n T a m a:	r e s ʈ u r e n ʈ ə m aː
-रेस्टुरेन्टले	r e s T u r e n T a l e	r e s ʈ u r e n ʈ ə l e
+रेस्टुरेन्टको	r e s T u r e n T k o	r e s ʈ u r e n ʈ ə k o
+रेस्टुरेन्टमा	r e s T u r e n T m a:	r e s ʈ u r e n ʈ ə m aː
+रेस्टुरेन्टले	r e s T u r e n T l e	r e s ʈ u r e n ʈ ə l e
 रेस्टो	r e s T o	r e s ʈ o
 रेस्पन्स	r e s p a n s a	r e s p ə n s ə
 रेस्पेक्ट	r e s p e k T	r e s p e k ʈ ə
@@ -36663,7 +36663,7 @@ word	phones	ipa
 रोगको	r o g k o	r o ɡ k o
 रोगग्रस्त	r o g a g r a s t a	r o ɡ ə ɡ r ə s t̪ ə
 रोगजनक	r o g j a n a k	r o ɡ dʒ ə n ə k
-रोगजनकको	r o g a j a n a k k o	r o ɡ ə dʒ ə n ə k k o
+रोगजनकको	r o g j a n a k k o	r o ɡ ə dʒ ə n ə k k o
 रोगजस्तै	r o g j a s t ai	r o ɡ dʒ ə s t̪ aɪ
 रोगन	r o g a n	r o ɡ ə n
 रोगप्रतिरोध	r o g a p r a t i r o dh	r o ɡ ə p r ə t̪ i r o d̪ʱ
@@ -36854,36 +36854,36 @@ word	phones	ipa
 लक्षण	l a k ch y a N	l ə k tʃʰ j ə ɳ
 लक्षणयुक्त	l a k ch y a N a y u k t a	l ə k tʃʰ j ə ɳ ə j u k t̪ ə
 लक्षणा	l a k ch y a N a:	l ə k tʃʰ j ə ɳ aː
-लक्षित	l a k ch y i t	l ə k tʃʰ j i t̪
-लक्ष्मण	l a k ch m a N	l ə k tʃʰ m ə ɳ
+लक्षित	l a ch i t	l ə tʃʰ i t̪
+लक्ष्मण	l a ch m a N	l ə k tʃʰ m ə ɳ
 लक्ष्मणपुर	l a k ch m a N p u r	l ə k tʃʰ m ə ɳ p u r
-लक्ष्मणप्रसाद	l a k ch m a N p r a s a: d	l ə k tʃʰ m ə ɳ p r ə s aː d̪
+लक्ष्मणप्रसाद	l a ch m a N p r a s a: d	l ə k tʃʰ m ə ɳ p r ə s aː d̪
 लक्ष्मणबहादुर	l a k ch m a N b a h a: d u r	l ə k tʃʰ m ə ɳ b ə ɦ aː d̪ u r
 लक्ष्मणरेखा	l a k ch m a N a r e kh a:	l ə k tʃʰ m ə ɳ ə r e kʰ aː
-लक्ष्मणलाल	l a k ch m a N a l a: l	l ə k tʃʰ m ə ɳ ə l aː l
-लक्ष्मणसिंह	l a k ch m a N a s i m h	l ə k tʃʰ m ə ɳ ə s i m ɦ
-लक्ष्मी	l a k ch m i	l ə k tʃʰ m i
+लक्ष्मणलाल	l a ch m a N a l a: l	l ə k tʃʰ m ə ɳ ə l aː l
+लक्ष्मणसिंह	l a ch m a N a s i m h	l ə k tʃʰ m ə ɳ ə s i m ɦ
+लक्ष्मी	l a ch m i	l ə k tʃʰ m i
 लक्ष्मीकान्त	l a k ch m i k a: n t a	l ə k tʃʰ m i k aː n t̪ ə
 लक्ष्मीदत्त	l a k ch m i d a t t a	l ə k tʃʰ m i d̪ ə t̪ t̪ ə
-लक्ष्मीदास	l a k ch m i d a: s	l ə k tʃʰ m i d̪ aː s
+लक्ष्मीदास	l a ch m i d a: s	l ə k tʃʰ m i d̪ aː s
 लक्ष्मीनगर	l a k ch m i n a g a r	l ə k tʃʰ m i n ə ɡ ə r
-लक्ष्मीनरसिंह	l a k ch m i n a r a s i m h	l ə k tʃʰ m i n ə r ə s i m ɦ
-लक्ष्मीनाथ	l a k ch m i n a: th	l ə k tʃʰ m i n aː t̪ʰ
-लक्ष्मीनारायण	l a k ch m i n a: r a: y a N	l ə k tʃʰ m i n aː r aː j ə ɳ
-लक्ष्मीनिया	l a k ch m i n i y a:	l ə k tʃʰ m i n i j aː
-लक्ष्मीनियाँ	l a k ch m i n i y a:~	l ə k tʃʰ m i n i j ãː
+लक्ष्मीनरसिंह	l a ch m i n a r s i m h	l ə k tʃʰ m i n ə r ə s i m ɦ
+लक्ष्मीनाथ	l a ch m i n a: th	l ə k tʃʰ m i n aː t̪ʰ
+लक्ष्मीनारायण	l a ch m i n a: r a: y a N	l ə k tʃʰ m i n aː r aː j ə ɳ
+लक्ष्मीनिया	l a ch m i n i y a:	l ə k tʃʰ m i n i j aː
+लक्ष्मीनियाँ	l a ch m i n i y a:~	l ə k tʃʰ m i n i j ãː
 लक्ष्मीनिवास	l a k ch m i n i b a: s	l ə k tʃʰ m i n i b aː s
-लक्ष्मीपुर	l a k ch m i p u r	l ə k tʃʰ m i p u r
+लक्ष्मीपुर	l a ch m i p u r	l ə k tʃʰ m i p u r
 लक्ष्मीपूजा	l a k ch m i p u j a:	l ə k tʃʰ m i p u dʒ aː
-लक्ष्मीप्रसाद	l a k ch m i p r a s a: d	l ə k tʃʰ m i p r ə s aː d̪
-लक्ष्मीबजार	l a k ch m i b a j a: r	l ə k tʃʰ m i b ə dʒ aː r
+लक्ष्मीप्रसाद	l a ch m i p r a s a: d	l ə k tʃʰ m i p r ə s aː d̪
+लक्ष्मीबजार	l a ch m i b a j a: r	l ə k tʃʰ m i b ə dʒ aː r
 लक्ष्मीबहादुर	l a k ch m i b a h a: d u r	l ə k tʃʰ m i b ə ɦ aː d̪ u r
 लक्ष्मीबाई	l a k ch m i b a: i	l ə k tʃʰ m i b aː i
 लक्ष्मीराज	l a k ch m i r a: j	l ə k tʃʰ m i r aː dʒ
 लक्ष्मीराम	l a k ch m i r a: m	l ə k tʃʰ m i r aː m
-लक्ष्मीले	l a k ch m i l e	l ə k tʃʰ m i l e
+लक्ष्मीले	l a ch m i l e	l ə k tʃʰ m i l e
 लक्ष्मीविलास	l a k ch m i b i l a: s	l ə k tʃʰ m i b i l aː s
-लक्ष्य	l a k ch y a	l ə k tʃʰ j ə
+लक्ष्य	l a ch y a	l ə tʃʰ j ə
 लक्ष्यअनुरूप	l a k ch y a y a a n u r u p	l ə k tʃʰ j ə j ə ə n u r u p
 लक्ष्यबहादुर	l a k ch y a y a b a h a: d u r	l ə k tʃʰ j ə j ə b ə ɦ aː d̪ u r
 लक्ष्यभन्दा	l a k ch y a y a bh a n d a:	l ə k tʃʰ j ə j ə bʱ ə n d̪ aː
@@ -36894,7 +36894,7 @@ word	phones	ipa
 लखन	l a kh a n	l ə kʰ ə n
 लखनउ	l a kh a n a u	l ə kʰ ə n ə u
 लखनपुर	l a kh a n p u r	l ə kʰ ə n p u r
-लखनलाल	l a kh a n a l a: l	l ə kʰ ə n ə l aː l
+लखनलाल	l a kh a n l a: l	l ə kʰ ə n ə l aː l
 लखिमपुर	l a kh i m p u r	l ə kʰ i m p u r
 लखेटियो	l a kh e T i y o	l ə kʰ e ʈ i j o
 लखेटिरहे	l a kh e T i r a h e	l ə kʰ e ʈ i r ə ɦ e
@@ -37109,13 +37109,13 @@ word	phones	ipa
 लठैत	l a Th ai t	l ə ʈʰ aɪ t̪
 लठ्ठै	l a Th Th ai	l ə ʈʰ ʈʰ aɪ
 लठ्याउने	l a Th y a: u n e	l ə ʈʰ j aː u n e
-लठ्याएर	l a Th y a: e r	l ə ʈʰ j aː e r
+लठ्याएर	l a Th y a: e r a	l ə ʈʰ j aː e r
 लड	l a D	l ə ɖ
 लडा	l a D a:	l ə ɖ aː
 लडाइ	l a D a: i	l ə ɖ aː i
 लडाइँ	l a D a: i~	l ə ɖ aː ĩ
 लडाइमा	l a D a: i m a:	l ə ɖ aː i m aː
-लडाउन	l a D a: u n	l ə ɖ aː u n
+लडाउन	l a D a: u n a	l ə ɖ aː u n
 लडाउने	l a D a: u n e	l ə ɖ aː u n e
 लडाए	l a D a: e	l ə ɖ aː e
 लडाएर	l a D a: e r	l ə ɖ aː e r
@@ -37191,7 +37191,7 @@ word	phones	ipa
 लभर्स	l a bh a r s	l ə bʱ ə r s ə
 लभलेटर	l a bh a l e T a r	l ə bʱ ə l e ʈ ə r
 लभिङ	l a bh i ng	l ə bʱ i ŋ
-लभ्स	l a bh s a	l ə bʱ s ə
+लभ्स	l a bh s	l ə bʱ s ə
 लमजुङ	l a m a j u ng	l ə m ə dʒ u ŋ
 लमजुङको	l a m a j u ng k o	l ə m ə dʒ u ŋ k o
 लमजुङे	l a m a j u ng e	l ə m ə dʒ u ŋ e
@@ -37256,8 +37256,8 @@ word	phones	ipa
 ललितनारायण	l a l i t a n a: r a: y a N	l ə l i t̪ ə n aː r aː j ə ɳ
 ललितपत्तन	l a l i t a p a t t a n	l ə l i t̪ ə p ə t̪ t̪ ə n
 ललितपुर	l a l i t p u r	l ə l i t̪ p u r
-ललितपुरको	l a l i t a p u r k o	l ə l i t̪ ə p u r k o
-ललितपुरले	l a l i t a p u r l e	l ə l i t̪ ə p u r l e
+ललितपुरको	l a l i t p u r k o	l ə l i t̪ ə p u r k o
+ललितपुरले	l a l i t p u r l e	l ə l i t̪ ə p u r l e
 ललितपुरस्थित	l a l i t a p u r a s th i t	l ə l i t̪ ə p u r ə s t̪ʰ i t̪
 ललितबहादुर	l a l i t b a h a: d u r	l ə l i t̪ b ə ɦ aː d̪ u r
 ललितमान	l a l i t m a: n	l ə l i t̪ m aː n
@@ -37291,7 +37291,7 @@ word	phones	ipa
 लहरै	l a h a r ai	l ə ɦ ə r aɪ
 लहरो	l a h a r o	l ə ɦ ə r o
 लहलह	l a h a l a h	l ə ɦ ə l ə ɦ
-लहलहै	l a h a l a h ai	l ə ɦ ə l ə ɦ aɪ
+लहलहै	l a h a l h ai	l ə ɦ ə l ə ɦ aɪ
 लहसिने	l a h a s i n e	l ə ɦ ə s i n e
 लहसुन	l a h a s u n	l ə ɦ ə s u n
 लहान	l a h a: n	l ə ɦ aː n
@@ -37355,7 +37355,7 @@ word	phones	ipa
 लाक्षणिक	l a: k ch y a N i k	l aː k tʃʰ j ə ɳ i k
 लाक्षागृह	l a: k ch a: g ri h	l aː k tʃʰ aː ɡ ri ɦ
 लाख	l a: kh	l aː kʰ
-लाखबराबर	l a: kh a b a r a: b a r	l aː kʰ ə b ə r aː b ə r
+लाखबराबर	l a: kh b a r a: b a r	l aː kʰ ə b ə r aː b ə r
 लाखवटा	l a: kh a b a T a:	l aː kʰ ə b ə ʈ aː
 लाखापाखा	l a: kh a: p a: kh a:	l aː kʰ aː p aː kʰ aː
 लाखे	l a: kh e	l aː kʰ e
@@ -37467,7 +37467,7 @@ word	phones	ipa
 लाग्ने	l a: g n e	l aː ɡ n e
 लाग्नेछ	l a: g n e ch a	l aː ɡ n e tʃʰ
 लाग्नेछन्	l a: g n e ch a n	l aː ɡ n e tʃʰ ə n
-लाग्नेछैन	l a: g n e ch ai n	l aː ɡ n e tʃʰ aɪ n
+लाग्नेछैन	l a: g n e ch ai n a	l aː ɡ n e tʃʰ aɪ n
 लाग्नेवाला	l a: g n e w a: l a:	l aː ɡ n e w aː l aː
 लाग्नै	l a: g n ai	l aː ɡ n aɪ
 लाग्या	l a: g y a:	l aː ɡ j aː
@@ -37499,7 +37499,7 @@ word	phones	ipa
 लाट्भिया	l a: T bh i y a:	l aː ʈ bʱ i j aː
 लाठ	l a: Th	l aː ʈʰ
 लाठा	l a: Th a:	l aː ʈʰ aː
-लाठीचार्ज	l a: Th i c a: r j a	l aː ʈʰ i tʃ aː r dʒ ə
+लाठीचार्ज	l a: Th i c a: r j	l aː ʈʰ i tʃ aː r dʒ ə
 लाठे	l a: Th e	l aː ʈʰ e
 लाठो	l a: Th o	l aː ʈʰ o
 लाड	l a: D	l aː ɖ
@@ -37585,7 +37585,7 @@ word	phones	ipa
 लार्भा	l a: r bh a:	l aː r bʱ aː
 लाल	l a: l	l aː l
 लालकला	l a: l a k a l a:	l aː l ə k ə l aː
-लालकिशोर	l a: l a k i s o r	l aː l ə k i s o r
+लालकिशोर	l a: l k i s o r	l aː l ə k i s o r
 लालकुमार	l a: l k u m a: r	l aː l k u m aː r
 लालकृष्ण	l a: l a k ri s N a	l aː l ə k ri s ɳ ə
 लालगढ	l a: l a g a Dh	l aː l ə ɡ ə ɖʱ
@@ -37609,7 +37609,7 @@ word	phones	ipa
 लालसा	l a: l a s a:	l aː l ə s aː
 लालसिंह	l a: l a s i m h	l aː l ə s i m ɦ
 लालसेन	l a: l s e n	l aː l s e n
-लालसेना	l a: l a s e n a:	l aː l ə s e n aː
+लालसेना	l a: l s e n a:	l aː l ə s e n aː
 लाला	l a: l a:	l aː l aː
 लालाबाला	l a: l a: b a: l a:	l aː l aː b aː l aː
 लालायित	l a: l a: y i t	l aː l aː j i t̪
@@ -37714,7 +37714,7 @@ word	phones	ipa
 लिनका	l i n k a:	l i n k aː
 लिनक्स	l i n a k s	l i n ə k s
 लिनसकिन्छ	l i n a s a k i n ch a	l i n ə s ə k i n tʃʰ ə
-लिनसके	l i n a s a k e	l i n ə s ə k e
+लिनसके	l i n s a k e	l i n ə s ə k e
 लिनसक्छ	l i n a s a k ch a	l i n ə s ə k tʃʰ ə
 लिनसक्नुहुन्छ	l i n a s a k n u h u n ch a	l i n ə s ə k n u ɦ u n tʃʰ ə
 लिनसक्ने	l i n a s a k n e	l i n ə s ə k n e
@@ -37780,7 +37780,7 @@ word	phones	ipa
 लिब्सन	l i b s a n	l i b s ə n
 लिभ	l i bh	l i bʱ
 लिभरपुल	l i bh a r a p u l	l i bʱ ə r ə p u l
-लिभरपुलमा	l i bh a r a p u l m a:	l i bʱ ə r ə p u l m aː
+लिभरपुलमा	l i bh a r p u l m a:	l i bʱ ə r ə p u l m aː
 लिभा	l i bh a:	l i bʱ aː
 लिभिङ	l i bh i ng	l i bʱ i ŋ
 लिमा	l i m a:	l i m aː
@@ -37958,7 +37958,7 @@ word	phones	ipa
 लेआउट	l e a: u T	l e aː u ʈ
 लेइ	l e i	l e i
 लेउ	l e u	l e u
-लेउन	l e u n	l e u n
+लेउन	l e u n a	l e u n
 लेऊ	l e u	l e u
 लेक	l e k	l e k
 लेकफाँट	l e k a ph a:~ T	l e k ə pʰ ãː ʈ
@@ -38113,7 +38113,7 @@ word	phones	ipa
 लेन्स	l e n s	l e n s ə
 लेप	l e p	l e p
 लेपन	l e p a n	l e p ə n
-लेपर्ड	l e p a r D a	l e p ə r ɖ ə
+लेपर्ड	l e p a r D	l e p ə r ɖ ə
 लेपित	l e p i t	l e p i t̪
 लेप्चा	l e p c a:	l e p tʃ aː
 लेफ्ट	l e ph T	l e pʰ ʈ ə
@@ -38134,7 +38134,7 @@ word	phones	ipa
 लेलिनवाद	l e l i n b a: d	l e l i n b aː d̪
 लेले	l e l e	l e l e
 लेलेप	l e l e p	l e l e p
-लेवनान	l e b a n a: n	l e b ə n aː n
+लेवनान	l e b n a: n	l e b ə n aː n
 लेवल	l e b a l	l e b ə l
 लेविस	l e b i s	l e b i s
 लेश	l e s	l e s
@@ -38186,7 +38186,7 @@ word	phones	ipa
 लोकगीत	l o k a g i t	l o k ə ɡ i t̪
 लोकजीवन	l o k a j i b a n	l o k ə dʒ i b ə n
 लोकतन्त्र	l o k t a n t r a	l o k t̪ ə n t̪r ə
-लोकतन्त्रभन्दा	l o k a t a n t r a bh a n d a:	l o k ə t̪ ə n t̪ r ə bʱ ə n d̪ aː
+लोकतन्त्रभन्दा	l o k t a n t r a bh a n d a:	l o k ə t̪ ə n t̪ r ə bʱ ə n d̪ aː
 लोकतन्त्रात्मक	l o k a t a n t r a: t m a k	l o k ə t̪ ə n t̪ r aː t̪ m ə k
 लोकतांत्रिक	l o k a t a: n t r i k	l o k ə t̪ aː n t̪ r i k
 लोकतान्त्रिक	l o k t a: n t r i k	l o k t̪ aː n t̪r i k
@@ -38434,17 +38434,17 @@ word	phones	ipa
 वंशनाश	b a m s a n a: s	b ə m s ə n aː s
 वंशपरम्परा	b a m s a p a r a m p a r a:	b ə m s ə p ə r ə m p ə r aː
 वंशराज	b a n s r a: j	b ə n s r aː dʒ
-वंशवृक्ष	b a n s a b ri k ch y a	b ə n s b ri k tʃʰ j ə
+वंशवृक्ष	b a n s a b ri ch y a	b ə n s b ri k tʃʰ j ə
 वंशाणुगत	b a n s a: N u g a t	b ə n s aː ɳ u ɡ ə t̪
 वंशाणुजन्य	b a m s a: N u j a n y a	b ə m s aː ɳ u dʒ ə n j ə
 वंशाणुविद	b a m s a: N u b i d	b ə m s aː ɳ u b i d̪
 वंशाणुविदहरूले	b a m s a: N u b i d a h a r u l e	b ə m s aː ɳ u b i d̪ ə ɦ ə r u l e
 वंशानुगत	b a m s a: n u g a t	b ə m s aː n u ɡ ə t̪
-वंशावलीमा	b a m s a: b a l i m a:	b ə m s aː b ə l i m aː
+वंशावलीमा	b a n s a: w a l i m a:	b ə m s aː b ə l i m aː
 वंशावलीहरूमा	b a n s a: w a l i h a r u m a:	b ə m s aː b ə l i ɦ ə r u m aː
 वंशिधर	b a m s i dh a r	b ə m s i d̪ʱ ə r
 वंशी	b a m s i	b ə m s i
-वंशीधर	b a m s i dh a r	b ə m s i d̪ʱ ə r
+वंशीधर	b a n s i dh a r	b ə n s i d̪ʱ ə r
 वंशीय	b a m s i y a	b ə m s i j ə
 वकार	b a k a: r	b ə k aː r
 वकालत	w a k a: l a t	w ə k aː l ə t̪
@@ -38456,8 +38456,8 @@ word	phones	ipa
 वक्तृत्वकला	b a k t ri t w a k a l a:	b ə k t̪ ri t̪ w ə k ə l aː
 वक्र	b a k r a	b ə k r ə
 वक्रेश्वर	b a k r e s w a r	b ə k r e s w ə r
-वक्ष	b a k ch y a	b ə k tʃʰ j ə
-वक्षस्थल	b a k ch y a s th a l	b ə k tʃʰ j ə s t̪ʰ ə l
+वक्ष	b a ch y a	b ə tʃʰ j ə
+वक्षस्थल	b a ch y a s th a l	b ə tʃʰ j ə s t̪ʰ ə l
 वचत	b a c a t	b ə tʃ ə t̪
 वचन	b a c a n	b ə tʃ ə n
 वचनबद्ध	b a c a n b a d dh a	b ə tʃ ə n b ə d̪ d̪ʱ ə
@@ -38476,7 +38476,7 @@ word	phones	ipa
 वटुक	b a T u k	b ə ʈ u k
 वटै	w a T ai	w ə ʈ aɪ
 वडा	w a D a:	w ə ɖ aː
-वडाध्यक्ष	w a D a: dh y a k ch y a	w ə ɖ aː d̪ʱ j ə k tʃʰ j ə
+वडाध्यक्ष	w a D a: dh y a ch y a	w ə ɖ aː d̪ʱ j ə k tʃʰ j ə
 वडानम्बर	w a D a: n a m b a r	w ə ɖ aː n ə m b ə r
 वडामा	w a D a: m a:	w ə ɖ aː m aː
 वतन	b a t a n	b ə t̪ ə n
@@ -38488,7 +38488,7 @@ word	phones	ipa
 वधशाला	b a dh s a: l a:	b ə d̪ʱ s aː l aː
 वन	b a n	b ə n
 वनकाग	b a n k a: g	b ə n k aː ɡ
-वनक्षेत्र	b a n ch y e t r a	b ə n k tʃʰ e t̪ r ə
+वनक्षेत्र	b a n ch e t r a	b ə n k tʃʰ e t̪ r ə
 वनजंगल	b a n j a ng g a l	b ə n dʒ ə ŋ ɡ ə l
 वनजङ्गल	b a n j a ng g a l	b ə n dʒ ə ŋ ɡ ə l
 वनपाखा	b a n p a: kh a:	b ə n p aː kʰ aː
@@ -38502,7 +38502,7 @@ word	phones	ipa
 वनस्पतिजन्य	b a n a s p a t i j a n y a	b ə n ə s p ə t̪ i dʒ ə n j ə
 वनस्पतिविज्ञ	b a n a s p a t i b i g y a	b ə n ə s p ə t̪ i b i ɡ j ə
 वनस्पतीय	b a n a s p a t i y a	b ə n ə s p ə t̪ i j ə
-वनहरूले	b a n a h a r u l e	b ə n ə ɦ ə r u l e
+वनहरूले	b a n h a r u l e	b ə n ə ɦ ə r u l e
 वनै	b a n ai	b ə n aɪ
 वन्त	w a n t a	w ə n t̪ ə
 वन्दना	b a n d a n a:	b ə n d̪ ə n aː
@@ -38669,7 +38669,7 @@ word	phones	ipa
 वाइफाइ	w a: i ph a: i	b aː i pʰ aː i
 वाइफाई	w a: i ph a: i	b aː i pʰ aː i
 वाइबा	b a: i b a:	b aː i b aː
-वाइम्याक्स	b a: i m y a: k s a	b aː i m j aː k s ə
+वाइम्याक्स	b a: i m y a: k s	b aː i m j aː k s ə
 वाइल्ड	w a: i l D	b aː i l ɖ ə
 वाइल्डलाइफ	b a: i l D a l a: i ph	b aː i l ɖ ə l aː i pʰ
 वाइवा	b a: i b a:	b aː i b aː
@@ -38723,7 +38723,7 @@ word	phones	ipa
 वातानुकूलित	b a: t a: n u k u l i t	b aː t̪ aː n u k u l i t̪
 वातावरण	b a: t a: b a r a N	b aː t̪ aː b ə r ə ɳ
 वातावरणमा	b a: t a: b a r a N m a:	b aː t̪ aː b ə r ə ɳ m aː
-वातावरणयुक्त	b a: t a: b a r a N a y u k t a	b aː t̪ aː b ə r ə ɳ ə j u k t̪ ə
+वातावरणयुक्त	b a: t a: b a r a N y u k t a	b aː t̪ aː b ə r ə ɳ ə j u k t̪ ə
 वातावरणविद्	b a: t a: b a r a N a b i d	b aː t̪ aː b ə r ə ɳ ə b i d̪
 वातावरणीय	b a: t a: b a r a N i y a	b aː t̪ aː b ə r ə ɳ i j ə
 वातावारण	b a: t a: b a: r a N	b aː t̪ aː b aː r ə ɳ
@@ -38774,7 +38774,7 @@ word	phones	ipa
 वारिस	w a: r i s	b aː r i s
 वारुण	b a: r u N	b aː r u ɳ
 वारुणयन्त्र	b a: r u N a y a n t r a	b aː r u ɳ ə j ə n t̪ r ə
-वारेन	b a: r e n	b aː r e n
+वारेन	w a: r e n	b aː r e n
 वारेन्ट	w a: r e n T	w aː r e n ʈ
 वार्टफोर्ड	b a: r T a ph o r D a	b aː r ʈ ə pʰ o r ɖ ə
 वार्ड	w a: r D	w aː r ɖ
@@ -38828,9 +38828,9 @@ word	phones	ipa
 वासिङ	w a: s i ng	w aː s i ŋ
 वासिङटन	b a: s i ng a T a n	b aː s i ŋ ə ʈ ə n
 वासिङ्टन	w a: s i ng T a n	w aː s i ŋ ʈ ə n
-वासिङ्टनको	b a: s i ng T a n k o	b aː s i ŋ ʈ ə n k o
+वासिङ्टनको	w a: s i ng T a n k o	b aː s i ŋ ʈ ə n k o
 वासुदेव	b a: s u d e b	b aː s u d̪ e b
-वासुदेवकृष्ण	b a: s u d e b a k ri s N a	b aː s u d̪ e b ə k ri s ɳ ə
+वासुदेवकृष्ण	b a: s u d e b k ri s N a	b aː s u d̪ e b ə k ri s ɳ ə
 वास्तव	b a: s t a b	b aː s t̪ ə b
 वास्तवमै	b a: s t a b m ai	b aː s t̪ ə b m aɪ
 वास्तविक	b a: s t a b i k	b aː s t̪ ə b i k
@@ -38863,12 +38863,12 @@ word	phones	ipa
 विकल	b i k a l	b i k ə l
 विकलाङ्ग	b i k a l a: ng g a	b i k ə l aː ŋ ɡ ə
 विकल्प	b i k a l p a	b i k ə l p ə
-विकल्परहित	b i k a l p a r h i t	b i k ə l p ə r ə ɦ i t̪
+विकल्परहित	b i k a l p a r a h i t	b i k ə l p ə r ə ɦ i t̪
 विकल्पहीन	b i k a l p a h i n	b i k ə l p ə ɦ i n
 विकल्पै	b i k a l p ai	b i k ə l p aɪ
 विकसित	b i k a s i t	b i k ə s i t̪
 विकार	b i k a: r	b i k aː r
-विकारयुक्त	b i k a: r a y u k t a	b i k aː r ə j u k t̪ ə
+विकारयुक्त	b i k a: r y u k t a	b i k aː r ə j u k t̪ ə
 विकाश	b i k a: s	b i k aː s
 विकास	b i k a: s	b i k aː s
 विकासकर्ता	b i k a: s k a r t a:	b i k aː s k ə r t̪ aː
@@ -38877,10 +38877,10 @@ word	phones	ipa
 विकासको	b i k a: s k o	b i k aː s k o
 विकासकोष	b i k a: s a k o s	b i k aː s ə k o s
 विकासक्रम	b i k a: s k r a m	b i k aː s k r ə m
-विकासक्षेत्र	b i k a: s a k ch e t r a	b i k aː s ə k tʃʰ e t̪ r ə
+विकासक्षेत्र	b i k a: s k ch e t r a	b i k aː s ə k tʃʰ e t̪ r ə
 विकासक्षेत्रको	b i k a: s a k ch e t r a k o	b i k aː s ə k tʃʰ e t̪ r ə k o
 विकासजस्ता	b i k a: s j a s t a:	b i k aː s dʒ ə s t̪ aː
-विकासनिर्माण	b i k a: s a n i r m a: N	b i k aː s ə n i r m aː ɳ
+विकासनिर्माण	b i k a: s n i r m a: N	b i k aː s ə n i r m aː ɳ
 विकासमा	b i k a: s m a:	b i k aː s m aː
 विकासराज	b i k a: s r a: j	b i k aː s r aː dʒ
 विकासलगायत	b i k a: s l a g a: y a t	b i k aː s l ə ɡ aː j ə t̪
@@ -39137,7 +39137,7 @@ word	phones	ipa
 विन्ड	w i n D	b i n ɖ ə
 विन्डो	w i n D o	b i n ɖ o
 विन्डोज	w i n D o j	w i n ɖ o dʒ
-विन्डोजको	b i n D o j k o	b i n ɖ o dʒ k o
+विन्डोजको	w i n D o j k o	b i n ɖ o dʒ k o
 विन्दा	b i n d a:	b i n d̪ aː
 विन्दु	b i n d u	b i n d̪ u
 विन्दुकान्त	b i n d u k a: n t a	b i n d̪ u k aː n t̪ ə
@@ -39145,7 +39145,7 @@ word	phones	ipa
 विन्दुभन्दा	b i n d u bh a n d a:	b i n d̪ u bʱ ə n d̪ aː
 विन्यास	b i n y a: s	b i n j aː s
 विन्स्टन	b i n s T a n	b i n s ʈ ə n
-विपक्ष	b i p a k ch y a	b i p ə k tʃʰ j ə
+विपक्ष	b i p a ch y a	b i p ə tʃʰ j ə
 विपत	b i p a t	b i p ə t̪
 विपत्	b i p a t	b i p ə t̪
 विपत्र	b i p a t r a	b i p ə t̪ r ə
@@ -39194,7 +39194,7 @@ word	phones	ipa
 विभेदता	b i bh e d t a:	b i bʱ e d̪ t̪ aː
 विभेदपूर्ण	b i bh e d a p u r N a	b i bʱ e d̪ ə p u r ɳ ə
 विभेदमुक्त	b i bh e d m u k t a	b i bʱ e d̪ ə m u k t̪ ə
-विभेदरहित	b i bh e d a r a h i t	b i bʱ e d̪ ə r ə ɦ i t̪
+विभेदरहित	b i bh e d r a h i t	b i bʱ e d̪ ə r ə ɦ i t̪
 विभोर	b i bh o r	b i bʱ o r
 विमन	b i m a n	b i m ə n
 विमर्श	b i m a r s a	b i m ə r s ə
@@ -39209,8 +39209,8 @@ word	phones	ipa
 विमानलाई	b i m a: n l a: i	b i m aː n l aː i
 विमानसेवा	b i m a: n s e b a:	b i m aː n s e b aː
 विमानस्थल	b i m a: n s th a l	b i m aː n s t̪ʰ ə l
-विमानस्थलबाट	b i m a: n a s th a l b a: T a	b i m aː n ə s t̪ʰ ə l b aː ʈ ə
-विमानस्थलमा	b i m a: n a s th a l m a:	b i m aː n ə s t̪ʰ ə l m aː
+विमानस्थलबाट	b i m a: n s th a l b a: T a	b i m aː n ə s t̪ʰ ə l b aː ʈ ə
+विमानस्थलमा	b i m a: n s th a l m a:	b i m aː n ə s t̪ʰ ə l m aː
 विमानस्थलहरूमा	b i m a: n a s th a l a h a r u m a:	b i m aː n ə s t̪ʰ ə l ə ɦ ə r u m aː
 विमानहरूको	b i m a: n a h a r u k o	b i m aː n ə ɦ ə r u k o
 विमानै	b i m a: n ai	b i m aː n aɪ
@@ -39224,7 +39224,7 @@ word	phones	ipa
 विरक्त	b i r a k t a	b i r ə k t̪ ə
 विरक्तलाग्दा	b i r a k t a l a: g d a:	b i r ə k t̪ ə l aː ɡ d̪ aː
 विरगन्ज	w i r g a n j	b i r ɡ ə n dʒ ə
-विरचित	b i r a c i t	b i r ə tʃ i t̪
+विरचित	b i r c i t	b i r ə tʃ i t̪
 विरत	b i r a t	b i r ə t̪
 विरलै	b i r a l ai	b i r ə l aɪ
 विरह	b i r a h	b i r ə ɦ
@@ -39234,7 +39234,7 @@ word	phones	ipa
 विराजमान	b i r a: j m a: n	b i r aː dʒ m aː n
 विराट	b i r a: T	b i r aː ʈ
 विराटनगर	b i r a: T n a g a r	b i r aː ʈ n ə ɡ ə r
-विराटनगरमा	b i r a: T a n a g a r m a:	b i r aː ʈ ə n ə ɡ ə r m aː
+विराटनगरमा	b i r a: T n a g a r m a:	b i r aː ʈ ə n ə ɡ ə r m aː
 विराटनगरस्थित	b i r a: T a n a g a r a s th i t	b i r aː ʈ ə n ə ɡ ə r ə s t̪ʰ i t̪
 विराम	b i r a: m	b i r aː m
 विरासत	b i r a: s a t	b i r aː s ə t̪
@@ -39284,13 +39284,13 @@ word	phones	ipa
 विवरणमा	b i b a r a N m a:	b i b ə r ə ɳ m aː
 विवरणहरु	b i b a r a N h a r u	b i b ə r ə ɳ ɦ ə r u
 विवरणहरू	b i b a r a N h a r u	b i b ə r ə ɳ ɦ ə r u
-विवरणहरूका	b i b a r a N a h a r u k a:	b i b ə r ə ɳ ə ɦ ə r u k aː
+विवरणहरूका	b i b a r a N h a r u k a:	b i b ə r ə ɳ ə ɦ ə r u k aː
 विवरणात्मक	b i b a r a N a: t m a k	b i b ə r ə ɳ aː t̪ m ə k
 विवश	b i b a s	b i b ə s
 विवशता	b i b a s t a:	b i b ə s t̪ aː
 विवाद	b i b a: d	b i b aː d̪
 विवादग्रस्त	b i b a: d a g r a s t a	b i b aː d̪ ə ɡ r ə s t̪ ə
-विवादरहित	b i b a: d a r a h i t	b i b aː d̪ ə r ə ɦ i t̪
+विवादरहित	b i b a: d r a h i t	b i b aː d̪ ə r ə ɦ i t̪
 विवादलाई	b i b a: d l a: i	b i b aː d̪ l aː i
 विवादास्पद	b i b a: d a: s p a d	b i b aː d̪ aː s p ə d̪
 विवादित	b i b a: d i t	b i b aː d̪ i t̪
@@ -39436,15 +39436,15 @@ word	phones	ipa
 विषयकेन्द्रित	b i s a y a k e n d r i t	b i s ə j ə k e n d̪ r i t̪
 विषयगत	b i s a y a g a t	b i s ə j ə ɡ ə t̪
 विषयभन्दा	b i s a y bh a n d a:	b i s ə j bʱ ə n d̪ aː
-विषयमा	b i s a y m a:	b i s ə j m aː
+विषयमा	b i s a y a m a:	b i s ə j m aː
 विषयमात्र	b i s a y a m a: t r a	b i s ə j ə m aː t̪ r ə
-विषयलाई	b i s a y l a: i	b i s ə j l aː i
+विषयलाई	b i s a y a l a: i	b i s ə j l aː i
 विषयवस्तुगत	b i s a y a b a s t u g a t	b i s ə j ə b ə s t̪ u ɡ ə t̪
 विषयवासना	b i s a y a b a: s a n a:	b i s ə j ə b aː s ə n aː
 विषयहरूमा	b i s a y a h a r u m a:	b i s ə j ə ɦ ə r u m aː
 विषयान्तर	b i s a y a: n t a r	b i s ə j aː n t̪ ə r
 विषवमन	b i s a b a m a n	b i s ə b ə m ə n
-विषवृक्ष	b i s b ri k ch y a	b i s b ri k tʃʰ j ə
+विषवृक्ष	b i s b ri ch y a	b i s b ri k tʃʰ j ə
 विषाक्त	b i s a: k t a	b i s aː k t̪ ə
 विषाक्तता	b i s a: k t a t a:	b i s aː k t̪ ə t̪ aː
 विषाद	b i s a: d	b i s aː d̪
@@ -39505,7 +39505,7 @@ word	phones	ipa
 वीरकेशर	b i r a k e s a r	b i r ə k e s ə r
 वीरगञ्ज	b i r a g a n j a	b i r ə ɡ ə n dʒ ə
 वीरगन्जस्थित	b i r a g a n j a s th i t	b i r ə ɡ ə n dʒ ə s t̪ʰ i t̪
-वीरगाथा	b i r a g a: th a:	b i r ə ɡ aː t̪ʰ aː
+वीरगाथा	b i r g a: th a:	b i r ə ɡ aː t̪ʰ aː
 वीरता	b i r a t a:	b i r ə t̪ aː
 वीरतापूर्वक	b i r a t a: p u r b a k	b i r ə t̪ aː p u r b ə k
 वीरबल	b i r a b a l	b i r ə b ə l
@@ -39535,7 +39535,7 @@ word	phones	ipa
 वुल्फ	b u l ph a	b u l pʰ ə
 वुल्सबर्ग	b u l s a b a r g a	b u l s ə b ə r ɡ ə
 वृक्ष	b ri k ch y a	b ri k tʃʰ j ə
-वृक्षहरूको	b ri k ch y a h a r u k o	b ri k tʃʰ j ə ɦ ə r u k o
+वृक्षहरूको	b ri ch y a h a r u k o	b ri k tʃʰ j ə ɦ ə r u k o
 वृक्षारोपण	b ri k ch a: r o p a N	b ri k tʃʰ aː r o p ə ɳ
 वृत्त	b ri t t a	b ri t̪ t̪ ə
 वृत्तचित्र	b ri t t a c i t r a	b ri t̪ t̪ ə tʃ i t̪ r ə
@@ -39586,7 +39586,7 @@ word	phones	ipa
 वेनिघाट	b e n i gh a: T	b e n i ɡʱ aː ʈ
 वेब	w e b	w e b
 वेबपेज	w e b p e j	w e b p e dʒ
-वेबमा	b e b m a:	b e b m aː
+वेबमा	w e b m a:	b e b m aː
 वेबर	b e b a r	b e b ə r
 वेबसर्च	b e b a s a r c a	b e b ə s ə r tʃ ə
 वेबसर्फर	b e b a s a r ph a r	b e b ə s ə r pʰ ə r
@@ -39767,7 +39767,7 @@ word	phones	ipa
 व्यावसायिकको	b y a: b a s a: y i k k o	b j aː b ə s aː j i k k o
 व्यावसायिकता	b y a: b a s a: y i k t a:	b j aː b ə s aː j i k t̪ aː
 व्यावसायीकरण	b y a: b a s a: y i k a r a N	b j aː b ə s aː j i k ə r ə ɳ
-व्यावहार	b y a: b a h a: r	b j aː b ə ɦ aː r
+व्यावहार	b y a: b h a: r	b j aː b ə ɦ aː r
 व्यावहारिक	b y a: b a h a: r i k	b j aː b ə ɦ aː r i k
 व्यावहारिकता	b y a: b a h a: r i k t a:	b j aː b ə ɦ aː r i k t̪ aː
 व्यास	b y a: s	b j aː s
@@ -39782,7 +39782,7 @@ word	phones	ipa
 व्रतकथा	b r a t a k a th a:	b r ə t̪ ə k ə t̪ʰ aː
 व्रतबन्ध	b r a t a b a n dh a	b r ə t̪ ə b ə n d̪ʱ ə
 व्हाइट	b h a: i T	b ɦ aː i ʈ
-व्हाट्स	b h a: T s a	b ɦ aː ʈ s ə
+व्हाट्स	b h a: T s	b ɦ aː ʈ s ə
 श	s	s
 शंकर	s a ng k a r	s ə ŋ k ə r
 शंकरदेव	s a ng k a r a d e b	s ə ŋ k ə r ə d̪ e b
@@ -39928,7 +39928,7 @@ word	phones	ipa
 शलभ	s a l a bh	s ə l ə bʱ
 शलोन	s a l o n	s ə l o n
 शल्य	s a l y a	s ə l j ə
-शल्यकक्ष	s a l y a k a k ch y a	s ə l j ə k ə k tʃʰ j ə
+शल्यकक्ष	s a l y a k a ch y a	s ə l j ə k ə k tʃʰ j ə
 शल्यकर्म	s a l y a k a r m a	s ə l j ə k ə r m ə
 शल्यक्रिया	s a l y a k r i y a:	s ə l j ə k r i j aː
 शल्यचिकित्सक	s a l y a c i k i t s a k	s ə l j ə tʃ i k i t̪ s ə k
@@ -39973,7 +39973,7 @@ word	phones	ipa
 शान्ति	s a: n t i	s aː n t̪ i
 शान्तिकाल	s a: n t i k a: l	s aː n t̪ i k aː l
 शान्तिको	s a: n t i k o	s aː n t̪ i k o
-शान्तिक्षेत्र	s a: n t i k ch e t r a	s aː n t̪ i k tʃʰ e t̪ r ə
+शान्तिक्षेत्र	s a: n t i ch e t r a	s aː n t̪ i k tʃʰ e t̪ r ə
 शान्तिदीप	s a: n t i d i p	s aː n t̪ i d̪ i p
 शान्तिदूत	s a: n t i d u t	s aː n t̪ i d̪ u t̪
 शान्तिनगर	s a: n t i n a g a r	s aː n t̪ i n ə ɡ ə r
@@ -39998,7 +39998,7 @@ word	phones	ipa
 शाब्दिक	s a: b d i k	s aː b d̪ i k
 शारदा	s a: r a d a:	s aː r ə d̪ aː
 शारदाकुमार	s a: r a d a: k u m a: r	s aː r ə d̪ aː k u m aː r
-शारदानगर	s a: r a d a: n a g a r	s aː r ə d̪ aː n ə ɡ ə r
+शारदानगर	s a: r d a: n a g a r	s aː r ə d̪ aː n ə ɡ ə r
 शारदाप्रसाद	s a: r a d a: p r a s a: d	s aː r ə d̪ aː p r ə s aː d̪
 शारदीय	s a: r a d i y a	s aː r ə d̪ i j ə
 शारीरिक	s a: r i r i k	s aː r i r i k
@@ -40037,7 +40037,7 @@ word	phones	ipa
 शाहकालीन	s a: h a k a: l i n	s aː ɦ ə k aː l i n
 शाहकै	s a: h k ai	s aː ɦ k aɪ
 शाहको	s a: h k o	s aː ɦ k o
-शाहजहाँ	s a: h a j a h a:~	s aː ɦ ə dʒ ə ɦ ãː
+शाहजहाँ	s a: h j a h a:~	s aː ɦ ə dʒ ə ɦ ãː
 शाहज्यादा	s a: h a j y a: d a:	s aː ɦ ə dʒ j aː d̪ aː
 शाहदेव	s a: h a d e b	s aː ɦ ə d̪ e b
 शाहद्वारा	s a: h d w a: r a:	s aː ɦ d̪ w aː r aː
@@ -40053,9 +40053,9 @@ word	phones	ipa
 शाहीकालीन	s a: h i k a: l i n	s aː ɦ i k aː l i n
 शाहीद	s a: h i d	s aː ɦ i d̪
 शाहीबम	s a: h i b a m	s aː ɦ i b ə m
-शिक्षक	s i k ch y a k	s i k tʃʰ j ə k
-शिक्षकको	s i k ch y a k k o	s i k tʃʰ j ə k k o
-शिक्षण	s i k ch y a N	s i k tʃʰ j ə ɳ
+शिक्षक	s i ch y a k	s i tʃʰ j ə k
+शिक्षकको	s i ch y a k k o	s i k tʃʰ j ə k k o
+शिक्षण	s i ch y a N	s i tʃʰ j ə ɳ
 शिक्षणसेवा	s i k ch y a N s e b a:	s i k tʃʰ j ə ɳ s e b aː
 शिक्षा	s i k ch a:	s i k tʃʰ aː
 शिक्षाक्षेत्र	s i k ch a: k ch e t r a	s i k tʃʰ aː k tʃʰ e t̪ r ə
@@ -40104,14 +40104,14 @@ word	phones	ipa
 शिवचन्द्र	s i b c a n d r a	s i b tʃ ə n d̪ r ə
 शिवजन	s i b a j a n	s i b ə dʒ ə n
 शिवदल	s i b a d a l	s i b ə d̪ ə l
-शिवदेव	s i b a d e b	s i b ə d̪ e b
-शिवधारा	s i b a dh a: r a:	s i b ə d̪ʱ aː r aː
+शिवदेव	s i b d e b	s i b ə d̪ e b
+शिवधारा	s i b dh a: r a:	s i b ə d̪ʱ aː r aː
 शिवनगर	s i b n a g a r	s i b n ə ɡ ə r
 शिवनगरस्थित	s i b a n a g a r a s th i t	s i b ə n ə ɡ ə r ə s t̪ʰ i t̪
 शिवनाथ	s i b a n a: th	s i b ə n aː t̪ʰ
 शिवनारायण	s i b a n a: r a: y a N	s i b ə n aː r aː j ə ɳ
 शिवपुर	s i b p u r	s i b p u r
-शिवपुराण	s i b a p u r a: N	s i b ə p u r aː ɳ
+शिवपुराण	s i b p u r a: N	s i b ə p u r aː ɳ
 शिवप्रसाद	s i b p r a s a: d	s i b p r ə s aː d̪
 शिवबहादुर	s i b b a h a: d u r	s i b b ə ɦ aː d̪ u r
 शिवभक्त	s i b a bh a k t a	s i b ə bʱ ə k t̪ ə
@@ -40174,7 +40174,7 @@ word	phones	ipa
 शुक्रबार	s u k r a b a: r	s u k r ə b aː r
 शुक्रबारै	s u k r a b a: r ai	s u k r ə b aː r aɪ
 शुक्रराज	s u k r a r a: j	s u k r ə r aː dʒ
-शुक्रवार	s u k r a w a: r	s u k r ə b aː r
+शुक्रवार	s u k r a b a: r	s u k r ə b aː r
 शुक्रसागर	s u k r a s a: g a r	s u k r ə s aː ɡ ə r
 शुक्राचार्य	s u k r a: c a: r y a	s u k r aː tʃ aː r j ə
 शुक्ल	s u k l a	s u k l ə
@@ -40218,7 +40218,7 @@ word	phones	ipa
 शूद्र	s u d r a	s u d̪ r ə
 शून्य	s u n y a	s u n j ə
 शून्यप्रायः	s u n y a p r a: y	s u n j ə p r aː j
-शूरप्रताप	s u r a p r a t a: p	s u r ə p r ə t̪ aː p
+शूरप्रताप	s u r p r a t a: p	s u r ə p r ə t̪ aː p
 शूरवीर	s u r a b i r	s u r ə b i r
 शूल	s u l	s u l
 शृंखलाबद्ध	s ri ng kh a l a: b a d dh a	s ri ŋ kʰ ə l aː b ə d̪ d̪ʱ ə
@@ -40235,8 +40235,8 @@ word	phones	ipa
 शेरचन	s e r a c a n	s e r ə tʃ ə n
 शेरधन	s e r a dh a n	s e r ə d̪ʱ ə n
 शेरबहादुर	s e r b a h a: d u r	s e r b ə ɦ aː d̪ u r
-शेरशाह	s e r a s a: h	s e r ə s aː ɦ
-शेरसिंह	s e r a s i m h	s e r ə s i m ɦ
+शेरशाह	s e r s a: h	s e r ə s aː ɦ
+शेरसिंह	s e r s i m h	s e r ə s i m ɦ
 शेरावत	s e r a: b a t	s e r aː b ə t̪
 शेरेचन	s e r e c a n	s e r e tʃ ə n
 शेरेचनको	s e r e c a n k o	s e r e tʃ ə n k o
@@ -40250,8 +40250,8 @@ word	phones	ipa
 शेषलाल	s e s a l a: l	s e s ə l aː l
 शेषशैया	s e s a s ai y a:	s e s ə s aɪ j aː
 शैक्षणिक	s ai k ch y a N i k	s aɪ k tʃʰ j ə ɳ i k
-शैक्षिक	s ai k ch y i k	s aɪ k tʃʰ j i k
-शैक्षिकसत्र	s ai k ch i k a s a t r a	s aɪ k tʃʰ i k ə s ə t̪ r ə
+शैक्षिक	s ai ch i k	s aɪ tʃʰ i k
+शैक्षिकसत्र	s ai ch i k s a t r a	s aɪ k tʃʰ i k ə s ə t̪ r ə
 शैक्षिकस्तर	s ai k ch i k s t a r	s aɪ k tʃʰ i k s t̪ ə r
 शैया	s ai y a:	s aɪ j aː
 शैया	s ai y a:	s aɪ j aː
@@ -40329,7 +40329,7 @@ word	phones	ipa
 श्रमिक	s r a m i k	s r ə m i k
 श्रवण	s r a w a N	s r ə w ə ɳ
 श्रवणकुमार	s r a w a N k u m a: r	s r ə w ə ɳ k u m aː r
-श्रवणीय	s r a b a N i y a	s r ə b ə ɳ i j ə
+श्रवणीय	s r a w a N i y a	s r ə b ə ɳ i j ə
 श्रव्य	s r a b y a	s r ə b j ə
 श्रव्यदृश्य	s r a b y a d ri s y a	s r ə b j ə d̪ ri s j ə
 श्रव्यदृष्य	s r a b y a d ri s y a	s r ə b j ə d̪ ri s j ə
@@ -40388,7 +40388,7 @@ word	phones	ipa
 श्रृंखलामा	s r ri ng kh a l a: m a:	s r ri ŋ kʰ ə l aː m aː
 श्रृंखलाहरूको	s r ri ng kh a l a: h a r u k o	s r ri ŋ kʰ ə l aː ɦ ə r u k o
 श्रृंगार	s r ri ng g a: r	s r ri ŋ ɡ aː r
-श्रृङखला	s r ri ng a kh a l a:	s r ri ŋ ə kʰ ə l aː
+श्रृङखला	s r ri ng kh a l a:	s r ri ŋ ə kʰ ə l aː
 श्रृङ्खला	s r ri ng kh a l a:	s r ri ŋ kʰ ə l aː
 श्रृङ्खलाबद्ध	s r ri ng kh a l a: b a d dh a	s r ri ŋ kʰ ə l aː b ə d̪ d̪ʱ ə
 श्रृङ्गार	s r ri ng g a: r	s r ri ŋ ɡ aː r
@@ -40453,8 +40453,8 @@ word	phones	ipa
 संक्रमणकालका	s a ng k r a m a N k a: l k a:	s ə ŋ k r ə m ə ɳ ə k aː l k aː
 संक्रमित	s a ng k r a m i t	s ə ŋ k r ə m i t̪
 संक्रामक	s a ng k r a: m a k	s ə ŋ k r aː m ə k
-संक्षिप्त	s a ng k ch y i p t a	s ə ŋ k tʃʰ i p t̪ ə
-संक्षेप	s a ng k ch y e p	s ə ŋ k tʃʰ e p
+संक्षिप्त	s a ng ch i p t a	s ə ŋ k tʃʰ i p t̪ ə
+संक्षेप	s a ng ch e p	s ə ŋ k tʃʰ e p
 संखुवासभा	s a ng kh u b a: s a bh a:	s ə ŋ kʰ u b aː s ə bʱ aː
 संगठन	s a ng g a Th a n	s ə ŋ ɡ ə ʈʰ ə n
 संगठनद्वारा	s a ng g a Th a n d w a: r a:	s ə ŋ ɡ ə ʈʰ ə n d̪ w aː r aː
@@ -40489,7 +40489,7 @@ word	phones	ipa
 संघीय	s a ng gh i y a	s ə ŋ ɡʱ i j ə
 संचयकोष	s a n c a y a k o s	s ə n tʃ ə j ə k o s
 संचार	s a n c a: r	s ə n tʃ aː r
-संचारमाध्यम	s a n c a: r a m a: dh y a m	s ə n tʃ aː r ə m aː d̪ʱ j ə m
+संचारमाध्यम	s a n c a: r m a: dh y a m	s ə n tʃ aː r ə m aː d̪ʱ j ə m
 संचारित	s a n c a: r i t	s ə n tʃ aː r i t̪
 संचालक	s a n c a: l a k	s ə n tʃ aː l ə k
 संजय	s a n j a y	s ə n dʒ ə j
@@ -40502,32 +40502,32 @@ word	phones	ipa
 संदीप	s a n d i p	s ə n d̪ i p
 संधिखोला	s a n dh i kh o l a:	s ə n d̪ʱ i kʰ o l aː
 संपदा	s a m p a d a:	s ə m p ə d̪ aː
-संप्रदाय	s a m p r a d a: y	s ə m p r ə d̪ aː j
+संप्रदाय	s a m p r a d a: y a	s ə m p r ə d̪ aː j
 संबोधन	s a m b o dh a n	s ə m b o d̪ʱ ə n
 संभावना	s a m bh a: w a n a:	s ə m bʱ aː b ə n aː
 संयन्त्र	s a m y a n t r a	s ə m j ə n t̪r ə
 संयम	s a m y a m	s ə m j ə m
 संयमता	s a m y a m t a:	s ə m j ə m t̪ aː
 संयमतापूर्वक	s a m y a m a t a: p u r b a k	s ə m j ə m ə t̪ aː p u r b ə k
-संयमपूर्ण	s a m y a m a p u r N a	s ə m j ə m ə p u r ɳ ə
+संयमपूर्ण	s a m y a m p u r N a	s ə m j ə m ə p u r ɳ ə
 संयमित	s a m y a m i t	s ə m j ə m i t̪
 संयुक्त	s a m y u k t a	s ə m j u k t̪ ə
 संयुक्तराज्य	s a m y u k t a r a: j y a	s ə m j u k t̪ ə r aː dʒ j ə
 संयुक्तरूप	s a m y u k t a r u p	s ə m j u k t̪ ə r u p
 संयुक्ता	s a m y u k t a:	s ə m j u k t̪ aː
 संयोग	s a m y o g	s ə m j o ɡ
-संयोगमात्र	s a m y o g a m a: t r a	s ə m j o ɡ ə m aː t̪ r ə
+संयोगमात्र	s a m y o g m a: t r a	s ə m j o ɡ ə m aː t̪ r ə
 संयोगवश	s a m y o g b a s	s ə m j o ɡ b ə s
 संयोजक	s a m y o j a k	s ə m j o dʒ ə k
 संयोजकत्व	s a m y o j a k a t w a	s ə m j o dʒ ə k ə t̪ w ə
 संयोजन	s a m y o j a n	s ə m j o dʒ ə n
 संयोजित	s a m y o j i t	s ə m j o dʒ i t̪
-संरक्षक	s a m r a k ch y a k	s ə m r ə k tʃʰ j ə k
-संरक्षकत्व	s a m r a k ch y a k a t w a	s ə m r ə k tʃʰ j ə k ə t̪ w ə
-संरक्षण	s a m r a k ch y a N	s ə m r ə k tʃʰ j ə ɳ
-संरक्षणकर्ता	s a m r a k ch y a N k a r t a:	s ə m r ə k tʃʰ j ə ɳ k ə r t̪ aː
+संरक्षक	s a m r a ch y a k	s ə m r ə tʃʰ j ə k
+संरक्षकत्व	s a m r a ch y a k a t w a	s ə m r ə k tʃʰ j ə k ə t̪ w ə
+संरक्षण	s a m r a ch y a N	s ə m r ə tʃʰ j ə ɳ
+संरक्षणकर्ता	s a m r a ch y a N k a r t a:	s ə m r ə k tʃʰ j ə ɳ k ə r t̪ aː
 संरक्षणविद्	s a m r a k ch y a N a b i d	s ə m r ə k tʃʰ j ə ɳ ə b i d̪
-संरक्षणात्मक	s a m r a k ch y a N a: t m a k	s ə m r ə k tʃʰ j ə ɳ aː t̪ m ə k
+संरक्षणात्मक	s a m r a ch y a N a: t m a k	s ə m r ə k tʃʰ j ə ɳ aː t̪ m ə k
 संरक्षित	s a m r a k ch i t	s ə m r ə k tʃʰ i t̪
 संरचना	s a m r a c a n a:	s ə m r ə tʃ ə n aː
 संरचनाको	s a m r a c a n a: k o	s ə m r ə tʃ ə n aː k o
@@ -40796,8 +40796,8 @@ word	phones	ipa
 सक्ला	s a k l a:	s ə k l aː
 सक्लान्	s a k l a: n	s ə k l aː n
 सक्लिन्	s a k l i n	s ə k l i n
-सक्षम	s a k ch y a m	s ə k tʃʰ j ə m
-सक्षमता	s a k ch y a m t a:	s ə k tʃʰ j ə m t̪ aː
+सक्षम	s a ch y a m	s ə tʃʰ j ə m
+सक्षमता	s a ch y a m t a:	s ə tʃʰ j ə m t̪ aː
 सक्सेना	s a k s e n a:	s ə k s e n aː
 सक्सेस	s a k s e s	s ə k s e s
 सक्सोनीको	s a k s o n i k o	s ə k s o n i k o
@@ -40873,8 +40873,8 @@ word	phones	ipa
 सङ्क्रमणकालीन	s a ng k r a m a N a k a: l i n	s ə ŋ k r ə m ə ɳ ə k aː l i n
 सङ्क्रमित	s a ng k r a m i t	s ə ŋ k r ə m i t̪
 सङ्क्रामक	s a ng k r a: m a k	s ə ŋ k r aː m ə k
-सङ्क्षिप्त	s a ng k ch y i p t a	s ə ŋ k tʃʰ i p t̪ ə
-सङ्क्षेप	s a ng k ch y e p	s ə ŋ k tʃʰ e p
+सङ्क्षिप्त	s a ng ch i p t a	s ə ŋ k tʃʰ i p t̪ ə
+सङ्क्षेप	s a ng ch e p	s ə ŋ k tʃʰ e p
 सङ्खुवासभा	s a ng kh u b a: s a bh a:	s ə ŋ kʰ u b aː s ə bʱ aː
 सङ्खुवासभामा	s a ng kh u b a: s a bh a: m a:	s ə ŋ kʰ u b aː s ə bʱ aː m aː
 सङ्ख्य	s a ng kh y a	s ə ŋ kʰ j ə
@@ -40909,9 +40909,9 @@ word	phones	ipa
 सङ्ग्रौला	s a ng g r au l a:	s ə ŋ ɡ r aʊ l aː
 सङ्घ	s a ng gh	s ə ŋ ɡʱ
 सङ्घका	s a ng gh a k a:	s ə ŋ ɡʱ ə k aː
-सङ्घको	s a ng gh a k o	s ə ŋ ɡʱ ə k o
+सङ्घको	s a ng gh k o	s ə ŋ ɡʱ ə k o
 सङ्घद्वारा	s a ng gh d w a: r a:	s ə ŋ ɡʱ ə d̪ w aː r aː
-सङ्घमा	s a ng gh a m a:	s ə ŋ ɡʱ ə m aː
+सङ्घमा	s a ng gh m a:	s ə ŋ ɡʱ ə m aː
 सङ्घर्ष	s a ng gh a r s a	s ə ŋ ɡʱ ə r s ə
 सङ्घर्षपूर्ण	s a ng gh a r s a p u r N a	s ə ŋ ɡʱ ə r s ə p u r ɳ ə
 सङ्घर्षमय	s a ng gh a r s a m a y a	s ə ŋ ɡʱ ə r s ə m ə j ə
@@ -41307,7 +41307,7 @@ word	phones	ipa
 सप्रेम	s a p r e m	s ə p r e m
 सप्लाइ	s a p l a: i	s ə p l aː i
 सप्लायर्स	s a p l a: i r s	s ə p l aː i r s
-सप्लायर्सले	s a p l a: y a r s a l e	s ə p l aː j ə r s ə l e
+सप्लायर्सले	s a p l a: i r s l e	s ə p l aː j ə r s ə l e
 सप्लार्यसले	s a p l a: r y a s l e	s ə p l aː r j ə s l e
 सप्लिमेन्ट	s a p l i m e n T	s ə p l i m e n ʈ ə
 सफर	s a ph a r	s ə pʰ ə r
@@ -41328,7 +41328,7 @@ word	phones	ipa
 सफ्टवेयर	s a ph T w e r	s ə pʰ ʈ w e r
 सफ्टेक	s a ph T e k	s ə pʰ ʈ e k
 सब	s a b	s ə b
-सबजना	s a b a j a n a:	s ə b ə dʒ ə n aː
+सबजना	s a b j a n a:	s ə b ə dʒ ə n aː
 सबथोक	s a b a th o k	s ə b ə t̪ʰ o k
 सबनम	s a b a n a m	s ə b ə n ə m
 सबभन्दा	s a b bh a n d a:	s ə b bʱ ə n d̪ aː
@@ -41364,7 +41364,7 @@ word	phones	ipa
 सभाखोला	s a bh a: kh o l a:	s ə bʱ aː kʰ o l aː
 सभागृह	s a bh a: g ri h	s ə bʱ aː ɡ ri ɦ
 सभाध्यक्ष	s a bh a: dh y a k ch y a	s ə bʱ aː d̪ʱ j ə k tʃʰ j ə
-सभाध्यक्षता	s a bh a: dh y a k ch y a t a:	s ə bʱ aː d̪ʱ j ə k tʃʰ j ə t̪ aː
+सभाध्यक्षता	s a bh a: dh y a ch y a t a:	s ə bʱ aː d̪ʱ j ə k tʃʰ j ə t̪ aː
 सभापतित्व	s a bh a: p a t i t w a	s ə bʱ aː p ə t̪ i t̪ w ə
 सभामुख	s a bh a: m u kh	s ə bʱ aː m u kʰ
 सभास	s a bh a: s	s ə bʱ aː s
@@ -41386,7 +41386,7 @@ word	phones	ipa
 समकालीनता	s a m a k a: l i n t a:	s ə m ə k aː l i n t̪ aː
 समको	s a m k o	s ə m k o
 समकोण	s a m a k o N	s ə m ə k o ɳ
-समक्ष	s a m a k ch y a	s ə m ə k tʃʰ j ə
+समक्ष	s a m a ch y a	s ə m ə k tʃʰ j ə
 समग्र	s a m a g r a	s ə m ə ɡ r ə
 समग्रता	s a m a g r a t a:	s ə m ə ɡ r ə t̪ aː
 समझ	s a m a jh	s ə m ə dʒʱ
@@ -41490,14 +41490,14 @@ word	phones	ipa
 समाजमा	s a m a: j m a:	s ə m aː dʒ m aː
 समाजले	s a m a: j l e	s ə m aː dʒ l e
 समाजवाद	s a m a: j b a: d	s ə m aː dʒ b aː d̪
-समाजवादमा	s a m a: j a b a: d m a:	s ə m aː dʒ ə b aː d̪ m aː
+समाजवादमा	s a m a: j b a: d m a:	s ə m aː dʒ ə b aː d̪ m aː
 समाजवादी	s a m a: j b a: d i	s ə m aː dʒ b aː d̪ i
 समाजशास्त्र	s a m a: j a s a: s t r a	s ə m aː dʒ ə s aː s t̪ r ə
 समाजशास्त्रमा	s a m a: j a s a: s t r a m a:	s ə m aː dʒ ə s aː s t̪ r ə m aː
 समाजशास्त्रीय	s a m a: j a s a: s t r i y a	s ə m aː dʒ ə s aː s t̪ r i j ə
 समाजसुधारक	s a m a: j a s u dh a: r a k	s ə m aː dʒ ə s u d̪ʱ aː r ə k
 समाजसेवा	s a m a: j s e w a:	s ə m aː dʒ s e w aː
-समाजसेवामा	s a m a: j a s e b a: m a:	s ə m aː dʒ ə s e b aː m aː
+समाजसेवामा	s a m a: j s e w a: m a:	s ə m aː dʒ ə s e b aː m aː
 समात	s a m a: t	s ə m aː t̪
 समातिँदा	s a m a: t i~ d a:	s ə m aː t̪ ĩ d̪ aː
 समातिन	s a m a: t i n	s ə m aː t̪ i n
@@ -41572,7 +41572,7 @@ word	phones	ipa
 समिरा	s a m i r a:	s ə m i r aː
 समिश्रण	s a m i s r a N	s ə m i s r ə ɳ
 समीकरण	s a m i k a r a N	s ə m i k ə r ə ɳ
-समीक्षक	s a m i k ch y a k	s ə m i k tʃʰ j ə k
+समीक्षक	s a m i ch y a k	s ə m i tʃʰ j ə k
 समीक्षा	s a m i k ch y a:	s ə m i k tʃʰ j aː
 समीक्षात्मक	s a m i k ch a: t m a k	s ə m i k tʃʰ aː t̪ m ə k
 समीप	s a m i p	s ə m i p
@@ -41580,11 +41580,11 @@ word	phones	ipa
 समुचित	s a m u c i t	s ə m u tʃ i t̪
 समुच्चय	s a m u c c a y	s ə m u tʃ tʃ ə j
 समुदाय	s a m u d a: y a	s ə m u d̪ aː j ə
-समुदायका	s a m u d a: y k a:	s ə m u d̪ aː j k aː
+समुदायका	s a m u d a: y a k a:	s ə m u d̪ aː j k aː
 समुदायकै	s a m u d a: y k ai	s ə m u d̪ aː j k aɪ
 समुदायगत	s a m u d a: y a g a t	s ə m u d̪ aː j ə ɡ ə t̪
 समुदायभन्दा	s a m u d a: y bh a n d a:	s ə m u d̪ aː j bʱ ə n d̪ aː
-समुदायमा	s a m u d a: y m a:	s ə m u d̪ aː j m aː
+समुदायमा	s a m u d a: y a m a:	s ə m u d̪ aː j m aː
 समुदायमाझ	s a m u d a: y a m a: jh	s ə m u d̪ aː j ə m aː dʒʱ
 समुदायस्तर	s a m u d a: y s t a r	s ə m u d̪ aː j s t̪ ə r
 समुदायहरू	s a m u d a: y h a r u	s ə m u d̪ aː j ɦ ə r u
@@ -41642,7 +41642,7 @@ word	phones	ipa
 सम्झनायोग्य	s a m jh a n a: y o g y a	s ə m dʒʱ ə n aː j o ɡ j ə
 सम्झनास्वरूप	s a m jh a n a: s w a r u p	s ə m dʒʱ ə n aː s w ə r u p
 सम्झनुपर्छ	s a m jh a n u p a r ch a	s ə m dʒʱ ə n u p ə r tʃʰ ə
-सम्झनुपर्दछ	s a m jh a n u p a r d a ch a	s ə m dʒʱ ə n u p ə r d̪ ə tʃʰ
+सम्झनुपर्दछ	s a m jh n u p a r d a ch a	s ə m dʒʱ ə n u p ə r d̪ ə tʃʰ
 सम्झनुपर्ने	s a m jh a n u p a r n e	s ə m dʒʱ ə n u p ə r n e
 सम्झनुभए	s a m jh a n u bh a e	s ə m dʒʱ ə n u bʱ ə e
 सम्झनुभयो	s a m jh a n u bh a y o	s ə m dʒʱ ə n u bʱ ə j o
@@ -41744,7 +41744,7 @@ word	phones	ipa
 सम्पर्कमा	s a m p a r k a m a:	s ə m p ə r k ə m aː
 सम्पर्कविहीन	s a m p a r k a b i h i n	s ə m p ə r k ə b i ɦ i n
 सम्पादक	s a m p a: d a k	s ə m p aː d̪ ə k
-सम्पादकत्व	s a m p a: d a k a t w a	s ə m p aː d̪ ə k ə t̪ w ə
+सम्पादकत्व	s a m p a: d a k t w a	s ə m p aː d̪ ə k ə t̪ w ə
 सम्पादकीय	s a m p a: d a k i y a	s ə m p aː d̪ ə k i j ə
 सम्पादन	s a m p a: d a n	s ə m p aː d̪ ə n
 सम्पादित	s a m p a: d i t	s ə m p aː d̪ i t̪
@@ -41757,7 +41757,7 @@ word	phones	ipa
 सम्प्रदाय	s a m p r a d a: y	s ə m p r ə d̪ aː j
 सम्प्रदायसँग	s a m p r a d a: y s a~ g a	s ə m p r ə d̪ aː j s ã ɡ ə
 सम्प्रभुता	s a m p r a bh u t a:	s ə m p r ə bʱ u t̪ aː
-सम्प्रादाय	s a m p r a: d a: y	s ə m p r aː d̪ aː j
+सम्प्रादाय	s a m p r a: d a: y a	s ə m p r aː d̪ aː j
 सम्प्रेषण	s a m p r e s a N	s ə m p r e s ə ɳ
 सम्प्रेषित	s a m p r e s i t	s ə m p r e s i t̪
 सम्बद्ध	s a m b a d dh a	s ə m b ə d̪ d̪ʱ ə
@@ -41805,7 +41805,7 @@ word	phones	ipa
 सम्मानजनक	s a m m a: n j a n a k	s ə m m aː n dʒ ə n ə k
 सम्माननीय	s a m m a: n a n i y a	s ə m m aː n ə n i j ə
 सम्मानपत्र	s a m m a: n p a t r a	s ə m m aː n p ə t̪ r ə
-सम्मानपत्रमा	s a m m a: n a p a t r a m a:	s ə m m aː n ə p ə t̪ r ə m aː
+सम्मानपत्रमा	s a m m a: n p a t r a m a:	s ə m m aː n ə p ə t̪ r ə m aː
 सम्मानपूर्ण	s a m m a: n a p u r N a	s ə m m aː n ə p u r ɳ ə
 सम्मानपूर्वक	s a m m a: n p u r b a k	s ə m m aː n p u r b ə k
 सम्मानयोग्य	s a m m a: n a y o g y a	s ə m m aː n ə j o ɡ j ə
@@ -41825,7 +41825,7 @@ word	phones	ipa
 सम्मेलनलगत्तै	s a m m e l a n a l a g a t t ai	s ə m m e l ə n ə l ə ɡ ə t̪ t̪ aɪ
 सम्मेलनसम्म	s a m m e l a n s a m m a	s ə m m e l ə n s ə m m ə
 सम्मेलनस्थल	s a m m e l a n s th a l	s ə m m e l ə n s t̪ʰ ə l
-सम्मेलनै	s a m m e l a n ai	s ə m m e l ə n aɪ
+सम्मेलनै	s a m m e l n ai	s ə m m e l ə n aɪ
 सम्मेलित	s a m m e l i t	s ə m m e l i t̪
 सम्मोहक	s a m m o h a k	s ə m m o ɦ ə k
 सम्मोहन	s a m m o h a n	s ə m m o ɦ ə n
@@ -41888,7 +41888,7 @@ word	phones	ipa
 सयौँ	s a y au~	s ə j aʊ̃
 सर	s a r	s ə r
 सरकार	s a r k a: r	s ə r k aː r
-सरकारका	s a r a k a: r k a:	s ə r ə k aː r k aː
+सरकारका	s a r k a: r k a:	s ə r ə k aː r k aː
 सरकारचाहिँ	s a r a k a: r a c a: h i~	s ə r ə k aː r ə tʃ aː ɦ ĩ
 सरकारद्वारा	s a r k a: r a d w a: r a:	s ə r ə k aː r d̪ w aː r aː
 सरकारनै	s a r a k a: r a n ai	s ə r ə k aː r ə n aɪ
@@ -41900,7 +41900,7 @@ word	phones	ipa
 सरकारहरूले	s a r a k a: r a h a r u l e	s ə r ə k aː r ə ɦ ə r u l e
 सरकारी	s a r k a: r i	s ə r k aː r i
 सरकारीकरण	s a r a k a: r i k a r a N	s ə r ə k aː r i k ə r ə ɳ
-सरकारीस्तर	s a r a k a: r i s t a r	s ə r ə k aː r i s t̪ ə r
+सरकारीस्तर	s a r k a: r i s t a r	s ə r ə k aː r i s t̪ ə r
 सरकारै	s a r a k a: r ai	s ə r ə k aː r aɪ
 सरक्क	s a r a k k a	s ə r ə k k ə
 सरगम	s a r a g a m	s ə r ə ɡ ə m
@@ -41935,7 +41935,7 @@ word	phones	ipa
 सरह	s a r a h	s ə r ə ɦ
 सरहद	s a r a h a d	s ə r ə ɦ ə d̪
 सरहनै	s a r a h a n ai	s ə r ə ɦ ə n aɪ
-सरहै	s a r a h ai	s ə r ə ɦ aɪ
+सरहै	s a r h ai	s ə r ə ɦ aɪ
 सरा	s a r a:	s ə r aː
 सराइ	s a r a: i	s ə r aː i
 सराङकोट	s a r a: ng a k o T	s ə r aː ŋ ə k o ʈ
@@ -41968,7 +41968,7 @@ word	phones	ipa
 सरीसृप	s a r i s ri p	s ə r i s ri p
 सरुभक्त	s a r u bh a k t a	s ə r u bʱ ə k t̪ ə
 सरुवा	s a r u w a:	s ə r u w aː
-सरुवारोग	s a r u b a: r o g	s ə r u b aː r o ɡ
+सरुवारोग	s a r u w a: r o g	s ə r u b aː r o ɡ
 सरे	s a r e	s ə r e
 सरेको	s a r e k o	s ə r e k o
 सरेछ	s a r e ch a	s ə r e tʃʰ
@@ -42173,7 +42173,7 @@ word	phones	ipa
 सलमानभन्दा	s a l a m a: n bh a n d a:	s ə l ə m aː n bʱ ə n d̪ aː
 सलल	s a l a l	s ə l ə l
 सललल	s a l a l a l	s ə l ə l ə l
-सलसल	s a l a s a l	s ə l ə s ə l
+सलसल	s a l s a l	s ə l ə s ə l
 सलह	s a l a h	s ə l ə ɦ
 सलहेस	s a l a h e s	s ə l ə ɦ e s
 सलाइ	s a l a: i	s ə l aː i
@@ -42211,7 +42211,7 @@ word	phones	ipa
 सल्टाउने	s a l T a: u n e	s ə l ʈ aː u n e
 सल्टिने	s a l T i n e	s ə l ʈ i n e
 सल्टिन्छ	s a l T i n ch a	s ə l ʈ i n tʃʰ ə
-सल्ट्याउन	s a l T y a: u n	s ə l ʈ j aː u n
+सल्ट्याउन	s a l T y a: u n a	s ə l ʈ j aː u n
 सल्ट्याएर	s a l T y a: e r	s ə l ʈ j aː e r
 सल्फर	s a l ph a r	s ə l pʰ ə r
 सल्फा	s a l ph a:	s ə l pʰ aː
@@ -42289,9 +42289,9 @@ word	phones	ipa
 सहँदा	s a h a~ d a:	s ə ɦ ã d̪ aː
 सहँदै	s a h a~ d ai	s ə ɦ ã d̪ aɪ
 सहँदैन	s a h a~ d ai n a	s ə ɦ ã d̪ aɪ n
-सहअध्यक्ष	s a h a a dh y a k ch y a	s ə ɦ ə ə d̪ʱ j ə k tʃʰ j ə
-सहअभिनेता	s a h a a bh i n e t a:	s ə ɦ ə ə bʱ i n e t̪ aː
-सहअस्तित्व	s a h a s t i t w a	s ə ɦ ə s t̪ i t̪ w ə
+सहअध्यक्ष	s a h a a dh y a ch y a	s ə ɦ ə ə d̪ʱ j ə tʃʰ j ə
+सहअभिनेता	s a h a bh i n e t a:	s ə ɦ ə ə bʱ i n e t̪ aː
+सहअस्तित्व	s a h a a s t i t w a	s ə ɦ ə ə s t̪ i t̪ w ə
 सहआयोजक	s a h a a: y o j a k	s ə ɦ ə aː j o dʒ ə k
 सहआयोजना	s a h a: y o j a n a:	s ə ɦ ə aː j o dʒ ə n aː
 सहइन्चार्ज	s a h a i n c a: r j a	s ə ɦ ə i n tʃ aː r dʒ ə
@@ -42521,7 +42521,7 @@ word	phones	ipa
 साइकलवोमेन	s a: i k a l a b o m e n	s aː i k ə l ə b o m e n
 साइकलिस्ट	s a: i k a l i s T a	s aː i k ə l i s ʈ ə
 साइकियाट्रिक	s a: i k i y a: T r i k	s aː i k i j aː ʈ r i k
-साइकियाट्रिस्ट	s a: i k i y a: T r i s T a	s aː i k i j aː ʈ r i s ʈ ə
+साइकियाट्रिस्ट	s a: i k i y a: T r i s T	s aː i k i j aː ʈ r i s ʈ ə
 साइकिल	s a: i k i l	s aː i k i l
 साइकोटिक	s a: i k o T i k	s aː i k o ʈ i k
 साइकोलोजिक	s a: i k o l o j i k	s aː i k o l o dʒ i k
@@ -42542,7 +42542,7 @@ word	phones	ipa
 साइट्स	s a: i T s	s aː i ʈ s ə
 साइड	s a: i D	s aː i ɖ
 साइडइफेक्ट	s a: i D i ph e k T	s aː i ɖ ə i pʰ e k ʈ ə
-साइडलाइट	s a: i D a l a: i T	s aː i ɖ ə l aː i ʈ
+साइडलाइट	s a: i D l a: i T	s aː i ɖ ə l aː i ʈ
 साइत	s a: i t	s aː i t̪
 साइन	s a: i n	s aː i n
 साइनअप	s a: i n a a p	s aː i n ə ə p
@@ -42584,7 +42584,7 @@ word	phones	ipa
 साउदले	s a: u d l e	s aː u d̪ l e
 साउदी	s a: u d i	s aː u d̪ i
 साउन	s a: u n	s aː u n
-साउनभित्रै	s a: u n a bh i t r ai	s aː u n ə bʱ i t̪ r aɪ
+साउनभित्रै	s a: u n bh i t r ai	s aː u n ə bʱ i t̪ r aɪ
 साउने	s a: u n e	s aː u n e
 साउन्ड	s a: u n D	s aː u n ɖ ə
 साओ	s a: o	s aː o
@@ -42600,7 +42600,7 @@ word	phones	ipa
 साक्रामेन्टो	s a: k r a: m e n T o	s aː k r aː m e n ʈ o
 साक्षत	s a: k ch y a t	s aː k tʃʰ j ə t̪
 साक्षर	s a: k ch y a r	s aː k tʃʰ j ə r
-साक्षरता	s a: k ch y a r t a:	s aː k tʃʰ j ə r t̪ aː
+साक्षरता	s a: ch y a r t a:	s aː tʃʰ j ə r t̪ aː
 साक्षात्	s a: k ch a: t	s aː k tʃʰ aː t̪
 साक्षात्कार	s a: k ch a: t k a: r	s aː k tʃʰ aː t̪ k aː r
 साक्ष्य	s a: k ch y a y a	s aː k tʃʰ j ə j ə
@@ -42684,7 +42684,7 @@ word	phones	ipa
 सात	s a: t	s aː t̪
 सातआठ	s a: t a a: Th	s aː t̪ ə aː ʈʰ
 सातओटा	s a: t a o T a:	s aː t̪ ə o ʈ aː
-सातकन्या	s a: t a k a n y a:	s aː t̪ ə k ə n j aː
+सातकन्या	s a: t k a n y a:	s aː t̪ ə k ə n j aː
 सातकुने	s a: t a k u n e	s aː t̪ ə k u n e
 सातगाउँ	s a: t a g a: u~	s aː t̪ ə ɡ aː ũ
 सातजना	s a: t a j a n a:	s aː t̪ ə dʒ ə n aː
@@ -42702,7 +42702,7 @@ word	phones	ipa
 सातलाख	s a: t a l a: kh	s aː t̪ ə l aː kʰ
 सातवटा	s a: t a b a T a:	s aː t̪ ə b ə ʈ aː
 सातवटै	s a: t a b a T ai	s aː t̪ ə b ə ʈ aɪ
-सातवर्ष	s a: t a b a r s a	s aː t̪ ə b ə r s ə
+सातवर्ष	s a: t b a r s a	s aː t̪ ə b ə r s ə
 सातसमुद्र	s a: t a s a m u d r a	s aː t̪ ə s ə m u d̪ r ə
 सातसय	s a: t a s a y	s aː t̪ ə s ə j
 सातसूत्रीय	s a: t a s u t r i y a	s aː t̪ ə s u t̪ r i j ə
@@ -42754,7 +42754,7 @@ word	phones	ipa
 साधारणतया	s a: dh a: r a N a t a y a:	s aː d̪ʱ aː r ə ɳ ə t̪ ə j aː
 साधारणपना	s a: dh a: r a N a p a n a:	s aː d̪ʱ aː r ə ɳ ə p ə n aː
 साधारणसभा	s a: dh a: r a N s a bh a:	s aː d̪ʱ aː r ə ɳ s ə bʱ aː
-साधारणीकरण	s a: dh a: r a N i k a r a N	s aː d̪ʱ aː r ə ɳ i k ə r ə ɳ
+साधारणीकरण	s a: dh a: r N i k a r a N	s aː d̪ʱ aː r ə ɳ i k ə r ə ɳ
 साधारणीकृत	s a: dh a: r a N i k ri t	s aː d̪ʱ aː r ə ɳ i k ri t̪
 साधुबाबा	s a: dh u b a: b a:	s aː d̪ʱ u b aː b aː
 साधुराम	s a: dh u r a: m	s aː d̪ʱ u r aː m
@@ -42929,7 +42929,7 @@ word	phones	ipa
 सारपूर्ण	s a: r a p u r N a	s aː r ə p u r ɳ ə
 सारभूत	s a: r a bh u t	s aː r ə bʱ u t̪
 सारस	s a: r a s	s aː r ə s
-सारसंक्षेप	s a: r a s a ng k ch y e p	s aː r ə s ə ŋ k tʃʰ e p
+सारसंक्षेप	s a: r a s a ng ch e p	s aː r ə s ə ŋ k tʃʰ e p
 सारस्वत	s a: r a s w a t	s aː r ə s w ə t̪
 सारा	s a: r a:	s aː r aː
 सारांश	s a: r a: m s a	s aː r aː m s ə
@@ -43131,7 +43131,7 @@ word	phones	ipa
 सिकाइ	s i k a: i	s i k aː i
 सिकाइँदैन	s i k a: i~ d ai n a	s i k aː ĩ d̪ aɪ n
 सिकाइँदो	s i k a: i~ d o	s i k aː ĩ d̪ o
-सिकाइए	s i k a: i y e	s i k aː i e
+सिकाइए	s i k a: i e	s i k aː i e
 सिकाइदिनुपर्छ	s i k a: i d i n u p a r ch a	s i k aː i d̪ i n u p ə r tʃʰ ə
 सिकाइदिनुहोला	s i k a: i d i n u h o l a:	s i k aː i d̪ i n u ɦ o l aː
 सिकाइदिने	s i k a: i d i n e	s i k aː i d̪ i n e
@@ -43259,13 +43259,13 @@ word	phones	ipa
 सिग्मा	s i g m a:	s i ɡ m aː
 सिग्रेट	s i g r e T	s i ɡ r e ʈ
 सिङ	s i ng	s i ŋ
-सिङगापुर	s i ng a g a: p u r	s i ŋ ə ɡ aː p u r
+सिङगापुर	s i ng g a: p u r	s i ŋ ə ɡ aː p u r
 सिङ्कहोल	s i ng k a h o l	s i ŋ k ə ɦ o l
 सिङ्खडा	s i ng kh a D a:	s i ŋ kʰ ə ɖ aː
 सिङ्गमर्मर	s i ng g a m a r m a r	s i ŋ ɡ ə m ə r m ə r
 सिङ्गर	s i ng g a r	s i ŋ ɡ ə r
 सिङ्गल	s i ng g a l	s i ŋ ɡ ə l
-सिङ्गल्स	s i ng g a l s a	s i ŋ ɡ ə l s ə
+सिङ्गल्स	s i ng g a l s	s i ŋ ɡ ə l s ə
 सिङ्गापुर	s i ng g a: p u r	s i ŋ ɡ aː p u r
 सिङ्गार्ने	s i ng g a: r n e	s i ŋ ɡ aː r n e
 सिङ्गिङ	s i ng g i ng	s i ŋ ɡ i ŋ
@@ -43278,7 +43278,7 @@ word	phones	ipa
 सिच्युङ	s i c y u ng	s i tʃ j u ŋ
 सिज	s i j	s i dʒ
 सिजन	s i j a n	s i dʒ ə n
-सिजनल	s i j a n a l	s i dʒ ə n ə l
+सिजनल	s i j n a l	s i dʒ ə n ə l
 सिजनिङ	s i j a n i ng	s i dʒ ə n i ŋ
 सिजनेवल	s i j a n e b a l	s i dʒ ə n e b ə l
 सिजन्स	s i j a n s a	s i dʒ ə n s ə
@@ -43417,7 +43417,7 @@ word	phones	ipa
 सिन्का	s i n k a:	s i n k aː
 सिन्जो	s i n j o	s i n dʒ o
 सिन्डिकेट	s i n D i k e T	s i n ɖ i k e ʈ
-सिन्ड्रम	s i n D a r a m	s i n ɖ ə r ə m
+सिन्ड्रम	s i n D r a m	s i n ɖ ə r ə m
 सिन्ड्रोम	s i n D a r o m	s i n ɖ ə r o m
 सिन्थेटिक	s i n th e T i k	s i n t̪ʰ e ʈ i k
 सिन्थेसाइजर	s i n th e s a: i j a r	s i n t̪ʰ e s aː i dʒ ə r
@@ -43464,14 +43464,14 @@ word	phones	ipa
 सिमकार्ड	s i m k a: r D	s i m ə k aː r ɖ ə
 सिमकोट	s i m a k o T	s i m ə k o ʈ
 सिमन	s i m a n	s i m ə n
-सिमन्स	s i m a n s a	s i m ə n s ə
+सिमन्स	s i m a n s	s i m ə n s ə
 सिमरा	s i m a r a:	s i m ə r aː
 सिमरास्थित	s i m a r a: s th i t	s i m ə r aː s t̪ʰ i t̪
 सिमरिया	s i m a r i y a:	s i m ə r i j aː
-सिमरौनगढ	s i m a r au n a g a Dh	s i m ə r aʊ n ə ɡ ə ɖʱ
+सिमरौनगढ	s i m a r au n g a Dh	s i m ə r aʊ n ə ɡ ə ɖʱ
 सिमल	s i m a l	s i m ə l
 सिमलकोट	s i m a l a k o T	s i m ə l ə k o ʈ
-सिमलचौर	s i m a l a c au r	s i m ə l ə tʃ aʊ r
+सिमलचौर	s i m a l c au r	s i m ə l ə tʃ aʊ r
 सिमलडाँडा	s i m a l a D a:~ D a:	s i m ə l ə ɖ ãː ɖ aː
 सिमलधारा	s i m a l a dh a: r a:	s i m ə l ə d̪ʱ aː r aː
 सिमला	s i m a l a:	s i m ə l aː
@@ -43504,7 +43504,7 @@ word	phones	ipa
 सिम्पसन्स	s i m p a s a n s a	s i m p ə s ə n s ə
 सिम्पोजियम	s i m p o j i y a m	s i m p o dʒ i j ə m
 सिम्प्लिफाई	s i m p l i ph a: i	s i m p l i pʰ aː i
-सिम्प्लेक्स	s i m p l e k s a	s i m p l e k s ə
+सिम्प्लेक्स	s i m p l e k s	s i m p l e k s ə
 सिम्बिडियम	s i m b i D i y a m	s i m b i ɖ i j ə m
 सिम्बोल	s i m b o l	s i m b o l
 सिम्बोलिक	s i m b o l i k	s i m b o l i k
@@ -43572,7 +43572,7 @@ word	phones	ipa
 सिर्जित	s i r j i t	s i r dʒ i t̪
 सिर्जे	s i r j e	s i r dʒ e
 सिर्दिबास	s i r d i b a: s	s i r d̪ i b aː s
-सिर्दिवास	s i r d i b a: s	s i r d̪ i b aː s
+सिर्दिवास	s i r d i w a: s	s i r d̪ i b aː s
 सिर्फ	s i r ph a	s i r pʰ ə
 सिर्सिया	s i r s i y a:	s i r s i j aː
 सिर्से	s i r s e	s i r s e
@@ -43944,7 +43944,7 @@ word	phones	ipa
 सुदुरपश्चिम	s u d u r p a s c i m	s u d̪ u r p ə s tʃ i m
 सुदूर	s u d u r	s u d̪ u r
 सुदूरपश्चिम	s u d u r p a s c i m	s u d̪ u r p ə s tʃ i m
-सुदूरपश्चिमका	s u d u r a p a s c i m k a:	s u d̪ u r ə p ə s tʃ i m k aː
+सुदूरपश्चिमका	s u d u r p a s c i m k a:	s u d̪ u r ə p ə s tʃ i m k aː
 सुदूरपश्चिमाञ्चल	s u d u r a p a s c i m a: n c a l	s u d̪ u r ə p ə s tʃ i m aː n tʃ ə l
 सुदृढ	s u d ri Dh	s u d̪ ri ɖʱ
 सुदृढीकरण	s u d ri Dh i k a r a N	s u d̪ ri ɖʱ i k ə r ə ɳ
@@ -43984,7 +43984,7 @@ word	phones	ipa
 सुधो	s u dh o	s u d̪ʱ o
 सुध्र	s u dh r a	s u d̪ʱ r ə
 सुध्रन	s u dh r a n	s u d̪ʱ r ə n
-सुध्रने	s u dh r a n e	s u d̪ʱ r ə n e
+सुध्रने	s u dh r n e	s u d̪ʱ r ə n e
 सुध्रनेछ	s u dh r a n e ch a	s u d̪ʱ r ə n e tʃʰ
 सुध्रन्छ	s u dh r a n ch a	s u d̪ʱ r ə n tʃʰ ə
 सुध्रिदैन	s u dh r i d ai n a	s u d̪ʱ r i d̪ aɪ n
@@ -44006,14 +44006,14 @@ word	phones	ipa
 सुनगिद्ध	s u n g i d dh a	s u n ɡ i d̪ d̪ʱ ə
 सुनचरी	s u n a c a r i	s u n ə tʃ ə r i
 सुनजडित	s u n a j a D i t	s u n ə dʒ ə ɖ i t̪
-सुनदह	s u n a d a h	s u n ə d̪ ə ɦ
+सुनदह	s u n d a h	s u n ə d̪ ə ɦ
 सुनधारा	s u n a dh a: r a:	s u n ə d̪ʱ aː r aː
 सुनन्दा	s u n a n d a:	s u n ə n d̪ aː
 सुनभन्दा	s u n bh a n d a:	s u n bʱ ə n d̪ aː
 सुनमाया	s u n a m a: y a:	s u n ə m aː j aː
 सुनवल	s u n a w a l	s u n ə b ə l
 सुनवाइ	s u n a w a: i	s u n ə b aː i
-सुनसरीमा	s u n a s a r i m a:	s u n ə s ə r i m aː
+सुनसरीमा	s u n s a r i m a:	s u n ə s ə r i m aː
 सुनसान	s u n a s a: n	s u n ə s aː n
 सुनसेरा	s u n a s e r a:	s u n ə s e r aː
 सुना	s u n a:	s u n aː
@@ -44332,11 +44332,11 @@ word	phones	ipa
 सुरक्षाफौज	s u r a k ch a: ph au j	s u r ə k tʃʰ aː pʰ aʊ dʒ
 सुरक्षाबल	s u r a k ch y a: b a l	s u r ə k tʃʰ aː b ə l
 सुरक्षाभत्ता	s u r a k ch a: bh a t t a:	s u r ə k tʃʰ aː bʱ ə t̪ t̪ aː
-सुरक्षामा	s u r a k ch a: m a:	s u r ə k tʃʰ aː m aː
+सुरक्षामा	s u r a k ch y a: m a:	s u r ə k tʃʰ aː m aː
 सुरक्षार्थ	s u r a k ch a: r th a	s u r ə k tʃʰ aː r t̪ʰ ə
 सुरक्षाविज्ञ	s u r a k ch a: b i g y a	s u r ə k tʃʰ aː b i ɡ j ə
 सुरक्षासम्बद्ध	s u r a k ch a: s a m b a d dh a	s u r ə k tʃʰ aː s ə m b ə d̪ d̪ʱ ə
-सुरक्षित	s u r a k ch y i t	s u r ə k tʃʰ j i t̪
+सुरक्षित	s u r a ch i t	s u r ə tʃʰ i t̪
 सुरज	s u r a j	s u r ə dʒ
 सुरजकुमार	s u r a j k u m a: r	s u r ə dʒ k u m aː r
 सुरजप्रसाद	s u r a j p r a s a: d	s u r ə dʒ p r ə s aː d̪
@@ -44346,7 +44346,7 @@ word	phones	ipa
 सुरतगढ	s u r a t a g a Dh	s u r ə t̪ ə ɡ ə ɖʱ
 सुरतगढका	s u r a t a g a Dh k a:	s u r ə t̪ ə ɡ ə ɖʱ k aː
 सुरतबहादुर	s u r a t b a h a: d u r	s u r ə t̪ b ə ɦ aː d̪ u r
-सुरदास	s u r a d a: s	s u r ə d̪ aː s
+सुरदास	s u r d a: s	s u r ə d̪ aː s
 सुरन्दास	s u r a n d a: s	s u r ə n d̪ aː s
 सुरप्रताप	s u r a p r a t a: p	s u r ə p r ə t̪ aː p
 सुरबाजा	s u r a b a: j a:	s u r ə b aː dʒ aː
@@ -44383,8 +44383,8 @@ word	phones	ipa
 सुरुवा	s u r u w a:	s u r u b aː
 सुरुवात	s u r u w a: t	s u r u w aː t̪
 सुरुवातकर्ता	s u r u b a: t k a r t a:	s u r u b aː t̪ k ə r t̪ aː
-सुरुवातका	s u r u b a: t k a:	s u r u b aː t̪ k aː
-सुरुवातदेखि	s u r u b a: t d e kh i	s u r u b aː t̪ d̪ e kʰ i
+सुरुवातका	s u r u w a: t k a:	s u r u b aː t̪ k aː
+सुरुवातदेखि	s u r u w a: t d e kh i	s u r u b aː t̪ d̪ e kʰ i
 सुरुवातै	s u r u b a: t ai	s u r u b aː t̪ aɪ
 सुरुवाल	s u r u w a: l	s u r u b aː l
 सुरुहुने	s u r u h u n e	s u r u ɦ u n e
@@ -44503,7 +44503,7 @@ word	phones	ipa
 सुव्रत	s u b r a t	s u b r ə t̪
 सुशान्त	s u s a: n t a	s u s aː n t̪ ə
 सुशासन	s u s a: s a n	s u s aː s ə n
-सुशिक्षित	s u s i k ch i t	s u s i k tʃʰ i t̪
+सुशिक्षित	s u s i ch i t	s u s i k tʃʰ i t̪
 सुशील	s u s i l	s u s i l
 सुशीलकान्त	s u s i l a k a: n t a	s u s i l ə k aː n t̪ ə
 सुशीलकुमार	s u s i l k u m a: r	s u s i l k u m aː r
@@ -44571,9 +44571,9 @@ word	phones	ipa
 सुहायो	s u h a: y o	s u ɦ aː j o
 सुहार्तो	s u h a: r t o	s u ɦ aː r t̪ o
 सूक्त	s u k t a	s u k t̪ ə
-सूक्ष्म	s u k ch m a	s u k tʃʰ m ə
+सूक्ष्म	s u ch m a	s u k tʃʰ m ə
 सूक्ष्मता	s u k ch m a t a:	s u k tʃʰ m ə t̪ aː
-सूक्ष्मदर्शक	s u k ch m a d a r s a k	s u k tʃʰ m ə d̪ ə r s ə k
+सूक्ष्मदर्शक	s u ch m a d a r s a k	s u k tʃʰ m ə d̪ ə r s ə k
 सूक्ष्मरूप	s u k ch m a r u p	s u k tʃʰ m ə r u p
 सूक्ष्मातिसूक्ष्म	s u k ch m a: t i s u k ch m a	s u k tʃʰ m aː t̪ i s u k tʃʰ m ə
 सूचक	s u c a k	s u tʃ ə k
@@ -44652,7 +44652,7 @@ word	phones	ipa
 सेउडोकोलोमेटहरूको	s e u D o k o l o m e T a h a r u k o	s e u ɖ o k o l o m e ʈ ə ɦ ə r u k o
 सेक	s e k	s e k
 सेकम्यान	s e k a m y a: n	s e k ə m j aː n
-सेकाउन	s e k a: u n	s e k aː u n
+सेकाउन	s e k a: u n a	s e k aː u n
 सेकाउने	s e k a: u n e	s e k aː u n e
 सेकिन्छ	s e k i n ch a	s e k i n tʃʰ ə
 सेकुवा	s e k u b a:	s e k u b aː
@@ -44666,7 +44666,7 @@ word	phones	ipa
 सेक्	s e k	s e k
 सेक्टर	s e k T a r	s e k ʈ ə r
 सेक्टरल	s e k T a r a l	s e k ʈ ə r ə l
-सेक्टरवाइज	s e k T a r a b a: i j	s e k ʈ ə r ə b aː i dʒ
+सेक्टरवाइज	s e k T a r b a: i j	s e k ʈ ə r ə b aː i dʒ
 सेक्टेरा	s e k T e r a:	s e k ʈ e r aː
 सेक्दा	s e k d a:	s e k d̪ aː
 सेक्दै	s e k d ai	s e k d̪ aɪ
@@ -44692,9 +44692,9 @@ word	phones	ipa
 सेक्ससम्बन्ध	s e k s a s a m b a n dh a	s e k s ə s ə m b ə n d̪ʱ ə
 सेक्सिलो	s e k s i l o	s e k s i l o
 सेक्सुवल	s e k s u b a l	s e k s u b ə l
-सेक्सोलोजिस्ट	s e k s o l o j i s T a	s e k s o l o dʒ i s ʈ ə
+सेक्सोलोजिस्ट	s e k s o l o j i s T	s e k s o l o dʒ i s ʈ ə
 सेख	s e kh	s e kʰ
-सेगमेन्ट	s e g a m e n T	s e ɡ ə m e n ʈ ə
+सेगमेन्ट	s e g m e n T	s e ɡ ə m e n ʈ ə
 सेग्मेन्ट	s e g m e n T	s e ɡ m e n ʈ ə
 सेङ	s e ng	s e ŋ
 सेचन	s e c a n	s e tʃ ə n
@@ -44767,7 +44767,7 @@ word	phones	ipa
 सेन्ट	s e n T	s e n ʈ ə
 सेन्टअप	s e n T a a p	s e n ʈ ə ə p
 सेन्टजेभियर्स	s e n T a j e bh i y a r s	s e n ʈ ə dʒ e bʱ i j ə r s ə
-सेन्टमेरिज	s e n T a m e r i j	s e n ʈ ə m e r i dʒ
+सेन्टमेरिज	s e n T m e r i j	s e n ʈ ə m e r i dʒ
 सेन्टर	s e n T a r	s e n ʈ ə r
 सेन्टरपोइन्ट	s e n T a r a p o i n T a	s e n ʈ ə r ə p o i n ʈ ə
 सेन्टरबाट	s e n T a r b a: T a	s e n ʈ ə r b aː ʈ ə
@@ -44801,7 +44801,7 @@ word	phones	ipa
 सेप्टेम्बर	s e p T e m b a r	s e p ʈ e m b ə r
 सेप्सिस	s e p s i s	s e p s i s
 सेफ	s e ph	s e pʰ
-सेफनेट	s e ph a n e T	s e pʰ ə n e ʈ
+सेफनेट	s e ph n e T	s e pʰ ə n e ʈ
 सेफर	s e ph a r	s e pʰ ə r
 सेफर्ड	s e ph a r D	s e pʰ ə r ɖ ə
 सेफवे	s e ph a b e	s e pʰ ə b e
@@ -44836,7 +44836,7 @@ word	phones	ipa
 सेयरहोल्डर	s e y a r a h o l D a r	s e j ə r ə ɦ o l ɖ ə r
 सेयरिङ	s e y a r i ng	s e j ə r i ŋ
 सेर	s e r	s e r
-सेरमोनियल	s e r a m o n i y a l	s e r ə m o n i j ə l
+सेरमोनियल	s e r m o n i y a l	s e r ə m o n i j ə l
 सेरा	s e r a:	s e r aː
 सेराटन	s e r a: T a n	s e r aː ʈ ə n
 सेराटो	s e r a: T o	s e r aː ʈ o
@@ -44862,7 +44862,7 @@ word	phones	ipa
 सेर्पा	s e r p a:	s e r p aː
 सेल	s e l	s e l
 सेलफिस	s e l a ph i s	s e l ə pʰ i s
-सेलफोन	s e l a ph o n	s e l ə pʰ o n
+सेलफोन	s e l ph o n	s e l ə pʰ o n
 सेलब्रेट	s e l a b r e T	s e l ə b r e ʈ
 सेलमेला	s e l a m e l a:	s e l ə m e l aː
 सेलर	s e l a r	s e l ə r
@@ -44913,7 +44913,7 @@ word	phones	ipa
 सेवाइलाल	s e b a: i l a: l	s e b aː i l aː l
 सेवाकेन्द्र	s e b a: k e n d r a	s e b aː k e n d̪ r ə
 सेवाको	s e b a: k o	s e b aː k o
-सेवाक्षेत्र	s e b a: k ch e t r a	s e b aː k tʃʰ e t̪ r ə
+सेवाक्षेत्र	s e w a: k ch e t r a	s e w aː k tʃʰ e t̪ r ə
 सेवाग्राहीहरूको	s e b a: g r a: h i h a r u k o	s e b aː ɡ r aː ɦ i ɦ ə r u k o
 सेवाग्राहीहरूलाई	s e b a: g r a: h i h a r u l a: i	s e b aː ɡ r aː ɦ i ɦ ə r u l aː i
 सेवाजन्य	s e b a: j a n y a	s e b aː dʒ ə n j ə
@@ -44977,7 +44977,7 @@ word	phones	ipa
 सोख	s o kh	s o kʰ
 सोखिन	s o kh i n	s o kʰ i n
 सोच	s o c a	s o tʃ ə
-सोचअनुरूप	s o c a a n u r u p	s o tʃ ə ə n u r u p
+सोचअनुरूप	s o c a n u r u p	s o tʃ ə ə n u r u p
 सोचनीय	s o c a n i y a	s o tʃ ə n i j ə
 सोचबिचार	s o c a b i c a: r	s o tʃ ə b i tʃ aː r
 सोचमग्न	s o c a m a g n a	s o tʃ ə m ə ɡ n ə
@@ -45080,7 +45080,7 @@ word	phones	ipa
 सोझ्याउन	s o jh y a: u n	s o dʒʱ j aː u n
 सोझ्याउने	s o jh y a: u n e	s o dʒʱ j aː u n e
 सोझ्याए	s o jh y a: e	s o dʒʱ j aː e
-सोझ्याएर	s o jh y a: e r	s o dʒʱ j aː e r
+सोझ्याएर	s o jh y a: e r a	s o dʒʱ j aː e r
 सोडा	s o D a:	s o ɖ aː
 सोडियम	s o D i y a m	s o ɖ i j ə m
 सोतर	s o t a r	s o t̪ ə r
@@ -45197,7 +45197,7 @@ word	phones	ipa
 सोमप्रसाद	s o m p r a s a: d	s o m p r ə s aː d̪
 सोमबहादुर	s o m b a h a: d u r	s o m b ə ɦ aː d̪ u r
 सोमबार	s o m b a: r	s o m b aː r
-सोमबारबाट	s o m a b a: r b a: T a	s o m ə b aː r b aː ʈ ə
+सोमबारबाट	s o m b a: r b a: T a	s o m ə b aː r b aː ʈ ə
 सोमबारै	s o m a b a: r ai	s o m ə b aː r aɪ
 सोममाया	s o m a m a: y a:	s o m ə m aː j aː
 सोमरस	s o m a r a s	s o m ə r ə s
@@ -45254,7 +45254,7 @@ word	phones	ipa
 सोल्ड	s o l D	s o l ɖ ə
 सोल्मारीमा	s o l m a: r i m a:	s o l m aː r i m aː
 सोल्युसन्स	s o l y u s a n s a	s o l j u s ə n s ə
-सोल्स	s o l s a	s o l s ə
+सोल्स	s o l s	s o l s ə
 सोव	s o b	s o b
 सोवित	s o b i t	s o b i t̪
 सोविता	s o b i t a:	s o b i t̪ aː
@@ -45399,7 +45399,7 @@ word	phones	ipa
 स्कोप	s k o p	s k o p
 स्कोपको	s k o p k o	s k o p k o
 स्कोर	s k o r	s k o r
-स्कोरपियो	s k o r a p i y o	s k o r ə p i j o
+स्कोरपियो	s k o r p i y o	s k o r ə p i j o
 स्कोरबोर्ड	s k o r a b o r D a	s k o r ə b o r ɖ ə
 स्कोरर	s k o r a r	s k o r ə r
 स्क्याच	s k y a: c	s k j aː tʃ
@@ -45511,7 +45511,7 @@ word	phones	ipa
 स्टेन	s T e n	s ʈ e n
 स्टेनलेस	s T e n a l e s	s ʈ e n ə l e s
 स्टेन्ट	s T e n T	s ʈ e n ʈ ə
-स्टेन्ड	s T e n D a	s ʈ e n ɖ ə
+स्टेन्ड	s T e n D	s ʈ e n ɖ ə
 स्टेन्डर्ड	s T e n D a r D a	s ʈ e n ɖ ə r ɖ ə
 स्टेप	s T e p	s ʈ e p
 स्टेपान	s T e p a: n	s ʈ e p aː n
@@ -45526,7 +45526,7 @@ word	phones	ipa
 स्टेभेन	s T e bh e n a	s ʈ e bʱ e n
 स्टेम	s T e m	s ʈ e m
 स्टेयरिङ	s T e y a r i ng	s ʈ e j ə r i ŋ
-स्टेरिंग	s T e r i ng g	s ʈ e r i ŋ ɡ
+स्टेरिंग	s T e r i ng	s ʈ e r i ŋ ɡ
 स्टेरिङ	s T e r i ng	s ʈ e r i ŋ
 स्टेरोइड	s T e r o i D	s ʈ e r o i ɖ
 स्टेरोइडल	s T e r o i D a l	s ʈ e r o i ɖ ə l
@@ -45539,7 +45539,7 @@ word	phones	ipa
 स्टोइक	s T o i k	s ʈ o i k
 स्टोक	s T o k	s ʈ o k
 स्टोन	s T o n	s ʈ o n
-स्टोप्स	s T o p s a	s ʈ o p s ə
+स्टोप्स	s T o p s	s ʈ o p s ə
 स्टोभ	s T o bh	s ʈ o bʱ
 स्टोमाटा	s T o m a: T a:	s ʈ o m aː ʈ aː
 स्टोर	s T o r	s ʈ o r
@@ -45636,7 +45636,7 @@ word	phones	ipa
 स्थानको	s th a: n k o	s t̪ʰ aː n k o
 स्थानभन्दा	s th a: n bh a n d a:	s t̪ʰ aː n bʱ ə n d̪ aː
 स्थानमा	s th a: n m a:	s t̪ʰ aː n m aː
-स्थानविशेष	s th a: n a b i s e s	s t̪ʰ aː n ə b i s e s
+स्थानविशेष	s th a: n b i s e s	s t̪ʰ aː n ə b i s e s
 स्थानागमन	s th a: n a: g a m a n	s t̪ʰ aː n aː ɡ ə m ə n
 स्थानान्तर	s th a: n a: n t a r	s t̪ʰ aː n aː n t̪ ə r
 स्थानान्तरण	s th a: n a: n t a r a N	s t̪ʰ aː n aː n t̪ ə r ə ɳ
@@ -45839,7 +45839,7 @@ word	phones	ipa
 स्याक्ट्स	s y a: k T s a	s j aː k ʈ s ə
 स्याक्सिला	s y a: k s i l a:	s j aː k s i l aː
 स्याक्सोफोन	s y a: k s o ph o n	s j aː k s o pʰ o n
-स्याङखुदी	s y a: ng a kh u d i	s j aː ŋ ə kʰ u d̪ i
+स्याङखुदी	s y a: ng kh u d i	s j aː ŋ ə kʰ u d̪ i
 स्याङजा	s y a: ng a j a:	s j aː ŋ ə dʒ aː
 स्याङतान	s y a: ng a t a: n	s j aː ŋ ə t̪ aː n
 स्याङबोचे	s y a: ng a b o c e	s j aː ŋ ə b o tʃ e
@@ -45991,7 +45991,7 @@ word	phones	ipa
 स्वयम्भूनाथ	s w a y a m bh u n a: th	s w ə j ə m bʱ u n aː t̪ʰ
 स्वर	s w a r	s w ə r
 स्वरबद्ध	s w a r b a d dh a	s w ə r b ə d̪ d̪ʱ ə
-स्वरवर्ण	s w a r a b a r N a	s w ə r ə b ə r ɳ ə
+स्वरवर्ण	s w a r b a r N a	s w ə r ə b ə r ɳ ə
 स्वरस	s w a r a s	s w ə r ə s
 स्वरसम्राट	s w a r a s a m r a: T	s w ə r ə s ə m r aː ʈ
 स्वरा	s w a r a:	s w ə r aː
@@ -46061,7 +46061,7 @@ word	phones	ipa
 स्वादिला	s w a: d i l a:	s w aː d̪ i l aː
 स्वादिलो	s w a: d i l o	s w aː d̪ i l o
 स्वादिष्ट	s w a: d i s T a	s w aː d̪ i s ʈ ə
-स्वादिस्ट	s w a: d i s T a	s w aː d̪ i s ʈ ə
+स्वादिस्ट	s w a: d i s T	s w aː d̪ i s ʈ ə
 स्वादे	s w a: d e	s w aː d̪ e
 स्वादै	s w a: d ai	s w aː d̪ aɪ
 स्वाधीन	s w a: dh i n	s w aː d̪ʱ i n
@@ -46076,7 +46076,7 @@ word	phones	ipa
 स्वाभावै	s w a: bh a: b ai	s w aː bʱ aː b aɪ
 स्वाभिमान	s w a: bh i m a: n	s w aː bʱ i m aː n
 स्वाभिमानपूर्ण	s w a: bh i m a: n a p u r N a	s w aː bʱ i m aː n ə p u r ɳ ə
-स्वाभिमानपूर्वक	s w a: bh i m a: n a p u r b a k	s w aː bʱ i m aː n ə p u r b ə k
+स्वाभिमानपूर्वक	s w a: bh i m a: n p u r b a k	s w aː bʱ i m aː n ə p u r b ə k
 स्वाभिमानमा	s w a: bh i m a: n m a:	s w aː bʱ i m aː n m aː
 स्वामित्व	s w a: m i t w a	s w aː m i t̪ w ə
 स्वामित्वप्राप्त	s w a: m i t w a p r a: p t a	s w aː m i t̪ w ə p r aː p t̪ ə
@@ -46088,7 +46088,7 @@ word	phones	ipa
 स्वायन्त	s w a: y a n t a	s w aː j ə n t̪ ə
 स्वायर	s w a: y a r	s w aː j ə r
 स्वारको	s w a: r k o	s w aː r k o
-स्वार्ज	s w a: r j a	s w aː r dʒ ə
+स्वार्ज	s w a: r j	s w aː r dʒ ə
 स्वार्थ	s w a: r th a	s w aː r t̪ʰ ə
 स्वार्थअनुकूल	s w a: r th a a n u k u l	s w aː r t̪ʰ ə ə n u k u l
 स्वार्थनुकूल	s w a: r th a n u k u l	s w aː r t̪ʰ ə n u k u l
@@ -46096,7 +46096,7 @@ word	phones	ipa
 स्वार्थप्रेरित	s w a: r th a p r e r i t	s w aː r t̪ʰ ə p r e r i t̪
 स्वार्थबस	s w a: r th a b a s	s w aː r t̪ʰ ə b ə s
 स्वार्थभन्दा	s w a: r th a bh a n d a:	s w aː r t̪ʰ ə bʱ ə n d̪ aː
-स्वार्थरहित	s w a: r th a r h i t	s w aː r t̪ʰ ə r ə ɦ i t̪
+स्वार्थरहित	s w a: r th a r a h i t	s w aː r t̪ʰ ə r ə ɦ i t̪
 स्वार्थलिप्त	s w a: r th a l i p t a	s w aː r t̪ʰ ə l i p t̪ ə
 स्वार्थसमूह	s w a: r th a s a m u h	s w aː r t̪ʰ ə s ə m u ɦ
 स्वार्थसिद्ध	s w a: r th a s i d dh a	s w aː r t̪ʰ ə s i d̪ d̪ʱ ə
@@ -46162,13 +46162,13 @@ word	phones	ipa
 स्विजरल्याण्डमा	s w i j a r a l y a: N D a m a:	s w i dʒ ə r ə l j aː ɳ ɖ ə m aː
 स्विजरल्यान्ड	s w i j a r l y a: n D	s w i dʒ ə r ə l j aː n ɖ ə
 स्विट	s w i T	s w i ʈ
-स्विटजरल्यान्ड	s w i T a j a r a l y a: n D a	s w i ʈ ə dʒ ə r ə l j aː n ɖ ə
+स्विटजरल्यान्ड	s w i T j a r l y a: n D	s w i ʈ ə dʒ ə r ə l j aː n ɖ ə
 स्विटर	s w i T a r	s w i ʈ ə r
 स्विटस्	s w i T a s	s w i ʈ ə s
 स्विट्जरल्यान्ड	s w i T j a r l y a: n D	s w i ʈ dʒ ə r ə l j aː n ɖ ə
 स्विट्जरल्यान्डको	s w i T j a r a l y a: n D a k o	s w i ʈ dʒ ə r ə l j aː n ɖ ə k o
 स्विट्जरल्यान्डमा	s w i T j a r a l y a: n D a m a:	s w i ʈ dʒ ə r ə l j aː n ɖ ə m aː
-स्विट्स	s w i T s a	s w i ʈ s ə
+स्विट्स	s w i T s	s w i ʈ s ə
 स्विडिस	s w i D i s	s w i ɖ i s
 स्विडेन	s w i D e n	s w i ɖ e n
 स्विडेनका	s w i D e n k a:	s w i ɖ e n k aː
@@ -46245,7 +46245,7 @@ word	phones	ipa
 हकार्थे	h a k a: r th e	ɦ ə k aː r t̪ʰ e
 हकार्दै	h a k a: r d ai	ɦ ə k aː r d̪ aɪ
 हकिंग्स	h a k i ng g s a	ɦ ə k i ŋ ɡ s ə
-हकिन्स	h a k i n s a	ɦ ə k i n s ə
+हकिन्स	h a k i n s	ɦ ə k i n s ə
 हकी	h a k i	ɦ ə k i
 हग	h a g	ɦ ə ɡ
 हगिङ	h a g i ng	ɦ ə ɡ i ŋ
@@ -46257,7 +46257,7 @@ word	phones	ipa
 हग्न	h a g n a	ɦ ə ɡ n ə
 हग्ने	h a g n e	ɦ ə ɡ n e
 हङकङ	h a ng k a ng	ɦ ə ŋ k ə ŋ
-हङकङमा	h a ng a k a ng m a:	ɦ ə ŋ ə k ə ŋ m aː
+हङकङमा	h a ng k a ng m a:	ɦ ə ŋ ə k ə ŋ m aː
 हङकङस्थित	h a ng a k a ng a s th i t	ɦ ə ŋ ə k ə ŋ ə s t̪ʰ i t̪
 हङेरियन	h a ng e r i y a n	ɦ ə ŋ e r i j ə n
 हङेरीको	h a ng e r i k o	ɦ ə ŋ e r i k o
@@ -46280,7 +46280,7 @@ word	phones	ipa
 हजार	h a j a: r	ɦ ə dʒ aː r
 हजारको	h a j a: r k o	ɦ ə dʒ aː r k o
 हजारजना	h a j a: r a j a n a:	ɦ ə dʒ aː r ə dʒ ə n aː
-हजारबराबर	h a j a: r a b a r a: b a r	ɦ ə dʒ aː r ə b ə r aː b ə r
+हजारबराबर	h a j a: r b a r a: b a r	ɦ ə dʒ aː r ə b ə r aː b ə r
 हजारभन्दा	h a j a: r bh a n d a:	ɦ ə dʒ aː r bʱ ə n d̪ aː
 हजारमात्र	h a j a: r a m a: t r a	ɦ ə dʒ aː r ə m aː t̪ r ə
 हजारमात्रै	h a j a: r a m a: t r ai	ɦ ə dʒ aː r ə m aː t̪ r aɪ
@@ -46429,7 +46429,7 @@ word	phones	ipa
 हतियारजन्य	h a t i y a: r a j a n y a	ɦ ə t̪ i j aː r ə dʒ ə n j ə
 हतियारबद्ध	h a t i y a: r b a d dh a	ɦ ə t̪ i j aː r b ə d̪ d̪ʱ ə
 हतियारबन्द	h a t i y a: r a b a n d a	ɦ ə t̪ i j aː r ə b ə n d̪ ə
-हतियारयुक्त	h a t i y a: r a y u k t a	ɦ ə t̪ i j aː r ə j u k t̪ ə
+हतियारयुक्त	h a t i y a: r y u k t a	ɦ ə t̪ i j aː r ə j u k t̪ ə
 हतियारै	h a t i y a: r ai	ɦ ə t̪ i j aː r aɪ
 हतुवा	h a t u b a:	ɦ ə t̪ u b aː
 हतोत्साह	h a t o t s a: h	ɦ ə t̪ o t̪ s aː ɦ
@@ -46475,7 +46475,7 @@ word	phones	ipa
 हनिवेल	h a n i b e l	ɦ ə n i b e l
 हनुमदध्वज	h a n u m a d a dh w a j	ɦ ə n u m ə d̪ ə d̪ʱ w ə dʒ
 हनुमन्ते	h a n u m a n t e	ɦ ə n u m ə n t̪ e
-हनुमानगढ	h a n u m a: n a g a Dh	ɦ ə n u m aː n ə ɡ ə ɖʱ
+हनुमानगढ	h a n u m a: n g a Dh	ɦ ə n u m aː n ə ɡ ə ɖʱ
 हनुमानघाट	h a n u m a: n gh a: T	ɦ ə n u m aː n ɡʱ aː ʈ
 हनुमानढोका	h a n u m a: n a Dh o k a:	ɦ ə n u m aː n ə ɖʱ o k aː
 हनुमानथान	h a n u m a: n a th a: n	ɦ ə n u m aː n ə t̪ʰ aː n
@@ -46502,7 +46502,7 @@ word	phones	ipa
 हप्काइन्	h a p k a: i n	ɦ ə p k aː i n
 हप्काई	h a p k a: i	ɦ ə p k aː i
 हप्काउँथे	h a p k a: u~ th e	ɦ ə p k aː ũ t̪ʰ e
-हप्काउन	h a p k a: u n	ɦ ə p k aː u n
+हप्काउन	h a p k a: u n a	ɦ ə p k aː u n
 हप्काउने	h a p k a: u n e	ɦ ə p k aː u n e
 हप्काए	h a p k a: e	ɦ ə p k aː e
 हप्काएँ	h a p k a: e~	ɦ ə p k aː ẽ
@@ -46576,7 +46576,7 @@ word	phones	ipa
 हरसम्भव	h a r a s a m bh a b	ɦ ə r ə s ə m bʱ ə b
 हरहर	h a r h a r	ɦ ə r ɦ ə r
 हरहराउँदो	h a r a h a r a: u~ d o	ɦ ə r ə ɦ ə r aː ũ d̪ o
-हरहालत	h a r a h a: l a t	ɦ ə r ə ɦ aː l ə t̪
+हरहालत	h a r h a: l a t	ɦ ə r ə ɦ aː l ə t̪
 हरहिसाब	h a r a h i s a: b	ɦ ə r ə ɦ i s aː b
 हराइ	h a r a: i	ɦ ə r aː i
 हराइए	h a r a: i e	ɦ ə r aː i e
@@ -46719,7 +46719,7 @@ word	phones	ipa
 हर्जाना	h a r j a: n a:	ɦ ə r dʒ aː n aː
 हर्जोग	h a r j o g	ɦ ə r dʒ o ɡ
 हर्ट	h a r T	ɦ ə r ʈ ə
-हर्टअट्याक	h a r T a a T y a: k	ɦ ə r ʈ ə ə ʈ j aː k
+हर्टअट्याक	h a r T a T y a: k	ɦ ə r ʈ ə ə ʈ j aː k
 हर्ता	h a r t a:	ɦ ə r t̪ aː
 हर्ताकर्ता	h a r t a: k a r t a:	ɦ ə r t̪ aː k ə r t̪ aː
 हर्दा	h a r d a:	ɦ ə r d̪ aː
@@ -46856,7 +46856,7 @@ word	phones	ipa
 हवाईअड्डा	h a b a: i a D D a:	ɦ ə b aː i ə ɖ ɖ aː
 हवाईक्षेत्र	h a b a: i k ch e t r a	ɦ ə b aː i k tʃʰ e t̪ r ə
 हवाईजहाज	h a w a: i j a h a: j	ɦ ə b aː i dʒ ə ɦ aː dʒ
-हवाईमा	h a b a: i m a:	ɦ ə b aː i m aː
+हवाईमा	h a w a: i m a:	ɦ ə b aː i m aː
 हवाईमार्ग	h a b a: i m a: r g a	ɦ ə b aː i m aː r ɡ ə
 हवाईमार्गहरूको	h a b a: i m a: r g a h a r u k o	ɦ ə b aː i m aː r ɡ ə ɦ ə r u k o
 हवाईयात्रा	h a b a: i y a: t r a:	ɦ ə b aː i j aː t̪ r aː
@@ -46891,7 +46891,7 @@ word	phones	ipa
 हस्त	h a s t a	ɦ ə s t̪ ə
 हस्तकला	h a s t a k a l a:	ɦ ə s t̪ ə k ə l aː
 हस्तकलाजन्य	h a s t a k a l a: j a n y a	ɦ ə s t̪ ə k ə l aː dʒ ə n j ə
-हस्तक्षेप	h a s t a k ch y e p	ɦ ə s t̪ ə k tʃʰ j e p
+हस्तक्षेप	h a s t a ch e p	ɦ ə s t̪ ə tʃʰ e p
 हस्तक्षेपमुक्त	h a s t a k ch e p a m u k t a	ɦ ə s t̪ ə k tʃʰ e p ə m u k t̪ ə
 हस्तचालित	h a s t a c a: l i t	ɦ ə s t̪ ə tʃ aː l i t̪
 हस्तबहादुर	h a s t a b a h a: d u r	ɦ ə s t̪ ə b ə ɦ aː d̪ u r
@@ -46902,7 +46902,7 @@ word	phones	ipa
 हस्तलिखित	h a s t a l i kh i t	ɦ ə s t̪ ə l i kʰ i t̪
 हस्तशिल्प	h a s t a s i l p a	ɦ ə s t̪ ə s i l p ə
 हस्ता	h a s t a:	ɦ ə s t̪ aː
-हस्ताक्षर	h a s t a: k ch y a r	ɦ ə s t̪ aː k tʃʰ j ə r
+हस्ताक्षर	h a s t a: ch y a r	ɦ ə s t̪ aː tʃʰ j ə r
 हस्ताक्षरः	h a s t a: k ch y a r	ɦ ə s t̪ aː k tʃʰ j ə r
 हस्ताक्षरकर्ता	h a s t a: k ch y a r k a r t a:	ɦ ə s t̪ aː k tʃʰ j ə r k ə r t̪ aː
 हस्ताक्षरित	h a s t a: k ch y a r i t	ɦ ə s t̪ aː k tʃʰ j ə r i t̪
@@ -47035,7 +47035,7 @@ word	phones	ipa
 हाइवेज	h a: i b e j	ɦ aː i b e dʒ
 हाइव्रिड	h a: i b r i D	ɦ aː i b r i ɖ
 हाइसन्चो	h a: i s a n c o	ɦ aː i s ə n tʃ o
-हाइसेन्स	h a: i s e n s a	ɦ aː i s e n s ə
+हाइसेन्स	h a: i s e n s	ɦ aː i s e n s ə
 हाइस्कुल	h a: i s k u l	ɦ aː i s k u l
 हाइस्कूल	h a: i s k u l	ɦ aː i s k u l
 हाइस्ट्रिट	h a: i s T r i T	ɦ aː i s ʈ r i ʈ
@@ -47052,7 +47052,7 @@ word	phones	ipa
 हाउसफुल	h a: u s a ph u l	ɦ aː u s ə pʰ u l
 हाउसमेड	h a: u s a m e D	ɦ aː u s ə m e ɖ
 हाउसले	h a: u s l e	ɦ aː u s l e
-हाउसवाइफ	h a: u s a b a: i ph	ɦ aː u s ə b aː i pʰ
+हाउसवाइफ	h a: u s b a: i ph	ɦ aː u s ə b aː i pʰ
 हाउसहोल्ड	h a: u s h o l D	ɦ aː u s ə ɦ o l ɖ ə
 हाकिम	h a: k i m	ɦ aː k i m
 हाकिमसाप	h a: k i m a s a: p	ɦ aː k i m ə s aː p
@@ -47233,12 +47233,12 @@ word	phones	ipa
 हार्ड	h a: r D	ɦ aː r ɖ
 हार्डओर्क	h a: r D a o r k a	ɦ aː r ɖ ə o r k ə
 हार्डकोर	h a: r D a k o r	ɦ aː r ɖ ə k o r
-हार्डडिक्स	h a: r D a D i k s a	ɦ aː r ɖ ə ɖ i k s ə
+हार्डडिक्स	h a: r D a D i k s	ɦ aː r ɖ ə ɖ i k s ə
 हार्डडिस्क	h a: r D a D i s k a	ɦ aː r ɖ ə ɖ i s k ə
-हार्डलाइनर	h a: r D a l a: i n a r	ɦ aː r ɖ ə l aː i n ə r
+हार्डलाइनर	h a: r D l a: i n a r	ɦ aː r ɖ ə l aː i n ə r
 हार्डवेयर	h a: r D w e r	ɦ aː r ɖ w e r
-हार्डवेयरको	h a: r D a b e y a r k o	ɦ aː r ɖ ə b e j ə r k o
-हार्डवेयरले	h a: r D a b e y a r l e	ɦ aː r ɖ ə b e j ə r l e
+हार्डवेयरको	h a: r D w e r k o	ɦ aː r ɖ ə b e j ə r k o
+हार्डवेयरले	h a: r D w e r l e	ɦ aː r ɖ ə b e j ə r l e
 हार्दा	h a: r d a:	ɦ aː r d̪ aː
 हार्दिक	h a: r d i k	ɦ aː r d̪ i k
 हार्दिकता	h a: r d i k t a:	ɦ aː r d̪ i k t̪ aː
@@ -47344,7 +47344,7 @@ word	phones	ipa
 हावाजस्तै	h a: b a: j a s t ai	ɦ aː b aː dʒ ə s t̪ aɪ
 हावादार	h a: b a: d a: r	ɦ aː b aː d̪ aː r
 हावापानी	h a: b a: p a: n i	ɦ aː b aː p aː n i
-हावार्ड	h a: b a: r D a	ɦ aː b aː r ɖ ə
+हावार्ड	h a: b a: r D	ɦ aː b aː r ɖ ə
 हावाला	h a: w a: l a:	ɦ aː w aː l aː
 हास	h a: s	ɦ aː s
 हासन	h a: s a n	ɦ aː s ə n
@@ -47454,7 +47454,7 @@ word	phones	ipa
 हिंसाभाव	h i m s a: bh a: b	ɦ i m s aː bʱ aː b
 हिंसामात्र	h i m s a: m a: t r a	ɦ i m s aː m aː t̪ r ə
 हिंसामुक्त	h i m s a: m u k t a	ɦ i m s aː m u k t̪ ə
-हिंसारहित	h i n s a: r h i t	ɦ i m s aː r ə ɦ i t̪
+हिंसारहित	h i n s a: r a h i t	ɦ i m s aː r ə ɦ i t̪
 हिंस्रक	h i m s r a k	ɦ i m s r ə k
 हिउँका	h i u~ k a:	ɦ i ũ k aː
 हिउँदे	h i u~ d e	ɦ i ũ d̪ e
@@ -47606,7 +47606,7 @@ word	phones	ipa
 हिरण्यलाल	h i r a N y a l a: l	ɦ i r ə ɳ j ə l aː l
 हिरण्यवर्ण	h i r a N y a b a r N a	ɦ i r ə ɳ j ə b ə r ɳ ə
 हिरण्याक्ष	h i r a N y a: k ch y a	ɦ i r ə ɳ j aː k tʃʰ j ə
-हिरमिनिया	h i r a m i n i y a:	ɦ i r ə m i n i j aː
+हिरमिनिया	h i r m i n i y a:	ɦ i r ə m i n i j aː
 हिरा	h i r a:	ɦ i r aː
 हिराको	h i r a: k o	ɦ i r aː k o
 हिरागाना	h i r a: g a: n a:	ɦ i r aː ɡ aː n aː
@@ -47636,7 +47636,7 @@ word	phones	ipa
 हिर्काउनुपर्ने	h i r k a: u n u p a r n e	ɦ i r k aː u n u p ə r n e
 हिर्काउनुभयो	h i r k a: u n u bh a y o	ɦ i r k aː u n u bʱ ə j o
 हिर्काउने	h i r k a: u n e	ɦ i r k aː u n e
-हिर्काए	h i r k a: y e	ɦ i r k aː e
+हिर्काए	h i r k a: e	ɦ i r k aː e
 हिर्काएका	h i r k a: e k a:	ɦ i r k aː e k aː
 हिर्काएर	h i r k a: e r	ɦ i r k aː e r
 हिर्कायो	h i r k a: y o	ɦ i r k aː j o
@@ -47756,7 +47756,7 @@ word	phones	ipa
 हुद्दा	h u d d a:	ɦ u d̪ d̪ aː
 हुद्धा	h u d dh a:	ɦ u d̪ d̪ʱ aː
 हुन	h u n a	ɦ u n ə
-हुनआए	h u n a a: e	ɦ u n ə aː e
+हुनआए	h u n a: e	ɦ u n ə aː e
 हुनका	h u n k a:	ɦ u n k aː
 हुनखोज्ने	h u n a kh o j n e	ɦ u n ə kʰ o dʒ n e
 हुनगई	h u n a g a i	ɦ u n ə ɡ ə i
@@ -47766,7 +47766,7 @@ word	phones	ipa
 हुनथाल्छ	h u n a th a: l ch a	ɦ u n ə t̪ʰ aː l tʃʰ ə
 हुनथाल्यो	h u n a th a: l y o	ɦ u n ə t̪ʰ aː l j o
 हुननसके	h u n a n a s a k e	ɦ u n ə n ə s ə k e
-हुननसक्ने	h u n a n a s a k n e	ɦ u n ə n ə s ə k n e
+हुननसक्ने	h u n a n s a k n e	ɦ u n ə n ə s ə k n e
 हुनन्	h u n a n	ɦ u n ə n
 हुनपरे	h u n a p a r e	ɦ u n ə p ə r e
 हुनपर्छ	h u n p a r ch a	ɦ u n p ə r tʃʰ ə
@@ -47790,7 +47790,7 @@ word	phones	ipa
 हुनसक्छन्	h u n a s a k ch a n	ɦ u n ə s ə k tʃʰ ə n
 हुनसक्छे	h u n a s a k ch e	ɦ u n ə s ə k tʃʰ e
 हुनसक्छौ	h u n a s a k ch au	ɦ u n ə s ə k tʃʰ aʊ
-हुनसक्छौँ	h u n a s a k ch au~	ɦ u n ə s ə k tʃʰ aʊ̃
+हुनसक्छौँ	h u n s a k ch au~	ɦ u n ə s ə k tʃʰ aʊ̃
 हुनसक्तैन	h u n a s a k t ai n	ɦ u n ə s ə k t̪ aɪ n
 हुनसक्थे	h u n a s a k th e	ɦ u n ə s ə k t̪ʰ e
 हुनसक्थेँ	h u n a s a k th e~	ɦ u n ə s ə k t̪ʰ ẽ
@@ -47974,7 +47974,7 @@ word	phones	ipa
 हुर्रे	h u r r e	ɦ u r r e
 हुल	h u l	ɦ u l
 हुलदङ्गा	h u l a d a ng g a:	ɦ u l ə d̪ ə ŋ ɡ aː
-हुलमुल	h u l a m u l	ɦ u l ə m u l
+हुलमुल	h u l m u l	ɦ u l ə m u l
 हुलहुज्जत	h u l a h u j j a t	ɦ u l ə ɦ u dʒ dʒ ə t̪
 हुलाक	h u l a: k	ɦ u l aː k
 हुलास	h u l a: s	ɦ u l aː s
@@ -48055,7 +48055,7 @@ word	phones	ipa
 हेत्छाकुप्पा	h e t ch a: k u p p a:	ɦ e t̪ tʃʰ aː k u p p aː
 हेथर	h e th a r	ɦ e t̪ʰ ə r
 हेनान	h e n a: n	ɦ e n aː n
-हेन्ड	h e n D a	ɦ e n ɖ ə
+हेन्ड	h e n D	ɦ e n ɖ ə
 हेन्डराइटिङ	h e n D a r a: i T i ng	ɦ e n ɖ ə r aː i ʈ i ŋ
 हेन्डल	h e n D a l	ɦ e n ɖ ə l
 हेन्डसम	h e n D a s a m	ɦ e n ɖ ə s ə m
@@ -48135,7 +48135,7 @@ word	phones	ipa
 हेरचार	h e r c a: r	ɦ e r ə tʃ aː r
 हेरचाह	h e r a c a: h	ɦ e r ə tʃ aː ɦ
 हेरफेर	h e r a ph e r	ɦ e r ə pʰ e r
-हेरबिचार	h e r a b i c a: r	ɦ e r ə b i tʃ aː r
+हेरबिचार	h e r b i c a: r	ɦ e r ə b i tʃ aː r
 हेरम्बबहादुर	h e r a m b a b a h a: d u r	ɦ e r ə m b ə b ə ɦ aː d̪ u r
 हेरर	h e r a r	ɦ e r ə r
 हेरविचार	h e r a b i c a: r	ɦ e r ə b i tʃ aː r
@@ -48250,7 +48250,7 @@ word	phones	ipa
 हेर्नुपर्यो	h e r n u p a r y o	ɦ e r n u p ə r j o
 हेर्नुपर्ला	h e r n u p a r l a:	ɦ e r n u p ə r l aː
 हेर्नुभए	h e r n u bh a e	ɦ e r n u bʱ ə e
-हेर्नुभएन	h e r n u bh a y e n a	ɦ e r n u bʱ ə e n
+हेर्नुभएन	h e r n u bh a e n a	ɦ e r n u bʱ ə e n
 हेर्नुभन्दा	h e r n u bh a n d a:	ɦ e r n u bʱ ə n d̪ aː
 हेर्नुभयो	h e r n u bh a y o	ɦ e r n u bʱ ə j o
 हेर्नुस्	h e r n u s	ɦ e r n u s
@@ -48312,7 +48312,7 @@ word	phones	ipa
 हेल्लो	h e l l o	ɦ e l l o
 हेल्वेटास	h e l w e T a: s	ɦ e l w e ʈ aː s
 हेस	h e s	ɦ e s
-हेस्टिङ्स	h e s T i ng s a	ɦ e s ʈ i ŋ s ə
+हेस्टिङ्स	h e s T i ng s	ɦ e s ʈ i ŋ s ə
 हेस्टेरोफोरस	h e s T e r o ph o r a s	ɦ e s ʈ e r o pʰ o r ə s
 है	h ai	ɦ aɪ
 हैँसे	h ai~ s e	ɦ aɪ̃ s e
@@ -48428,7 +48428,7 @@ word	phones	ipa
 होराइजन	h o r a: i j a n	ɦ o r aː i dʒ ə n
 होर्डिङ	h o r D i ng	ɦ o r ɖ i ŋ
 होल	h o l	ɦ o l
-होलटाइमर	h o l a T a: i m a r	ɦ o l ə ʈ aː i m ə r
+होलटाइमर	h o l T a: i m a r	ɦ o l ə ʈ aː i m ə r
 होलसम	h o l a s a m	ɦ o l ə s ə m
 होलसेल	h o l a s e l	ɦ o l ə s e l
 होलसेलर	h o l a s e l a r	ɦ o l ə s e l ə r
@@ -48516,12 +48516,12 @@ word	phones	ipa
 ह्यातुङ	h y a: t u ng	ɦ j aː t̪ u ŋ
 ह्यान्ड	h y a: n D	ɦ j aː n ɖ ə
 ह्यान्डगन	h y a: n D a g a n	ɦ j aː n ɖ ə ɡ ə n
-ह्यान्डबल	h y a: n D a b a l	ɦ j aː n ɖ ə b ə l
+ह्यान्डबल	h y a: n D b a l	ɦ j aː n ɖ ə b ə l
 ह्यान्डराइटिङ	h y a: n D a r a: i T i ng	ɦ j aː n ɖ ə r aː i ʈ i ŋ
 ह्यान्डल	h y a: n D a l	ɦ j aː n ɖ ə l
 ह्यान्डलिङ	h y a: n D a l i ng	ɦ j aː n ɖ ə l i ŋ
 ह्यान्डसम	h y a: n D a s a m	ɦ j aː n ɖ ə s ə m
-ह्यान्स	h y a: n s a	ɦ j aː n s ə
+ह्यान्स	h y a: n s	ɦ j aː n s ə
 ह्यापेन	h y a: p e n	ɦ j aː p e n
 ह्याप्पिनेस	h y a: p p i n e s	ɦ j aː p p i n e s
 ह्याप्पी	h y a: p p i	ɦ j aː p p i

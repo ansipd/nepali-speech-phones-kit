@@ -1,12 +1,14 @@
 # -*- coding: utf-8 -*-
 """Batch 001 pins: the two words initially judged WRONG were both protected.
 
-The gate caught that neither should have been changed:
-  * खोज is a pinned generic root — isolated khoja, contextual khoj
-    (tests/test_clr_adversarial.py). The outside list reads the contextual form.
+The gate caught that neither should have been changed in that batch:
+  * खोज was a pinned generic root — isolated khoja at the time. The owner
+    reversed that default on 2026-12-05 (isolated खोज = kh o j, the noun);
+    the contextual imperative reading is still khoja and is guarded by
+    tests/test_clr_adversarial.py.
   * विषय has an explicit owner ruling: its /a/ survives every suffixed form,
     including विषयमा (tests/test_dative_spelling_20261109.py).
-Both were left unchanged. This test now guards that decision.
+Both batch-001 rejections stand; only the later owner ruling moved खोज.
 """
 import os
 import sys
@@ -22,7 +24,8 @@ def phones(word):
 
 
 def test_batch_001_rejected_fixes_stay_unchanged():
-    assert phones("खोज") == "kh o j a"
+    # OWNER RULING 2026-12-05: the isolated noun खोज is kh o j (was khoja).
+    assert phones("खोज") == "kh o j"
     assert phones("विषयमा") == "b i s a y a m a:"
     assert phones("विषय") == "b i s a y a"
 

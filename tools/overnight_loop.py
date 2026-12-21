@@ -158,6 +158,10 @@ def set_census(old, new):
 
 
 def main():
+    raise SystemExit(
+        "Legacy unattended mutation is disabled: use tools/autonomous_cycle.py "
+        "(Google-independent anchors, guarded transactions and rollback). "
+        "Historical analysis helpers remain importable for audit only.")
     ap = argparse.ArgumentParser()
     ap.add_argument("--batches", type=int, default=12)
     args = ap.parse_args()

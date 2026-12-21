@@ -93,8 +93,11 @@ def test_a_isolated_all_29():
         # when bare (register principle 2026-08-09): "only X -> middle-polite
         # Xa". This is the universal default for verb-only / imperative-heavy
         # stems (कुद कुदा, सोच सोचा, नाच नाचा, दौड दौडा, ...).
+        # OWNER RULING 2026-12-05: isolated खोज is the NOUN khoj, the same
+        # shape as the 2026-11-06 लुट ruling. The imperative is not lost:
+        # `तिमी खोज` still RETAINS khoja (test_bc_context_matrix_all_29).
         "नाच": "na:ca", "जित": "jit", "हार": "ha:ra", "सोच": "soca",
-        "खोज": "khoja", "दौड": "dauDa", "नाप": "na:pa", "तौल": "taula",
+        "खोज": "khoj", "दौड": "dauDa", "नाप": "na:pa", "तौल": "taula",
         # लुट — OWNER RULING 2026-11-06 (Daily Gold #5): "as a plain word"
         # is the NOUN luT, not the bare imperative luTa. The imperative is
         # NOT lost: test_bc_context_matrix_all_29 still asserts that

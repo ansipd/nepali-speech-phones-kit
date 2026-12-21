@@ -1,0 +1,501 @@
+id	kind	item	token_count	ear_verdict	ear_phones	notes	prescreen	suggest
+0001	word	लागि	1910			agent pre-screen passed: silver_ok	OK	l a: g i
+0002	word	भएको	1601			agent pre-screen passed: silver_ok	OK	bh a e k o
+0003	word	नेपाली	1068			agent pre-screen passed: silver_ok	OK	n e p a: l i
+0004	word	मिति	1016			agent pre-screen passed: no_silver	OK	m i t i
+0005	word	कार्तिक	997			agent pre-screen passed: cluster_spelling;silver_ok	OK	k a: r t i k
+0006	word	गरेको	955			agent pre-screen passed: silver_ok	OK	g a r e k o
+0007	word	कात्तिक	899			agent pre-screen passed: cluster_spelling;silver_ok	OK	k a: t t i k
+0008	word	प्रणालीमा	793			agent pre-screen passed: cluster_spelling;no_silver	OK	p r a N a: l i m a:
+0009	word	कानून	776			agent pre-screen passed: no_silver	OK	k a: n u n
+0010	word	आईसीटी	752			agent pre-screen passed: no_silver	OK	a: i s i T i
+0011	word	सम्पर्क	696			agent pre-screen passed: cluster_spelling;silver_ok	OK	s a m p a r k a
+0012	word	सम्बन्धमा	678			agent pre-screen passed: cluster_spelling;silver_ok	OK	s a m b a n dh a m a:
+0013	word	हुने	673			agent pre-screen passed: silver_ok	OK	h u n e
+0014	word	गर्नुहोस्	635			agent pre-screen passed: cluster_spelling;silver_ok	OK	g a r n u h o s
+0015	word	जिल्ला	587			agent pre-screen passed: cluster_spelling;silver_ok	OK	j i l l a:
+0016	word	मुद्दा	562			agent pre-screen passed: cluster_spelling;silver_ok	OK	m u d d a:
+0017	word	नीति	528			agent pre-screen passed: silver_ok	OK	n i t i
+0018	word	हाम्रो	489			agent pre-screen passed: cluster_spelling;silver_ok	OK	h a: m r o
+0019	word	रूपमा	477			agent pre-screen passed: silver_ok	OK	r u p m a:
+0020	word	खेलाडी	473			agent pre-screen passed: silver_ok	OK	kh e l a: D i
+0021	word	दुई	468			agent pre-screen passed: silver_ok	OK	d u i
+0022	word	प्रेस	449			agent pre-screen passed: cluster_spelling;silver_ok	OK	p r e s
+0023	word	थियो	448			agent pre-screen passed: silver_ok	OK	th i y o
+0024	word	जारी	413			agent pre-screen passed: silver_ok	OK	j a: r i
+0025	word	सुरु	400			agent pre-screen passed: silver_ok	OK	s u r u
+0026	word	में	381			agent pre-screen passed: no_silver	OK	m e~
+0027	word	नेपालमा	380			agent pre-screen passed: silver_ok	OK	n e p a: l m a:
+0028	word	बजारमा	378			agent pre-screen passed: silver_ok	OK	b a j a: r m a:
+0029	word	आफ्नो	369			agent pre-screen passed: cluster_spelling;silver_ok	OK	a: ph n o
+0030	word	एआई	359			agent pre-screen passed: no_silver	OK	e a: i
+0031	word	रहेको	351			agent pre-screen passed: silver_ok	OK	r a h e k o
+0032	word	भएका	340			agent pre-screen passed: silver_ok	OK	bh a e k a:
+0033	word	देखि	339			agent pre-screen passed: silver_ok	OK	d e kh i
+0034	word	शिक्षा	335			agent pre-screen passed: cluster_spelling;silver_diff;adjudicated:keep	OK	s i k ch y a:
+0035	word	उकेरा	333			agent pre-screen passed: silver_ok	OK	u k e r a:
+0036	word	अघि	327			agent pre-screen passed: silver_ok	OK	a gh i
+0037	word	भिडियो	326			agent pre-screen passed: silver_ok	OK	bh i D i y o
+0038	word	महाशाखा	325			agent pre-screen passed: silver_ok	OK	m a h a: s a: kh a:
+0039	word	गरेका	324			agent pre-screen passed: silver_ok	OK	g a r e k a:
+0040	word	नेपालको	316			agent pre-screen passed: silver_ok	OK	n e p a: l k o
+0041	word	साहित्य	314			agent pre-screen passed: cluster_spelling;silver_ok	OK	s a: h i t y a
+0042	word	दानबहादुर	312			agent pre-screen passed: silver_ok	OK	d a: n b a h a: d u r
+0043	word	विरुद्द	301			agent pre-screen passed: cluster_spelling;no_silver	OK	b i r u d d a
+0044	word	कृषि	294			agent pre-screen passed: silver_ok	OK	k ri s i
+0045	word	भाषा	292			agent pre-screen passed: silver_ok	OK	bh a: s a:
+0046	word	सेवाहरू	290			agent pre-screen passed: silver_diff;adjudicated:keep	OK	s e w a: h a r u
+0047	word	फोटो	283			agent pre-screen passed: silver_ok	OK	ph o T o
+0048	word	कुनै	281			agent pre-screen passed: silver_ok	OK	k u n ai
+0049	word	विदेशी	278			agent pre-screen passed: silver_ok	OK	b i d e s i
+0050	word	दिने	275			agent pre-screen passed: silver_ok	OK	d i n e
+0051	word	पोखरा	273			agent pre-screen passed: silver_ok	OK	p o kh a r a:
+0052	word	श्री	265			agent pre-screen passed: cluster_spelling;silver_ok	OK	s r i
+0053	word	लुम्बिनी	264			agent pre-screen passed: cluster_spelling;silver_ok	OK	l u m b i n i
+0054	word	माघ	262			agent pre-screen passed: silver_ok	OK	m a: gh
+0055	word	एनपीएल	260			agent pre-screen passed: no_silver	OK	e n p i e l
+0056	word	अगाडि	255			agent pre-screen passed: silver_ok	OK	a g a: D i
+0057	word	सरकारको	252			agent pre-screen passed: no_silver	OK	s a r k a: r k o
+0058	word	हुँदै	246			agent pre-screen passed: silver_ok	OK	h u~ d ai
+0059	word	अमेरिकी	245			agent pre-screen passed: silver_ok	OK	a m e r i k i
+0060	word	राय	236			agent pre-screen passed: silver_diff;adjudicated:keep	OK	r a: y a
+0061	word	बनाउने	234			agent pre-screen passed: silver_ok	OK	b a n a: u n e
+0062	word	केही	231			agent pre-screen passed: silver_ok	OK	k e h i
+0063	word	पुरस्कार	231			agent pre-screen passed: cluster_spelling;silver_ok	OK	p u r a s k a: r
+0064	word	मनोरञ्जन	228			agent pre-screen passed: cluster_spelling;silver_ok	OK	m a n o r a n j a n
+0065	word	महिनामा	222			agent pre-screen passed: silver_ok	OK	m a h i n a: m a:
+0066	word	कोशी	220			agent pre-screen passed: no_silver	OK	k o s i
+0067	word	गुनासो	219			agent pre-screen passed: silver_ok	OK	g u n a: s o
+0068	word	आएको	216			agent pre-screen passed: silver_ok	OK	a: e k o
+0069	word	तिहार	215			agent pre-screen passed: silver_ok	OK	t i h a: r
+0070	word	तेस्रो	213			agent pre-screen passed: cluster_spelling;silver_ok	OK	t e s r o
+0071	word	बिहिबार	213			agent pre-screen passed: silver_ok	OK	b i h i b a: r
+0072	word	कार्की	212			agent pre-screen passed: cluster_spelling;silver_ok	OK	k a: r k i
+0073	word	खोज्नुहोस्	211			agent pre-screen passed: cluster_spelling;silver_ok	OK	kh o j n u h o s
+0074	word	हुन्	209			agent pre-screen passed: cluster_spelling;silver_ok	OK	h u n
+0075	word	मन्त्रालयको	208			agent pre-screen passed: cluster_spelling;no_silver	OK	m a n t r a: l a y a k o
+0076	word	परेका	207			agent pre-screen passed: silver_ok	OK	p a r e k a:
+0077	word	मृत्यु	202			agent pre-screen passed: cluster_spelling;silver_ok	OK	m ri t y u
+0078	word	इनम	201			agent pre-screen passed: no_silver	OK	i n a m
+0079	word	बीमा	200			agent pre-screen passed: no_silver	OK	b i m a:
+0080	word	गृहपृष्ठ	199			agent pre-screen passed: cluster_spelling;no_silver	OK	g ri h a p ri s Th a
+0081	word	घट्यो	199			agent pre-screen passed: cluster_spelling;silver_ok	OK	gh a T y o
+0082	word	मामिला	197			agent pre-screen passed: silver_ok	OK	m a: m i l a:
+0083	word	ठूलो	195			agent pre-screen passed: silver_ok	OK	Th u l o
+0084	word	सूचीमा	194			agent pre-screen passed: silver_ok	OK	s u c i m a:
+0085	word	बैंकको	192			agent pre-screen passed: no_silver	OK	b ai ng k k o
+0086	word	खेलमा	191			agent pre-screen passed: silver_ok	OK	kh e l m a:
+0087	word	समितिको	191			agent pre-screen passed: silver_ok	OK	s a m i t i k o
+0088	word	निकुञ्जमा	189			agent pre-screen passed: cluster_spelling;silver_diff;adjudicated:keep	OK	n i k u n j m a:
+0089	word	बारेमा	185			agent pre-screen passed: silver_ok	OK	b a: r e m a:
+0090	word	दोस्रो	184			agent pre-screen passed: cluster_spelling;silver_ok	OK	d o s r o
+0091	word	स्रोतहरू	184			agent pre-screen passed: cluster_spelling;no_silver	OK	s r o t h a r u
+0092	word	थापा	183			agent pre-screen passed: silver_ok	OK	th a: p a:
+0093	word	पदमा	183			agent pre-screen passed: no_silver	OK	p a d m a:
+0094	word	निर्देशिका	182			agent pre-screen passed: cluster_spelling;silver_ok	OK	n i r d e s i k a:
+0095	word	सुनको	182			agent pre-screen passed: silver_ok	OK	s u n k o
+0096	word	बनेको	181			agent pre-screen passed: silver_ok	OK	b a n e k o
+0097	word	सूची	179			agent pre-screen passed: silver_ok	OK	s u c i
+0098	word	अन्तर्वार्ताको	177			agent pre-screen passed: cluster_spelling;no_silver	OK	a n t a r b a: r t a: k o
+0099	word	उनले	177			agent pre-screen passed: silver_ok	OK	u n l e
+0100	word	हाम्रोबारे	174			agent pre-screen passed: cluster_spelling;no_silver	OK	h a: m r o b a: r e
+0101	word	रुपैयाँ	172			agent pre-screen passed: silver_ok	OK	r u p ai y a:~
+0102	word	अधिकारी	170			agent pre-screen passed: silver_ok	OK	a dh i k a: r i
+0103	word	अहिले	169			agent pre-screen passed: silver_ok	OK	a h i l e
+0104	word	कार्यतालिका	166			agent pre-screen passed: cluster_spelling;silver_ok	OK	k a: r y a t a: l i k a:
+0105	word	पत्रिका	166			agent pre-screen passed: cluster_spelling;silver_ok	OK	p a t r i k a:
+0106	word	बढ्यो	165			agent pre-screen passed: cluster_spelling;silver_ok	OK	b a Dh y o
+0107	word	क्रिकेट	162			agent pre-screen passed: cluster_spelling;silver_ok	OK	k r i k e T
+0108	word	रहेका	162			agent pre-screen passed: silver_ok	OK	r a h e k a:
+0109	word	अदालतबाट	161			agent pre-screen passed: no_silver	OK	a d a: l a t b a: T a
+0110	word	पदका	161			agent pre-screen passed: no_silver	OK	p a d k a:
+0111	word	जिम्मेवारी	160			agent pre-screen passed: cluster_spelling;no_silver	OK	j i m m e w a: r i
+0112	word	बालेनको	158			agent pre-screen passed: no_silver	OK	b a: l e n k o
+0113	word	मरे	157			agent pre-screen passed: silver_ok	OK	m a r e
+0114	word	प्राधिकरणको	155			agent pre-screen passed: cluster_spelling;no_silver	OK	p r a: dh i k a r a N k o
+0115	word	गण्डकी	154			agent pre-screen passed: cluster_spelling;silver_ok	OK	g a N D a k i
+0116	word	स्टार्टअप	154			agent pre-screen passed: cluster_spelling;silver_diff;adjudicated:keep	OK	s T a: r T a p
+0117	word	तर्जुमा	153			agent pre-screen passed: cluster_spelling;no_silver	OK	t a r j u m a:
+0118	word	धेरै	153			agent pre-screen passed: silver_ok	OK	dh e r ai
+0119	word	उम्मेदवारहरूको	152			agent pre-screen passed: cluster_spelling;no_silver	OK	u m m e d w a: r h a r u k o
+0120	word	बिचौलिया	151			agent pre-screen passed: silver_ok	OK	b i c au l i y a:
+0121	word	सर्वोच्चमा	151			agent pre-screen passed: cluster_spelling;no_silver	OK	s a r b o c c a m a:
+0122	word	अटो	150			agent pre-screen passed: silver_ok	OK	a T o
+0123	word	शाखा	149			agent pre-screen passed: silver_ok	OK	s a: kh a:
+0124	word	बुलेटिन	148			agent pre-screen passed: silver_ok	OK	b u l e T i n
+0125	word	पूरा	147			agent pre-screen passed: silver_ok	OK	p u r a:
+0126	word	मात्रै	145			agent pre-screen passed: cluster_spelling;silver_ok	OK	m a: t r ai
+0127	word	यात्रा	145			agent pre-screen passed: cluster_spelling;silver_ok	OK	y a: t r a:
+0128	word	जेठ	144			agent pre-screen passed: silver_ok	OK	j e Th
+0129	word	कानूनी	142			agent pre-screen passed: no_silver	OK	k a: n u n i
+0130	word	बिक्री	142			agent pre-screen passed: cluster_spelling;silver_ok	OK	b i k r i
+0131	word	लिग	142			agent pre-screen passed: silver_ok	OK	l i g
+0132	word	निवेदक	140			agent pre-screen passed: silver_ok	OK	n i b e d a k
+0133	word	संगठन	140			agent pre-screen passed: silver_ok	OK	s a ng g a Th a n
+0134	word	भनि	139			agent pre-screen passed: no_silver	OK	bh a n i
+0135	word	माननीय	139			agent pre-screen passed: silver_ok	OK	m a: n a n i y a
+0136	word	मन्त्रिपरिषद्को	138			agent pre-screen passed: cluster_spelling;no_silver	OK	m a n t r i p a r i s a d k o
+0137	word	बैंकले	137			agent pre-screen passed: no_silver	OK	b ai ng k l e
+0138	word	नेपालका	136			agent pre-screen passed: silver_ok	OK	n e p a: l k a:
+0139	word	शर्मा	136			agent pre-screen passed: cluster_spelling;silver_ok	OK	s a r m a:
+0140	word	कुरा	135			agent pre-screen passed: silver_ok	OK	k u r a:
+0141	word	प्रोफाइल	134			agent pre-screen passed: cluster_spelling;silver_ok	OK	p r o ph a: i l
+0142	word	अर्थात्	133			agent pre-screen passed: cluster_spelling;silver_ok	OK	a r th a: t
+0143	word	बैशाख	131			agent pre-screen passed: no_silver	OK	b ai s a: kh
+0144	word	सम्माननीय	131			agent pre-screen passed: cluster_spelling;silver_ok	OK	s a m m a: n a n i y a
+0145	word	फारामहरु	130			agent pre-screen passed: no_silver	OK	ph a: r a: m h a r u
+0146	word	युनिकोड	129			agent pre-screen passed: silver_ok	OK	y u n i k o D
+0147	word	आजको	126			agent pre-screen passed: silver_ok	OK	a: j a k o
+0148	word	अर्को	125			agent pre-screen passed: cluster_spelling;silver_ok	OK	a r k o
+0149	word	प्रहरीले	124			agent pre-screen passed: cluster_spelling;silver_ok	OK	p r a h a r i l e
+0150	word	हिमालिनी	124			agent pre-screen passed: no_silver	OK	h i m a: l i n i
+0151	word	खोज	123	OWNER_OK	kh o j	owner ear ruling 2026-12-05: OWNER RULING 2026-12-05: isolated noun = kh o j; the bare imperative default was fixed to C6 (context still retains)	OK	kh o j
+0152	word	कानुनी	122			agent pre-screen passed: no_silver	OK	k a: n u n i
+0153	word	मंसिर	122			agent pre-screen passed: silver_ok	OK	m a m s i r
+0154	word	स्कुटर	120			agent pre-screen passed: cluster_spelling;silver_ok	OK	s k u T a r
+0155	word	नेप्से	119			agent pre-screen passed: cluster_spelling;silver_ok	OK	n e p s e
+0156	word	सम्पादकीय	119			agent pre-screen passed: cluster_spelling;silver_ok	OK	s a m p a: d a k i y a
+0157	word	कांग्रेसको	118			agent pre-screen passed: cluster_spelling;no_silver	OK	k a: ng g r e s k o
+0158	word	नाममा	118			agent pre-screen passed: silver_ok	OK	n a: m m a:
+0159	word	अदालतको	115			agent pre-screen passed: no_silver	OK	a d a: l a t k o
+0160	word	त्यो	115			agent pre-screen passed: cluster_spelling;silver_ok	OK	t y o
+0161	word	प्रदायक	115			agent pre-screen passed: cluster_spelling;silver_ok	OK	p r a d a: y a k
+0162	word	राई	113			agent pre-screen passed: silver_ok	OK	r a: i
+0163	word	आधारमा	110			agent pre-screen passed: silver_ok	OK	a: dh a: r m a:
+0164	word	पदको	106			agent pre-screen passed: no_silver	OK	p a d k o
+0165	word	ठेक्का	105			agent pre-screen passed: cluster_spelling;silver_ok	OK	Th e k k a:
+0166	word	बैठक	105			agent pre-screen passed: silver_ok	OK	b ai Th a k
+0167	word	फिर्ता	104			agent pre-screen passed: cluster_spelling;silver_ok	OK	ph i r t a:
+0168	word	बारे	104			agent pre-screen passed: silver_ok	OK	b a: r e
+0169	word	प्रम	101			agent pre-screen passed: cluster_spelling;silver_ok	OK	p r a m
+0170	word	सामग्रीमा	100			agent pre-screen passed: cluster_spelling;no_silver	OK	s a: m a g r i m a:
+0171	word	चुनौती	99			agent pre-screen passed: no_silver	OK	c u n au t i
+0172	word	गरिरहेका	98			agent pre-screen passed: no_silver	OK	g a r i r a h e k a:
+0173	word	दिए	95			agent pre-screen passed: silver_ok	OK	d i e
+0174	word	साथै	95			agent pre-screen passed: silver_ok	OK	s a: th ai
+0175	word	आरोपमा	93			agent pre-screen passed: no_silver	OK	a: r o p m a:
+0176	word	प्रथम	93			agent pre-screen passed: cluster_spelling;silver_ok	OK	p r a th a m
+0177	word	लिङ्कहरू	91			agent pre-screen passed: cluster_spelling;no_silver	OK	l i ng k h a r u
+0178	word	चैत	90			agent pre-screen passed: silver_ok	OK	c ai t
+0179	word	निजी	89			agent pre-screen passed: silver_ok	OK	n i j i
+0180	word	बरामद	89			agent pre-screen passed: silver_ok	OK	b a r a: m a d
+0181	word	भूमिका	89			agent pre-screen passed: silver_ok	OK	bh u m i k a:
+0182	word	कम्पनीले	88			agent pre-screen passed: cluster_spelling;silver_ok	OK	k a m p a n i l e
+0183	word	गर्नुपर्ने	88			agent pre-screen passed: cluster_spelling;silver_ok	OK	g a r n u p a r n e
+0184	word	भोटेकोशी	86			agent pre-screen passed: silver_ok	OK	bh o T e k o s i
+0185	word	समयमा	86			agent pre-screen passed: silver_ok	OK	s a m a y a m a:
+0186	word	रोचक	85			agent pre-screen passed: silver_ok	OK	r o c a k
+0187	word	टेक	84			agent pre-screen passed: silver_ok	OK	T e k
+0188	word	परिषद्	84			agent pre-screen passed: cluster_spelling;silver_ok	OK	p a r i s a d
+0189	word	प्रदेशमा	84			agent pre-screen passed: cluster_spelling;silver_ok	OK	p r a d e s m a:
+0190	word	गराउने	83			agent pre-screen passed: silver_ok	OK	g a r a: u n e
+0191	word	बताएका	82			agent pre-screen passed: silver_ok	OK	b a t a: e k a:
+0192	word	कौलागा	80			agent pre-screen passed: no_silver	OK	k au l a: g a:
+0193	word	मस्यौदा	80			agent pre-screen passed: cluster_spelling;silver_ok	OK	m a s y au d a:
+0194	word	योजनाहरू	80			agent pre-screen passed: no_silver	OK	y o j a n a: h a r u
+0195	word	टिभी	78			agent pre-screen passed: silver_ok	OK	T i bh i
+0196	word	उद्धार	77			agent pre-screen passed: cluster_spelling;silver_ok	OK	u d dh a: r
+0197	word	सिटी	77			agent pre-screen passed: silver_ok	OK	s i T i
+0198	word	पोखरामा	76			agent pre-screen passed: no_silver	OK	p o kh a r a: m a:
+0199	word	भनेको	75			agent pre-screen passed: silver_ok	OK	bh a n e k o
+0200	word	विजेता	75			agent pre-screen passed: silver_ok	OK	b i j e t a:
+0201	word	होम	73			agent pre-screen passed: silver_ok	OK	h o m
+0202	word	बेला	72			agent pre-screen passed: silver_ok	OK	b e l a:
+0203	word	मुलुकी	72			agent pre-screen passed: no_silver	OK	m u l u k i
+0204	word	जोखिममा	71			agent pre-screen passed: no_silver	OK	j o kh i m m a:
+0205	word	निर्णयहरू	71			agent pre-screen passed: cluster_spelling;no_silver	OK	n i r N a y a h a r u
+0206	word	राम्रो	71			agent pre-screen passed: cluster_spelling;silver_ok	OK	r a: m r o
+0207	word	कागजात	67			agent pre-screen passed: silver_ok	OK	k a: g j a: t
+0208	word	मूल्यमा	67			agent pre-screen passed: cluster_spelling;no_silver	OK	m u l y a m a:
+0209	word	साढे	67			agent pre-screen passed: silver_ok	OK	s a: Dh e
+0210	word	हामीले	67			agent pre-screen passed: silver_ok	OK	h a: m i l e
+0211	word	प्रतिष्ठान	66			agent pre-screen passed: cluster_spelling;silver_ok	OK	p r a t i s Th a: n
+0212	word	संस्थाको	65			agent pre-screen passed: cluster_spelling;no_silver	OK	s a n s th a: k o
+0213	word	पहिरोले	64			agent pre-screen passed: no_silver	OK	p a h i r o l e
+0214	word	पृष्ठ	64			agent pre-screen passed: cluster_spelling;silver_ok	OK	p ri s Th a
+0215	word	लागू	64			agent pre-screen passed: silver_ok	OK	l a: g u
+0216	word	आयोजनाको	63			agent pre-screen passed: silver_ok	OK	a: y o j a n a: k o
+0217	word	ऊर्जा	63			agent pre-screen passed: cluster_spelling;silver_ok	OK	u r j a:
+0218	word	प्रतियोगितामा	62			agent pre-screen passed: cluster_spelling;silver_ok	OK	p r a t i y o g i t a: m a:
+0219	word	सोही	62			agent pre-screen passed: silver_ok	OK	s o h i
+0220	word	महोत्सव	61			agent pre-screen passed: cluster_spelling;silver_ok	OK	m a h o t s a b
+0221	word	विमोचन	61			agent pre-screen passed: silver_ok	OK	b i m o c a n
+0222	word	लगायतका	60			agent pre-screen passed: silver_ok	OK	l a g a: y a t k a:
+0223	word	लोककल्याणकारी	60			agent pre-screen passed: cluster_spelling;no_silver	OK	l o k a k a l y a: N k a: r i
+0224	word	सञ्जालको	60			agent pre-screen passed: cluster_spelling;no_silver	OK	s a n j a: l k o
+0225	word	आएका	59			agent pre-screen passed: silver_ok	OK	a: e k a:
+0226	word	अजय	55			agent pre-screen passed: silver_diff;adjudicated:keep	OK	a j a y a
+0227	word	गोली	55			agent pre-screen passed: no_silver	OK	g o l i
+0228	word	तर्फबाट	55			agent pre-screen passed: cluster_spelling;silver_ok	OK	t a r ph a b a: T a
+0229	word	भारी	55			agent pre-screen passed: silver_ok	OK	bh a: r i
+0230	word	संस्करणको	55			agent pre-screen passed: cluster_spelling;no_silver	OK	s a m s k a r a N k o
+0231	word	प्रतिवेदनहरू	53			agent pre-screen passed: cluster_spelling;no_silver	OK	p r a t i b e d a n h a r u
+0232	word	महासभामा	53			agent pre-screen passed: no_silver	OK	m a h a: s a bh a: m a:
+0233	word	हल्का	53			agent pre-screen passed: cluster_spelling;silver_ok	OK	h a l k a:
+0234	word	केसरमहल	52			agent pre-screen passed: no_silver	OK	k e s a r a m a h a l
+0235	word	गतेको	52			agent pre-screen passed: no_silver	OK	g a t e k o
+0236	word	तामाङ	52			agent pre-screen passed: silver_ok	OK	t a: m a: ng
+0237	word	नेपालमै	52			agent pre-screen passed: no_silver	OK	n e p a: l m ai
+0238	word	भन्	52			agent pre-screen passed: cluster_spelling;silver_ok	OK	bh a n
+0239	word	मैदानमा	51			agent pre-screen passed: no_silver	OK	m ai d a: n m a:
+0240	word	सीमा	51			agent pre-screen passed: silver_ok	OK	s i m a:
+0241	word	हराउँदै	51			agent pre-screen passed: silver_ok	OK	h a r a: u~ d ai
+0242	word	दिनको	50			agent pre-screen passed: silver_ok	OK	d i n k o
+0243	word	राख्ने	50			agent pre-screen passed: cluster_spelling;silver_ok	OK	r a: kh n e
+0244	word	खोप	49			agent pre-screen passed: silver_ok	OK	kh o p
+0245	word	सीईओ	49			agent pre-screen passed: no_silver	OK	s i i o
+0246	word	रोष्टर	48			agent pre-screen passed: cluster_spelling;no_silver	OK	r o s T a r
+0247	word	लगाउने	48			agent pre-screen passed: silver_ok	OK	l a g a: u n e
+0248	word	सुरू	48			agent pre-screen passed: no_silver	OK	s u r u
+0249	word	सुशासन	48			agent pre-screen passed: silver_ok	OK	s u s a: s a n
+0250	word	बिना	46			agent pre-screen passed: silver_ok	OK	b i n a:
+0251	word	रातो	46			agent pre-screen passed: silver_ok	OK	r a: t o
+0252	word	हेर्नुस्	46			agent pre-screen passed: cluster_spelling;silver_ok	OK	h e r n u s
+0253	word	नामावली	45			agent pre-screen passed: no_silver	OK	n a: m a: b a l i
+0254	word	संसोधन	45			agent pre-screen passed: no_silver	OK	s a m s o dh a n
+0255	word	जेष्ठ	44			agent pre-screen passed: cluster_spelling;silver_ok	OK	j e s Th a
+0256	word	पौड्याल	44			agent pre-screen passed: cluster_spelling;silver_ok	OK	p au D y a: l
+0257	word	ब्याजदर	44			agent pre-screen passed: cluster_spelling;silver_ok	OK	b y a: j a d a r
+0258	word	पास	43			agent pre-screen passed: silver_ok	OK	p a: s
+0259	word	हकमा	43			agent pre-screen passed: no_silver	OK	h a k m a:
+0260	word	अपिल	42			agent pre-screen passed: silver_ok	OK	a p i l
+0261	word	कर्णालीले	41			agent pre-screen passed: cluster_spelling;no_silver	OK	k a r N a: l i l e
+0262	word	डबल	41			agent pre-screen passed: silver_ok	OK	D a b a l
+0263	word	नाडा	41			agent pre-screen passed: silver_ok	OK	n a: D a:
+0264	word	प्रतिष्ठानको	41			agent pre-screen passed: cluster_spelling;no_silver	OK	p r a t i s Th a: n k o
+0265	word	अधिकारीको	40			agent pre-screen passed: no_silver	OK	a dh i k a: r i k o
+0266	word	देशका	40			agent pre-screen passed: silver_ok	OK	d e s k a:
+0267	word	युवराज	40	OWNER_OK	y u b a r a: j	owner ear ruling 2026-12-05: OWNER RE-AUDIT 2026-12-05: युव is bound but pronounced yuba, so युवराज = y u b a r a: j (राज keeps the host vowel)	OK	y u b a r a: j
+0268	word	खाना	39			agent pre-screen passed: silver_ok	OK	kh a: n a:
+0269	word	वार्नरले	39			agent pre-screen passed: cluster_spelling;no_silver	OK	b a: r n a r l e
+0270	word	विचौलिया	39			agent pre-screen passed: no_silver	OK	b i c au l i y a:
+0271	word	उपाधिका	38			agent pre-screen passed: no_silver	OK	u p a: dh i k a:
+0272	word	ट्रोल	38			agent pre-screen passed: cluster_spelling;no_silver	OK	T r o l
+0273	word	प्रो	38			agent pre-screen passed: cluster_spelling;no_silver	OK	p r o
+0274	word	फेरी	38			agent pre-screen passed: no_silver	OK	ph e r i
+0275	word	राम	38			agent pre-screen passed: silver_ok	OK	r a: m
+0276	word	शैलिमा	38			agent pre-screen passed: no_silver	OK	s ai l i m a:
+0277	word	कार्टुन	37			agent pre-screen passed: cluster_spelling;silver_ok	OK	k a: r T u n
+0278	word	क्यान्सर	37			agent pre-screen passed: cluster_spelling;silver_ok	OK	k y a: n s a r
+0279	word	गराएको	37			agent pre-screen passed: no_silver	OK	g a r a: e k o
+0280	word	नभएको	37			agent pre-screen passed: silver_diff;adjudicated:keep	OK	n a bh a e k o
+0281	word	नागरिकको	37			agent pre-screen passed: no_silver	OK	n a: g a r i k k o
+0282	word	युगको	37			agent pre-screen passed: no_silver	OK	y u g k o
+0283	word	खेलाडीको	36			agent pre-screen passed: silver_ok	OK	kh e l a: D i k o
+0284	word	टाइगरका	36			agent pre-screen passed: no_silver	OK	T a: i g a r k a:
+0285	word	रहस्य	36			agent pre-screen passed: cluster_spelling;silver_ok	OK	r a h a s y a
+0286	word	चाडपर्व	35			agent pre-screen passed: cluster_spelling;silver_ok	OK	c a: D a p a r b a
+0287	word	बनेका	35			agent pre-screen passed: silver_ok	OK	b a n e k a:
+0288	word	अभद्र	34			agent pre-screen passed: cluster_spelling;silver_ok	OK	a bh a d r a
+0289	word	अर्जुन	34			agent pre-screen passed: cluster_spelling;silver_ok	OK	a r j u n
+0290	word	एसुसको	34			agent pre-screen passed: no_silver	OK	e s u s k o
+0291	word	दशमी	34			agent pre-screen passed: no_silver	OK	d a s a m i
+0292	word	पार्ने	34			agent pre-screen passed: cluster_spelling;silver_ok	OK	p a: r n e
+0293	word	बाघ	34			agent pre-screen passed: silver_ok	OK	b a: gh
+0294	word	बालबालिका	34			agent pre-screen passed: silver_diff;adjudicated:keep	OK	b a: l b a: l i k a:
+0295	word	काठमाण्डौँ	33			agent pre-screen passed: cluster_spelling;silver_diff;adjudicated:keep	OK	k a: Th m a: N D au~
+0296	word	चोरी	33			agent pre-screen passed: no_silver	OK	c o r i
+0297	word	पाटन	33			agent pre-screen passed: silver_ok	OK	p a: T a n
+0298	word	विमल	33			agent pre-screen passed: silver_ok	OK	b i m a l
+0299	word	आयोगको	32			agent pre-screen passed: no_silver	OK	a: y o g k o
+0300	word	खस्दा	32			agent pre-screen passed: cluster_spelling;silver_ok	OK	kh a s d a:
+0301	word	चिया	32			agent pre-screen passed: silver_ok	OK	c i y a:
+0302	word	देखाएर	32			agent pre-screen passed: silver_diff;adjudicated:keep	OK	d e kh a: e r a
+0303	word	योग	32			agent pre-screen passed: silver_ok	OK	y o g
+0304	word	सुधीर	32			agent pre-screen passed: silver_ok	OK	s u dh i r
+0305	word	उनीहरूको	31			agent pre-screen passed: silver_ok	OK	u n i h a r u k o
+0306	word	कसैले	31			agent pre-screen passed: silver_ok	OK	k a s ai l e
+0307	word	खोज्दै	31			agent pre-screen passed: cluster_spelling;silver_ok	OK	kh o j d ai
+0308	word	चीन	31			agent pre-screen passed: silver_ok	OK	c i n
+0309	word	थप्दैछ	31			agent pre-screen passed: cluster_spelling;silver_ok	OK	th a p d ai ch a
+0310	word	भोलि	31			agent pre-screen passed: silver_ok	OK	bh o l i
+0311	word	मनमोहक	31			agent pre-screen passed: silver_ok	OK	m a n a m o h a k
+0312	word	एवम्	30			agent pre-screen passed: cluster_spelling;silver_ok	OK	e b a m
+0313	word	कागजातको	30			agent pre-screen passed: no_silver	OK	k a: g j a: t k o
+0314	word	छान्नुहोस्	30			agent pre-screen passed: cluster_spelling;silver_ok	OK	ch a: n n u h o s
+0315	word	तयारीमा	29			agent pre-screen passed: no_silver	OK	t a y a: r i m a:
+0316	word	बाढीको	29			agent pre-screen passed: no_silver	OK	b a: Dh i k o
+0317	word	मानवीय	29			agent pre-screen passed: silver_ok	OK	m a: n a b i y a
+0318	word	समितिले	29			agent pre-screen passed: no_silver	OK	s a m i t i l e
+0319	word	अस्पतालमा	28			agent pre-screen passed: cluster_spelling;silver_ok	OK	a s p a t a: l m a:
+0320	word	भट्टको	28			agent pre-screen passed: cluster_spelling;silver_ok	OK	bh a T T a k o
+0321	word	टिकाको	27			agent pre-screen passed: no_silver	OK	T i k a: k o
+0322	word	पालिका	27			agent pre-screen passed: no_silver	OK	p a: l i k a:
+0323	word	बाहेकका	27			agent pre-screen passed: no_silver	OK	b a: h e k k a:
+0324	word	मुलुकको	27			agent pre-screen passed: no_silver	OK	m u l u k k o
+0325	word	विपद्पछिको	27			agent pre-screen passed: cluster_spelling;no_silver	OK	b i p a d p a ch i k o
+0326	word	समिट	27			agent pre-screen passed: silver_ok	OK	s a m i T
+0327	word	सिट	27			agent pre-screen passed: silver_ok	OK	s i T
+0328	word	कार्यतालिकाको	26			agent pre-screen passed: cluster_spelling;no_silver	OK	k a: r y a t a: l i k a: k o
+0329	word	कालोसुची	26			agent pre-screen passed: no_silver	OK	k a: l o s u c i
+0330	word	गाउँले	26			agent pre-screen passed: silver_ok	OK	g a: u~ l e
+0331	word	गोल	26			agent pre-screen passed: silver_ok	OK	g o l
+0332	word	मन्त्रीज्यूहरूको	26			agent pre-screen passed: cluster_spelling;no_silver	OK	m a n t r i j y u h a r u k o
+0333	word	सूरक्षण	26			agent pre-screen passed: cluster_spelling;no_silver	OK	s u r a k ch y a N
+0334	word	आइजिपी	25			agent pre-screen passed: no_silver	OK	a: i j i p i
+0335	word	कम्पनीलाई	25			agent pre-screen passed: cluster_spelling;silver_ok	OK	k a m p a n i l a: i
+0336	word	चिसो	25			agent pre-screen passed: silver_ok	OK	c i s o
+0337	word	ठप्प	24			agent pre-screen passed: cluster_spelling;silver_ok	OK	Th a p p a
+0338	word	शिष्टाचार	24			agent pre-screen passed: cluster_spelling;silver_ok	OK	s i s T a: c a: r
+0339	word	अख्तियारको	23			agent pre-screen passed: cluster_spelling;no_silver	OK	a kh t i y a: r k o
+0340	word	लेक	23			agent pre-screen passed: silver_ok	OK	l e k
+0341	word	गल्ला	22			agent pre-screen passed: cluster_spelling;silver_ok	OK	g a l l a:
+0342	word	जेन्जी	22			agent pre-screen passed: cluster_spelling;no_silver	OK	j e n j i
+0343	word	निजले	22			agent pre-screen passed: no_silver	OK	n i j l e
+0344	word	प्रस्थान	22			agent pre-screen passed: cluster_spelling;silver_ok	OK	p r a s th a: n
+0345	word	मासु	22			agent pre-screen passed: no_silver	OK	m a: s u
+0346	word	अभिलेखालय	21			agent pre-screen passed: silver_ok	OK	a bh i l e kh a: l a y a
+0347	word	जितको	21			agent pre-screen passed: no_silver	OK	j i t k o
+0348	word	फोटोफिचर	21			agent pre-screen passed: silver_ok	OK	ph o T o ph i c a r
+0349	word	लागे	21			agent pre-screen passed: silver_ok	OK	l a: g e
+0350	word	आक्रामक	20			agent pre-screen passed: cluster_spelling;silver_ok	OK	a: k r a: m a k
+0351	word	नवराज	20	OWNER_OK	n a b a r a: j	owner ear ruling 2026-12-05: OWNER RULING 2026-12-05: नव is naba, so नवराज = n a b a r a: j (held-out row 0351)	OK	n a b a r a: j
+0352	word	शिविर	20			agent pre-screen passed: silver_ok	OK	s i b i r
+0353	word	इटलिको	19			agent pre-screen passed: no_silver	OK	i T a l i k o
+0354	word	करने	19			agent pre-screen passed: no_silver	OK	k a r n e
+0355	word	तोडाउने	19			agent pre-screen passed: silver_ok	OK	t o D a: u n e
+0356	word	निर्देशकको	19			agent pre-screen passed: cluster_spelling;no_silver	OK	n i r d e s a k k o
+0357	word	नेपालकै	19			agent pre-screen passed: silver_ok	OK	n e p a: l k ai
+0358	word	भक्तपुर	19			agent pre-screen passed: cluster_spelling;silver_ok	OK	bh a k t a p u r
+0359	word	मंदिर	19			agent pre-screen passed: no_silver	OK	m a n d i r
+0360	word	मानिरहनु	19			agent pre-screen passed: no_silver	OK	m a: n i r a h a n u
+0361	word	मोडिफाइ	19			agent pre-screen passed: no_silver	OK	m o D i ph a: i
+0362	word	केन्द्रमा	18			agent pre-screen passed: cluster_spelling;silver_ok	OK	k e n d r a m a:
+0363	word	कोही	18			agent pre-screen passed: no_silver	OK	k o h i
+0364	word	गरिमा	18			agent pre-screen passed: silver_ok	OK	g a r i m a:
+0365	word	नेपालीको	18			agent pre-screen passed: silver_ok	OK	n e p a: l i k o
+0366	word	पुनर्निर्माणमा	18			agent pre-screen passed: cluster_spelling;silver_ok	OK	p u n a r n i r m a: N m a:
+0367	word	मनोबल	18			agent pre-screen passed: silver_ok	OK	m a n o b a l
+0368	word	रिजाल	18			agent pre-screen passed: silver_ok	OK	r i j a: l
+0369	word	रोयल	18			agent pre-screen passed: silver_ok	OK	r o y a l
+0370	word	सांसदको	18			agent pre-screen passed: no_silver	OK	s a: m s a d k o
+0371	word	सुस्त	18			agent pre-screen passed: cluster_spelling;silver_ok	OK	s u s t a
+0372	word	अर्यालबीच	17			agent pre-screen passed: cluster_spelling;no_silver	OK	a r y a: l b i c
+0373	word	इजरायलमा	17			agent pre-screen passed: no_silver	OK	i j a r a: y a l m a:
+0374	word	इन्सेप्सन	17			agent pre-screen passed: cluster_spelling;no_silver	OK	i n s e p s a n
+0375	word	घाउ	17			agent pre-screen passed: silver_ok	OK	gh a: u
+0376	word	प्रविधिमार्फत	17			agent pre-screen passed: cluster_spelling;no_silver	OK	p r a b i dh i m a: r ph a t
+0377	word	फलो	17			agent pre-screen passed: silver_ok	OK	ph a l o
+0378	word	मसौदामा	17			agent pre-screen passed: no_silver	OK	m a s au d a: m a:
+0379	word	विध्यालय	17			agent pre-screen passed: cluster_spelling;no_silver	OK	b i dh y a: l a y a
+0380	word	थापालाई	16			agent pre-screen passed: no_silver	OK	th a: p a: l a: i
+0381	word	पश्चिम	16			agent pre-screen passed: cluster_spelling;silver_ok	OK	p a s c i m
+0382	word	प्रतिष्ठित	16			agent pre-screen passed: cluster_spelling;silver_ok	OK	p r a t i s Th i t
+0383	word	भइरहेछ	16			agent pre-screen passed: silver_ok	OK	bh a i r a h e ch a
+0384	word	विकासको	16			agent pre-screen passed: silver_ok	OK	b i k a: s k o
+0385	word	विश्वमा	16			agent pre-screen passed: cluster_spelling;silver_ok	OK	b i s w a m a:
+0386	word	गुल्मी	15			agent pre-screen passed: cluster_spelling;silver_ok	OK	g u l m i
+0387	word	थारू	15			agent pre-screen passed: no_silver	OK	th a: r u
+0388	word	बिमल	15			agent pre-screen passed: silver_ok	OK	b i m a l
+0389	word	उपचाररत	14			agent pre-screen passed: silver_ok	OK	u p a c a: r r a t
+0390	word	प्रताप	14			agent pre-screen passed: cluster_spelling;silver_ok	OK	p r a t a: p
+0391	word	प्रतिवादी	14			agent pre-screen passed: cluster_spelling;no_silver	OK	p r a t i b a: d i
+0392	word	लोकतन्त्रमाथिकै	14			agent pre-screen passed: cluster_spelling;no_silver	OK	l o k t a n t r a m a: th i k ai
+0393	word	उपराष्ट्रपतिको	13			agent pre-screen passed: cluster_spelling;no_silver	OK	u p a r a: s T r a p a t i k o
+0394	word	पत्रपत्रिका	13			agent pre-screen passed: cluster_spelling;silver_ok	OK	p a t r a p a t r i k a:
+0395	word	फेयर	13			agent pre-screen passed: silver_ok	OK	ph e y a r
+0396	word	माला	13			agent pre-screen passed: silver_ok	OK	m a: l a:
+0397	word	मोडमा	13			agent pre-screen passed: no_silver	OK	m o D m a:
+0398	word	रेडमी	13			agent pre-screen passed: no_silver	OK	r e D a m i
+0399	word	वर्षमै	13			agent pre-screen passed: cluster_spelling;silver_ok	OK	b a r s a m ai
+0400	word	समुदायलाई	13			agent pre-screen passed: no_silver	OK	s a m u d a: y a l a: i
+0401	word	होम्स्	13			agent pre-screen passed: cluster_spelling;no_silver	OK	h o m s
+0402	word	२०८३०४०८गते	13			agent pre-screen passed: no_silver	OK	d u i k a r o D a: Th l a: kh t i s h a j a: r c a: r s a y a a: Th g a t e
+0403	word	इसेनकोटलाई	12			agent pre-screen passed: no_silver	OK	i s e n a k o T l a: i
+0404	word	ओपनर	12			agent pre-screen passed: silver_ok	OK	o p a n a r
+0405	word	कालीगढको	12			agent pre-screen passed: no_silver	OK	k a: l i g a Dh k o
+0406	word	किङ्ग्स	12			agent pre-screen passed: cluster_spelling;no_silver	OK	k i ng g s
+0407	word	टिमलाई	12			agent pre-screen passed: no_silver	OK	T i m l a: i
+0408	word	दलका	12			agent pre-screen passed: no_silver	OK	d a l k a:
+0409	word	न्यायालयको	12			agent pre-screen passed: cluster_spelling;no_silver	OK	n y a: y a: l a y a k o
+0410	word	मनीष	12			agent pre-screen passed: silver_ok	OK	m a n i s
+0411	word	युरोकप	12			agent pre-screen passed: no_silver	OK	y u r o k a p
+0412	word	लालीगुराँस	12			agent pre-screen passed: silver_ok	OK	l a: l i g u r a:~ s
+0413	word	सबैलाई	12			agent pre-screen passed: silver_ok	OK	s a b ai l a: i
+0414	word	स्वतन्त्रतामाथिको	12			agent pre-screen passed: cluster_spelling;no_silver	OK	s w a t a n t r a t a: m a: th i k o
+0415	word	आवतजावत	11			agent pre-screen passed: silver_diff;adjudicated:keep	OK	a: b a t a j a: b a t
+0416	word	खतरनाक	11			agent pre-screen passed: silver_diff;adjudicated:keep	OK	kh a t a r n a: k
+0417	word	गुमाएका	11			agent pre-screen passed: no_silver	OK	g u m a: e k a:
+0418	word	डोलप्रसाद	11			agent pre-screen passed: cluster_spelling;no_silver	OK	D o l p r a s a: d
+0419	word	बंगाल	11			agent pre-screen passed: silver_ok	OK	b a ng g a: l
+0420	word	विनोदकुमार	11			agent pre-screen passed: silver_ok	OK	b i n o d k u m a: r
+0421	word	सीइओ	11			agent pre-screen passed: no_silver	OK	s i i o
+0422	word	सेनाले	11			agent pre-screen passed: no_silver	OK	s e n a: l e
+0423	word	हजारको	11			agent pre-screen passed: silver_ok	OK	h a j a: r k o
+0424	word	अंकदेखि	10			agent pre-screen passed: no_silver	OK	a ng k a d e kh i
+0425	word	अङ्कका	10			agent pre-screen passed: cluster_spelling;no_silver	OK	a ng k a k a:
+0426	word	असुल	10			agent pre-screen passed: silver_ok	OK	a s u l
+0427	word	कब्ज	10			agent pre-screen passed: cluster_spelling;no_silver	OK	k a b j a
+0428	word	बनने	10			agent pre-screen passed: no_silver	OK	b a n a n e
+0429	word	भविष्यमा	10			agent pre-screen passed: cluster_spelling;no_silver	OK	bh a b i s y a m a:
+0430	word	भूकम्पमा	10			agent pre-screen passed: cluster_spelling;no_silver	OK	bh u k a m p a m a:
+0431	word	मध्यपुर	10			agent pre-screen passed: cluster_spelling;silver_ok	OK	m a dh y a p u r
+0432	word	मूर्ति	10			agent pre-screen passed: cluster_spelling;silver_ok	OK	m u r t i
+0433	word	राईको	10			agent pre-screen passed: silver_ok	OK	r a: i k o
+0434	word	सङ्गीतहरू	10			agent pre-screen passed: cluster_spelling;no_silver	OK	s a ng g i t h a r u
+0435	word	अरुण	9			agent pre-screen passed: silver_ok	OK	a r u N
+0436	word	व्यवस्थापनलाई	9			agent pre-screen passed: cluster_spelling;no_silver	OK	b y a b a s th a: p a n l a: i
+0437	word	होः	9			agent pre-screen passed: no_silver	OK	h o
+0438	word	उद्धारको	8			agent pre-screen passed: cluster_spelling;no_silver	OK	u d dh a: r k o
+0439	word	ढोका	8			agent pre-screen passed: silver_ok	OK	Dh o k a:
+0440	word	तस्बिरमा	8			agent pre-screen passed: cluster_spelling;no_silver	OK	t a s b i r m a:
+0441	word	पाकिस्तानमा	8			agent pre-screen passed: cluster_spelling;silver_ok	OK	p a: k i s t a: n m a:
+0442	word	पोखराले	8			agent pre-screen passed: no_silver	OK	p o kh a r a: l e
+0443	word	मेटाउने	8			agent pre-screen passed: silver_ok	OK	m e T a: u n e
+0444	word	संविधानले	8			agent pre-screen passed: no_silver	OK	s a m b i dh a: n l e
+0445	word	सत्याग्रही	8			agent pre-screen passed: cluster_spelling;no_silver	OK	s a t y a: g r a h i
+0446	word	सम्हालेका	8			agent pre-screen passed: cluster_spelling;no_silver	OK	s a m h a: l e k a:
+0447	word	ओहायो	7			agent pre-screen passed: silver_ok	OK	o h a: y o
+0448	word	कान्तिपुरका	7			agent pre-screen passed: cluster_spelling;no_silver	OK	k a: n t i p u r k a:
+0449	word	क्रियाशील	7			agent pre-screen passed: cluster_spelling;silver_ok	OK	k r i y a: s i l
+0450	word	गराउनुपर्छ	7			agent pre-screen passed: cluster_spelling;silver_ok	OK	g a r a: u n u p a r ch a
+0451	word	गाँजाको	7			agent pre-screen passed: no_silver	OK	g a:~ j a: k o
+0452	word	जरा	7			agent pre-screen passed: silver_ok	OK	j a r a:
+0453	word	टाउकोको	7			agent pre-screen passed: no_silver	OK	T a: u k o k o
+0454	word	भईरहेको	7			agent pre-screen passed: no_silver	OK	bh a i r a h e k o
+0455	word	भारती	7			agent pre-screen passed: no_silver	OK	bh a: r t i
+0456	word	व्यवस्थापनसम्बन्धी	7			agent pre-screen passed: cluster_spelling;no_silver	OK	b y a b a s th a: p a n s a m b a n dh i
+0457	word	अंदाज	6			agent pre-screen passed: no_silver	OK	a n d a: j
+0458	word	आतिथ्य	6			agent pre-screen passed: cluster_spelling;silver_ok	OK	a: t i th y a
+0459	word	उठाउँदै	6			agent pre-screen passed: silver_ok	OK	u Th a: u~ d ai
+0460	word	उपमहानगर	6			agent pre-screen passed: silver_ok	OK	u p a m a h a: n a g a r
+0461	word	उसे	6			agent pre-screen passed: no_silver	OK	u s e
+0462	word	औषधी	6			agent pre-screen passed: no_silver	OK	au s a dh i
+0463	word	खानी	6			agent pre-screen passed: no_silver	OK	kh a: n i
+0464	word	पसिना	6			agent pre-screen passed: silver_ok	OK	p a s i n a:
+0465	word	पाहुना	6			agent pre-screen passed: silver_ok	OK	p a: h u n a:
+0466	word	प्रणालीले	6			agent pre-screen passed: cluster_spelling;no_silver	OK	p r a N a: l i l e
+0467	word	प्रशान्त	6			agent pre-screen passed: cluster_spelling;silver_ok	OK	p r a s a: n t a
+0468	word	फर्कियो	6			agent pre-screen passed: cluster_spelling;silver_ok	OK	ph a r k i y o
+0469	word	मन्त्रीपरिषद्	6			agent pre-screen passed: cluster_spelling;no_silver	OK	m a n t r i p a r i s a d
+0470	word	मिश्री	6			agent pre-screen passed: cluster_spelling;no_silver	OK	m i s r i
+0471	word	रिलायबल	6			agent pre-screen passed: silver_ok	OK	r i l a: y a b a l
+0472	word	शिक्षामा	6			agent pre-screen passed: cluster_spelling;no_silver	OK	s i k ch y a: m a:
+0473	word	सबसे	6			agent pre-screen passed: no_silver	OK	s a b a s e
+0474	word	सिकाएको	6			agent pre-screen passed: no_silver	OK	s i k a: e k o
+0475	word	अधिकारका	5			agent pre-screen passed: no_silver	OK	a dh i k a: r k a:
+0476	word	आत्मसात्	5			agent pre-screen passed: cluster_spelling;silver_ok	OK	a: t m a s a: t
+0477	word	ऊर्जामन्त्री	5			agent pre-screen passed: cluster_spelling;no_silver	OK	u r j a: m a n t r i
+0478	word	गर्दैछौँ	5			agent pre-screen passed: cluster_spelling;silver_ok	OK	g a r d ai ch au~
+0479	word	गर्नै	5			agent pre-screen passed: cluster_spelling;silver_ok	OK	g a r n ai
+0480	word	गीतमा	5			agent pre-screen passed: silver_ok	OK	g i t m a:
+0481	word	जिन	5			agent pre-screen passed: silver_ok	OK	j i n
+0482	word	जीवनरक्षा	5			agent pre-screen passed: cluster_spelling;silver_diff;adjudicated:keep	OK	j i b a n r a k ch y a:
+0483	word	दीपेन्द्रसिंह	5			agent pre-screen passed: cluster_spelling;no_silver	OK	d i p e n d r a s i m h
+0484	word	पाँचवटा	5			agent pre-screen passed: silver_diff;adjudicated:keep	OK	p a:~ c w a T a:
+0485	word	बन्नेछ	5			agent pre-screen passed: cluster_spelling;silver_ok	OK	b a n n e ch a
+0486	word	बुझेको	5			agent pre-screen passed: no_silver	OK	b u jh e k o
+0487	word	मागेका	5			agent pre-screen passed: no_silver	OK	m a: g e k a:
+0488	word	राउत	5			agent pre-screen passed: silver_ok	OK	r a: u t
+0489	word	सिद्धांत	5			agent pre-screen passed: cluster_spelling;no_silver	OK	s i d dh a:~ t
+0490	word	स्कुलका	5			agent pre-screen passed: cluster_spelling;no_silver	OK	s k u l k a:
+0491	word	अचम्मित	4			agent pre-screen passed: cluster_spelling;no_silver	OK	a c a m m i t
+0492	word	इलोन	4			agent pre-screen passed: no_silver	OK	i l o n
+0493	word	क्रिश्चियानो	4			agent pre-screen passed: cluster_spelling;no_silver	OK	k r i s c i y a: n o
+0494	word	गर्नसक्नुहुने	4			agent pre-screen passed: cluster_spelling;no_silver	OK	g a r n a s a k n u h u n e
+0495	word	छिमेकी	4			agent pre-screen passed: silver_ok	OK	ch i m e k i
+0496	word	डाइभर्सन	4			agent pre-screen passed: cluster_spelling;silver_ok	OK	D a: i bh a r s a n
+0497	word	तालमा	4			agent pre-screen passed: no_silver	OK	t a: l m a:
+0498	word	थेहे	4			agent pre-screen passed: no_silver	OK	th e h e
+0499	word	दाइको	4			agent pre-screen passed: no_silver	OK	d a: i k o
+0500	word	धनका	4			agent pre-screen passed: no_silver	OK	dh a n k a:

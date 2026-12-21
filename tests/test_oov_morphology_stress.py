@@ -46,7 +46,7 @@ SUITE = [
     ("आधारतः",    ["a:", "dh", "a:", "r", "t", "a"], "A", True,  "C6-SR", "aadhaar-tah (liquid host-final closes before -तः; ः silent per NSPC Visarga Policy)"),
     ("सामान्यतः", ["s", "a:", "m", "a:", "n", "y", "a", "t", "a"], "A", True, "C6-SR", "saamaanyatah (ः silent per NSPC Visarga Policy)"),
     ("रूपतः",     ["r", "u", "p", "a", "t", "a"],       "A", True,  "C6-SR", "ruupatah (ः silent per NSPC Visarga Policy)"),
-    ("पक्षतः",    ["p", "a", "k", "ch", "y", "a", "t", "a"],  "A", True,  "LEX-SCHWA", "pakshatah (Gold-verified kSh; ः silent per NSPC Visarga Policy; scoped-schwa entry since 2026-08-25 promotion)"),
+    ("पक्षतः",    ["p", "a", "ch", "y", "a", "t", "a"],  "A", True,  "LEX-SCHWA", "pakshatah (owner क्ष ruling 2026-12-06: non-क्षा = ch; ः silent per NSPC Visarga Policy; scoped-schwa entry since 2026-08-25 promotion)"),
     ("धर्मतः",    ["dh", "a", "r", "m", "a", "t", "a"],  "A", True,  "C6-SR", "dharmatah (ः silent per NSPC Visarga Policy)"),
     ("व्यवहारतः", ["b", "y", "a", "b", "a", "h", "a:", "r", "a", "t", "a"], "A", True, "LEX", "byabahaaratah (Gold retains the र schwa; frozen 2026-09-15)"),
     ("सिद्धान्ततः", ["s", "i", "d", "dh", "a:", "n", "t", "a", "t", "a"], "A", True, "C6-SR", "siddhaantatah (ः silent per NSPC Visarga Policy)"),

@@ -300,6 +300,9 @@ def apply_and_gate(fix_bucket, tag):
 
 
 def main():
+    raise SystemExit(
+        "Legacy unattended mutation is disabled: use tools/autonomous_cycle.py. "
+        "Raw Google/Silver agreement and suffix-only corrections are not accepted.")
     ap = argparse.ArgumentParser()
     ap.add_argument("--words", required=True)
     ap.add_argument("--minutes", type=int, default=120)

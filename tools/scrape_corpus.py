@@ -55,6 +55,7 @@ Usage:
     python tools/scrape_corpus.py --pages 40     # + up to 40 article pages/portal
 """
 import argparse
+import gzip
 import html
 import io
 import collections
@@ -64,6 +65,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+import zlib
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HERE, "audit", "corpus_latest.txt")
@@ -265,6 +267,19 @@ SOURCES = [
     "https://www.lokpath.com/",            #  857 uniq / 117 links
     "https://www.ujyaaloonline.com/",      #  431 uniq /  78 links
 ]
+
+# Long-form / विचार (opinion, editorial, ideas, literature) section indexes.
+# Owner directive 2026-12-06: news homepages recycle the same day's vocabulary;
+# opinion/feature sections carry the long-form prose the audit needs. Verified
+# live (HTTP 200 + Devanagari tokens + same-host article links) on 2026-12-06.
+SECTION_SEEDS = [
+    "https://ekantipur.com/opinion",                    # 1094 tok /  67 links
+    "https://www.onlinekhabar.com/category/opinion",    # 2098 tok / 321 links
+    "https://nepalkhabar.com/category/opinion",         #  402 tok /  45 links
+    "https://www.newsofnepal.com/category/opinion",     #  217 tok /  33 links
+    "https://www.techpana.com/ne/category/opinion",     #  899 tok / 323 links
+    "https://www.ratopati.com/opinion",                 #  784 tok / 157 links
+]
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 TAG = re.compile(r"<[^>]+>")
 SCRIPT = re.compile(r"<(script|style)[^>]*>.*?</\1>", re.I | re.S)
@@ -298,6 +313,22 @@ def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=30) as r:
         raw = r.read()
+        cenc = (r.headers.get("Content-Encoding") or "").lower()
+    # Some portals (techpana.com) send a gzip body even though urllib did not
+    # advertise Accept-Encoding. Decode it or the page is 0 Devanagari tokens.
+    if raw[:2] == b"\x1f\x8b" or "gzip" in cenc:
+        try:
+            raw = gzip.decompress(raw)
+        except OSError:
+            pass
+    elif "deflate" in cenc:
+        try:
+            raw = zlib.decompress(raw)
+        except zlib.error:
+            try:
+                raw = zlib.decompress(raw, -zlib.MAX_WBITS)
+            except zlib.error:
+                pass
     for enc in ("utf-8", "utf-8-sig", "latin-1"):
         try:
             return raw.decode(enc)
@@ -325,14 +356,23 @@ def words(html_text):
     return found, ignored, hindi
 
 
+def _bare_host(netloc):
+    return netloc.lower()[4:] if netloc.lower().startswith("www.") else netloc.lower()
+
+
 def article_links(html_text, base):
-    """Same-host links that look like articles (path has a digit or >=2 segs)."""
-    host = urllib.parse.urlsplit(base).netloc
+    """Same-host links that look like articles (path has a digit or >=2 segs).
+
+    www. and bare host are treated as the same site: newsofnepal.com links its
+    articles as `newsofnepal.com/2026/...` while the seed is `www.newsofnepal.com`,
+    which previously yielded exactly one article link.
+    """
+    host = _bare_host(urllib.parse.urlsplit(base).netloc)
     seen, out = set(), []
     for h in HREF.findall(html_text):
         u = urllib.parse.urljoin(base, h)
         sp = urllib.parse.urlsplit(u)
-        if sp.scheme not in ("http", "https") or sp.netloc != host:
+        if sp.scheme not in ("http", "https") or _bare_host(sp.netloc) != host:
             continue
         path = sp.path.rstrip("/")
         segs = [s for s in path.split("/") if s]
@@ -344,6 +384,53 @@ def article_links(html_text, base):
             if clean not in seen and clean != base:
                 seen.add(clean)
                 out.append(clean)
+    return out
+
+
+# Hub pages: homepages, section/category indexes and archive pagination. These
+# are link-rich and are re-read every round to discover newly published pieces
+# plus deeper archive pages.
+HUB_PATH = re.compile(
+    r"(?:^|/)(?:category|categories|section|sections|page|paged|opinion|ideas?|"
+    r"editorial|columns?|feature|features?|think|analysis|sahitya|literature|"
+    r"world|business|economy|sports?|technology|health|education|lifestyle|"
+    r"entertainment|news)(?:/|$)", re.I)
+
+_ASSET = re.compile(
+    r"\.(?:css|js|mjs|png|jpe?g|gif|svg|webp|ico|bmp|pdf|docx?|xlsx?|zip|rar|"
+    r"gz|mp3|mp4|avi|woff2?|ttf|eot|xml|json)(?:[?#]|$)", re.I)
+_UTILITY = ("wp-admin", "wp-content", "wp-json", "wp-login", "xmlrpc",
+            "/feed", "/tag/", "/author/", "/about", "/contact", "/privacy",
+            "/advert", "/login", "/signup", "/subscribe", "cdn-cgi",
+            "/search", "/page/0")
+
+
+def page_links(html_text, base):
+    """Same-host page links for a HUB (homepage/section/archive index).
+
+    Unlike `article_links`, this keeps single-segment section URLs and archive
+    pagination (`/page/2/`, `?page=3`) so the crawl can walk older long-form
+    content instead of re-reading today's homepage. Assets and utility pages
+    are dropped.
+    """
+    host = _bare_host(urllib.parse.urlsplit(base).netloc)
+    seen, out = set(), []
+    for h in HREF.findall(html_text):
+        u = urllib.parse.urljoin(base, h)
+        sp = urllib.parse.urlsplit(u)
+        if sp.scheme not in ("http", "https") or _bare_host(sp.netloc) != host:
+            continue
+        low = (sp.path + "?" + sp.query).lower()
+        if _ASSET.search(sp.path) or any(s in low for s in _UTILITY):
+            continue
+        if not sp.path.strip("/") and not sp.query:
+            continue                      # the homepage itself
+        # keep the query only when it is archive pagination; drop tracking junk
+        query = sp.query if re.search(r"(?:^|&)(?:page|paged|start)=?\d+", sp.query) else ""
+        clean = urllib.parse.urlunsplit((sp.scheme, sp.netloc, sp.path, query, ""))
+        if clean not in seen and clean != base:
+            seen.add(clean)
+            out.append(clean)
     return out
 
 

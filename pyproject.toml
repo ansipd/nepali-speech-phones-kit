@@ -32,15 +32,14 @@ dependencies = []
 
 [project.optional-dependencies]
 trainers = ["openpyxl", "indicxlit"]
-dev = ["pytest", "build"]
+dev = ["pytest", "pytest-xdist", "build", "websockets"]
 
 [project.scripts]
 nspc = "nspc.cli:main"
 
-# NOTE: no [project.urls] table on purpose. This is a local, unpublished
-# project; the previous entries pointed at a repository that does not exist
-# (and at a CITATION.cff that is not shipped), which put dead links into the
-# built package metadata.
+[project.urls]
+Homepage = "https://github.com/ansipd/nepali-speech-phones-kit"
+Repository = "https://github.com/ansipd/nepali-speech-phones-kit"
 
 [build-system]
 requires = ["setuptools>=77.0.0"]
@@ -56,7 +55,7 @@ version = {attr = "nspc._version.__version__"}
 include = ["nspc*"]
 
 [tool.setuptools.package-data]
-nspc = ["data/*.tsv"]
+nspc = ["data/*.tsv", "data/*.b64", "data/licenses/*.txt", "core/*.c", "neural/*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

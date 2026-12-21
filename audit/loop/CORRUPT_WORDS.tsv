@@ -1,0 +1,855 @@
+word	reason	ruled
+पर्च्डले	owner ruling 2026-12-05: corrupt OCR/typo artifact (not a Nepali word); never pin	2026-12-05
+सिर्ज	owner ruling 2026-12-06: corrupt spelling of सृजान (सिर्ज/सीर्ज OCR); never pin, never pass	2026-12-06
+अनिखेर	space-join artifact: owner ruled अनि + खेर (two words); never pin	2026-12-06
+आफैटिपेर	space-join artifact: owner ruled आफै + टिपेर; never pin	2026-12-06
+कार्रेकतिनीहेरूसित	owner ruled corrupt form; never pin	2026-12-06
+सन्शेर	owner ruled corrupt; never pin	2026-12-06
+सिनटेर	owner: misspelling of सिनेटर = s i n e T a r; never pin	2026-12-06
+स्स	owner ruled corrupt; never pin	2026-12-06
+महत्त्वाकांक्षामा	owner ruling 2026-12-07: corrupt token/reading; never pin (rules give m a h a t t w a: k a: ng k ch y a: m a:)	2026-12-07
+उत्कत	owner ruling 2026-12-07: corrupt; never pin	2026-12-07
+अक्मकियो	owner ruling 2026-12-07: corrupt (likely अकमकियो); never pin	2026-12-07
+प्रतिडाक्टर	owner ruling 2026-12-07: misspelled/corrupt; never pin	2026-12-07
+हनुमानुको	owner ruling 2026-12-07: misspelled/corrupt; never pin	2026-12-07
+इक्सिडमा	owner ruling 2026-12-07: misspelled/corrupt; never pin	2026-12-07
+अङ्गे्रजप्रतिको	owner ruling 2026-12-07: malformed spelling; never pin	2026-12-07
+आईएञ्जिओले	owner ruling 2026-12-07: misspelled; never pin	2026-12-07
+ह्रद	owner ruling 2026-12-07: fragment/misspelled; never pin	2026-12-07
+महोत्स	owner ruling 2026-12-07: incorrect spelling; never pin	2026-12-07
+सेम्स्टेर	owner ruling 2026-12-07: incorrect spelling of सेमेस्टर; never pin	2026-12-07
+बोेकेर	owner ruling 2026-12-07: impossible double-matra token (should be बोकेर); never pin	2026-12-07
+कामरू	owner ruling 2026-12-10: corrupt token (not a Nepali word; काम+रू split is spurious); never pin	2026-12-10
+वीरगंका	owner ruling 2026-12-10: corrupt spelling in the बीरगन्ज place-name family (गन्ज/गञ्ज/गंज normally marks a place name); canonical बीरगन्ज = b i r g a n j; never pin	2026-12-10
+वीरगञ्च	owner ruling 2026-12-10: corrupt/typo of वीरगञ्ज (बीरगन्ज); never pin	2026-12-10
+भागलार्इ	owner ruling 2026-12-10: corrupt spelling; never pin	2026-12-10
+बैंकहरुरसंग	owner ruling 2026-12-10: corrupt spelling of बैंकहरूसँग; never pin	2026-12-10
+जोडदिंदंै	owner ruling 2026-12-10: corrupt spelling of जोड्दिंदै; never pin	2026-12-10
+सिट्प्लास्मिक	owner ruling 2026-12-10: corrupt spelling (साइटोप्लाज्मिक); never pin	2026-12-10
+परिवारकंहा	owner ruling 2026-12-14: pinned misspelling, कंहा is not a word (कहाँ); pin removed, never re-pin	2026-12-14
+अन्तरनहित	round 20261214_104108: misspelling of अन्तर्निहित (reph, not र+न); never pin	2026-12-14
+जोडनेमा	round 20261214_104108: missing halant (जोड्नेमा); never pin	2026-12-14
+प्रधानमनन्त्री	round 20261214_104108: misspelling of प्रधानमन्त्री (extra न); never pin	2026-12-14
+पहिचानकोे	round 20261214_104108: garbled token (stray े); never pin	2026-12-14
+सडकका्	round 20261214_104108: garbled token (trailing halant); never pin	2026-12-14
+सलमानलले	round 20261214_104108: misspelling of सलमानले (repeated ल); never pin	2026-12-14
+दुर्र्	round 20261214_104108: truncated fragment, not a word; never pin	2026-12-14
+असारदखि	round 20261214_104108: misspelling of असारदेखि (दखि not a word); never pin	2026-12-14
+पोखरेललागयत	round 20261214_104108: contains लागयत, misspelling of लगायत; never pin the joined form	2026-12-14
+एक्सलेन्स	round 20261214_104108: misspelling of एक्सेलेन्स (missing े); never pin	2026-12-14
+डिपोेर्टेसन	round 20261214_124110: garbled ो+े sequence; misspelling of डिपोर्टेसन; never pin	2026-12-14
+बुउद्देश्यीय	round 20261214_124110: misspelling of बहुउद्देश्यीय (बु for बहु); never pin	2026-12-14
+खेलललाई	round 20261214_124110: misspelling of खेललाई (doubled ल); never pin	2026-12-14
+अबिरद्धारा	round 20261214_124110: garbled; द्धारा is not a word (द्वारा); never pin	2026-12-14
+पुनरावदेक	round 20261214_124110: misspelling of पुनरावेदक (missing े); never pin	2026-12-14
+बालवालकिाको	round 20261214_124110: garbled किा sequence; misspelling of बालवालिकाको; never pin	2026-12-14
+हजारढघ	round 20261214_124110: garbled tail ढघ is not a word; never pin	2026-12-14
+गुरुङङ	round 20261214_124110: garbled duplicate of गुरुङ (stray ङ); never pin	2026-12-14
+ऊस्को	owner ruling 2026-12-15: misspelling of उस्को/उसको (u s k o); never pin, never pass	2026-12-15
+मूल्कले	owner ruling 2026-12-15: misspelling (m u l k a l e); canonical मुलुकले = m u l u k l e; never pin	2026-12-15
+सास्चिकै	owner ruling 2026-12-15: misspelling (s a: s c i k ai); intended form unclear, never pin	2026-12-15
+लिनुुपर्ने	round 20261215_163131: doubled ु matra (नुु) - malformed glyph; canonical लिनुपर्ने (l i n u p a r n e); never pin	2026-12-15
+गौैँथली	round 20261215_173702: two matras (ौ+ै) stacked on ग - malformed glyph; intended form ambiguous (गौँथली/गाउँथली); never pin	2026-12-15
+व्यवसाायिक	round 20261215_173702: doubled ा on स - malformed glyph; canonical व्यवसायिक (Silver b y a b a s a: y i k); never pin	2026-12-15
+भएकाो	round 20261215_173702: ा+ो stacked on क - malformed glyph; canonical भएको (Silver bh a e k o); never pin	2026-12-15
+विशेषज्ञसहतिको	round 20261215_173702: सहति is a misspelling of सहित (Silver s a h i t); canonical विशेषज्ञसहितको; never pin	2026-12-15
+गाउँँदै	round 20261215_173702: doubled chandrabindu - malformed glyph; canonical गाउँदै (Silver g a: u~ d ai); never pin	2026-12-15
+डाक्टररले	round 20261215_173702: dittographic र - not a word; canonical डाक्टरले; never pin	2026-12-15
+दोडिँदै	round 20261215_173702: ो for the दौ diphthong - misspelling; canonical दौडिँदै (Silver d au D i~ d ai); never pin	2026-12-15
+फोननको	round 20261215_173702: dittographic न - not a word; canonical फोनको (फोन = ph o n); never pin	2026-12-15
+समावेशीअन्र्तगत	round 20261215_173702: अन्र्तगत is a scrambled non-word (अन्तर्गत = a n t a r g a t); canonical समावेशीअन्तर्गत; never pin	2026-12-15
+शोभावगवतीको	round 20261215_173702: वगवती is a व/भ OCR confusion of भगवती (Silver bh a g b a t i); canonical शोभाभगवतीको; never pin	2026-12-15
+सृङखलाहरूमा	सृङखलाहरूमा: round 20261215_190014: सृ/ङख misspelling of शृङ्खला; never pin (canonical शृङ्खलाहरूमा); never pin	2026-12-15
+विद्रूपतालार्इ	विद्रूपतालार्इ: round 20261215_190014: इ written after reph (लार्इ) - encoding artifact, not a word; canonical लाई; never pin (canonical विद्रूपतालाई); never pin	2026-12-15
+अन्तरद्धन्द्ध	अन्तरद्धन्द्ध: round 20261215_190014: द्ध used for द्व - garbled; canonical द्वन्द्व; never pin (canonical अन्तर्द्वन्द्व); never pin	2026-12-15
+बालत्कार	बालत्कार: round 20261215_190014: बालत्कार is the common misspelling of बलात्कार; never pin (canonical बलात्कार); never pin	2026-12-15
+मानवद्वेपी	मानवद्वेपी: round 20261215_190014: प used for ष in द्वेषी; never pin (canonical मानवद्वेषी); never pin	2026-12-15
+राजवश्वमा	राजवश्वमा: round 20261215_190014: वश्व used for वंश; never pin (canonical राजवंशमा); never pin	2026-12-15
+राजसंंस्थाको	राजसंंस्थाको: round 20261215_190014: doubled anusvara (सं+ं) - malformed glyph; never pin (canonical राजसंस्थाको); never pin	2026-12-15
+विचारद्धारा	विचारद्धारा: round 20261215_190014: द्ध used for द्व; never pin (canonical विचारद्वारा); never pin	2026-12-15
+संविधानलार्इ	संविधानलार्इ: round 20261215_190014: लार्इ artifact for लाई; never pin (canonical संविधानलाई); never pin	2026-12-15
+सुनदरता	सुनदरता: round 20261215_190014: missing virama in सुन्दर - not a word; never pin (canonical सुन्दरता); never pin	2026-12-15
+अभ्यासहरुद्धारा	अभ्यासहरुद्धारा: round 20261215_190014: द्ध used for द्व; never pin (canonical अभ्यासहरुद्वारा); never pin	2026-12-15
+आग्रहहरूलार्इ	आग्रहहरूलार्इ: round 20261215_190014: लार्इ artifact for लाई; never pin (canonical आग्रहहरूलाई); never pin	2026-12-15
+कलमलार्इ	कलमलार्इ: round 20261215_190014: लार्इ artifact for लाई; never pin (canonical कलमलाई); never pin	2026-12-15
+कारणढ	कारणढ: round 20261215_190014: trailing bare ढ fragment - truncated token; never pin; never pin	2026-12-15
+कुकुरहरूलार्इ	कुकुरहरूलार्इ: round 20261215_190014: लार्इ artifact for लाई; never pin (canonical कुकुरहरूलाई); never pin	2026-12-15
+जगतलार्इ	जगतलार्इ: round 20261215_190014: लार्इ artifact for लाई; never pin (canonical जगतलाई); never pin	2026-12-15
+नागरिकसम्मल	नागरिकसम्मल: round 20261215_190014: trailing bare ल fragment - truncated token; never pin; never pin	2026-12-15
+पाठकलार्इ	पाठकलार्इ: round 20261215_190014: लार्इ artifact for लाई; never pin (canonical पाठकलाई); never pin	2026-12-15
+भोकलार्इ	भोकलार्इ: round 20261215_190014: लार्इ artifact for लाई; never pin (canonical भोकलाई); never pin	2026-12-15
+मदनकृष्ठ	मदनकृष्ठ: round 20261215_190014: ठ used for ण; Silver मदनकृष्ण = m a d a n a k ri s N a; never pin (canonical मदनकृष्ण); never pin	2026-12-15
+मानिसलार्इ	मानिसलार्इ: round 20261215_190014: लार्इ artifact for लाई; never pin (canonical मानिसलाई); never pin	2026-12-15
+मानिसहरूलार्इ	मानिसहरूलार्इ: round 20261215_190014: लार्इ artifact for लाई; never pin (canonical मानिसहरूलाई); never pin	2026-12-15
+यादवविरुद्व	यादवविरुद्व: round 20261215_190014: द्व used for द्ध; never pin (canonical यादवविरुद्ध); never pin	2026-12-15
+युगलार्इ	युगलार्इ: round 20261215_190014: लार्इ artifact for लाई; never pin (canonical युगलाई); never pin	2026-12-15
+विजतेाको	विजतेाको: round 20261215_190014: matra order े+ा on त - malformed; Silver विजेता = b i j e t a:; never pin (canonical विजेताको); never pin	2026-12-15
+छिमेकक	छिमेकक: round 20261215_190014: trailing bare क fragment - truncated token; never pin; never pin	2026-12-15
+देख्न्नु	देख्न्नु: round 20261215_190014: dittographic न - not a word; never pin (canonical देख्नु); never pin	2026-12-15
+पिडियो	पिडियो: round 20261215_190014: प for भ; Silver भिडियो = bh i D i y o; never pin (canonical भिडियो); never pin	2026-12-15
+बमोजिमत	बमोजिमत: round 20261215_190014: trailing bare त fragment - truncated token; never pin; never pin	2026-12-15
+लाभान्वितत	लाभान्वितत: round 20261215_190014: trailing bare त fragment - truncated token; never pin; never pin	2026-12-15
+लेख्न्ने	लेख्न्ने: round 20261215_190014: dittographic न - not a word; never pin (canonical लेख्ने); never pin	2026-12-15
+विभागससँग	विभागससँग: round 20261215_190014: dittographic स - not a word; never pin (canonical विभागसँग); never pin	2026-12-15
+शाहरमा	शाहरमा: round 20261215_190014: spurious ा; Gold शहर = s a h a r, Silver शहरमा = s a h a r m a:; never pin (canonical शहरमा); never pin	2026-12-15
+सहसचिवसस्तरसम्मका	सहसचिवसस्तरसम्मका: round 20261215_190014: dittographic स before स्तर; never pin (canonical सहसचिवस्तरसम्मका); never pin	2026-12-15
+सिस्टक	सिस्टक: round 20261215_190014: क for म; Gold+Silver सिस्टम = s i s T a m; never pin (canonical सिस्टम); never pin	2026-12-15
+हेर्र्यो	हेर्र्यो: round 20261215_190014: dittographic reph - not a word; never pin (canonical हेर्यो); never pin	2026-12-15
+ऋर्षिराम	ऋर्षिराम: round 20261215_190014: scrambled reph; Silver ऋषिराम = ri s i r a: m; never pin (canonical ऋषिराम); never pin	2026-12-15
+गङगाधर	गङगाधर: round 20261215_190014: missing virama; Silver गङ्गाधर = g a ng g a: dh a r; never pin (canonical गङ्गाधर); never pin	2026-12-15
+र्ऋषीराम	र्ऋषीराम: round 20261215_190014: scrambled ऋ/reph, long ई; Silver ऋषिराम = ri s i r a: m; never pin (canonical ऋषिराम); never pin	2026-12-15
+राजस्वअर्न्तगत	राजस्वअर्न्तगत: round 20261215_204212: अर्न्तगत is a र/न transposition of अन्तर्गत (Gold+Silver = a n t a r g a t; 2 corpus tokens vs 618 for अन्तर्गत) (canonical राजस्वअन्तर्गत); never pin	2026-12-15
+लालबहादुुरले	लालबहादुुरले: round 20261215_204212: duplicated ु on बहादुुर - malformed glyph, not a word; canonical लालबहादुरले (canonical लालबहादुरले); never pin	2026-12-15
+आउाथ्यो	आउाथ्यो: round 20261215_204212: ि/ु and ा stacked on one carrier - malformed glyph; the only attested form is Silver आउँथ्यो = a: u~ th y o (canonical आउँथ्यो); never pin	2026-12-15
+साम्प्रदायिककतालाई	साम्प्रदायिककतालाई: round 20261215_204212: dittographic क before ता; Silver साम्प्रदायिकता = s a: m p r a d a: y i k t a: is the canonical stem (canonical साम्प्रदायिकतालाई); never pin	2026-12-15
+सुुरेन्द्रप्रसाद	सुुरेन्द्रप्रसाद: round 20261215_204212: duplicated ु on सुुरेन्द्र - malformed glyph; canonical सुरेन्द्रप्रसाद (canonical सुरेन्द्रप्रसाद); never pin	2026-12-15
+सकिँदैैन	सकिँदैैन: round 20261215_204212: duplicated ै (दैैन) - malformed glyph; Silver सकिँदैन = s a k i~ d ai n a (canonical सकिँदैन); never pin	2026-12-15
+खर्चिनुपरेकोे	trailing े after the final को - duplicated matra, not a word; canonical खर्चिनुपरेको (खर्चिनु + परेको both attested in Silver)	2026-12-15
+नागरिकलार्ई	लार्इ (र्+इ written for लाई) - encoding artifact, not a word; canonical नागरिकलाई	2026-12-15
+बालक्को	spurious explicit क् before the genitive -को; canonical बालकको (same phones, but the written form is not a word; corpus 2 v. 0)	2026-12-16
+कामदारकोे	duplicated े after the final को - not a word; canonical कामदारको (कामदार is Gold+Silver = k a: m d a: r)	2026-12-16
+ग्रहणहरूलार्इ	लार्इ (र्+इ written for लाई) - encoding artifact; canonical ग्रहणहरूलाई (ग्रहण Gold, हरूलाई the standard inflection)	2026-12-16
+दृष्टिकोणलार्इ	लार्इ artifact for लाई; canonical दृष्टिकोणलाई	2026-12-16
+श्रमिकलाइृ	लाइृ (ि/ृ stacked on लाइ) - encoding artifact; canonical श्रमिकलाई	2026-12-16
+अधिवेशनलले	dittographic ल; canonical अधिवेशनले (Silver अधिवेशन = a dh i b e s a n)	2026-12-16
+घोकने	dropped virama in the -्ने participle; canonical घोक्ने (Silver = gh o k n e). The engine inserted /a/ (gh o k a n e)	2026-12-16
+चिनने	dropped virama; canonical चिन्ने (Silver = c i n n e, corpus 23 v. 0)	2026-12-16
+छोड््ने	doubled virama ड्् - not a word; canonical छोड्ने (Silver attests छोड्ने = ch o D n e)	2026-12-16
+ब्स्ने	initial ब्+स् is not a syllabic Nepali onset; the only sensible canonical is बस्ने (Gold+Silver = b a s n e)	2026-12-16
+रोजने	dropped virama; canonical रोज्ने (Silver = r o j n e, corpus 9 v. 0)	2026-12-16
+लुट््ने	doubled virama ट््; canonical लुट्ने (Silver = l u T n e)	2026-12-16
+हेरदै	missing reph - non-word; canonical हेर्दै (Silver = h e r d ai, corpus 24 v. 1). The engine coincidentally reads it the same, but the spelling must not be trained	2026-12-16
+कोइरालालले	dittographic ल - non-word; canonical कोइरालाले (corpus 3 ...ले v. 0 ...लले)	2026-12-16
+समाजवादी०ले	Devanagari digit ० inside a word (corpus artifact); canonical समाजवादीले; never pin	2026-12-16
+स्वादलाइृ	stacked matra ि/ृ on लाइ (encoding artifact); canonical स्वादलाई; never pin	2026-12-16
+छुटयाउनै	missing doubled ट्; non-word; canonical छुट्ट्याउनै (Silver छुट्ट्याउनै = ch u T T y a: u n ai); never pin	2026-12-16
+सङग्राम	missing virama after ग; non-word; canonical सङ्ग्राम (s a ng g r a: m); never pin	2026-12-16
+बो्ल्नु	virama inserted between ो matra and ल - malformed; canonical बोल्नु (b o l n u); never pin	2026-12-16
+हस्तिापुर	two vowel signs in a row (ि then ा) - invalid Devanagari sequence; canonical ambiguous (हस्तिनापुर or हस्तीपुर), so no correction; never pin	2026-12-16
+विशेषतलाई	missing the final ा of विशेषता (Gold+Silver विशेषता = b i s e s t a:); canonical विशेषतालाई; never pin	2026-12-16
+मानिसकता	non-word; the attested word is मानसिकता (Gold+Silver = m a: n a s i k t a:); never pin	2026-12-16
+निक्षेपकोे	trailing े stacked after ो (encoding artifact); canonical निक्षेपको; never pin	2026-12-16
+सम्बोधननका	doubled न (सम्बोधन + नका); canonical सम्बोधनका; never pin	2026-12-16
+कपिलबस्तृ	व->ब and ृ for ु in the place name; canonical कपिलवस्तु (Gold+Silver = k a p i l b a s t u); never pin	2026-12-16
+धुव्रबाबुको	र/व transposed in ध्रुव; canonical ध्रुवबाबुको (Silver ध्रुव = dh r u b); never pin	2026-12-16
+धु्रवबाबु	virama after the ु matra (invalid sequence); canonical ध्रुवबाबु; never pin	2026-12-16
+धु्रवबाबुको	virama after the ु matra (invalid sequence); canonical ध्रुवबाबुको; never pin	2026-12-16
+धु्रवबाबुले	virama after the ु matra (invalid sequence); canonical ध्रुवबाबुले; never pin	2026-12-16
+धु्रवबाबुसँग	virama after the ु matra (invalid sequence); canonical ध्रुवबाबुसँग; never pin	2026-12-16
+सुदूरपश्चिमलेसुदूरपश्चिमले	word duplicated inside the token (corpus artifact); canonical सुदूरपश्चिमले; never pin	2026-12-16
+मागर्दशर्नमा	garbled spelling of मार्गदर्शनमा (2 corpus hits vs 0); never pin	2026-12-16
+सञ्चारमध्यमहरुले	मध्यम for माध्यम; canonical सञ्चारमाध्यमहरुले (Silver सञ्चारमाध्यम = s a n c a: r a m a: dh y a m); never pin	2026-12-16
+गौतमबुद्ग	missing ध in गौतमबुद्ध (4 corpus hits vs 0); never pin	2026-12-16
+चिन्तनकोे	trailing े stacked after ो (encoding artifact); canonical चिन्तनको; never pin	2026-12-16
+गु्म्ने	virama after the ु matra (invalid sequence); canonical गुम्ने (Silver = g u m n e); never pin	2026-12-16
+क्यालिभोनिया	garbled क्यालिफोर्निया (भ for फ, न for र); Silver attests canonical; not in gold_extended	2026-12-16
+इन्जिनयरिङ	misspelling (missing इ); canonical इन्जिनियरिङ attested in Silver and gold_extended	2026-12-16
+कारयकारिणी	misspelling कारय for कार्य; Silver कार्यकारिणी attested; not in gold_extended	2026-12-16
+काररभ्यानले	garbled double-र token (same crawl has काररण for कारण); canonical likely कारभ्यानले/कार र भ्यानले; never pin	2026-12-16
+फरक९फरक	Devanagari digit glued inside token (artifact); not a word	2026-12-16
+बजे१८औँ	ASCII digit glued to बजे + ordinal suffix (artifact); not a word	2026-12-16
+राजवहाकले	transposed राजवाहकले (वहाक for वाहक); Silver वाहक = b a: h a k; canonical not in gold_extended	2026-12-16
+सरकारसंँगको	malformed संँग (both anusvara and candrabindu); corpus has सरकारसँगको; canonical not in gold_extended	2026-12-16
+सातदोबटो	misspelling of सातदोबाटो (बटो for बाटो); Silver attests canonical; not in gold_extended	2026-12-16
+कन्सेप्ट०	Devanagari digit glued after word (artifact); not a word	2026-12-16
+दोषरोपाण	garbled दोषारोपण (missing ा, ण for ण); Silver attests canonical; not in gold_extended	2026-12-16
+बिजनेशहरूमा	misspelling बिजनेश for बिजनेस; Silver+L+GE बिजनेस = b i j n e s; canonical not in gold_extended	2026-12-16
+हस्तलकला	misspelling with inserted ल; canonical हस्तकला attested in Silver and gold_extended; never pin wrong हस्तल host	2026-12-16
+विश्नुमायाको	misspelling विश्नु for विष्णु; Silver विष्णुमाया = b i s N u m a: y a:; canonical not in gold_extended	2026-12-16
+सौभाग्वती	garbled सौभाग्यवती (ग्व for ग्य); corpus attests canonical; not in gold_extended	2026-12-16
+सम्प्रेसित	misspelling with स for ष; Silver सम्प्रेषित = s a m p r e s i t; canonical not in gold_extended	2026-12-16
+पूर्नु	misspelling with long ऊ for standard पुर्नु; Silver पुर्ने = p u r n e; canonical not in gold_extended	2026-12-16
+लुटनेमात्र	misspelling लुटने for लुट्ने; Silver+GE लुट्ने = l u T n e; canonical not in gold_extended	2026-12-16
+विभिद्ता	misspelling of विभेदता (Silver)	2026-12-16
+कोपीलामा	misspelling of कोपिलामा (Silver कोपिला); extra long ई	2026-12-16
+बैंठकसँगै	misspelling of बैठकसँगै; Silver बैठक = b ai Th a k	2026-12-16
+४९वर्षमा	Devanagari digit ४९ glued to वर्षमा (tokenization artifact)	2026-12-16
+भर्जियिालाई	garbled spelling of भर्जिनियालाई (double matra); Silver भर्जिनिया = bh a r j i n i y a:	2026-12-16
+आधाररमा	misprint of आधारमा (extra र); Silver+GE आधारमा = a: dh a: r m a: (canonical: आधारमा)	2026-12-16
+उल्लेखनयि	misspelling; GE उल्लेखनीय = u l l e kh a n i y a (canonical: उल्लेखनीय)	2026-12-16
+जनकल्यण	misspelling; Silver जनकल्याण = j a n a k a l y a: N	2026-12-16
+जोडनका	misspelling जोडन for जोड्न; GE जोड्नका = j o D n a k a: (canonical: जोड्नका)	2026-12-16
+दिनचार्या	misspelling; GE दिनचर्या = d i n c a r y a: (canonical: दिनचर्या)	2026-12-16
+नगरपलिकामा	misspelling; Silver नगरपालिकामा = n a g a r a p a: l i k a: m a:	2026-12-16
+नगरस्तीय	misspelling; GE नगरस्तरीय = n a g a r a s t a r i y a (canonical: नगरस्तरीय)	2026-12-16
+निरन्तरतको	missing ा in निरन्तरताको; GE निरन्तरताको = n i r a n t a r t a: k o (canonical: निरन्तरताको)	2026-12-16
+बालवालिकादेखि	misspelling; Silver बालबालिका = b a: l a b a: l i k a:	2026-12-16
+राजतिक	missing नी in राजनीतिक; Gold+Silver+GE राजनीतिक = r a: j n i t i k (canonical: राजनीतिक)	2026-12-16
+समानतावचततथा	space-join artifact समानता बचत तथा; not a word	2026-12-16
+सरकारसग	missing candrabindu in सरकारसँग; GE सरकारसँग = s a r k a: r s a~ g a (canonical: सरकारसँग)	2026-12-16
+सातदोवाटोबाट	misspelling दोवा for दोबा; Silver सातदोबाटो = s a: t a d o b a: T o; not in GE so no correction row	2026-12-16
+स्वादकाकारण	space-join artifact स्वादका कारण; not a word (GE स्वादका exists)	2026-12-16
+हालनु	missing virama of हाल्नु; Silver हाल्ने/हाल्नु forms attest हाल्नु = h a: l n u; not in GE	2026-12-16
+आयोगकोे	stacked matra ोे artifact (canonical: आयोगको)	2026-12-16
+कन्सल्टयान्ट	missing conjunct य् in कन्सल्ट्यान्ट; Silver+L+GE कन्सल्ट्यान्ट = k a n s a l T y a: n T (canonical: कन्सल्ट्यान्ट)	2026-12-16
+कांग्रेसभीत्र	misspelling; GE कांग्रेसभित्र = k a: ng g r e s bh i t r a (canonical: कांग्रेसभित्र)	2026-12-16
+ट्रान्सर्पोट	misspelling; GE ट्रान्सपोर्ट = T r a: n s p o r T (canonical: ट्रान्सपोर्ट)	2026-12-16
+डङ्गोलगायतले	haplographic missing ल of डङ्गोललगायतले; Silver+GE डङ्गोल + लगायतले; canonical not in GE	2026-12-16
+पोष्टग्राजुयट	garbled misspelling of पोस्टग्रेजुएट (ष्ट/आ/य for स्ट/े/ए); not in GE	2026-12-16
+बजारलालई	garbled बजारलाई with extra ल; GE बजारलाई = b a j a: r l a: i (canonical: बजारलाई)	2026-12-16
+बेडकोे	stacked matra ोे artifact; GE बेडको = b e D a k o (canonical: बेडको)	2026-12-16
+मिनेटस्	misplaced halant for मिनेट्स; L मिनेट्स = m i n e T s; not in GE	2026-12-16
+विषषयवस्तुलाई	misspelling; GE विषयवस्तुलाई = b i s a y a b a s t u l a: i (canonical: विषयवस्तुलाई)	2026-12-16
+शाहबुद्दीन	misspelling long ई for शाहबुद्दिन; L+GE शाहबुद्दिन = s a: h b u d d i n (canonical: शाहबुद्दिन)	2026-12-16
+सार्वजनिकरुमै	missing प in सार्वजनिकरूपमै; not in GE	2026-12-16
+अदालतलमा	extra ल corruption of अदालतमा; Silver+GE अदालतमा = a d a: l a t m a: (canonical: अदालतमा)	2026-12-16
+इतिहासममै	doubled म in इतिहासमै; canonical not in GE	2026-12-16
+घेर्र्दै	extra र in घेर्दै; Silver/GE-attested stem घेर्दै = gh e r d ai; not in GE	2026-12-16
+चूसने	misspelling चूसने for चुस्ने; Silver चुस्ने = c u s n e; not in GE	2026-12-16
+पोष्टरको	misspelling ष्ट for स्ट in पोस्टरको; Silver पोस्टर = p o s T a r; canonical not in GE	2026-12-16
+पौडेललको	duplicated ल in पौडेलको; Silver+GE पौडेलको = p au D e l k o (canonical: पौडेलको)	2026-12-16
+युनिटस	missing virama of युनिट्स; L युनिट्स = y u n i T s; not in GE	2026-12-16
+विक्ने	misspelling वि for बि; Silver+GE बिक्ने = b i k n e (canonical: बिक्ने)	2026-12-16
+सोध्न्ने	doubled न्न in सोध्ने; Silver सोध्ने = s o dh n e; not in GE	2026-12-16
+अग्मीप्रसाद	misspelling of अग्निप्रसाद (missing न्, long ी); corpus attests अग्निप्रसाद; canonical not in GE	2026-12-16
+गहत्राज	nonstandard conjunct spelling of गहतराज; Gold+Silver+L+GE गहतराज = g a h a t r a: j (canonical: गहतराज)	2026-12-16
+मुक्त्तिनाथ	doubled त्त in मुक्तिनाथ; Silver मुक्तिनाथ = m u k t i n a: th; not in GE	2026-12-16
+शुर्यदेव	misspelling शुर्य for सूर्य; Silver सूर्यदेव = s u r y a d e b; canonical not in GE	2026-12-16
+सदगरुदेव	misspelling of सद्गुरुदेव (missing halant under द and ु on ग); canonical not in GE	2026-12-16
+लिङकन	missing-virama misspelling of लिङ्कन (Silver+corpus attest canonical); not in gold_extended	2026-12-16
+अगालेर	owner ruling 2026-12-16: canonical अँगालेर (canonical: अँगालेर)	2026-12-16
+ओभेर	owner ruling 2026-12-16: canonical ओभर (canonical: ओभर)	2026-12-16
+खृुलेर	owner ruling 2026-12-16: invalid stacked matras; canonical खुलेर (canonical: खुलेर)	2026-12-16
+छकेर	owner ruling 2026-12-16: canonical छेकेर (canonical: छेकेर)	2026-12-16
+जगमेर	owner ruling 2026-12-16: space-join जग मेर	2026-12-16
+पीडितपक्षसंँग	owner ruling 2026-12-16: canonical पीडितपक्षसँग = p i D i t p a k ch y a s a~ g a (canonical: पीडितपक्षसँग)	2026-12-16
+संवेदनशिलको	misspelling of संवेदनशीलको (short ि for ी); canonical संवेदनशील is Gold+Silver+GE	2026-12-16
+पौडलदेखि	misspelling of पौडेलदेखि (पौडल for पौडेल); canonical पौडेल is Gold+Silver+GE	2026-12-16
+कंञ्चनपुरले	garbled spelling of कञ्चनपुरले (redundant anusvara before ञ्च); Silver कञ्चनपुर = k a n c a n p u r	2026-12-16
+बोलाईइएको	misspelling of बोलाइएको (duplicated इ); canonical attested in corpus	2026-12-16
+बालककालीन	misspelling of बाल्यकालीन (बालक for बाल्य); Silver बाल्यकाल = b a: l y a k a: l; canonical बाल्यकालीन not in GE	2026-12-16
+हातपत	misspelling of Silver हतपत = h a t a p a t (long आ in हात)	2026-12-16
+सांसदहरूद्धारा	misspelling of सांसदहरूद्वारा (द्ध for द्व); canonical सांसदहरूद्वारा attested in corpus	2026-12-16
+नाहुने	misspelling of नहुने (long आ); Gold+Silver+GE नहुने = n a h u n e (canonical: नहुने)	2026-12-16
+बानायो	misspelling of बनायो (long आ); Silver बनायो = b a n a: y o	2026-12-16
+मूर्तकलाको	misspelling of मूर्तिकलाको (missing ि); Silver मूर्तिकला = m u r t i k a l a:	2026-12-16
+नेपाललिे	garbled nonstandard matra sequence लिे (ि + े); canonical नेपालले/नेपाललाई differ; not pinned	2026-12-16
+पोखरेलद्धारा	misspelling of पोखरेलद्वारा (द्ध for द्व) + inserted /a/; canonical Silver+GE पोखरेलद्वारा = p o kh a r e l d w a: r a: (canonical: पोखरेलद्वारा)	2026-12-16
+ह्ुन्थ्यो	invalid halant placement on ह (ह्ु); canonical Silver+corpus हुन्थ्यो = h u n th y o (not in GE)	2026-12-16
+क्रषिराम	misspelling/vowel error of कृषिराम (क्रषि for कृषि; Silver/GE कृषि = k ri s i); canonical कृषिराम not in GE	2026-12-16
+खटेेर	garbled duplicate े matra (U+0947 U+0947); canonical खटेर = kh a T e r a is in GE (canonical: खटेर)	2026-12-16
+संमयमता	misspelling of संयमता (extra म; Silver संयमता = s a m y a m t a: and fresh संयमता 5); canonical संयमता not exact in GE, so no correction_of	2026-12-16
+राष्ट्रियहीत	misspelling of राष्ट्रियहित (long ई for short इ); canonical राष्ट्रियहित exact in Silver+GE = r a: s T r i y a h i t (canonical: राष्ट्रियहित)	2026-12-16
+यट्युब	misspelling of युट्युब (यट्युब for युट्युब); canonical युट्युब exact in Gold+Silver+GE = y u T y u b (canonical: युट्युब)	2026-12-16
+बाहीरीगाउँमा	misspelling बाहीरी for बाहिरी (extra ी); Silver बाहिरी = b a: h i r i and fresh बाहिरी 3; full canonical बाहिरीगाउँमा not in GE, so no correction_of	2026-12-16
+राजपत्रअनङ्कीत	misspelling with long ई (राजपत्रअनङ्कीत for राजपत्रअनङ्कित/अनंकित); GE राजपत्रअनंकितलाई and lexicon राजपत्रअनंकितप्रथम attest अनंकित = a n a ng k i t, not long ई; exact canonical राजपत्रअनङ्कित/अनंकित not in GE, so no correction_of	2026-12-16
+समनव्य	misspelling समनव्य for समन्वय (extra inherent अ after न); canonical समन्वय exact in Gold+Silver+GE+lexicon = s a m a n w a y a (canonical: समन्वय)	2026-12-16
+इन्टरेटको	misspelling इन्टरेटको for इन्टरनेटको (missing न); canonical इन्टरनेटको exact in GE+lexicon = i n T a r n e T k o (canonical: इन्टरनेटको)	2026-12-16
+परामर्सदाता	misspelling परामर्सदाता for परामर्शदाता (स for श); Silver परामर्शदाता and fresh परामर्शदाता/का/को attest canonical, but exact परामर्शदाता is not in GE so no correction_of	2026-12-16
+बर्डथे	garbled transposition/misspelling of बर्थडे (बर्डथे for बर्थडे); Silver बर्थडे = b a r th a D e and corpus बर्थडे 3 attest canonical, but exact बर्थडे not in GE so no correction_of	2026-12-16
+कुँढियो	misspelling with aspirated ढ for ड; Silver कुँडियो = k u~ D i y o and GE कुँडिएर = k u~ D i e r a attest ड; canonical कुँडियो not exact in GE, so no correction_of	2026-12-16
+निवेदनकहरूलाई	misspelling of निवेदनहरूलाई (extra क); canonical निवेदनहरूलाई exact in GE = n i b e d a n h a r u l a: i (canonical: निवेदनहरूलाई)	2026-12-16
+फ्स्ने	garbled nonstandard conjunct फ्स्ने (impossible ph+s cluster) for फस्ने; Silver फस्ने = ph a s n e (and fresh फस्ने 1); canonical फस्ने not in GE, so no correction_of	2026-12-16
+हितेन्द्रेदेव	misspelling हितेन्द्रेदेव for हितेन्द्रदेव (extra े); corpus हितेन्द्रदेव 5 and fresh हितेन्द्रदेव 2 attest canonical, but exact हितेन्द्रदेव not in GE so no correction_of	2026-12-16
+चुडालेर	misspelling of चुँडालेर (missing candrabindu ँ); canonical चुँडालेर exact in GE = c u~ D a: l e r a (and fresh चुँडाल्न); do not pin corrupt spelling (canonical: चुँडालेर)	2026-12-16
+छुटयाइयो	misspelling of छुट्याइयो (missing halant under ट: छुटयाइयो for छुट्याइयो); Silver छुट्याइयो = ch u T y a: i y o exact; canonical छुट्याइयो not exact in GE, so no correction_of	2026-12-16
+छुटयायो	misspelling of छुट्यायो (missing halant under ट: छुटयायो for छुट्यायो); Silver छुट्यायो = ch u T y a: y o exact; canonical छुट्यायो not exact in GE, so no correction_of	2026-12-16
+जनकपुरधााम	misspelling with doubled long आ (धााम for धाम); Gold/Silver+GE जनकपुरधाम compounds attest धाम = dh a: m; exact canonical जनकपुरधाम is not a standalone row in GE, so no correction_of	2026-12-16
+जोडनुपर्दा	misspelling जोडनु for जोड्नु (missing halant under ड); Gold+Silver+GE जोड्न = j o D n a and Silver जोड्ने = j o D n e attest canonical conjunct stem; exact canonical जोड्नुपर्दा not in GE, so no correction_of	2026-12-16
+त्यसपछित्यो	glued corrupt token त्यसपछि+त्यो (missing space; engine also inserts spurious junction /a/ after त्यस vs Gold+Silver+GE त्यसपछि = t y a s p a ch i); no exact single canonical token in GE, no correction_of	2026-12-16
+भागनु	misspelling भागनु for भाग्नु (missing halant under ग); Silver भाग्ने = bh a: g n e and भागे = bh a: g e attest canonical conjunct stem; exact canonical भाग्नु not in GE, so no correction_of	2026-12-16
+ट्रान्सर्फमरमा	misspelling ट्रान्सर्फमर for ट्रान्सफर्मर (repha misplaced: र्फ for फर्); Silver ट्रान्सफर्मर and GE ट्रान्सफर्मरमा = T r a: n s ph a r m a r m a: exact canonical in GE (canonical: ट्रान्सफर्मरमा)	2026-12-16
+ट्रान्सर्फमरमाथि	misspelling ट्रान्सर्फमर for ट्रान्सफर्मर (repha misplaced: र्फ for फर्); GE ट्रान्सफर्मरको/मा/हरू attest canonical stem ट्रान्सफर्मर, but exact canonical ट्रान्सफर्मरमाथि is not in GE, so no correction_of	2026-12-16
+युनिटमाथिकोफ	garbled/glued token with stray फ (युनिटमाथिको + फ...); engine also inserts spurious junction /a/ after युनिट vs GE युनिटमा = y u n i T m a:; no exact canonical single token in GE, no correction_of	2026-12-16
+चुसने	misspelling चुसने for चुस्ने (missing halant under स); Silver चुस्ने = c u s n e exact canonical; canonical चुस्ने not in GE, so no correction_of	2026-12-16
+छेकने	misspelling छेकने for छेक्ने (missing halant under क); Silver छेक्ने = ch e k n e exact canonical; canonical छेक्ने not in GE, so no correction_of	2026-12-16
+छोपने	misspelling छोपने for छोप्ने (missing halant under प); Silver छोप्ने = ch o p n e exact canonical; canonical छोप्ने not in GE, so no correction_of	2026-12-16
+जनममको	misspelling with doubled म (जनममको for जनमको); GE जनमको = j a n a m k o exact canonical in GE; duplicate-m typo rejected (canonical: जनमको)	2026-12-16
+ढाकने	misspelling ढाकने for ढाक्ने (missing halant under क); Silver ढाक्ने = Dh a: k n e exact canonical; canonical ढाक्ने not in GE, so no correction_of	2026-12-16
+बोैल्दै	corrupt orthography with invalid double matra (ोै) for बोल्दै; Silver बोल्दै = b o l d ai exact canonical; canonical बोल्दै not in GE, so no correction_of	2026-12-16
+भिडनु	misspelling भिडनु for भिड्नु (missing halant under ड); Silver भिड्न = bh i D n a and भिड्ने = bh i D n e attest canonical conjunct stem; exact भिड्नु not in GE, so no correction_of	2026-12-16
+विर्षने	nonstandard/corrupt spelling विर्षने for बिर्सने (repha/ष placement; written र्ष conjunct gives b i r s n e without the inherent /a/ of बिर्सने = b i r s a n e attested Silver+lexicon and GE बिर्सनेहरू); exact canonical बिर्सने not in GE, so no correction_of	2026-12-16
+सोसने	misspelling सोसने for सोस्ने (missing halant under स); Silver+GE सोस्ने = s o s n e exact canonical in GE (canonical: सोस्ने)	2026-12-16
+हाँकनु	misspelling हाँकनु for हाँक्नु (missing halant under क); Silver हाँक्न = h a:~ k n a, हाँक्ने = h a:~ k n e and fresh हाँक्ने 5 attest canonical conjunct stem; exact हाँक्नु not in GE, so no correction_of	2026-12-16
+हासिने	misspelling हासिने for हाँसिने (missing candrabindu/nasalization); GE हाँसिने = h a:~ s i n e exact canonical in GE and prior ledger KEEP (canonical: हाँसिने)	2026-12-16
+जँगबहादुर	misspelling with candrabindu जँ for standard जं (जंगबहादुर); Silver जंगबहादुर = j a ng g b a h a: d u r exact canonical (j a~ g vs j a ng g); exact canonical जंगबहादुर not in GE, so no correction_of	2026-12-16
+९हालको०	numeric/punctuation artifact: leading Devanagari digit ९ + trailing Devanagari zero ० around हालको; engine reads digits as words (n au ... s u n y a); not a lexical token, no canonical correction	2026-12-16
+अकिग्रहरण	garbled nonword (अकि + ग्रहण?) with accidental /a/ after ग्रह?; Gold/Silver/GE ग्रहण = g r a h a N; intended word unclear (अभिग्रहण not in dictionaries), no canonical correction	2026-12-16
+अन्तरर्संघर्षको	garbled token with extra repha (अन्तर+र्संघर्ष); engine a n t a r a r s a ng gh a r s a k o; canonical अन्तरसंघर्षको not in Gold/Silver/GE; no canonical correction	2026-12-16
+त्यसपपछि	misspelling/typo of त्यसपछि (doubled प); Gold+Silver+GE त्यसपछि = t y a s p a ch i exact in GE (canonical: त्यसपछि)	2026-12-16
+पहुँचपमा	garbled typo with extra प: पहुँचपमा for पहुँचमा; GE पहुँचमा = p a h u~ c m a: exact; Gold+Silver+GE पहुँच = p a h u~ c (canonical: पहुँचमा)	2026-12-16
+प्रकाशचन्द्र्र	misspelling with doubled repha (चन्द्र्र for चन्द्र); Silver+GE प्रकाशचन्द्र = p r a k a: s c a n d r a exact in GE (canonical: प्रकाशचन्द्र)	2026-12-16
+बालमस्तिष्किमा	garbled token with stray ि and spurious junction /a/ (बालमस्तिष्किमा); no exact canonical बालमस्तिष्कमा in Gold/Silver/GE/lexicon; Silver मस्तिष्क = m a s t i s k a; no correction_of	2026-12-16
+मानवअघिकार	misspelling अघिकार for अधिकार; GE मानवअधिकार = m a: n a b a dh i k a: r exact in GE (canonical: मानवअधिकार)	2026-12-16
+समाजला	truncated/misspelled समाजला for समाजलाई; GE समाजलाई = s a m a: j l a: i exact in GE (canonical: समाजलाई)	2026-12-16
+पाँचऔंंल	corrupt doubled anusvara and missing final आ (पाँचऔंंल for पाँचऔंला); Silver औंलामा = au m l a: m a: attests औंला family; exact canonical पाँचऔंला not in GE; no correction_of	2026-12-16
+पुनरवलोन	misspelling पुनरवलोन for पुनरावलोकन (missing आ and क); Gold+Silver+GE+lexicon पुनरावलोकन = p u n a r a: b a l o k a n exact in GE (canonical: पुनरावलोकन)	2026-12-16
+प्रस्तुतीकरणकोप्रदर्शनीलगत्तै	glued multi-word run-on प्रस्तुतीकरणको + प्रदर्शनी + लगत्तै; no single canonical token in GE; script also inserts spurious junction /a/ after प्रस्तुतीकरण; no correction_of	2026-12-16
+बहसंख्यक	misspelling बहसंख्यक for बहुसंख्यक (missing ु); Silver बहुसंख्यक = b a h u s a ng kh y a k exact canonical not in GE; no correction_of	2026-12-16
+मानिसक्दा	garbled glued token (मानिस + leftover क्दा); no canonical single token in GE; engine m a: n i s a k d a: includes spurious junction; no correction_of	2026-12-16
+साथजिभास्वीच	garbled token (साथ + जिभा + स्वीच? multiple glued/corrupt parts, trailing visarga-like च); no canonical single token in GE; engine s a: th a j i bh a: s w i c - no correction_of	2026-12-16
+थाइल्याण्डम	truncated misspelling थाइल्याण्डम for थाइल्याण्डमा; GE थाइल्याण्डमा = th a: i l y a: N D m a: exact in GE; Gold+GE थाइल्याण्ड = th a: i l y a: N D (canonical: थाइल्याण्डमा)	2026-12-16
+नयनवहादुर	misspelling नयनवहादुर for Silver नयनबहादुर = n a y a n b a h a: d u r (व for ब + engine inserts junction /a/ and misreads वहा as b h a:); canonical नयनबहादुर not in GE; no correction_of	2026-12-16
+परियोजनाअन्र्तगत	garbled repha/ordering typo (अन्र्तगत for अन्तर्गत); canonical परियोजनाअन्तर्गत not in Gold/Silver/GE/lexicon (Gold+Silver+GE परियोजना = p a r i y o j a n a:, अन्तर्गत = a n t a r g a t); no correction_of	2026-12-16
+हुँँदै	corrupt doubled candrabindu/anusvara on हुँ (हुँँदै for हुँदै); Silver हुँदै = h u~ d ai exact canonical, but हुँदै is not a standalone row in GE (only हुँदैछ/हुँदैन), so no correction_of	2026-12-16
+आयोधीप्रसाद	nonstandard misspelling आयोधीप्रसाद with long initial आ for Silver अयोधीप्रसाद = a y o dh i p r a s a: d exact; canonical अयोधीप्रसाद not exact in GE, so no correction_of	2026-12-16
+खुडि्कलामा	corrupt stray halant placement (खुडि्कलामा for खुड्किलामा); Silver खुड्किला = kh u D k i l a: canonical not exact in GE (खुड्किलामा absent), so no correction_of	2026-12-16
+पृथीनारायण	misspelling पृथीनारायण (missing conjunct व्) for Silver पृथ्वीनारायण = p ri th w i n a: r a: y a N exact; canonical पृथ्वीनारायण not exact in GE, so no correction_of	2026-12-16
+प्रीथीनारायण	misspelling प्रीथीनारायण (long ई + missing conjunct व्) for Silver पृथ्वीनारायण = p ri th w i n a: r a: y a N exact; canonical not exact in GE, so no correction_of	2026-12-16
+र्फकेर	corrupt dropped फ (र्फकेर for फर्केर); Gold+Silver+GE फर्केर = ph a r k e r a exact in GE (canonical: फर्केर)	2026-12-16
+न्यायापालिकै	misspelling with extra आ after न्याय (न्याया+पालिकै); Silver न्यायपालिका = n y a: y a p a: l i k a: exact and engine न्यायपालिकै = n y a: y a p a: l i k ai; canonical न्यायपालिकै / न्यायपालिका not exact in gold_extended, so no correction_of	2026-12-17
+कामशुत्रमा	misspelling कामशुत्रमा for कामसूत्रमा (श vs सू, missing ू); Silver कामसूत्र = k a: m a s u t r a and engine कामसूत्रमा = k a: m s u t r a m a:; canonical कामसूत्रमा not exact in gold_extended, so no correction_of	2026-12-17
+त्यसपश्तात्	misspelling त्यसपश्तात् for त्यसपश्चात् (missing च); GE त्यसपश्चात् = t y a s p a s c a: t exact (canonical: त्यसपश्चात्)	2026-12-17
+पर्यटकमार्प	misspelling पर्यटकमार्प for पर्यटकमार्ग (प vs ग); Silver/Gold/GE मार्ग = m a: r g a, but पर्यटकमार्ग not exact in gold_extended; no correction_of	2026-12-17
+प्रधानमन्ती	misspelling प्रधानमन्ती for प्रधानमन्त्री (missing र्); Gold+Silver+GE प्रधानमन्त्री = p r a dh a: n m a n t r i exact (canonical: प्रधानमन्त्री)	2026-12-17
+राजदूूत	corrupt doubled long-ू sign राजदूूत for राजदूत; Gold+Silver+GE राजदूत = r a: j d u t exact (canonical: राजदूत)	2026-12-17
+रूपन्तरण	misspelling रूपन्तरण for रूपान्तरण (missing आ); Gold+Silver+GE रूपान्तरण = r u p a: n t a r a N exact (canonical: रूपान्तरण)	2026-12-17
+संविधानकको	corrupt extra क संविधानकको for संविधानको; GE संविधानको = s a m b i dh a: n k o exact (canonical: संविधानको)	2026-12-17
+आन्दोलनपश्	truncated token आन्दोलनपश् for आन्दोलनपश्चात्; GE आन्दोलनपश्चात् = a: n d o l a n p a s c a: t exact (canonical: आन्दोलनपश्चात्)	2026-12-17
+इन्टरप्राइजेजलार्इ	corrupt repha spelling लार्इ for लाई in इन्टरप्राइजेजलार्इ; GE इन्टरप्राइजेजलाई = i n T a r a p r a: i j e j l a: i exact (canonical: इन्टरप्राइजेजलाई)	2026-12-17
+एक्सचेन्जकोे	corrupt extra े sign एक्सचेन्जकोे for एक्सचेन्जको; GE एक्सचेन्जको = e k s c e n j k o exact (canonical: एक्सचेन्जको)	2026-12-17
+कुशलतपूर्वक	misspelling कुशलतपूर्वक missing आ for कुशलतापूर्वक; Silver कुशलतापूर्वक = k u s a l a t a: p u r b a k exact but not in gold_extended, so no correction_of	2026-12-17
+गठनविरुद्व	misspelling गठनविरुद्व with द्व for द्ध in गठनविरुद्ध; canonical गठनविरुद्ध not exact in gold_extended, so no correction_of	2026-12-17
+गठनविरुद्वको	misspelling गठनविरुद्वको with द्व for द्ध in गठनविरुद्धको; canonical गठनविरुद्धको not exact in gold_extended, so no correction_of	2026-12-17
+पुनररचना	misspelling पुनररचना without halant/र्र conjunct for standard पुनर्रचना (p u n a r r a c a n a:); Gold/Silver/GE रचना = r a c a n a: and पुनर् prefix compounds पुनर्संरचना = p u n a r s a m r a c a n a:; canonical पुनर्रचना not exact in gold_extended, so no correction_of	2026-12-17
+पुनर्मूल्याङ्न	corrupt truncation पुनर्मूल्याङ्न for पुनर्मूल्याङ्कन (missing क); Gold+Silver+GE मूल्याङ्कन = m u l y a: ng k a n a and GE पुनर्मूल्याङ्कनपछि = p u n a r m u l y a: ng k a n a p a ch i; canonical पुनर्मूल्याङ्कन not exact in gold_extended (only -पछि), so no correction_of	2026-12-17
+प्रदेशकोे	corrupt extra े sign प्रदेशकोे for प्रदेशको; GE प्रदेशको = p r a d e s k o exact (canonical: प्रदेशको)	2026-12-17
+लाखम्रध्ये	garbled misspelling लाखम्रध्ये for लाखमध्ये (extra र् conjunct); canonical लाखमध्ये not exact in gold_extended, so no correction_of	2026-12-17
+विदेशमन्त	truncated token विदेशमन्त for विदेशमन्त्री (missing ्री); GE विदेशमन्त्री = b i d e s m a n t r i exact (canonical: विदेशमन्त्री)	2026-12-17
+सामूहिकताम	truncated/misspelling सामूहिकताम for सामूहिकतामा (missing आ); canonical सामूहिकतामा not exact in gold_extended, so no correction_of	2026-12-17
+अरबब	typo doubled ब अरबब for अरब; Gold+Silver+GE अरब = a r a b exact (canonical: अरब)	2026-12-17
+अरबबको	typo doubled ब अरबबको for अरबको; Silver+GE अरबको = a r a b k o exact (canonical: अरबको)	2026-12-17
+आयोगक	fragment/corrupt आयोगक (missing vowel sign; intended आयोगको/आयोगका ambiguous); GE आयोगको = a: y o g k o and आयोगका = a: y o g k a:; no single correction_of	2026-12-17
+दिँएथ्यो	misspelling दिँएथ्यो with extra chandrabindu for standard दिएथ्यो; Gold/Silver/GE दिए = d i e (Silver दिए, दिएको, दिएर; GE दिएर/नदिएको) support दिएथ्यो = d i e th y o; canonical दिएथ्यो not exact in gold_extended, so no correction_of	2026-12-17
+संशोधननलाई	typo doubled न संशोधननलाई for संशोधनलाई; GE संशोधनलाई = s a m s o dh a n l a: i exact (canonical: संशोधनलाई)	2026-12-17
+ब्यान्डबाँजाको	owner ruling 2026-12-17: spelling incorrect; should be ब्यान्डबाजा; ignore as corrupt and include canonical candidate ब्यान्डबाजा in extended gold with correction (canonical: ब्यान्डबाजा)	2026-12-17
+लोभरल्याप	owner ruling 2026-12-17: garbled loan; disregard लोभरल्याप as corrupt and put ओभरल्याप (overlap) in extended gold (canonical: ओभरल्याप)	2026-12-17
+अधिकृतस	owner ruling 2026-12-17: misspelling of अधिकृत (a dh i k ri t), which is already in extended gold; standalone अधिकृतस rejected as corrupt (canonical: अधिकृत)	2026-12-17
+छन्अधिकांश	owner ruling 2026-12-17: mistake after छन्; full stop (।) always follows छन्; glued run-on rejected as corrupt	2026-12-17
+डिलाशैन	owner ruling 2026-12-17: ignore as corrupt	2026-12-17
+सौर्यमण्डभन्दा	misspelling missing ल: सौर्यमण्डभन्दा vs सौर्यमण्डल (Silver s au r y a m a N D a l) + भन्दा (bh a n d a:); canonical सौर्यमण्डलभन्दा not exact in gold_extended, no correction_of	2026-12-17
+प्रिजरभेटिभ	misspelling/garbled loan preservative (cf corpus प्रिजर्भेटिभ); प्रिजर्वेटिभ absent from Gold/Silver/GE/lexicon so no correction_of	2026-12-17
+देशरभर	extra र: देशरभर for देशभर; GE देशभर = d e s bh a r exact (canonical: देशभर)	2026-12-17
+देशरविदेशको	extra र: देशरविदेशको for देशविदेशको; G/S/GE/lexicon देशविदेश exact d e s b i d e s, but देशविदेशको not exact in gold_extended -> no correction_of	2026-12-17
+मोटरर्साईकल	misspelling extra र and साई: मोटरर्साईकल for मोटरसाइकल (not exact in gold_extended); no correction_of	2026-12-17
+मोटरर्साईकलहरु	misspelling extra र and साई: मोटरर्साईकलहरु for मोटरसाइकलहरू (canonical not exact in gold_extended); no correction_of	2026-12-17
+मोटरर्साईकलहरुले	misspelling extra र and साई: मोटरर्साईकलहरुले; canonical not exact in gold_extended; no correction_of	2026-12-17
+वीरगन्व	misspelling गन्व for गन्ज; GE वीरगन्ज = b i r g a n j exact (canonical: वीरगन्ज)	2026-12-17
+सरकारसम्म०	corrupt trailing Devanagari zero symbol ०; GE सरकारसम्म = s a r k a: r s a m m a exact (canonical: सरकारसम्म)	2026-12-17
+सर्वसाधारणसका	extra स: सर्वसाधारणसका for सर्वसाधारणका; GE सर्वसाधारणका = s a r b a s a: dh a: r a N k a: exact (canonical: सर्वसाधारणका)	2026-12-17
+स्थानमाा	corrupt duplicate आ sign स्थानमाा for स्थानमा; Silver/GE स्थानमा = s th a: n m a: exact (canonical: स्थानमा)	2026-12-17
+हातरमा	misspelling हातरमा for हतारमा; GE हतारमा = h a t a: r m a: exact (canonical: हतारमा)	2026-12-17
+अधिवेशनलार्य	corrupt repha ending लार्य for लाई; GE अधिवेशनलाई = a dh i b e s a n l a: i exact (canonical: अधिवेशनलाई)	2026-12-17
+आयोगमार्प	misspelling मार्प for मार्फत; GE आयोगमार्फत = a: y o g m a: r ph a t exact (canonical: आयोगमार्फत)	2026-12-17
+इन्टनरनेटको	extra न: इन्टनरनेटको for इन्टरनेटको; GE इन्टरनेटको = i n T a r n e T k o exact (canonical: इन्टरनेटको)	2026-12-17
+इन्टरनेटसजित	misspelling सजित for सहित; सहित Gold/Silver/GE = s a h i t exact but इन्टरनेटसहित not exact in gold_extended -> no correction_of	2026-12-17
+इन्टरप्रइ	truncated/misspelled इन्टरप्रइ for इन्टरप्राइज (GE इन्टरप्राइज exact but written lacks ज/आ; truncated loan token); no correction_of	2026-12-17
+कन्सल्सल्टेण्ट	misspelling कन्सल्सल्टेण्ट (doubled सल) for कन्सल्टेन्ट/कन्सल्ट्यान्ट; canonical not exact in gold_extended	2026-12-17
+नोटद्दज्ञ	garbled token नोटद्दज्ञ (member द्दज्ञ nonsensical/unattested); no canonical source	2026-12-17
+पहिचानबादीह	truncated/garbled पहिचानबादीह (missing हरू/ending vowel; member बादीह unattested); no single exact canonical	2026-12-17
+पुनगर्ठनको	misspelling पुनगर्ठनको for पुनर्गठनको (missing र् and misplaced ठ); Silver पुनर्गठन exact but पुनर्गठनको not exact in gold_extended -> no correction_of	2026-12-17
+पुनप्रथामिकीकरण	misspelling पुनप्रथामिकीकरण for पुनःप्राथमिकीकरण/पुनर्प्राथमिकीकरण; canonical not exact in gold_extended	2026-12-17
+पुनरगठन	misspelling पुनरगठन missing र् halant for पुनर्गठन; Silver पुनर्गठन exact but not in gold_extended? (check), no correction_of if not	2026-12-17
+पुनर्उत्तथनमा	garbled misspelling पुनर्उत्तथनमा for पुनरुत्थानमा; Silver पुनरुत्थान exact but canonical पुनरुत्थानमा not exact in gold_extended -> no correction_of	2026-12-17
+बन्देजकोे	corrupt extra े sign बन्देजकोे for बन्देजको; GE बन्देजको = b a n d e j k o exact (canonical: बन्देजको)	2026-12-17
+लगतयतका	misspelling लगतयतका for लगायतका; Silver/GE लगायतका = l a g a: y a t k a: exact (canonical: लगायतका)	2026-12-17
+आन्दोलनक	fragment/truncated आन्दोलनक (missing vowel sign; intended आन्दोलनको/आन्दोलनका ambiguous); no single correction_of	2026-12-17
+इन्टरनेश्	truncated fragment इन्टरनेश् for इन्टरनेशनल (lexicon only, not exact in gold_extended); no correction_of	2026-12-17
+ऒईलाउँदै	nonstandard/garbled spelling ऒईलाउँदै (cf standard ओइलाउँदै = o i l a: u~ d ai); engine i l a: u~ d ai drops initial vowel; canonical not exact in gold_extended	2026-12-17
+घाँसरङे	misspelling missing ग्: घाँसरङे for घाँसरङ्गे; canonical pinned this round / Silver रङ्गे = r a ng g e (canonical: घाँसरङ्गे)	2026-12-17
+दर्शकल	fragment/truncated दर्शकल (likely दर्शकलाई incomplete); no single exact canonical	2026-12-17
+नजररले	extra र: नजररले for नजरले; GE नजरले = n a j a r l e exact (canonical: नजरले)	2026-12-17
+बोर्डक	fragment/truncated बोर्डक (missing vowel sign; intended बोर्डको/बोर्डका ambiguous); no single correction_of	2026-12-17
+र्सर्दै	garbled leading repha token र्सर्दै (likely fragment/typo of सर्दै); no canonical exact source	2026-12-17
+लुटपपाट	extra प: लुटपपाट for लुटपाट; Gold/Silver/GE लुटपाट = l u T p a: T exact (canonical: लुटपाट)	2026-12-17
+विस्तारलयागतमा	misspelling लयागत for लगायत; canonical विस्तारलगायतमा not exact in gold_extended, no correction_of	2026-12-17
+स्थितरता	extra त/metathesis: स्थितरता for स्थिरता; Gold/Silver/GE स्थिरता = s th i r t a: exact (canonical: स्थिरता)	2026-12-17
+पे्रमलाल	invalid Devanagari sequence े् and misspelled पे्रमलाल for प्रेमलाल (Silver प्रेमलाल = p r e m a l a: l, not exact in gold_extended) -> CORRUPT without correction_of	2026-12-17
+अचुतकुमार	misspelling missing य: अचुतकुमार for अच्युतकुमार; canonical not exact in gold_extended, no correction_of	2026-12-17
+कृष्ण्णबहादुर	corrupt doubled ण्: कृष्ण्णबहादुर for कृष्णबहादुर (Silver कृष्ण exact but कृष्णबहादुर not in gold_extended, no correction_of)	2026-12-17
+गगांराम	corrupt garbled spelling गगांराम (cf गंगाराम; not in gold_extended, no correction_of)	2026-12-17
+धु्रवकुमार	corrupt misplaced halant धु्रवकुमार for ध्रुवकुमार (Silver ध्रुवकुमार exact but not in gold_extended, no correction_of)	2026-12-17
+निगारानीमा	extra आ after ग: निगारानीमा for निगरानीमा; GE निगरानीमा = n i g r a: n i m a: exact (canonical: निगरानीमा)	2026-12-17
+प्रधिनिधि	misspelling प्रधिनिधि for प्रतिनिधि; Gold/Silver/GE प्रतिनिधि = p r a t i n i dh i exact (canonical: प्रतिनिधि)	2026-12-17
+श्राीमतीको	corrupt श्राी for श्री: श्राीमतीको for श्रीमतीको; GE श्रीमतीको = s r i m a t i k o exact (canonical: श्रीमतीको)	2026-12-17
+कनेक्टिँग	misspelling with extra chandrabindu vs lexicon कनेक्टिङ = k a n e k T i ng; canonical not exact in gold_extended, no correction_of	2026-12-17
+ताकेेर	corrupt doubled vowel sign ताकेेर for ताकेर; GE ताकेर = t a: k e r a exact (canonical: ताकेर)	2026-12-17
+बाोकेर	corrupt misplaced vowel sign बाोकेर for बोकेर; GE बोकेर = b o k e r a exact (canonical: बोकेर)	2026-12-17
+भोेगेर	corrupt misplaced vowel sign भोेगेर for भोगेर; GE भोगेर = bh o g e r a exact (canonical: भोगेर)	2026-12-17
+हस्स	owner ruling 2026-12-17: CORRUPT (unattested fragment/name-like token; only हस्सन/हस्सनको attested); never pin	2026-12-17
+अनुसन्धानक	truncated/incomplete agent form (cf अनुसन्धानकर्ता); no source canonical	2026-12-17
+अन्तरलंगी	misspelling of अन्तरलिंगी; canonical unattested in sources	2026-12-17
+ट्रेडडमिलमा	written doubled ड vs Silver ट्रेडमिल T r e D a m i l; garbled compound	2026-12-17
+त्यसनिम्ती	written long-ी निम्ती unattested; Silver only निम्ति short ि; variant/spelling error	2026-12-17
+देशप्रेमि	written short-ि vs standard देशप्रेमी; misspelling	2026-12-17
+राजगद्द	truncated/misspelled राजगद्दी; गद्द unattested	2026-12-17
+रिजल्	truncated/loan रिजल्; target requires unattested ल्; no source	2026-12-17
+आलवा	variant/spelling आलवा differs from Silver अलावा a l a: b a:; canonical unattested	2026-12-17
+केवलन	unattested token; possible केवल+न; no source	2026-12-17
+रूहर	unattested garbled token; no source canonical	2026-12-17
+आन्दकुमार	misspelled name (cf आनन्दकुमार); unattested in sources	2026-12-17
+नेक्रविक्रम	suspicious name token (cf नेत्रविक्रम/नेकपा); no source canonical	2026-12-17
+अभिभस्थित	unattested composite; अभिभ absent from sources	2026-12-17
+पेटकु	unattested short token; member कु lacks source	2026-12-17
+पेटफम	unattested token; split पेट+फम lacks member source	2026-12-17
+इन्डर्स	unattested token/loan; target deletes after इन्ड; no source	2026-12-17
+भागभवेत्	unattested member भवेत्; phrase token unclear	2026-12-17
+प्रतिशतजचि	member जचि unattested/nonsensical; likely typo/truncation	2026-12-17
+अचिभमेण्ट	loan misspelling (achievement); no canonical source	2026-12-17
+सरदर्दी	garbled/misspelled member; no canonical source	2026-12-17
+राजभानीको	misspelling of राजधानीको; canonical राजधानीको in GE r a: j dh a: n i k o (canonical: राजधानीको)	2026-12-17
+पोष्टमर्टमको	garbled loan पोष्टमर्टमको; मर्टम unattested; no canonical source	2026-12-17
+नामवलीमा	spelling variant; Silver नामावली n a: m a: b a l i; canonical variant unattested	2026-12-17
+रिटन्ड	unattested garbled token/loan; no source	2026-12-17
+झक्शेर	unattested garbled verb-like token	2026-12-17
+ठठेर	unattested garbled token	2026-12-17
+बहुभत्तेर	unattested garbled compound token	2026-12-17
+भूटेर	misspelling of भुटेर; canonical भुटेर in GE bh u T e r a (canonical: भुटेर)	2026-12-17
+राथेर	unattested garbled verb-like token	2026-12-17
+जेनजीओ	unattested loan/name जेनजीओ; no member source	2026-12-17
+मिरेर	unattested garbled -एर form; stem मिर only noun/name in S/GE, no verb forms	2026-12-17
+मिलेमत्तोबाट	misspelling of मिलेमतोबाट (extra त); S मिलेमतो m i l e m a t o (canonical: मिलेमतोबाट)	2026-12-17
+गरारे	misspelling of गराएर (गराएर = g a r a: e r a) (canonical: गराएर)	2026-12-17
+उपाआध्यक्ष	misspelling/word-join of उपाध्यक्ष (Gold u p a: dh y a ch y a) (canonical: उपाध्यक्ष)	2026-12-17
+अन्तरक्रीया	misspelling of अन्तरक्रिया (S/GE a n t a r a k r i y a:) (canonical: अन्तरक्रिया)	2026-12-17
+कानछी	misspelling of कान्छी (S कान्छीमाया = k a: n ch i m a: y a:) (canonical: कान्छी)	2026-12-17
+खेलअवागै	unattested garbled/misspelled token खेलअवागै; no source	2026-12-17
+नेपाललालई	misspelling of नेपाललाई (extra ल) (canonical: नेपाललाई)	2026-12-17
+भारतमाथि५०	digit ५० glued to भारतमाथि (tokenization artifact); underlying भारतमाथि has spurious junction /a/; not pinned	2026-12-17
+राजदूतलावासले	typo राजदूतलावासले for राजदूतावासले (लावास vs आवास) (canonical: राजदूतावासले)	2026-12-17
+रूपमाहरेको	word-join of रूपमा रहेको; no single source token	2026-12-17
+स्थानस्	trailing virama artifact; correct word स्थान (Gold s th a: n) (canonical: स्थान)	2026-12-17
+हार्डभार्ड	corrupt/misspelled हार्डभार्ड; likely हार्डबोर्ड/हार्डवेयर; no भार्ड source (Gold हार्ड h a: r D, बोर्ड b o r D)	2026-12-17
+आन्दोलनकारिलाइ	misspelling of आन्दोलनकारीलाई (short कारि/लाइ); GE/S आन्दोलनकारी = a: n d o l a n k a: r i (canonical: आन्दोलनकारीलाई)	2026-12-17
+कार्यक्रमस्	trailing virama artifact; correct word कार्यक्रम (Gold k a: r y a k r a m) (canonical: कार्यक्रम)	2026-12-17
+क्लबह्वाउस	misspelling क्लबह्वाउस for क्लबहाउस (Gold/S/GE हाउस = h a: u s) (canonical: क्लबहाउस)	2026-12-17
+जगतकोवारेमा	word-join/misspelling of जगतको बारेमा; no single source token	2026-12-17
+टिकटक्	trailing virama artifact; correct word टिकटक (GE टिकटकमार्फत् supports T i k a T a k) (canonical: टिकटक)	2026-12-17
+दमककाअम्विका	glued/misspelled दमकका अम्बिका (also व/ब variation अम्विका); no source	2026-12-17
+पुनस्निर्माण	misspelling of पुनर्निर्माण (Gold/S p u n a r n i r m a: N) (canonical: पुनर्निर्माण)	2026-12-17
+पुनस्र्थापनायुग	misspelling of पुनर्स्थापनायुग (S पुनर्स्थापना = p u n a r s th a: p a n a:) (canonical: पुनर्स्थापनायुग)	2026-12-17
+मुलुकमित्रै	misspelling of मुलुकभित्रै (S भित्रै = bh i t r ai; Gold मुलुक = m u l u k) (canonical: मुलुकभित्रै)	2026-12-17
+सांसदरुले	misspelling of सांसदहरूले (missing ह; GE s a: m s a d h a r u l e) (canonical: सांसदहरूले)	2026-12-17
+आफूँग	misspelling of आफूसँग (S a: ph u s a~ g a) (canonical: आफूसँग)	2026-12-17
+आधारतभुत	corrupt/misspelled आधारतभुत for आधारभूत (extra त); G/X आधारभूत = a: dh a: r bh u t (canonical: आधारभूत)	2026-12-17
+आयातकों	misspelling of आयातको (spurious candrabindu/ो); X आयातको = a: y a: t k o (canonical: आयातको)	2026-12-17
+इन्टरनरनेसनल	misspelling of इन्टरनेसनल (extra नर); G/X इन्टरनेसनल = i n T a r n e s n a l (canonical: इन्टरनेसनल)	2026-12-17
+इन्डट्रिलाई	misspelling of इन्डस्ट्रिलाई (missing स); X इन्डस्ट्री = i n D a s T r i (canonical: इन्डस्ट्रिलाई)	2026-12-17
+उत्पादनमुक	misspelling of उत्पादनमूलक (missing ल); G/X उत्पादनमूलक = u t p a: d a n m u l a k (canonical: उत्पादनमूलक)	2026-12-17
+कारढ	misspelling of कार्ड (ढ for ड, spurious /a/); G/X/S कार्ड = k a: r D (canonical: कार्ड)	2026-12-17
+कारण्ले	misspelling of कारणले (spurious virama under ण); X/S कारणले = k a: r a N l e (canonical: कारणले)	2026-12-17
+गौतमः२०६१	glued name + year tokenization artifact (गौतमः + २०६१); no single word	2026-12-17
+जनकपृुरलाई	garbled/misspelled जनकपुरलाई (extra ृ); X जनकपुरलाई = j a n a k p u r l a: i (canonical: जनकपुरलाई)	2026-12-17
+झ्यालहरूःपर्दाहरू	word-join with visarga punctuation (झ्यालहरूःपर्दाहरू); not a single token (canonical: झ्यालहरू पर्दाहरू)	2026-12-17
+टेलिफोनमार्प	misspelling of टेलिफोनमार्फत (प for फ, spurious /a/); X टेलिफोनमार्फत = T e l i ph o n m a: r ph a t (canonical: टेलिफोनमार्फत)	2026-12-17
+त्यसअतिरिक्	trailing virama/truncated त्यसअतिरिक्त (missing त); G/X अतिरिक्त = a t i r i k t a (canonical: त्यसअतिरिक्त)	2026-12-17
+पुनरवासित	misspelling of पुनर्वासित (missing virama after र); X पुनर्वासलगायतका = p u n a r b a: s ... (canonical: पुनर्वासित)	2026-12-17
+पुनरावोलोकनलाई	misspelling of पुनरावलोकनलाई (वो for व); G/X/L पुनरावलोकन = p u n a r a: b a l o k a n (canonical: पुनरावलोकनलाई)	2026-12-17
+पुनर्वालोकन	misspelling of पुनरावलोकन (extra व, missing आ); G/X/L पुनरावलोकन = p u n a r a: b a l o k a n (canonical: पुनरावलोकन)	2026-12-17
+पुनर्सिजन	misspelling of पुनर्सृजन (सिज for सृज); G/X सृजना = s ri j a n a:; S सृजन = s ri j a n (canonical: पुनर्सृजन)	2026-12-17
+पूर्वाधरका	misspelling of पूर्वाधारका (missing आ); G/X पूर्वाधार = p u r b a: dh a: r (canonical: पूर्वाधारका)	2026-12-17
+बजारस्	trailing virama/s artifact; correct word बजार (G/X बजार = b a j a: r) (canonical: बजार)	2026-12-17
+राजण्डारीले	misspelling of राजभण्डारीले (missing भ); X राजभण्डारी = r a: j bh a N D a: r i; S राजभण्डारी = r a: j a bh a N D a: r i (canonical: राजभण्डारीले)	2026-12-17
+रिटक	corrupt/misspelled रिट (extra क); G/X रिट = r i T (canonical: रिट)	2026-12-17
+रूपविन्यासःसिद्धान्त	word-join with visarga punctuation (रूपविन्यासःसिद्धान्त); not a single token (canonical: रूपविन्यास सिद्धान्त)	2026-12-17
+विशेषनका	misspelling of विशेषणका (न for ण); S विशेषण = b i s e s a N; L विशेषणवाची = b i s e s a N b a: c i (canonical: विशेषणका)	2026-12-17
+सहजगै	misspelling of सहजै (गै for ै); G/X/S सहजै = s a h a j ai (canonical: सहजै)	2026-12-17
+सहितनजिकैको	word-join of सहित + नजिकैको (no compound sense); X ...सहित compounds drop junction /a/	2026-12-17
+गठीत	corrupt spelling of गठित (spurious ी); G/GE/Silver गठित = g a Th i t; fresh 36 vs 3 (canonical: गठित)	2026-12-17
+मिसमासः	corrupt trailing visarga punctuation on मिसमास; Silver exact मिसमास = m i s a m a: s; corpus मिसमास/मिसमासको (canonical: मिसमास)	2026-12-17
+झस्किन्छनलामो	word-join of झस्किन्छन् + लामो (missing space); not a single token (canonical: झस्किन्छन् लामो)	2026-12-17
+बाक्लोपना	corrupt spelling of बाक्लोपन (extra ा); Silver exact बाक्लोपन = b a: k l o p a n; corpus बाक्लोपन/बाक्लोपना (canonical: बाक्लोपन)	2026-12-17
+शुक्रबारदेखिसंघीय	glued missing-space join of शुक्रबारदेखि + संघीय; fresh 6 repeated; both canonical tokens present in GE; not a single token (canonical: शुक्रबारदेखि संघीय)	2026-12-17
+रेवतिप्रसाद	corrupt short-ि spelling of name रेवतीप्रसाद; corpus long-ī 9 vs short 2; historical REVIEW_20261206_134210 kept long-ī; S/L रेवतीरमण = r e b a t i r a m a N; canonical r e b a t i p r a s a: d (canonical: रेवतीप्रसाद)	2026-12-17
+कानुननको	corrupt spelling of कानुनको (extra न); GE exact कानुनको; fresh 17 vs 1 (canonical: कानुनको)	2026-12-17
+शाहसले	corrupt श for स in साहसले; Silver साहस = s a: h a s; corpus साहसले ~97 vs 1; canonical s a: h a s l e (canonical: साहसले)	2026-12-17
+होटलम	corrupt missing final ा in होटलमा; GE+Silver होटलमा exact; fresh 70 vs 1 (canonical: होटलमा)	2026-12-17
+हुनुहुन्थ	truncated/non-finite honorific verb stem; completions ambiguous (हुनुहुन्थ्यो 52 fresh + Silver exact; हुनुहुन्थे; हुनुहुन्थेन Silver+LEX); no single correction	2026-12-17
+लिनभयो	glued missing-space verb phrase लिन + भयो; both canonical tokens (लिन l i n a, भयो bh a y o); not a single token (canonical: लिन भयो)	2026-12-18
+रहेपनी	corrupt long-ी spelling of रहेपनि; X exact रहेपनि = r a h e p a n i; cumulative 305 across 15 forms vs 1 (canonical: रहेपनि)	2026-12-18
+र्दशकले	corrupt transposed र्द spelling of दर्शकले; X/L दर्शकले = d a r s a k l e; cumulative दर्शकले 210 files/6260 vs 1 (canonical: दर्शकले)	2026-12-18
+आफूनो	corrupt extra-ू spelling of आफ्नो; Silver exact आफ्नो = a: ph n o; cumulative 213/277833 vs 2 (canonical: आफ्नो)	2026-12-18
+बोकेकोे	corrupt doubled-े spelling of बोकेको; X/Silver exact बोकेको = b o k e k o; cumulative 212/13984 vs 1 (canonical: बोकेको)	2026-12-18
+माहाशय	corrupt extra-ा spelling of महाशय; Silver exact महाशय = m a h a: s a y; cumulative 44/116 vs 2 (canonical: महाशय)	2026-12-18
+धुव्रिकृत	corrupt transposed धुव्र spelling of ध्रुवीकृत; Silver exact ध्रुवीकृत = dh r u b i k ri t; cumulative 86/229 vs 1 (canonical: ध्रुवीकृत)	2026-12-18
+तत्ववाधान	corrupt spelling of तत्त्वावधान (missing त्त्व and ा); Silver/lexicon exact तत्त्वावधान = t a t t w a: b a dh a: n (canonical: तत्त्वावधान)	2026-12-18
+कमलबहादसर	corrupt स/र spelling of कमलबहादुर; Silver exact कमलबहादुर = k a m a l b a h a: d u r; cumulative 198/723 vs 1 (canonical: कमलबहादुर)	2026-12-18
+कामदारों	non-Nepali -ों plural inflection in कामदारों; canonical कामदार = k a: m d a: r (X/Silver) with Nepali plural कामदारहरू; no single correction target	2026-12-18
+जितरे	corrupt transposed र/े spelling of जितेर; X exact जितेर = j i t e r a and Silver exact = j i t e r; cumulative 210/10658 vs 1 (canonical: जितेर)	2026-12-18
+राजनैनित	corrupt त/न spelling of राजनैतिक; Gold राजनैतिकरुपमा = r a: j n ai t i k r u p m a:; cumulative 171/2608 vs 1 (canonical: राजनैतिक)	2026-12-18
+समाजमाव्याप्त	glued missing-space phrase समाजमा + व्याप्त; X/L समाजमा = s a m a: j m a: and Silver व्याप्त = b y a: p t a; not a single token (canonical: समाजमा व्याप्त)	2026-12-18
+कुननैतिक	glued missing-space phrase कुन + नैतिक; कुन = k u n and नैतिक = n ai t i k; not a single token (canonical: कुन नैतिक)	2026-12-18
+गीतहर	corrupt/truncated plural of गीतहरू; X/L/Silver गीतहरू/गीतहरु = g i t h a r u; engine g i t a h a r (canonical: गीतहरू)	2026-12-18
+तडकभड्क	corrupt spurious conjunct क in तडकभड्क; X exact तडकभडक = t a D a k bh a D a k; cumulative 122/733 vs 1 (canonical: तडकभडक)	2026-12-18
+पन्चमाया	corrupt न्च spelling of name पञ्चमाया; Silver exact पञ्चमाया = p a n c a m a: y a:; cumulative 150 vs 1 (reading matches; spelling corrupt) (canonical: पञ्चमाया)	2026-12-18
+फेरीदै	corrupt spelling of फेरिँदै (missing chandrabindu); Silver exact फेरिँदै = ph e r i~ d ai; cumulative 208/1797 vs 1 (canonical: फेरिँदै)	2026-12-18
+यााउने	corrupt doubled-ा spelling of याउने; cumulative याउने 213/25970 vs 1; X त्याउने/चाउने = ...a: u n e (canonical: याउने)	2026-12-18
+सांट्ने	corrupt spurious anusvara in सांट्ने; Silver exact साट्ने = s a: T n e; cumulative 176/1142 vs 1 (canonical: साट्ने)	2026-12-18
+बिशिष्त	misspelling of बिशिष्ट (missing ट->ष्ट); X exact बिशिष्ट = b i s i s T a; corpus 60/26 vs 1 (canonical: बिशिष्ट)	2026-12-18
+श्रेष्टजीको	misspelling of श्रेष्ठजीको (missing ह); Gold श्रेष्ठ = s r e s Th a, corpus श्रेष्ठजीको 4 files vs 1; reject, do not pin (canonical: श्रेष्ठजीको)	2026-12-18
+लोभायो	misspelling of लोभ्यायो; Silver exact लोभ्यायो = l o bh y a: y o; corpus 107/75 vs 1 (canonical: लोभ्यायो)	2026-12-18
+इगंलिस	misspelling of इंग्लिस (गं->ंग); common Nepali spelling इंग्लिस = i ng g l i s, corpus 787/153 vs 1; Silver इङ्लिस omits g (canonical: इंग्लिस)	2026-12-18
+एलिइनेसन	misspelling of एलिनेसन (extra इ); corpus एलिनेसन 3 files vs 2/1 (canonical: एलिनेसन)	2026-12-18
+पुरातत्वयिक	misspelling of पुरातात्विक; Silver/X/L exact पुरातात्विक = p u r a: t a: t w i k (canonical: पुरातात्विक)	2026-12-18
+लेखुँं	corrupt extra anusvara on लेखुँ; corpus लेखुँ 24/13 vs 1 (canonical: लेखुँ)	2026-12-18
+न्यूूदेल्ही	corrupt doubled ू in न्यूूदेल्ही; intended न्यूदेल्ही/standard नयाँदिल्ली; target unattested as single token (corpus नयाँदिल्ली 1343/171, देल्ही 13/13) - reject, no pin	2026-12-18
+पर्याविध्वंस	garbled merge of पर्यावरण विध्वंस; Silver exact पर्यावरण = p a r y a: b a r a N and विध्वंस = b i dh w a m s; fresh token 1 (canonical: पर्यावरण विध्वंस)	2026-12-18
+उल्र्लदो	malformed conjunct उल्र्लदो (ल्र्ल); no authority/corpus family; gibberish - reject, no canonical target	2026-12-18
+अल्मि्क	invalid Unicode sequence ि् (matra followed by virama) in अल्मि्क; no attested target; reject	2026-12-18
+सेनहरू	misspelling of सेनाहरू (missing ा); Silver exact सेनाहरू = s e n a: h a r u; corpus 36/31 vs 1 (canonical: सेनाहरू)	2026-12-18
+क्रमचारीले	misspelling of कर्मचारीले (क्रम->कर्म); Gold/Silver/X कर्मचारी, corpus कर्मचारीले 9596/209 vs 1 (canonical: कर्मचारीले)	2026-12-18
+छुटटीयको	misspelling of छुट्टीको; Silver/X exact छुट्टीको = ch u T T i k o; corpus 104/63 vs 1 (canonical: छुट्टीको)	2026-12-18
+छुटयाइएका	misspelling of छुट्याइएका (missing halant under ट); corpus छुट्याइएका 234/110 vs 1; engine reads canonical छुट्याइएका = ch u T y a: i e k a:; reject instead of pinning (canonical: छुट्याइएका)	2026-12-18
+राजनैतीकधार	misspelling of राजनैतिक धार (राजनैतीक -> राजनैतिक); Silver/X राजनैतिक = r a: j a n ai t i k and Gold/Silver/X धार = dh a: r; glued corrupt token; reject (canonical: राजनैतिक धार)	2026-12-18
+सागरसंग	misspelling of सागरसँग (missing candrabindu); X exact सागरसँग = s a: g a r s a~ g a; corpus 12/12 (canonical: सागरसँग)	2026-12-18
+इनिङस्	misspelling of इनिङ्स (halant placement); Silver/L इनिङ्स/इनिङ्सअघि and corpus इनिङ्स 3062/184 vs 2/1; reject (canonical: इनिङ्स)	2026-12-18
+चौबिसकोटीमा	misspelling of चौबिसकोठीमा (ट->ठ); X/L चौबिसकोठीबाट/चौबिसकोठीस्थित = c au b i s k o Th i... (no join after चौबिस), corpus 17/9 vs 1; reject; target engine currently inserts spurious join so no correction_of pin	2026-12-18
+पत्रकारद्धय	misspelling of पत्रकारद्वय (द्धय -> द्वय); X/Silver कलाकारद्वय = k a l a: k a: r d w a y a and Silver द्वय = d w a y; corpus पत्रकारद्वय 92/60 vs 2; reject; target has join issue so no correction_of pin	2026-12-18
+प्रकाशकंहरूसँग	misspelling of प्रकाशकहरूसँग (extra anusvara); X/L प्रकाशकहरू/प्रकाशकहरूको = p r a k a: s a k h a r u..., corpus 2 files vs 1 (canonical: प्रकाशकहरूसँग)	2026-12-18
+भजनबादको	misspelling of भजनवादको (ब->व); Gold/Silver/X भजन = bh a j a n and G/S/X वाद = b a: d, corpus भजनवाद exists; engine भजनवादको = bh a j a n b a: d k o; reject (canonical: भजनवादको)	2026-12-18
+भजनबादमै	misspelling of भजनवादमै (ब->व); Gold/Silver/X भजन + G/S/X वाद, corpus भजनवाद; engine भजनवादमै = bh a j a n b a: d m ai; reject (canonical: भजनवादमै)	2026-12-18
+युगस्लाभीयबाट	garbled spelling of युगोस्लाभियाबाट; Silver युगोस्लाभिया (26/17), corpus exact युगोस्लाभियाबाट 1/1 (canonical: युगोस्लाभियाबाट)	2026-12-18
+रकमजम्मागर्न	glued missing-space phrase रकम जम्मा गर्न; all three tokens canonical; not a single token (canonical: रकम जम्मा गर्न)	2026-12-18
+लिजबिनमा	misspelling of लिस्बनमा; corpus लिस्बन 119/83, लिस्बनमा 244/78 vs 1 (canonical: लिस्बनमा)	2026-12-18
+लिजबोनका	misspelling of लिस्बनका; corpus लिस्बन 119/83, लिस्बनका 6/6 vs 1 (canonical: लिस्बनका)	2026-12-18
+सचेतनाु	garbled सचेतनाु (stray ु); Silver/X/L सचेतना = s a c e t a n a:; reject (canonical: सचेतना)	2026-12-18
+शभ्मुराम	misspelling of शम्भुराम (भ्म->म्भ); Silver exact शम्भुराम = s a m bh u r a: m (canonical: शम्भुराम)	2026-12-18
+सुुकुमाया	corrupt doubled ु in सुुकुमाया; Silver exact सुकुमाया = s u k u m a: y a: (canonical: सुकुमाया)	2026-12-18
+क्ल्कँदै	malformed conjunct क्ल्कँदै (क्ल्क); no attested कल्कँदै in corpus/authority; reject, no canonical target	2026-12-18
+खाँरिदै	misspelling of खारिदै (spurious candrabindu); corpus खारिदै 6/6, निखारिदै/तिखारिदै forms; reject (canonical: खारिदै)	2026-12-18
+घूम्दै	misspelling of घुम्दै (extra ू); Silver exact घुम्दै = gh u m d ai; corpus 996/182 vs 2/1 (canonical: घुम्दै)	2026-12-18
+छानीने	misspelling of छानिने (extra ी); Silver exact छानिने = ch a: n i n e; corpus 237/97 vs 1 (canonical: छानिने)	2026-12-18
+डिजिटलल	stray doubled ल in डिजिटलल; Gold/Silver/X डिजिटल = D i j i T a l; corpus exact; reject (canonical: डिजिटल)	2026-12-18
+डिजिटलाइजन	misspelling of डिजिटलाइजेशन (missing े); X/L डिजिटलाइजेशन = D i j i T a l a: i j e s a n, corpus 27/21 vs 1 (canonical: डिजिटलाइजेशन)	2026-12-18
+डिबक्सममा	misspelling of डिबक्समा (doubled म); X exact डिबक्समा = D i b a k s m a: (canonical: डिबक्समा)	2026-12-18
+इतिखेर	misspelling of यतिखेर (इ->य); corpus यतिखेर 1606/185 vs 1 (canonical: यतिखेर)	2026-12-18
+उमँग	misspelling of उमंग (candrabindu instead of anusvara); Silver exact उमंग = u m a ng g; corpus 483/130 vs 1 (canonical: उमंग)	2026-12-18
+टिेपेर	corrupt िे sequence in टिेपेर; X exact टिपेर = T i p e r a; Silver T i p e r; reject (canonical: टिपेर)	2026-12-18
+पूगेर	misspelling of पुगेर (extra ू); Gold/Silver/X/L पुगेर = p u g e r a; reject (canonical: पुगेर)	2026-12-18
+सम्म्केर	malformed conjunct सम्म्केर (म्म्क); no authority/corpus family; gibberish - reject, no canonical target	2026-12-18
+हाइड्रोयोस्फेर	garbled हाइड्रोयोस्फेर (extra यो); Silver हाइड्रो = h a: i D r o and standard technical loan हाइड्रोस्फेर = h a: i D r o s ph e r; reject (canonical: हाइड्रोस्फेर)	2026-12-18
+सामाग्रीहरूलाई	misspelling सामाग्री (extra आ after म); Gold/Silver/X सामग्री = s a: m a g r i, corpus standard 78727/215 vs सामाग्री 14336/215; X सामग्रीहरूलाई = s a: m a g r i h a r u l a: i; reject, no pin (canonical: सामग्रीहरूलाई)	2026-12-18
+पस्र्नालिटिले	garbled पस्र्नालिटिले with invalid पस्र्ना cluster; likely पर्सनालिटी/पर्सनालिटिले (personality + ले) but no exact authority target; fresh 1 only - reject, no pin	2026-12-18
+पुर्नजीर्वित	misspelling of पुनर्जीवित (पुर्न + जीर्वित with extra र्); Silver exact पुनर्जीवित = p u n a r j i b i t, corpus 826/167 vs 3/1; reject, no pin (canonical: पुनर्जीवित)	2026-12-18
+देशभरचार	glued missing-space phrase देशभर + चार; X/L देशभर = d e s bh a r and G/S/X चार = c a: r; not a single token - reject, no pin (canonical: देशभर चार)	2026-12-18
+मानवअधिकारीवादी	misspelling of मानवअधिकारवादी (extra ी after र); X मानवअधिकारवादीहरुले = m a: n a b a dh i k a: r b a: d i ..., corpus 156/78 vs 1; reject, no pin (canonical: मानवअधिकारवादी)	2026-12-18
+संविधानकोे	corrupt extra े on को (कोे); X exact संविधानको = s a m b i dh a: n k o, corpus 22005/213 vs 1; reject, no pin (canonical: संविधानको)	2026-12-18
+अदालतमा्	corrupt trailing halant on मा (मा्); X/G/S अदालतमा exact = a d a: l a t m a:, corpus huge vs 1; reject, no pin (canonical: अदालतमा)	2026-12-18
+इन्फर्ममेसन	misspelling with extra म (इन्फर्म + मेसन); S exact इन्फर्मेसन = i n ph a r m e s a n and L इन्फर्मेशन = same, corpus 689/150 vs 1; reject, no pin (canonical: इन्फर्मेसन)	2026-12-18
+एकाउन्टन्े	corrupt invalid न्े sequence in एकाउन्टन्े; likely एकाउन्टेन्ट (Silver/L exact = e k a: u n T e n T, corpus 485/151) but token garbled; reject, no pin	2026-12-18
+ब्रेस्टस्टोक	misspelling of ब्रेस्टस्ट्रोक (missing र, स्टोक vs स्ट्रोक); X/L ब्रेस्टस्ट्रोकको = b r e s T s T r o k k o, corpus ब्रेस्टस्ट्रोक 13/5 vs 1; target engine still has join issue so no correction_of pin	2026-12-18
+ब्रेस्टस्टोकमा	misspelling of ब्रेस्टस्ट्रोकमा (missing र); corpus ब्रेस्टस्ट्रोकमा 176/59 vs 1; target engine still has join issue so no correction_of pin	2026-12-18
+ब्रोकरसँघको	misspelling of ब्रोकरसँगको (घ->ग in सँग); X ब्रोकरसँग = b r o k a r s a~ g a and सँगको = s a~ g a k o, corpus सँगको 2426/211 vs सँघको 2/2; reject, no pin (canonical: ब्रोकरसँगको)	2026-12-18
+मानिसहरुलई	misspelling of मानिसहरूलाई (हरुलई vs हरूलाई; missing ू and ी); X exact मानिसहरूलाई = m a: n i s h a r u l a: i, corpus 232/93 vs 1; reject, no pin (canonical: मानिसहरूलाई)	2026-12-18
+रेकर्डस्०	OCR artifact: stray Devanagari digit ० appended to रेकर्डस्; no authority; reject, no pin	2026-12-18
+वर्णननीय	misspelling with extra न (वर्णननीय vs वर्णनीय); Silver अवर्णनीय = a w a r N a n i y a and G/S/X वर्णन = b a r N a n; canonical वर्णनीय = b a r N a n i y a; corpus variant 1 only; reject, no pin (canonical: वर्णनीय)	2026-12-18
+बाबु्राम	corrupt Unicode matra+virama sequence ु्र in बाबु्राम; Silver exact बाबुराम = b a: b u r a: m, corpus 13183/215; reject, no pin (canonical: बाबुराम)	2026-12-18
+बुुद्धशान्ति	corrupt doubled ु in बुुद्धशान्ति; corpus बुद्धशान्ति 366/111 (X also बौद्धशान्ति variant); canonical बुद्धशान्ति = b u d dh a s a: n t i; reject, no pin (canonical: बुद्धशान्ति)	2026-12-18
+मिनेटममा	misspelling with doubled म (मिनेटममा vs मिनेटमा); X exact मिनेटमा = m i n e T m a:, corpus 15592/213 vs 1; reject, no pin (canonical: मिनेटमा)	2026-12-18
+सेन्सरसीपमा	misspelling सेन्सरसीप (standard सेन्सरसिप); S/X/L सेन्सरसिप = s e n s a r s i p and X/L सेन्सरसिपका/को/ले/सँग, corpus सेन्सरसिप 172/83 vs सेन्सरसीप 7/6; reject, no pin (canonical: सेन्सरसिपमा)	2026-12-18
+सफ्ट्वेर	misspelling सफ्ट्वेर (conjunct ट्व vs standard सफ्टवेयर); Gold/Silver/X/L सफ्टवेयर = s a ph T w e r, corpus 27916/212 vs 29/18; reject, no pin (canonical: सफ्टवेयर)	2026-12-18
+हीमोग्लोबीन	reject corrupt/misspelled token (engine h i m o g l o b i n); canonical spelling हीमोग्लोबिन confirmed by authority/standard form; no pin (canonical: हीमोग्लोबिन)	2026-12-18
+हरिययो	reject corrupt/misspelled token (engine h a r i y a y o); canonical spelling हरियायो confirmed by authority/standard form; no pin (canonical: हरियायो)	2026-12-18
+अघीबढाउन	reject corrupt/misspelled token (engine a gh i b a Dh a: u n a); canonical spelling अघि बढाउन confirmed by authority/standard form; no pin (canonical: अघि बढाउन)	2026-12-18
+सदस्सिय	reject corrupt/misspelled token (engine s a d a s s i y a); canonical spelling सदस्यीय confirmed by authority/standard form; no pin (canonical: सदस्यीय)	2026-12-18
+जाँचकरने	reject corrupt/misspelled token (engine j a:~ c a k a r n e); canonical spelling जाँच गर्ने confirmed by authority/standard form; no pin (canonical: जाँच गर्ने)	2026-12-18
+जोडयो	reject corrupt/misspelled token (engine j o D a y o); canonical spelling जोड्यो confirmed by authority/standard form; no pin (canonical: जोड्यो)	2026-12-18
+नेपाललका	reject corrupt/misspelled token (engine n e p a: l a l k a:); canonical spelling नेपालका confirmed by authority/standard form; no pin (canonical: नेपालका)	2026-12-18
+परिवारसगको	reject corrupt/misspelled token (engine p a r i b a: r a s a g k o); canonical spelling परिवारसँगको confirmed by authority/standard form; no pin (canonical: परिवारसँगको)	2026-12-18
+पर्यटकहको	reject corrupt/misspelled token (engine p a r y a T a k a h k o); canonical spelling पर्यटकको confirmed by authority/standard form; no pin (canonical: पर्यटकको)	2026-12-18
+भागभन्डाका	reject corrupt/misspelled token (engine bh a: g a bh a n D a: k a:); canonical spelling भागबन्डाका confirmed by authority/standard form; no pin (canonical: भागबन्डाका)	2026-12-18
+मानवसभ्याता	reject corrupt/misspelled token (engine m a: n a b a s a bh y a: t a:); canonical spelling मानवसभ्यता confirmed by authority/standard form; no pin (canonical: मानवसभ्यता)	2026-12-18
+मूलत्त्व	reject corrupt/misspelled token (engine m u l a t t w a); canonical spelling मूलत्व confirmed by authority/standard form; no pin (canonical: मूलत्व)	2026-12-18
+राजकुतमा	reject corrupt/misspelled token (engine r a: j a k u t m a:); canonical spelling राजकुटमा confirmed by authority/standard form; no pin (canonical: राजकुटमा)	2026-12-18
+राजनीतिकरप्रशासनिक	reject corrupt/misspelled token (engine r a: j a n i t i k a r a p r a s a: s a n i k); canonical spelling राजनीतिक र प्रशासनिक confirmed by authority/standard form; no pin (canonical: राजनीतिक र प्रशासनिक)	2026-12-18
+सञ्चारकर्मीसाग	reject corrupt/misspelled token (engine s a n c a: r a k a r m i s a: g); canonical spelling सञ्चारकर्मीसँग confirmed by authority/standard form; no pin (canonical: सञ्चारकर्मीसँग)	2026-12-18
+पाठकपृय	reject corrupt/misspelled token (engine p a: Th a k a p ri y a); canonical spelling पाठकप्रिय confirmed by authority/standard form; no pin (canonical: पाठकप्रिय)	2026-12-18
+पुनर्स्थापनाकको	reject corrupt/misspelled token (engine p u n a r s th a: p a n a: k k o); canonical spelling पुनर्स्थापनाको confirmed by authority/standard form; no pin (canonical: पुनर्स्थापनाको)	2026-12-18
+पुनर्स्थाापनासँगै	reject corrupt/misspelled token (engine p u n a r s th a: a: p a n a: s a~ g ai); canonical spelling पुनर्स्थापनासँगै confirmed by authority/standard form; no pin (canonical: पुनर्स्थापनासँगै)	2026-12-18
+मानिसहरूुँग	reject corrupt/misspelled token (engine m a: n i s a h a r u u~ g); canonical spelling मानिसहरूसँग confirmed by authority/standard form; no pin (canonical: मानिसहरूसँग)	2026-12-18
+शेयरिङविरुद्व	reject corrupt/misspelled token (engine s e y a r i ng a b i r u d w a); canonical spelling शेयरिङविरुद्ध confirmed by authority/standard form; no pin (canonical: शेयरिङविरुद्ध)	2026-12-18
+सम्भवत्ः	reject corrupt/misspelled token (engine s a m bh a b a t); canonical spelling सम्भवतः confirmed by authority/standard form; no pin (canonical: सम्भवतः)	2026-12-18
+स्वरुपकोे	reject corrupt/misspelled token (engine s w a r u p a k o e); canonical spelling स्वरुपको confirmed by authority/standard form; no pin (canonical: स्वरुपको)	2026-12-18
+हाउसद्धारा	reject corrupt/misspelled token (engine h a: u s a d dh a: r a:); canonical spelling हाउसद्वारा confirmed by authority/standard form; no pin (canonical: हाउसद्वारा)	2026-12-18
+ह्वाटसएपको	reject corrupt/misspelled token (engine h w a: T a s a e p k o); canonical spelling ह्वाट्सएपको confirmed by authority/standard form; no pin (canonical: ह्वाट्सएपको)	2026-12-18
+चुटि्कला	reject corrupt/misspelled token (engine c u T i k a l a:); canonical spelling चुट्किला confirmed by authority/standard form; no pin (canonical: चुट्किला)	2026-12-18
+धु्रबप्रसाद	reject corrupt/misspelled token (engine dh u r a b p r a s a: d); canonical spelling ध्रुवप्रसाद confirmed by authority/standard form; no pin (canonical: ध्रुवप्रसाद)	2026-12-18
+बुुद्धशान्तिमा	reject corrupt/misspelled token (engine b u u d dh a s a: n t i m a:); canonical spelling बुद्धशान्तिमा confirmed by authority/standard form; no pin (canonical: बुद्धशान्तिमा)	2026-12-18
+माननन्धरलाई	reject corrupt/misspelled token (engine m a: n a n a n dh a r l a: i); canonical spelling मानन्धरलाई confirmed by authority/standard form; no pin (canonical: मानन्धरलाई)	2026-12-18
+श्रिरघुनाथले	reject corrupt/misspelled token (engine s r i r gh u n a: th l e); canonical spelling श्रीरघुनाथले confirmed by authority/standard form; no pin (canonical: श्रीरघुनाथले)	2026-12-18
+श्रिरामले	reject corrupt/misspelled token (engine s r i r a: m l e); canonical spelling श्रीरामले confirmed by authority/standard form; no pin (canonical: श्रीरामले)	2026-12-18
+सहश्रनाथ	reject corrupt/misspelled token (engine s a h a s r a n a: th); canonical spelling सहस्रनाथ confirmed by authority/standard form; no pin (canonical: सहस्रनाथ)	2026-12-18
+छुटीयो	reject corrupt/misspelled token (engine ch u T i y o); canonical spelling छुटियो confirmed by authority/standard form; no pin (canonical: छुटियो)	2026-12-18
+छुुट्यो	reject corrupt/misspelled token (engine ch u u T y o); canonical spelling छुट्यो confirmed by authority/standard form; no pin (canonical: छुट्यो)	2026-12-18
+रोेप्ने	reject corrupt/misspelled token (engine r o e p n e); canonical spelling रोप्ने confirmed by authority/standard form; no pin (canonical: रोप्ने)	2026-12-18
+विघवा	reject corrupt/misspelled token (engine b i gh a b a:); canonical spelling विधवा confirmed by authority/standard form; no pin (canonical: विधवा)	2026-12-18
+सिधीयो	reject corrupt/misspelled token (engine s i dh i y o); canonical spelling सिधियो confirmed by authority/standard form; no pin (canonical: सिधियो)	2026-12-18
+खुेलेर	reject corrupt/misspelled token (engine kh u e l e r); canonical spelling खुलेर confirmed by authority/standard form; no pin (canonical: खुलेर)	2026-12-18
+चिप्कायेर	reject corrupt/misspelled token (engine c i p k a: y e r); canonical spelling चिप्काएर confirmed by authority/standard form; no pin (canonical: चिप्काएर)	2026-12-18
+सुाघेर	reject corrupt/misspelled token (engine s u a: gh e r); canonical spelling सुँघेर confirmed by authority/standard form; no pin (canonical: सुँघेर)	2026-12-18
+हिाडेर	reject corrupt/misspelled token (engine h i a: D e r); canonical spelling हिँडेर confirmed by authority/standard form; no pin (canonical: हिँडेर)	2026-12-18
+बजिरह्योे	reject corrupt/misspelled token (engine b a j i r a h y o e); canonical spelling बजिरह्यो confirmed by authority/corpus dominance; no pin (canonical: बजिरह्यो)	2026-12-18
+मानवशस्त्रीय	reject corrupt/misspelled token (engine m a: n a b a s a s t r i y a); canonical spelling मानवशास्त्रीय confirmed by authority/corpus dominance; no pin (canonical: मानवशास्त्रीय)	2026-12-18
+क्यान्टर्बरी	reject corrupt/misspelled token (engine k y a: n T a r b a r i); canonical spelling क्यान्टरबरी confirmed by authority/corpus dominance; no pin (canonical: क्यान्टरबरी)	2026-12-18
+एब्सट्र्याक्ट	reject corrupt/misspelled token (engine e b s T r y a: k T); Silver/X/L exact एब्स्ट्र्याक्ट = e b s T r y a: k T (corpus 36 vs 1); no pin (canonical: एब्स्ट्र्याक्ट)	2026-12-18
+ट्रसेवकलाई	reject corrupt/truncated token (engine T r a s e b a k l a: i); canonical राष्ट्रसेवकलाई from Silver राष्ट्रसेवक = r a: s T r a s e b a k + लाई (corpus 25 vs 2); no pin (canonical: राष्ट्रसेवकलाई)	2026-12-18
+खन्डकाव्यमा	reject corrupt/misspelled token (engine kh a n D a k a: b y a m a:); Silver/X खण्डकाव्य = kh a N D a k a: b y a (corpus 34 vs 3) + मा; no pin (canonical: खण्डकाव्यमा)	2026-12-18
+प्ाार्वती	reject corrupt token with doubled ा matra (engine p a: a: r b a t i); canonical पार्वती = p a: r b a t i; no pin (canonical: पार्वती)	2026-12-18
+कार्यावधी	reject corrupt/misspelled token (engine k a: r y a: b dh i); canonical कार्यावधि from G/S/X कार्य = k a: r y a + G/S/X अवधि = a w a dh i (corpus 173 vs 1); no pin (canonical: कार्यावधि)	2026-12-18
+आएगें	reject corrupt/nonstandard token आएगें (engine a: e g e~); probable misspelling of corpus-dominant आएगा (596 vs 1), no authority; correction ambiguous, no pin	2026-12-18
+कामजोरो	reject corrupt/misspelled token (engine k a: m a j o r o); canonical G/S/X कमजोर = k a m j o r (corpus 64120 vs 1); no pin (canonical: कमजोर)	2026-12-18
+राजकर्णीकारको	reject misspelled token with long ी (engine r a: j a k a r N i k a: r k o); Silver राजकर्णिकार = r a: j a k a r N i k a: r + को (corpus राजकर्णिकारको 5 vs 1, राजकर्णिकार 51); no pin (canonical: राजकर्णिकारको)	2026-12-18
+आम्सटर्डमको	reject corrupt token missing स्ट conjunct (engine a: m s a T a r D a m k o); authority Silver एम्स्टर्डम = e m s T a r D a m + को (corpus एम्स्टर्डम 17, एम्स्टर्डमको/आम्स्टर्डमको 4 each vs 2); no pin (canonical: एम्स्टर्डमको)	2026-12-18
+कन्सपिरेसि	reject corrupt/misspelled loan token (engine k a n s a p i r e s i); corpus-dominant standard कन्स्पिरेसी 97 vs 1, no authority; no pin (canonical: कन्स्पिरेसी)	2026-12-18
+ट्रान्सजेण्ड्र	reject corrupt/misspelled token (engine T r a: n s a j e N D r a); Silver/X/L exact ट्रान्सजेन्डर = T r a: n s j e n D a r (corpus 488 vs 1); no pin (canonical: ट्रान्सजेन्डर)	2026-12-18
+महकवी	reject misspelled token (engine m a h a k a b i); canonical महाकवि (corpus 2054 vs महाकवी 4/महकवी 1), कवि Silver k a b i; no pin (canonical: महाकवि)	2026-12-18
+गुुरुदत्त	reject corrupt token with doubled ु (engine g u u r u d a t t a); Silver गुरुदत्त = g u r u d a t t a; no pin (canonical: गुरुदत्त)	2026-12-18
+बह्मदेव	reject corrupt/misspelled token (engine b a h m a d e b); Silver ब्रह्मदेव = b r a h m a d e b (corpus 41 vs 1); no pin (canonical: ब्रह्मदेव)	2026-12-18
+जेन्सने	reject corrupt/truncated token (engine j e n s n e); corpus जेन्सन 1786 / जेन्सनले 230 vs 1, no authority; correction ambiguous between जेन्सन/जेन्सनले, no pin	2026-12-18
+बनायेर	reject corrupt/misspelled token (engine b a n a: y e r); Silver बनाएर = b a n a: e r / X बनाएर = b a n a: e r a (corpus 47321 vs 1); no pin (canonical: बनाएर)	2026-12-18
+चर्चामाः	reject corrupt token with visarga (engine c a r c a: m a:); Silver/X चर्चामा = c a r c a: m a: (13593 vs 1); no pin (canonical: चर्चामा)	2026-12-18
+एैया	reject corrupt/misordered vowel token (engine e ai y a:); Silver ऐया = ai y a: (252 vs 2); no pin (canonical: ऐया)	2026-12-18
+लेखापरिक्षकहरुको	reject misspelled token (engine l e kh a: p a r i ch y a k...); Silver लेखापरीक्षक = l e kh a: p a r i k ch y a k (308 vs 5); no pin (canonical: लेखापरीक्षकहरुको)	2026-12-18
+कारर्बाहीमा	reject corrupt/misspelled token extra र (engine k a: r a r b a: h i m a:); Gold/X कारबाहीमा = k a: r b a: h i m a: (5661 vs 0); no pin (canonical: कारबाहीमा)	2026-12-18
+टिमसहति	reject misspelled token (engine T i m a s a h a t i); Gold/Silver/X सहित = s a h i t (25051 vs सहति 7); canonical टिमसहित; no pin (canonical: टिमसहित)	2026-12-18
+प्रधानमन्त्रीई	reject corrupt token with extra ई (engine p r a dh a: n a m a n t r i i); canonical प्रधानमन्त्री; no pin (canonical: प्रधानमन्त्री)	2026-12-18
+रूपंमा	reject corrupt token with anusvara (engine r u p a m m a:); Silver/X रूपमा = r u p m a: (384944 vs 1); no pin (canonical: रूपमा)	2026-12-18
+रोगकोे	reject corrupt token with doubled े matra (engine r o g a k o e); Silver/X रोगको = r o g k o (7230 vs 1); no pin (canonical: रोगको)	2026-12-18
+वातशुल	reject misspelled token short ु (engine b a: t a s u l); Silver/X शूल = s u l (886 vs शुल 3); canonical वातशूल; no pin (canonical: वातशूल)	2026-12-18
+विवेकपुर्ण	reject misspelled token short ु (engine b i b e k a p u r N a); Silver/X विवेकपूर्ण = b i b e k a p u r N a (1582 vs 1); no pin (canonical: विवेकपूर्ण)	2026-12-18
+हालखब	reject truncated/garbled token (engine h a: l a kh a b); Silver/X हालखबर = h a: l a kh a b a r (177 vs 2); no pin (canonical: हालखबर)	2026-12-18
+इन्डक्ेसमा	reject corrupt invalid matra token (engine i n D a k e s m a:); Gold/Silver/X/L इन्डेक्स = i n D e k s + X इन्डेक्समा = i n D e k s m a: (1684 vs 1); no pin (canonical: इन्डेक्समा)	2026-12-18
+एक्सक्लुसिफ	reject misspelled loan token (engine e k s a k l u s i ph); L एक्सक्लुसिभ = e k s a k l u s i bh (10586 vs 2); no pin (canonical: एक्सक्लुसिभ)	2026-12-18
+कोल्डड्रिङ्ग्स	reject misspelled loan token (engine k o l D a D r i ng g s); L कोल्डड्रिंक्स = k o l D D r i ng k s (3 vs 2); no pin (canonical: कोल्डड्रिंक्स)	2026-12-18
+जनमतसंंग्रहको	reject corrupt token with doubled anusvara (engine j a n a m a t a s a ng ng g r a h k o); canonical जनमतसंग्रहको (Silver संग्रह = s a ng g r a h); no pin (canonical: जनमतसंग्रहको)	2026-12-18
+नेसर्गिक	reject misspelled token (engine n e s a r g i k); Silver नैसर्गिक = n ai s a r g i k (603 vs 1); no pin (canonical: नैसर्गिक)	2026-12-18
+पुनर्र्जीवन	reject misspelled token extra र (engine p u n a r r j i b a n); Silver पुनर्जीवन = p u n a r j i b a n (659 vs 2); no pin (canonical: पुनर्जीवन)	2026-12-18
+पुनस्र्थापनाबाहेकको	reject misspelled token (engine p u n a s r th a: p a n a:...); Silver पुनर्स्थापना = p u n a r s th a: p a n a: (11129 vs 427); no pin (canonical: पुनर्स्थापनाबाहेकको)	2026-12-18
+संवेगलार्इ	reject corrupt matra-order token (engine s a m b e g a l a: r i); canonical संवेगलाई (Silver लाई l a: i; संवेग G/S/X bare g); no pin (canonical: संवेगलाई)	2026-12-18
+संसाररिक	reject corrupt duplicate र token (engine s a n s a: r a r i k); canonical संसारिक = s a n s a: r i k (28 vs 1); no pin (canonical: संसारिक)	2026-12-18
+अध्राज्य	reject misspelled token missing ि (engine a dh r a: j y a); Silver अधिराज्य = a dh i r a: j y a (880 vs 1); no pin (canonical: अधिराज्य)	2026-12-18
+कृश्णलाल	reject misspelled token (engine k ri s N a l a: l); Silver कृष्णलाल = k ri s N a l a: l (75 vs 1) + कृष्ण authority; no pin (canonical: कृष्णलाल)	2026-12-18
+जगननाथ	reject misspelled token (engine j a g a n n a: th); Silver जगन्नाथ = j a g a n n a: th (1593 vs 2); no pin (canonical: जगन्नाथ)	2026-12-18
+पुर्णसिंह	reject misspelled token short ु (engine p u r N a s i ng h); Silver पूर्णसिंह = p u r N a s i m h (11 vs 1); no pin (canonical: पूर्णसिंह)	2026-12-18
+शीवराज	reject misspelled token (engine s i b r a: j); Silver शिवराज = s i b r a: j (1332 vs 2); no pin (canonical: शिवराज)	2026-12-18
+सुवाशकुमार	reject misspelled token श/स (engine s u w a: s k u m a: r); corpus सुवासकुमार 40 vs 1; no pin (canonical: सुवासकुमार)	2026-12-18
+आउादै	reject corrupt token with extra ा (engine a: u a: d ai); Silver आउँदै = a: u~ d ai (17178 vs 2); no pin (canonical: आउँदै)	2026-12-18
+ओर्ल्र्यो	reject corrupt token with doubled र matra (engine o r l r y o); corpus ओर्ल्यो 4 vs 1; no pin (canonical: ओर्ल्यो)	2026-12-18
+जिउँंदै	reject corrupt token with doubled nasal marks (engine j i u~ n d ai); canonical जिउँदै; no pin (canonical: जिउँदै)	2026-12-18
+ज्इादै	reject garbled corrupt token (engine j i a: d ai); invalid conjunct/vowel order, canonical ambiguous; no pin	2026-12-18
+निकलल	reject corrupt token with doubled ल (engine n i k a l a l); canonical निकल/निकाल ambiguous; no pin	2026-12-18
+पौडेलललगायतका	reject corrupt token with extra ल (engine p au D e l a l l a g a: y a t k a:); canonical पौडेललगायतका; no pin (canonical: पौडेललगायतका)	2026-12-18
+ब्रि्रने	reject garbled corrupt token (engine b r i r n e); invalid double र matra, canonical ambiguous; no pin	2026-12-18
+स्टार्टपअ	reject corrupt/transposed loan token (engine s T a: r T a p a); canonical स्टार्टअप; no pin (canonical: स्टार्टअप)	2026-12-18
+होटललहरु	reject corrupt token with doubled ल (engine h o T a l a l h a r u); canonical होटलहरु; no pin (canonical: होटलहरु)	2026-12-18
+आर्म्ज	reject corrupt/misspelled token (engine a: r m j a); Silver/corpus आर्म्स = a: r m s (67 vs 2); no pin (canonical: आर्म्स)	2026-12-18
+कात्र्तिकेयसित	reject corrupt/misspelled token (engine k a: t r t i k e y a s i t a); Silver कार्तिकेय = k a: r t i k e y a; canonical कार्तिकेयसित; no pin (canonical: कार्तिकेयसित)	2026-12-18
+दुयोर्धनसित	reject misspelled token (engine d u y o r dh a n s i t a); Silver दुर्योधन = d u r y o dh a n (84); canonical दुर्योधनसित; no pin (canonical: दुर्योधनसित)	2026-12-18
+द्वरपालहरूसित	reject misspelled token (engine d w a r p a: l h a r u s i t a); authority द्वारपाल = d w a: r p a: l (207 vs 0); canonical द्वारपालहरूसित; no pin (canonical: द्वारपालहरूसित)	2026-12-18
+धन्धासित	reject nonstandard misspelling (engine dh a n dh a: s i t a); Silver धन्दा = dh a n d a: (3307 vs धन्धा 51); canonical धन्दासित; no pin (canonical: धन्दासित)	2026-12-18
+फसिल्स्सित	reject corrupt/misspelled token (engine ph a s i l s s i t a); Gold/Silver/X फसल = ph a s a l (196 vs फसिल 0); probable फसलसित, no pin (canonical: फसलसित)	2026-12-18
+सर्वच्ज	reject corrupt/misspelled token (engine s a r b a c j a); Silver सर्वज्ञ = s a r b a g y a (4378 vs 1); no pin (canonical: सर्वज्ञ)	2026-12-18
+कसैँग	reject misspelled token (engine k a s ai~ g); corpus कसैसँग 2092 vs 1; no pin (canonical: कसैसँग)	2026-12-18
+जनशक्तिसंँग	reject corrupt token with doubled chandrabindu (engine j a n a s a k t i s a ng a~ g); corpus जनशक्तिसँग 20 vs 1; no pin (canonical: जनशक्तिसँग)	2026-12-18
+जेभीसंँग	reject corrupt token with doubled chandrabindu (engine j e bh i s a ng a~ g); corpus जेभीसँग 135 vs 1; no pin (canonical: जेभीसँग)	2026-12-18
+ठोखेर	reject misspelled token (engine Th o kh e r); Silver/X ठोकेर = Th o k e r / Th o k e r a (244 vs 1); no pin (canonical: ठोकेर)	2026-12-18
+भद्ेर	reject corrupt/misspelled token (engine bh a d e r); Silver/X भाँडेर = bh a:~ D e r / bh a:~ D e r a (18 vs 2); no pin (canonical: भाँडेर)	2026-12-18
+मसँँग	reject corrupt token with doubled chandrabindu (engine m a s a~ a~ g); corpus मसँग 6264 vs 1; no pin (canonical: मसँग)	2026-12-18
+महर्जनसंँग	reject corrupt token with doubled chandrabindu (engine m a h a r j a n s a ng a~ g); X महर्जनसँग exact + महर्जन authority (10984); no pin (canonical: महर्जनसँग)	2026-12-18
+वाचेर	reject suspected corrupt token missing nasal (engine b a: c e r); Silver बाँचेर = b a:~ c e r (431 vs 5) / prior ledger वांचेर CORRECT b a:~ c e r a; no pin (canonical: बाँचेर)	2026-12-18
+सहकर्मीसंँग	reject corrupt token with doubled chandrabindu (engine s a h a k a r m i s a ng a~ g); X/L सहकर्मीसँग exact (157 vs 1) + सहकर्मी authority; no pin (canonical: सहकर्मीसँग)	2026-12-18
+जैमीनी	reject misspelled token (engine j ai m i n i); corpus जैमिनी 435 vs जैमीनी 1; canonical जैमिनी; no pin (canonical: जैमिनी)	2026-12-18
+हृयाङओभर	reject corrupt/garbled spelling (engine h ri y a: ng a o bh a r); Silver ह्याङ=h y a: ng 43 and corpus ह्याङओभर 38 vs हृयाङ 1; canonical ह्याङओभर; no pin (canonical: ह्याङओभर)	2026-12-18
+अजबैजानको	reject misspelled token missing र (engine a j a b ai j a: n k o); Silver अजरबैजानको=a j a r a b ai j a: n k o 71 vs अजबैजान 0; canonical अजरबैजानको; no pin (canonical: अजरबैजानको)	2026-12-18
+डांगीले	reject misspelled token (engine D a: ng g i l e; wrong nasal mark vs डाँगीले D a:~ g i l e); corpus डाँगीले 776/डाँगी 1292 vs डांगीले 1/डांगी 33; canonical डाँगीले; no pin (canonical: डाँगीले)	2026-12-18
+प्रधानमन्त्रीे	reject corrupt token with extra े matra (engine p r a dh a: n a m a n t r i e); Gold/Silver प्रधानमन्त्री=p r a dh a: n m a n t r i (248332); canonical प्रधानमन्त्री; no pin (canonical: प्रधानमन्त्री)	2026-12-18
+प्रशासनअन्र्तगत	reject misspelled member अन्र्तगत (engine p r a s a: s a n a n r t a g a t); Gold/Silver/X अन्तर्गत=a n t a r g a t 43183 vs अन्र्तगत 296; canonical प्रशासनअन्तर्गत; no pin (canonical: प्रशासनअन्तर्गत)	2026-12-18
+मानन्दर	reject misspelled token (engine m a: n a n d a r); Silver मानन्धर=m a: n a n dh a r 4307 vs 1; canonical मानन्धर; no pin (canonical: मानन्धर)	2026-12-19
+दिनानुुदिन	reject corrupt token with doubled ु (engine d i n a: n u u d i n); Silver दिनानुदिन=d i n a: n u d i n 516 vs 1; canonical दिनानुदिन; no pin (canonical: दिनानुदिन)	2026-12-19
+क्रिफला	reject misspelled token (engine k r i ph a l a:); Silver त्रिफला=t r i ph a l a: 34 vs 1; canonical त्रिफला; no pin (canonical: त्रिफला)	2026-12-19
+सीपयुुक्त	reject corrupt token with doubled ु (engine s i p a y u u k t a); Gold/Silver युक्त=y u k t a and X सीपयुक्त=s i p y u k t a 388 vs 1; canonical सीपयुक्त; no pin (canonical: सीपयुक्त)	2026-12-19
+आयोगकका	reject corrupt token with duplicated क (engine a: y o g a k k a:); X आयोगका=a: y o g k a: 36698 vs 1; canonical आयोगका; no pin (canonical: आयोगका)	2026-12-19
+उमेरअनुुसार	reject corrupt token with doubled ु (engine u m e r a n u u s a: r); Gold अनुसार=a n u s a: r 230387 and X उमेरअनुसार=u m e r a n u s a: r 209 vs 1; canonical उमेरअनुसार; no pin (canonical: उमेरअनुसार)	2026-12-19
+कुुँद्ने	reject corrupt token with doubled ु (engine k u u~ d n e); corpus कुँद्ने 21 vs 1; Silver कुद्ने=k u d n e 188 supports consonant cluster; canonical कुँद्ने; no pin (canonical: कुँद्ने)	2026-12-19
+गुुम्ने	reject corrupt token with doubled ु (engine g u u m n e); Silver गुम्ने=g u m n e 2002 vs 1; canonical गुम्ने; no pin (canonical: गुम्ने)	2026-12-19
+तोडदै	reject misspelled token missing halant (engine t o D a d ai); Silver तोड्दै=t o D d ai 1491 vs 1; canonical तोड्दै; no pin (canonical: तोड्दै)	2026-12-19
+फोडदै	reject misspelled token missing halant (engine ph o D a d ai); corpus फोड्दै 20 vs 1 and Silver तोड्दै=t o D d ai / फोड्ने=ph o D n e confirm cluster; canonical फोड्दै; no pin (canonical: फोड्दै)	2026-12-19
+बुुझ्यो	reject corrupt token with doubled ु (engine b u u jh y o); Silver बुझ्यो=b u jh y o 670 vs 1; canonical बुझ्यो; no pin (canonical: बुझ्यो)	2026-12-19
+बोर्डसले	reject misspelled token with intrusive स (engine b o r D a s l e); X बोर्डले=b o r D l e 10467 and corpus बोर्डले 10467 vs बोर्डस 0; canonical बोर्डले; no pin (canonical: बोर्डले)	2026-12-19
+मिलयो	reject misspelled token missing halant (engine m i l a y o); Silver मिल्यो=m i l y o 3255 vs 1; canonical मिल्यो; no pin (canonical: मिल्यो)	2026-12-19
+मिुक्ने	reject garbled token with broken ि+ु matra sequence (engine m i u k n e); no authority; canonical unclear; no pin	2026-12-19
+साइजअनुुसारका	reject corrupt token with doubled ु (engine s a: i j a n u u s a: r k a:); Gold अनुसार=a n u s a: r and X अनुसारका; canonical साइजअनुसारका; no pin (canonical: साइजअनुसारका)	2026-12-19
+सु्न्ने	reject corrupt token with stray virama after ु (engine s u n n e); Silver सुन्ने=s u n n e 5911 vs 1; canonical सुन्ने; no pin (canonical: सुन्ने)	2026-12-19
+सामराज्य	reject misspelled token missing conjunct र (engine s a: m a r a: j y a); Silver साम्राज्य=s a: m r a: j y a 4423 vs 1; canonical साम्राज्य; no pin (canonical: साम्राज्य)	2026-12-19
+इन्ष्ट्राग्राम	reject garbled conjunct spelling (engine i n s T r a: g r a: m); Silver इन्स्टाग्राम=i n s T a: g r a: m 8717 vs 1 and corpus इन्स्ट्राग्राम 68; canonical इन्स्टाग्राम; no pin (canonical: इन्स्टाग्राम)	2026-12-19
+कुष्णबहादुर	reject misspelled token (engine k u s N a b a h a: d u r); Silver कृष्ण=k ri s N a 28568/कृष्णबहादुर 1839 vs 1; canonical कृष्णबहादुर; no pin (canonical: कृष्णबहादुर)	2026-12-19
+भिष्मबहादुर	reject misspelled token (engine bh i s m a b a h a: d u r); Silver भीष्म=bh i s m a 504 vs 64 and बहादुर; canonical भीष्मबहादुर; no pin (canonical: भीष्मबहादुर)	2026-12-19
+मूूर्तिकला	reject corrupt token with doubled ू (engine m u u r t i k a l a:); Silver मूर्तिकला=m u r t i k a l a: 382 and मूर्ति=m u r t i; canonical मूर्तिकला; no pin (canonical: मूर्तिकला)	2026-12-19
+मूूर्तिकलाका	reject corrupt token with doubled ू (engine m u u r t i k a l a: k a:); Silver मूर्तिकला=m u r t i k a l a: 382; canonical मूर्तिकलाका; no pin (canonical: मूर्तिकलाका)	2026-12-19
+मूूर्तिकलाको	reject corrupt token with doubled ू (engine m u u r t i k a l a: k o); Silver मूर्तिकला=m u r t i k a l a: 382; canonical मूर्तिकलाको; no pin (canonical: मूर्तिकलाको)	2026-12-19
+आटर््स	reject garbled conjunct spelling (engine a: T a r s a); Silver/L आर्ट्स=a: r T s 2853 vs 1; canonical आर्ट्स; no pin (canonical: आर्ट्स)	2026-12-19
+फारफेर	reject garbled metathesized nonword (engine ph a: r ph e r); freq 1 vs हेरफेर S 7688 / फेरफार 6; canonical uncertain between फेरफार/हेरफेर; no pin	2026-12-19
+सम्मुेर	reject garbled token with broken ु+े matra sequence (engine s a m m u e r); freq 1; no authority; canonical unclear; no pin	2026-12-19
+पढाईँमा	reject corrupt token with erroneous ी+ँ on पढाइ (engine p a Dh a: i~ m a:); Gold/Silver/X पढाइ=p a Dh a: i (freq 13372) and X पढाइमा; canonical पढाइमा; no pin (canonical: पढाइमा)	2026-12-19
+समययमा	reject corrupt token with duplicated य (engine s a m a y a y a m a:); Silver/X समयमा=s a m a y a m a: 58906 vs 1; canonical समयमा; no pin (canonical: समयमा)	2026-12-19
+नेपालगञ्न्ज	reject garbled conjunct token (engine n e p a: l a g a n n j); Gold/Silver/X नेपालगन्ज=n e p a: l g a n j 8809 vs 1; canonical नेपालगन्ज; no pin (canonical: नेपालगन्ज)	2026-12-19
+पाठकियता	reject misspelled token with short-ि in पाठकियता (engine p a: Th a k i y a t a:); Silver पाठकीय=p a: Th a k i y a (252) and Silver लेखकीय=l e kh a k i y a establish -ीय long ी (token लेखकीयता keeps ी); canonical पाठकीयता; no pin (canonical: पाठकीयता)	2026-12-19
+विकासनोन्मुख	reject misspelled token with intrusive न (engine b i k a: s a n o n m u kh); Silver विकासोन्मुख=b i k a: s o n m u kh 832 vs 1; canonical विकासोन्मुख; no pin (canonical: विकासोन्मुख)	2026-12-19
+सातदोबोटो	reject misspelled token (engine s a: t a d o b o T o); Silver सातदोबाटो=s a: t a d o b a: T o 592 vs 1 and Silver दोबाटो=d o b a: T o; canonical सातदोबाटो; no pin (canonical: सातदोबाटो)	2026-12-19
+इन्डगो	reject misspelled token (engine i n D a g o); Silver इन्डिगो=i n D i g o 197 vs 1; canonical इन्डिगो; no pin (canonical: इन्डिगो)	2026-12-19
+पुनर्संरचनाअर्न्तगत	reject misspelled token with र/न transposition अर्न्तगत (engine p u n a r s a m r a c a n a: a r n t a g a t); Gold/Silver/X अन्तर्गत=a n t a r g a t 43387 vs अर्न्तगत 242 and prior ledger राजस्वअर्न्तगत CORRUPT; canonical पुनर्संरचनाअन्तर्गत; no pin (canonical: पुनर्संरचनाअन्तर्गत)	2026-12-19
+पोर्टस्	reject misspelled token with misplaced virama (engine p o r T a s); Silver/L पोर्ट=p o r T bare ट and standard पोर्ट्स=p o r T s (corpus 17 vs 1); canonical पोर्ट्स; no pin (canonical: पोर्ट्स)	2026-12-19
+समाचारपत्रसंँग	reject corrupt token with nonstandard संँग and spurious junction /a/ after समाचार (engine s a m a: c a: r a p a t r a s a ng a~ g); Silver/X समाचारपत्र=s a m a: c a: r p a t r a (157) and Silver सँग=s a~ g a (14217); standard समाचारपत्रसँग corpus 24 vs 1; canonical समाचारपत्रसँग; no pin (canonical: समाचारपत्रसँग)	2026-12-19
+पुगेयो	reject misspelled token with intrusive े (engine p u g e y o); Silver पुग्यो=p u g y o 37638 vs 1; canonical पुग्यो; no pin (canonical: पुग्यो)	2026-12-19
+पोर्टस	reject misspelled token missing virama (engine p o r T a s); Silver/L पोर्ट=p o r T bare ट and standard पोर्ट्स=p o r T s; canonical पोर्ट्स; no pin (canonical: पोर्ट्स)	2026-12-19
+साँट्ने	reject misspelled token with spurious candrabindu (engine s a:~ T n e); Silver/X साट्ने=s a: T n e 1160 vs 1; canonical साट्ने; no pin (canonical: साट्ने)	2026-12-19
+अवाडर््स	reject garbled conjunct spelling (engine a w a: D a r s a); Silver/X/L अवार्ड=a w a: r D and standard अवार्ड्स=a w a: r D s (corpus 2254 vs 1; prior ledger आटर््स CORRUPT->आर्ट्स); canonical अवार्ड्स; no pin (canonical: अवार्ड्स)	2026-12-19
+क्षेतेर	reject misspelled reordered conjunct token (engine ch e t e r); Gold/Silver/X क्षेत्र=ch e t r a (105895 vs 1); canonical क्षेत्र; no pin (canonical: क्षेत्र)	2026-12-19
+ढुक्रेर	reject misspelled token with intrusive क्र conjunct (engine Dh u k r e r); Silver ढुकेर=Dh u k e r (f87), X ढुकेर=Dh u k e r a and corpus ढुकेर 87 vs ढुक्रेर 1; canonical ढुकेर; no pin (canonical: ढुकेर)	2026-12-19
+लगाउँदैै	reject corrupt token with doubled ै (engine l a g a: u~ d ai ai); Silver लगाउँदै=l a g a: u~ d ai (freq 5251); canonical लगाउँदै; no pin (canonical: लगाउँदै)	2026-12-19
+अन्तरद्व्न्द	reject corrupt token with scrambled conjunct द्व्न्द (engine a n t a r a d w n d a); X अन्तरद्वन्द्व=a n t a r d w a n d w a (freq 28) and Gold/Silver/X/L द्वन्द्व; canonical अन्तरद्वन्द्व; no pin (canonical: अन्तरद्वन्द्व)	2026-12-19
+भागबण्डका	reject corrupt token missing ा in भागबण्डा (engine bh a: g a b a N D a k a:); Silver भागबण्डा=bh a: g a b a N D a: and corpus भागबण्डा 247 vs 1; canonical भागबण्डाका; no pin (canonical: भागबण्डाका)	2026-12-19
+राजप्रत्रांकित	reject misspelled token with प्रत्र for पत्र (engine r a: j a p r a t r a: ng k i t); corpus राजपत्रांकित 348 vs 1 and ledger राजपत्रांकितलाई KEEP=r a: j a p a t r a: ng k i t l a: i; canonical राजपत्रांकित; no pin (canonical: राजपत्रांकित)	2026-12-19
+सुनकोशिको	reject misspelled token with short ि for सुनकोशी (engine s u n a k o s i k o); Silver/X/L सुनकोशी=s u n k o s i (freq 2569), X सुनकोशीको=s u n k o s i k o (freq 152), token 1; canonical सुनकोशीको; no pin (canonical: सुनकोशीको)	2026-12-19
+पुनर्तालिकीकर	reject truncated corrupt token missing final ण (engine p u n a r t a: l i k i k a r); X/L पुनर्तालिकीकरणः=p u n a r t a: l i k i k a r a N and पुनर्तालिकीकरणलाई, corpus 224; canonical पुनर्तालिकीकरण; no pin (canonical: पुनर्तालिकीकरण)	2026-12-19
+सुधारर्नुपर्ने	reject misspelled token with duplicated र (engine s u dh a: r a r n u p a r n e); Silver सुधार्नुपर्ने=s u dh a: r n u p a r n e (freq 236) vs 1; canonical सुधार्नुपर्ने; no pin (canonical: सुधार्नुपर्ने)	2026-12-19
+बीरुवा	reject misspelled token with long ी (engine b i r u w a:); Silver बिरुवा=b i r u b a: (freq 2671) and L रुखबिरुवाको; token freq 2; canonical बिरुवा; no pin (canonical: बिरुवा)	2026-12-19
+सेन्टरहरुहरुको	reject corrupt token with duplicated हरुहरु (engine s e n T a r h a r u h a r u k o); corpus सेन्टरहरूको 124; canonical सेन्टरहरूको; no pin (canonical: सेन्टरहरूको)	2026-12-19
+ळेखनाथ	reject corrupt token with retroflex ळ (engine e kh a n a: th); Silver लेखनाथ=l e kh a n a: th (freq 25242), X/L पोखरालेखनाथ; canonical लेखनाथ; no pin (NAMESUF target e kh n a: th rejected) (canonical: लेखनाथ)	2026-12-19
+बिष्नादेवी	reject corrupt token with dental न and missing ु (engine b i s n a: d e b i); Silver विष्णु=b i s N u (freq 10153) + देवी=d e b i, X विष्णुदेवीलाई, corpus विष्णुदेवी 344 vs 1; canonical विष्णुदेवी; no pin (canonical: विष्णुदेवी)	2026-12-19
+भम्रणको	reject corrupt/misspelled token (engine bh a m r a N k o); canonical भ्रमणको; no pin (canonical: भ्रमणको)	2026-12-19
+समाावेश	reject corrupt/misspelled token (engine s a m a: a: b e s); canonical समावेश; no pin (canonical: समावेश)	2026-12-19
+द्दद्ध	reject corrupt/gibberish token (engine d d a d dh a); no canonical word; no pin	2026-12-19
+एभरेष्टटले	reject corrupt/misspelled token (engine e bh a r e s T a T l e); canonical एभरेष्टले; no pin (canonical: एभरेष्टले)	2026-12-19
+कानछा	reject corrupt/misspelled token (engine k a: n a ch a:); canonical कान्छा; no pin (canonical: कान्छा)	2026-12-19
+क्षणभंगुुर	reject corrupt/misspelled token (engine ch y a N a bh a ng g u u r); canonical क्षणभंगुर; no pin (canonical: क्षणभंगुर)	2026-12-19
+त्यसलैले	reject corrupt/misspelled token (engine t y a s a l ai l e); canonical त्यसैले; no pin (canonical: त्यसैले)	2026-12-19
+दर्शनभेव	reject corrupt/misspelled token (engine d a r s a n a bh e b); canonical दर्शनभेद; no pin (canonical: दर्शनभेद)	2026-12-19
+नगरपलिकाका	reject corrupt/misspelled token (engine n a g a r a p a l i k a: k a:); canonical नगरपालिकाका; no pin (canonical: नगरपालिकाका)	2026-12-19
+निरन्तरकता	reject corrupt/misspelled token (engine n i r a n t a r a k t a:); canonical निरन्तरता; no pin (canonical: निरन्तरता)	2026-12-19
+नेपालकको	reject corrupt/misspelled token (engine n e p a: l a k k o); canonical नेपालको; no pin (canonical: नेपालको)	2026-12-19
+नेपालगत्तज	reject corrupt/misspelled token (engine n e p a: l a g a t t a j); canonical नेपालगन्ज; no pin (canonical: नेपालगन्ज)	2026-12-19
+पाठय्पुस्तक	reject corrupt/misspelled token (engine p a: Th a y p u s t a k); canonical पाठ्यपुस्तक; no pin (canonical: पाठ्यपुस्तक)	2026-12-19
+बैंककिङ्ग	reject misspelling with doubled क (engine b ai ng k a k i ng a); G/S/X बैंकिङ=b ai ng k i ng (corpus 544/353) vs variant बैंकिङ्ग=b ai ng k i ng a (16/1); canonical बैंकिङ; no pin (canonical: बैंकिङ)	2026-12-19
+राजकुमारीलार्इ	reject corrupt/misspelled token (engine r a: j a k u m a: r i l a: r i); canonical राजकुमारीलाई; no pin (canonical: राजकुमारीलाई)	2026-12-19
+राजनितीप्रेरित	reject corrupt/misspelled token (engine r a: j a n i t i p r e r i t); canonical राजनीतिप्रेरित; no pin (canonical: राजनीतिप्रेरित)	2026-12-19
+राजबंंशीलाई	reject corrupt/misspelled token (engine r a: j a b a m m s i l a: i); canonical राजवंशीलाई; no pin (canonical: राजवंशीलाई)	2026-12-19
+राजर्मागमा	reject corrupt/misspelled token (engine r a: j a r m a: g m a:); canonical राजमार्गमा; no pin (canonical: राजमार्गमा)	2026-12-19
+राजवाहको	reject missing-क typo (engine r a: j a b a: h a k o); corpus राजवाहक/राजवाहकले confirm stem राजवाहक; canonical राजवाहकको; no pin (canonical: राजवाहकको)	2026-12-19
+संघषशील	reject corrupt/misspelled token (engine s a ng gh a s s i l); canonical संघर्षशील; no pin (canonical: संघर्षशील)	2026-12-19
+समाजजिक	reject corrupt/misspelled token (engine s a m a: j a j i k); canonical सामाजिक; no pin (canonical: सामाजिक)	2026-12-19
+आधुनिकतातर्प	reject misspelling with प for फ (engine a: dh u n i k t a: t a r p a); canonical आधुनिकतातर्फ (merged, आधुनिक G/S/X=a: dh u n i k); no pin (canonical: आधुनिकतातर्फ)	2026-12-19
+इन्टनरनेटमा	reject corrupt/misspelled token (engine i n T a n a r n e T m a:); canonical इन्टरनेटमा; no pin (canonical: इन्टरनेटमा)	2026-12-19
+कथननानुसार	reject corrupt/misspelled token (engine k a th a n a n a: n u s a: r); canonical कथनअनुसार; no pin (canonical: कथनअनुसार)	2026-12-19
+खेलकुदमन्त्रालले	reject corrupt/misspelled token (engine kh e l k u d a m a n t r a: l l e); canonical खेलकुदमन्त्रालयले; no pin (canonical: खेलकुदमन्त्रालयले)	2026-12-19
+निकटत्त्वका	reject corrupt/misspelled token (engine n i k a T a t t w a k a:); canonical निकटत्वका; no pin (canonical: निकटत्वका)	2026-12-19
+नियमितर्फको	reject corrupt/misspelled token (engine n i y a m i t a r ph a k o); canonical नियमिततर्फको; no pin (canonical: नियमिततर्फको)	2026-12-19
+पुनर्ताालिकीकरणमा	reject corrupt/misspelled token (engine p u n a r t a: a: l i k i k a r a N m a:); canonical पुनर्तालिकीकरणमा; no pin (canonical: पुनर्तालिकीकरणमा)	2026-12-19
+पुनर्निमाणकालागि	reject corrupt/misspelled token (engine p u n a r n i m a: N a k a: l a: g i); canonical पुनर्निर्माणकालागि; no pin (canonical: पुनर्निर्माणकालागि)	2026-12-19
+पुनर्वबहाली	reject corrupt/misspelled token (engine p u n a r b a b a h a: l i); canonical पुनर्बहाली; no pin (canonical: पुनर्बहाली)	2026-12-19
+पुनवरावेदन	reject corrupt/misspelled token (engine p u n a b a r a: b e d a n); canonical पुनरावेदन; no pin (canonical: पुनरावेदन)	2026-12-19
+प्रदेशसभ	reject truncated token missing final ा (engine p r a d e s a s a bh); Silver प्रदेशसभा=p r a d e s s a bh a: (corpus 71/18) and ledger प्रदेशसभामात्र CORRECT; canonical प्रदेशसभा; no pin (canonical: प्रदेशसभा)	2026-12-19
+सडककोे	reject corrupt/misspelled token (engine s a D a k a k o e); canonical सडकको; no pin (canonical: सडकको)	2026-12-19
+साथहि	reject corrupt spelling (engine s a: th a h i); absent in G/S/X/L; ambiguous between साथै (s a: th ai) and साथी (s a: th i); no reliable canonical; no pin	2026-12-19
+साथही	reject corrupt spelling (engine s a: th a h i); absent in G/S/X/L; ambiguous between साथै (s a: th ai) and साथी (s a: th i); no reliable canonical; no pin	2026-12-19
+क्षमताअनुुसार	reject corrupt/misspelled token (engine ch y a m a t a: a n u u s a: r); canonical क्षमताअनुसार; no pin (canonical: क्षमताअनुसार)	2026-12-19
+गुरुङलले	reject corrupt/misspelled token (engine g u r u ng a l l e); canonical गुरुङले; no pin (canonical: गुरुङले)	2026-12-19
+नगदरहीत	reject corrupt/misspelled token (engine n a g a d a r h i t); canonical नगदरहित; no pin (canonical: नगदरहित)	2026-12-19
+पीेने	reject corrupt/misspelled token (engine p i e n e); canonical पीने; no pin (canonical: पीने)	2026-12-19
+मार्र्यो	reject corrupt/misspelled token (engine m a: r r y o); canonical मार्यो; no pin (canonical: मार्यो)	2026-12-19
+र्नु	reject clipped fragment र्नु (engine r n u); no canonical word; no pin	2026-12-19
+आजयकुमार	reject corrupt/misspelled token (engine a: j a y a k u m a: r); canonical अजयकुमार; no pin (canonical: अजयकुमार)	2026-12-19
+क्रृषिराम	reject corrupt/misspelled token (engine k r ri s i r a: m); canonical कृषिराम; no pin (canonical: कृषिराम)	2026-12-19
+ज्यग्यनिधि	reject scrambled ज्यग्य spelling (engine j y a g y a n i dh i); canonical यज्ञनिधि confirmed in merged corpus and X/L यज्ञनिधिहरू=y a g y n i dh i h a r u; no pin (canonical: यज्ञनिधि)	2026-12-19
+विस्नुदास	reject corrupt/misspelled token (engine b i s n u d a: s); canonical विष्णुदास; no pin (canonical: विष्णुदास)	2026-12-19
+हस्ताकलाको	reject corrupt/misspelled token (engine h a s t a: k a l a: k o); canonical हस्तकलाको; no pin (canonical: हस्तकलाको)	2026-12-19
+ऐतिहासित	reject corrupt/misspelled token (engine ai t i h a: s i t a); canonical ऐतिहासिक; no pin (canonical: ऐतिहासिक)	2026-12-19
+कालाान्तरमा	reject doubled-ा typo (engine k a: l a: a: n t a r m a:); Silver कालान्तर=k a: l a: n t a r and corpus कालान्तरमा freq 2; canonical कालान्तरमा; no pin (canonical: कालान्तरमा)	2026-12-20
+स्ट्न्डर्डस्	reject garbled spelling missing ्य (engine s T n D a r D a s); X/ledger स्ट्यान्डर्डस् KEEP=s T y a: n D a r D a s; canonical स्ट्यान्डर्डस्; no pin (canonical: स्ट्यान्डर्डस्)	2026-12-20
+त्यसअन्र्तगत	reject scrambled conjunct (engine t y a s a n r t a g a t); canonical त्यसअन्तर्गत from G/S/X अन्तर्गत; no pin (canonical: त्यसअन्तर्गत)	2026-12-20
+मानवतलाई	reject missing-ा typo (engine m a: n a b a t l a: i); G/S/X मानवता=m a: n a b t a: and X मानवतालाई=m a: n a b t a: l a: i; canonical मानवतालाई; no pin (canonical: मानवतालाई)	2026-12-20
+रोगकीे	reject malformed token with stacked ी+े (engine r o g a k i e); intended रोगकी/रोगकै ambiguous, no reliable canonical; no pin	2026-12-20
+सङ्घसन्थाहरुलाई	reject corrupt spelling सन्था for संस्था (engine s a ng gh a s a n th a: h a r u l a: i); G/S/X संस्था=s a n s th a: and ledger सङ्घसंस्था CORRECT=s a ng gh s a n s th a:; canonical सङ्घसंस्थाहरूलाई; no pin (canonical: सङ्घसंस्थाहरूलाई)	2026-12-20
+आन्दोलनकोे	reject doubled े matra (engine a: n d o l a n a k o e); ledger same-family पहिचानकोे/मानवअधिकारकोे/प्रकाशकोे CORRUPT; canonical आन्दोलनको; no pin (canonical: आन्दोलनको)	2026-12-20
+क्यान्टबरी	reject missing-र spelling (engine k y a: n T a b a r i); S/X क्यान्टरबरी=k y a: n T a r a b a r i; ledger क्यान्टर्बरी CORRUPT; canonical क्यान्टरबरी; no pin (canonical: क्यान्टरबरी)	2026-12-20
+दमनद्धारा	reject doubled द्ध typo for द्वारा (engine d a m a n a d dh a: r a:); corpus/ledger pattern ...द्धारा CORRUPT; canonical दमनद्वारा; no pin (canonical: दमनद्वारा)	2026-12-20
+पहलद्धारा	reject doubled द्ध typo for द्वारा (engine p a h a l a d dh a: r a:); ledger ...द्धारा CORRUPT; canonical पहलद्वारा; no pin (canonical: पहलद्वारा)	2026-12-20
+पुनप्र्राप्तिको	reject scrambled पुनप्र्रा spelling (engine p u n a p r r a: p t i k o); standard पुनर्प्राप्ति (cf. Silver पुनर्स्थापना=p u n a r s th a: p a n a:); canonical पुनर्प्राप्तिको; no pin (canonical: पुनर्प्राप्तिको)	2026-12-20
+पुनरउत्थानका	reject inserted अ spelling (engine p u n a r a u t th a: n k a:); Silver पुनरुत्थान=p u n a r u t th a: n; canonical पुनरुत्थानका; no pin (canonical: पुनरुत्थानका)	2026-12-20
+पुनस्र्थापनको	reject missing-retroflex/reordered spelling (engine p u n a s r th a: p a n k o); X पुनर्स्थापनाको=p u n a r s th a: p a n a: k o and Silver पुनर्स्थापना; canonical पुनर्स्थापनाको; no pin (canonical: पुनर्स्थापनाको)	2026-12-20
+प्रत्येककोे	reject doubled े matra (engine p r a t y e k a k o e); ledger same-family ...कोे CORRUPT; canonical प्रत्येकको; no pin (canonical: प्रत्येकको)	2026-12-20
+फर्मास्यूटिकल्सद्धारा	reject doubled द्ध typo for द्वारा (engine ph a r m a: s y u T i k a l s a d dh a: r a:); ledger ...द्धारा CORRUPT; canonical फर्मास्यूटिकल्सद्वारा; no pin (canonical: फर्मास्यूटिकल्सद्वारा)	2026-12-20
+राजस्थानद्धारा	reject doubled द्ध typo for द्वारा (engine r a: j a s th a: n a d dh a: r a:); S/X/L राजस्थान bare न + ledger ...द्धारा CORRUPT; canonical राजस्थानद्वारा; no pin (canonical: राजस्थानद्वारा)	2026-12-20
+शाहरख	reject missing-ु misspelling (engine s a: h a r a kh); X शाहरुख=s a: h r u kh and corpus freq 10; canonical शाहरुख; no pin (canonical: शाहरुख)	2026-12-20
+सन्दीपद्धारा	reject doubled द्ध typo for द्वारा (engine s a n d i p a d dh a: r a:); G/S/X सन्दीप=s a n d i p; canonical सन्दीपद्वारा; no pin (canonical: सन्दीपद्वारा)	2026-12-20
+सफ्टवयरलाई	reject misspelling वयर for वेयर (engine s a ph T a b a y a r l a: i); G/S/X/L सफ्टवेयर=s a ph T w e r and X/L सफ्टवेयरलाई=s a ph T w e r l a: i; canonical सफ्टवेयरलाई; no pin (canonical: सफ्टवेयरलाई)	2026-12-20
+गौतमससँग	reject doubled स (engine g au t a m a s s a~ g a); X गौतमसँग=g au t a m s a~ g a; canonical गौतमसँग; no pin (canonical: गौतमसँग)	2026-12-20
+छा्ड्नु	reject stray halant after ा (engine ch a: D n u); corpus छाड्नु freq 2; canonical छाड्नु; no pin (canonical: छाड्नु)	2026-12-20
+युावा	reject inserted ा after यु (engine y u a: b a:); S युवा=y u b a:, corpus freq 132; canonical युवा; no pin (canonical: युवा)	2026-12-20
+शून्ने	reject misspelling शू for सु (engine s u n n e); S/X सुन्ने=s u n n e and corpus 19; canonical सुन्ने; no pin (canonical: सुन्ने)	2026-12-20
+स्टेजम	reject truncated spelling missing final ा (engine s T e j a m); S/X स्टेजमा=s T e j m a: and S/L स्टेज=s T e j; canonical स्टेजमा; no pin (canonical: स्टेजमा)	2026-12-20
+कार्यक्राम	reject misspelling क्राम for क्रम (engine k a: r y a k r a: m); G/S/X कार्यक्रम=k a: r y a k r a m; canonical कार्यक्रम; no pin (canonical: कार्यक्रम)	2026-12-20
+कृषणप्रसाद	reject misspelling षण for ष्ण (engine k ri s a N p r a s a: d); S कृष्णप्रसाद=k ri s N a p r a s a: d; canonical कृष्णप्रसाद; no pin (canonical: कृष्णप्रसाद)	2026-12-20
+गभर्वती	reject metathesised spelling गभर्वती (engine g a bh a r b a t i); G/X गर्भवती=g a r bh a w a t i; canonical गर्भवती; no pin (canonical: गर्भवती)	2026-12-20
+म्ुक्तिनाथ	reject stray halant after म (engine m u k t i n a: th); S मुक्तिनाथ=m u k t i n a: th; canonical मुक्तिनाथ; no pin (canonical: मुक्तिनाथ)	2026-12-20
+सम्राज्य	reject short-a spelling (engine s a m r a: j y a); S/X साम्राज्य=s a: m r a: j y a and corpus 5 vs 1; canonical साम्राज्य; no pin (canonical: साम्राज्य)	2026-12-20
+साम्रराज्य	reject doubled र (engine s a: m r r a: j y a); S/X साम्राज्य=s a: m r a: j y a; canonical साम्राज्य; no pin (canonical: साम्राज्य)	2026-12-20
+टाइगेर	reject misspelling े for ा (engine T a: i g e r); S टाइगर=T a: i g a r and corpus freq 25; canonical टाइगर; no pin (canonical: टाइगर)	2026-12-20
+पश्चिमाचल	CORRUPT: missing ञ्; S पश्चिमाञ्चल = p a s c i m a: n c a l and corpus पश्चिमाञ्चल=1; canonical पश्चिमाञ्चल; no pin (canonical: पश्चिमाञ्चल)	2026-12-20
+पिटछन्	CORRUPT: missing conjunct; S पिट्छन् = p i T ch a n and पिट्छ = p i T ch a; canonical पिट्छन्; no pin (canonical: पिट्छन्)	2026-12-20
+उत्तरपुस्तिक	CORRUPT: missing final ा; S उत्तरपुस्तिका = u t t a r a p u s t i k a:; canonical उत्तरपुस्तिका; no pin (canonical: उत्तरपुस्तिका)	2026-12-20
+दिनहँुजसो	CORRUPT: misordered candrabindu/ु; S दिनहुँजसो = d i n a h u~ j a s o; canonical दिनहुँजसो; no pin (canonical: दिनहुँजसो)	2026-12-20
+बालमष्तिकमा	CORRUPT: garbled मष्तिक for मस्तिष्क; X बालमस्तिष्कमा = b a: l m a s t i s k a m a: and S मस्तिष्क = m a s t i s k a; canonical बालमस्तिष्कमा; no pin (canonical: बालमस्तिष्कमा)	2026-12-20
+रूपन्तरणमा	CORRUPT: missing ा after प; X रूपान्तरणमा = r u p a: n t a r a N m a: and S रूपान्तरण = r u p a: n t a r a N; canonical रूपान्तरणमा; no pin (canonical: रूपान्तरणमा)	2026-12-20
+अपमानबोद	CORRUPT: बोद misspelling of बोध; L अपमानबोध = a p a m a: n b o dh and S बोध = b o dh; canonical अपमानबोध; no pin (canonical: अपमानबोध)	2026-12-20
+पुननिर्मित	CORRUPT: missing र्; S पुनर्निर्मित = p u n a r n i r m i t; canonical पुनर्निर्मित; no pin (canonical: पुनर्निर्मित)	2026-12-20
+पुनरिविचार	CORRUPT: रि for र्; S पुनर्विचार = p u n a r b i c a: r; canonical पुनर्विचार; no pin (canonical: पुनर्विचार)	2026-12-20
+पुनर्निर्र्माण	CORRUPT: doubled र्; S/X पुनर्निर्माण = p u n a r n i r m a: N; canonical पुनर्निर्माण; no pin (canonical: पुनर्निर्माण)	2026-12-20
+बचतलार्ई	CORRUPT: encoding artifact र्ई for ई; X बचतलाई = b a c a t l a: i; canonical बचतलाई; no pin (canonical: बचतलाई)	2026-12-20
+सिंहदरबारस्थीत	CORRUPT: स्थीत misspelling of स्थित; X सिंहदरबारस्थित = s i ng h a d a r b a: r s th i t and X/L स्थित = s th i t; canonical सिंहदरबारस्थित; no pin (canonical: सिंहदरबारस्थित)	2026-12-20
+आयोगलदाई	CORRUPT: garbled extra द/अ; X आयोगलाई = a: y o g l a: i and corpus आयोगलाई=6; canonical आयोगलाई; no pin (canonical: आयोगलाई)	2026-12-20
+बोलनु	CORRUPT: missing conjunct; X बोल्नु = b o l n u and S बोल्ने = b o l n e; canonical बोल्नु; no pin (canonical: बोल्नु)	2026-12-20
+रूँँदै	CORRUPT: duplicated candrabindu malformed; S रुँदै = r u~ d ai and corpus रुँदै=1; canonical रुँदै; no pin (canonical: रुँदै)	2026-12-20
+अनलाइनमार्प	CORRUPT: मार्प misspelling of मार्फत; G/S/X मार्फत = m a: r ph a t, G अनलाइन = a n l a: i n, X अनलाइनमार्फत = a n l a: i n m a: r ph a t, merged अनलाइनमार्फत; ledger पर्यटकमार्प/आयोगमार्प/टेलिफोनमार्प CORRUPT same class; canonical अनलाइनमार्फत; no pin (canonical: अनलाइनमार्फत)	2026-12-20
+मागबमेजिम	CORRUPT: बमेजिम misspelling of बमोजिम missing ो; G/S/X बमोजिम = b a m o j i m and merged मागबमोजिम; canonical मागबमोजिम; no pin (canonical: मागबमोजिम)	2026-12-20
+निकटत्तम	CORRUPT: doubled त्त corrupt for त; S निकटतम = n i k a T a t a m and merged निकटतम f=9; ledger निकटत्त्वका CORRUPT analogous; canonical निकटतम; no pin (canonical: निकटतम)	2026-12-20
+कोेइलीदेवी	CORRUPT: stacked ोे matra artifact; S कोइलीदेवी = k o i l i d e b i and merged कोइलीदेवी; canonical कोइलीदेवी; no pin (canonical: कोइलीदेवी)	2026-12-20
+आएएको	CORRUPT: duplicated ए artifact; Gold/Silver आएको = a: e k o; canonical आएको; no pin (canonical: आएको)	2026-12-20
+अक्रोशित	CORRUPT: short अ misspelling of आक्रोशित; Gold/Silver आक्रोशित = a: k r o s i t; canonical आक्रोशित; no pin (canonical: आक्रोशित)	2026-12-20
+शव्नदहरू	CORRUPT: extra न/व-for-ब corruption; Gold/Silver/X शब्द = s a b d a and gold_extended शब्दहरू = s a b d a h a r u; canonical शब्दहरू; no pin (canonical: शब्दहरू)	2026-12-20
+योजनाअन्तर्गत्	CORRUPT: trailing virama artifact; gold_extended/X योजनाअन्तर्गत = y o j a n a: a n t a r g a t and merged standard 15 vs 1; canonical योजनाअन्तर्गत; no pin (canonical: योजनाअन्तर्गत)	2026-12-20
+हातहतियासहित	CORRUPT: missing र in हातहतियार; Gold/Silver/X/L हातहतियार = h a: t h a t i y a: r and merged हातहतियारसहित; canonical हातहतियारसहित; no pin (canonical: हातहतियारसहित)	2026-12-20
+शिक्षकहरुलार्इ	CORRUPT: लार्इ र्+इ encoding artifact; ledger CORRUPT लार्इ rows; gold_extended शिक्षकहरूलाई = s i ch y a k h a r u l a: i; canonical शिक्षकहरूलाई; no pin (canonical: शिक्षकहरूलाई)	2026-12-20
+पुनररुत्थानवादी	CORRUPT: doubled र in पुनररुत्थान; Silver पुनरुत्थान = p u n a r u t th a: n and X/L पुनरुत्थानवादीहरूले/लाई; merged पुनरुत्थानवादी; canonical पुनरुत्थानवादी; no pin (canonical: पुनरुत्थानवादी)	2026-12-20
+बुभ्दै	CORRUPT: भ-for-झ corruption; Gold/Silver बुझ्दै = b u jh d ai and merged बुझ्दै f=20 vs 1; canonical बुझ्दै; no pin (canonical: बुझ्दै)	2026-12-20
+भीष्पराज	CORRUPT: प-for-म typo; Gold/Silver भीष्मराज = bh i s m a r a: j and merged भीष्मराज; canonical भीष्मराज; no pin (canonical: भीष्मराज)	2026-12-20
+ईनिसिएट	CORRUPT: long ई misspelling of इनिसिएट; X/L इनिसिएटिभ = i n i s i y e T i bh and merged 8 इनिसिएटिभ* vs ईनि 0 support short-ि spelling; fresh ईनिसिएट f=1; canonical इनिसिएट; no pin (canonical: इनिसिएट)	2026-12-21
+जहीले	CORRUPT: long ी misspelling of जहिले; Silver जहिले = j a h i l e and जहिलेसुकै exact; merged जहिले f=3 vs जहीले 1; canonical जहिले; no pin (canonical: जहिले)	2026-12-21
+अल९शैबानीले	CORRUPT: digit ९ embedded in name; engine reads the digit as n au (a l a n au s ai b a: n i l e); merged also अल९मालिकीले; canonical name uncertain (अलशैबानीले/अल्शैबानीले); corrupt/tokenization artifact; no pin	2026-12-21
+प्रतिवेदनलार्ई	CORRUPT: लार्इ र्+इ artifact; X प्रतिवेदनलाई = p r a t i b e d a n l a: i and merged प्रतिवेदनलाई f=9 vs 1; ledger has many CORRUPT लार्इ rows; canonical प्रतिवेदनलाई; no pin (canonical: प्रतिवेदनलाई)	2026-12-21
+स्टकचरल	CORRUPT: garbled misspelling of स्ट्रक्चरल; Silver स्ट्रक्चरल = s T r a k c a r a l exact, L स्ट्रक्चरिङ/स्ट्रक्चर्स and merged इन्फ्रास्ट्रक्चरले support the cluster; canonical स्ट्रक्चरल; no pin (canonical: स्ट्रक्चरल)	2026-12-21
+भोेग्नु	CORRUPT: stacked ोे vowel-sign artifact; Silver भोग्नु* = bh o g n u (7 rows) and merged भोग्नु f=4 vs भोेग्नु 1; canonical भोग्नु; no pin (canonical: भोग्नु)	2026-12-21
+किशाोरकिशोरीलाई	CORRUPT: stray ा/ो inside किशोर; Silver/X किशोर = k i s o r exact and merged किशोरकिशोरीलाई f=4 vs 1; canonical किशोरकिशोरीलाई; no pin (canonical: किशोरकिशोरीलाई)	2026-12-21
+कीतिनिधि	CORRUPT: missing र in कीर्ति; Silver कीर्तिपुर/कीर्तिमान and X कीर्तिमणि = k i r t i... plus merged कीर्तिनिधि; canonical कीर्तिनिधि; no pin (canonical: कीर्तिनिधि)	2026-12-21
+तनावग्रत	CORRUPT: missing स् in तनावग्रस्त; Silver तनावग्रस्त = t a n a: b a g r a s t a exact f=7 vs fresh तनावग्रत f=1; canonical तनावग्रस्त; no pin	2026-12-21
+व्यवस्थापनकोे	CORRUPT: stacked ोे vowel-sign artifact on को; Silver/X व्यवस्थापनको = b y a b a s th a: p a n k o exact f=12 vs fresh व्यवस्थापनकोे f=3; canonical व्यवस्थापनको; no pin	2026-12-21
+पुलिङ०	CORRUPT: trailing Devanagari zero ० attached to पुलिङ; lexicon पुलिङ = p u l i ng exact f=3 (एग्रोपुलिङ/ल्याण्डपुलिङ) vs fresh पुलिङ० f=1; canonical पुलिङ; no pin	2026-12-21
+सा्रेतको	CORRUPT: garbled vowel-sign order सा्रेतको (स+ा+्+र+े) for स्रोतको; X exact स्रोतको = s r o t k o f=5 and merged स्रोतको; canonical स्रोतको; no pin	2026-12-21
+२७७०१ः२०१९	CORRUPT: phone/digit token with visarga separator २७७०१ः२०१९; engine expands both numbers into a long numeral phrase; canonical phone/number form uncertain; digit/visarga artifact; no pin	2026-12-21
+जनाप्रतिनिधिको	CORRUPT: extra आ in जना for standard जनप्रतिनिधि; Silver जनप्रतिनिधित्व/जनप्रतिनिधिमूलक/जनप्रतिनिधिविहीन = j a n a p r a t i n i dh i... and X जनप्रतिनिधित्व, ledger KEEP जनप्रतिनिधित्व; merged जनप्रतिनिधि family 59 forms incl जनप्रतिनिधिको f=6 vs जनाप्रतिनिधिको f=1; canonical जनप्रतिनिधिको; no pin	2026-12-21
+ऐँचोपँैचोको	CORRUPT: sign-order artifact ँै (chandrabindu before ai matra) in ऐँचोपँैचोको for ऐँचोपैँचो; Silver ऐँचोपैँचो = ai~ c o p ai~ c o exact; engine mangles to ai~ c o p a~ ai c o k o; canonical ऐँचोपैँचोको; no pin (canonical: ऐँचोपैँचोको)	2026-12-21
+प्रधानकोे	CORRUPT: stacked ोे vowel-sign artifact on को; gold_extended प्रधानको = p r a dh a: n k o exact (fresh f=3) vs fresh प्रधानकोे f=1; canonical प्रधानको; no pin (canonical: प्रधानको)	2026-12-21
+संघठनहरूको	CORRUPT: misspelling संघठन for standard संगठन (घ vs ग); Silver संगठन = s a ng g a Th a n exact f=95, ledger KEEP संगठनविपरीत = s a ng g a Th a n b i p a r i t, ledger CORRECT संघसंगठनमाथि = s a ng gh s a ng g a Th a n m a: th i; canonical संगठनहरूको; no pin (canonical: संगठनहरूको)	2026-12-21
+धु्रवचन्द्र	CORRUPT: misplaced virama after ु in धु्रव for ध्रुव; Silver ध्रुवचन्द्र = dh r u b c a n d r a exact; ledger CORRUPT धु्रवबाबु/धु्रवबाबुको/धु्रवबाबुले/धु्रवबाबुसँग/धु्रवकुमार and ledger KEEP ध्रुव* family; canonical ध्रुवचन्द्र; no pin (canonical: ध्रुवचन्द्र)	2026-12-21
+बुद्दिराम	CORRUPT: misspelling बुद्दि (द्द) for बुद्धि (द्ध); Silver बुद्धिराम = b u d dh i r a: m exact and 21 Silver बुद्धि* compounds; X/ledger KEEP बुद्धिसित/बुद्धिनाथको/बुद्धिमानीसित; canonical बुद्धिराम; no pin (canonical: बुद्धिराम)	2026-12-21
+काननुले	CORRUPT: misspelling काननु for कानुन; Gold/Silver/X कानुन = k a: n u n; canonical कानुनले; no pin	2026-12-21
+नगरपलिकाकी	CORRUPT: misspelling नगरपलिका for नगरपालिका; Silver नगरपालिका = n a g a r a p a: l i k a: and prior ledger CORRUPT नगरपलिकामा/का; canonical नगरपालिकाकी; no pin	2026-12-21
+निरन्तरतता	CORRUPT: extra त्त artifact निरन्तरतता for निरन्तरता; Gold/Silver/X निरन्तरता = n i r a n t a r t a: exact; canonical निरन्तरता; no pin	2026-12-21
+नेपालललाई	CORRUPT: duplicated ल artifact; Silver/X नेपाललाई = n e p a: l l a: i exact; canonical नेपाललाई; no pin	2026-12-21
+सहजकीरण	CORRUPT: misspelling सहजकीरण for सहजीकरण; Gold/Silver/X सहजीकरण = s a h a j i k a r a N exact; canonical सहजीकरण; no pin	2026-12-21
+बुुझ्दै	CORRUPT: doubled ु matra artifact बुुझ्दै for बुझ्दै; Silver/X बुझ्दै = b u jh d ai exact; canonical बुझ्दै; no pin	2026-12-21
+विदेशममन्त्रीको	CORRUPT: extra म artifact विदेशममन्त्रीको for विदेशमन्त्रीको; X विदेशमन्त्री = b i d e s m a n t r i exact; canonical विदेशमन्त्रीको; no pin	2026-12-21
+तीथराज	CORRUPT: missing र् in तीथराज for तीर्थराज; Silver तीर्थ = t i r th a and तीर्थराज family attested; canonical तीर्थराज; no pin	2026-12-21
+ध्रुुबतारा	CORRUPT: doubled ु matra artifact ध्रुुबतारा for ध्रुवतारा; Silver ध्रुवतारा = dh r u b a t a: r a: exact and ledger ध्रुव family CORRECT; canonical ध्रुवतारा; no pin	2026-12-21
+पूणर्बहादुर	CORRUPT: misordered repha/ण पूणर्बहादुर for पूर्णबहादुर; Gold/Silver/X पूर्णबहादुर = p u r N a b a h a: d u r exact; canonical पूर्णबहादुर; no pin	2026-12-21
+लक्षमणबहादुर	CORRUPT: missing conjunct ् in लक्षमण for लक्ष्मण; Silver लक्ष्मण = l a ch m a N, X/lexicon लक्ष्मण = l a ch m a N and ledger लक्ष्मणरेखा/किशोर CORRECT; canonical लक्ष्मणबहादुर = l a ch m a N b a h a: d u r; no pin	2026-12-21
+सङ्खंराम	CORRUPT: garbled name with intrusive anusvara before र; engine s a ng kh a m r a: m; no supported canonical authority (cf ledger सङ्खफोसित HOLD); canonical uncertain; no pin	2026-12-21
+सत्रिप्तसिंह	CORRUPT: garbled/misspelled name सत्रिप्तसिंह with uninterpretable conjunct; engine letter-faithful s a t r i p t a s i ng h; no Gold/Silver/lexicon/ledger authority; canonical uncertain; no pin	2026-12-21
+त्यगेर	CORRUPT: misspelling त्यगेर missing ा for त्यागेर; Silver त्यागेर = t y a: g e r and X त्यागेर = t y a: g e r a (-एर owner convention keeps final a); canonical त्यागेर; no pin	2026-12-21
+थुपोरेर	CORRUPT: misspelling थुपोरेर (ो for ा) for थुपारेर; Silver थुपारेर = th u p a: r e r and X थुपारेर = th u p a: r e r a (-एर owner convention keeps final a); canonical थुपारेर; no pin	2026-12-21
+रेकडर््स	CORRUPT: garbled/misordered spelling रेकडर््स (metathesized ड/र् and stray final a); authority रेकर्ड Silver/Lexicon = r e k a r D and रेकर्डर्स = r e k a r D a r s; canonical likely रेकर्ड्स/रेकर्डस् but unconfirmed; no pin	2026-12-21
+प्रयोगकतालाई	CORRUPT: misspelling प्रयोगकतालाई missing र् for प्रयोगकर्तालाई; Gold/Silver/X प्रयोगकर्ता = p r a y o g k a r t a: and X/L प्रयोगकर्तालाइ = p r a y o g k a r t a: l a: i; canonical प्रयोगकर्तालाई; no pin	2026-12-21
+सुधारन्मुुख	CORRUPT: garbled spelling सुधारन्मुुख (missing ो after र and doubled ु in मुु) for सुधारोन्मुख; Silver सुधारोन्मुख = s u dh a: r o n m u kh exact; canonical सुधारोन्मुख; no pin	2026-12-21
+लिंंदै	CORRUPT: doubled anusvara artifact लिंंदै for लिँदै; Silver लिँदै = l i~ d ai exact family; canonical लिँदै; no pin	2026-12-21
+प्रतितिनिधि	CORRUPT: duplicated syllable artifact प्रतितिनिधि for प्रतिनिधि; Gold/Silver/X प्रतिनिधि = p r a t i n i dh i exact; canonical प्रतिनिधि; no pin	2026-12-21
+विन्दुुकुमार	CORRUPT: doubled ु matra artifact विन्दुुकुमार for विन्दुकुमार; Silver विन्दु = b i n d u and विन्दुकान्त = b i n d u k a: n t a; canonical विन्दुकुमार; no pin	2026-12-21

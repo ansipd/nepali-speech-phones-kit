@@ -196,7 +196,7 @@ COMPOUND_FIRST = {
     "श्रवणकुमार": "s r a w a N k u m a: r",
     "श्रवणशक्ति": "s r a w a N s a k t i",
     "भगवानचन्द्र": "bh a g w a: n c a n d r a",
-    "नेवारक्षत्रीहरू": "n e w a: r k ch y a t r i h a r u",
+    "नेवारक्षत्रीहरू": "n e w a: r ch y a t r i h a r u",
     "निवासचाहिँ": "n i w a: s c a: h i~",
     "वेष्टमिडस्थित": "w e s T m i D s th i t",
     "सलवारकुर्ता": "s a l w a: r k u r t a:",

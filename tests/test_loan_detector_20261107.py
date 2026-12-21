@@ -40,9 +40,21 @@ def test_training_evidence_sizes(detector):
     # rows from the first ruling, + 11 from the held-out 8-case ruling
     # (9 spelling/pronunciation rows + 2 true भिडिओ compounds) = 5,517,
     # + 62 owner-ruled loan-join rows (2026-11-08) = 5,579.
-    # Gold has 3,689 verified words, 4 of them tagged loans (incl. बिजनेस) -> 3,685 usable negatives.
+    # Gold has 3,684 verified words, 3 of them tagged loans -> 3,681 usable
+    # negatives (none of the 62 new words is a Gold row).
+    # 2026-12-05: +5 Gold rows; बिजनेस is already a loanword positive, so the
+    # negative set grows by 4 (3681 -> 3685).
+    # 2026-12-06: +6 owner-ruled Gold rows (gold_owner_20261206). None is in the
+    # packaged loan-positive set, so all six enter the negative set (3685 ->
+    # 3691); five are English loans, joining the documented untagged-loan caveat.
+    # 2026-12-09: +16 two-source/owner-ruled Gold rows (gold_admit_20261209).
+    # None is in the packaged loan-positive set, so all 16 enter the negative
+    # set (3691 -> 3717 after the 2026-12-10 Gold additions).
+    # 2026-12-09 (late): row 3701 corrected from corrupt एक्सचेज to canonical
+    # एक्सचेन्ज, which IS a packaged loan positive -> negative set 3717 -> 3716
+    # (count unchanged at 3,711; the corrupt spelling stays a lexicon override).
     assert len(detector.pos) == 5345
-    assert len(detector.neg) == 3685
+    assert len(detector.neg) == 3716
 
 
 def test_scores_are_deterministic(detector):

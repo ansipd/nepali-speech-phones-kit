@@ -2,7 +2,8 @@
 """Continuous autonomous G2P audit: crawl -> strict cycle -> error hunt -> gate -> repeat.
 
 Each round:
-  1. Fresh corpus crawl (3 news sites, depth 2, time-bounded)
+  1. Fresh corpus crawl (all portals in scrape_corpus.SOURCES, depth 2,
+     time-bounded; morning/evening refreshes accumulate separately)
   2. Merge + build held-out pool (exclude Gold/lexicon/judged/unseen)
   3. Strict cycle (per-word judgment, two-source fixes, 50-fix batches, gate)
   4. Error hunter (actively looks for WRONG readings in KEEP words; root
@@ -32,11 +33,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+from tools import corrupt_words as _corrupt          # noqa: E402
+from tools import scrape_corpus as _scrape           # noqa: E402
+
 LOOP = os.path.join(ROOT, "audit", "loop")
 LOG = os.path.join(LOOP, "CONTINUOUS_AUDIT_LOG.txt")
 DEV = re.compile(r"^[\u0900-\u097f]+$")
-HOMES = ["https://www.setopati.com/", "https://www.onlinekhabar.com/",
-         "https://ekantipur.com/"]
+# Single source of truth: the crawler consumes every portal listed here.
+HOMES = list(_scrape.SOURCES)
 
 
 def log(msg):
@@ -71,20 +75,35 @@ def census_count():
                 if l.strip() and not l.startswith("#")])
 
 
-def build_heldout(tag):
+def build_heldout(tag, crawl_path=None):
     prior = set()
-    for f in ("audit/fresh_news_merged_20261124.txt", "audit/fresh_news_merged2_20261125.txt"):
+    # Accumulated morning/evening crawls (tools/scheduled_crawl.py) plus the two
+    # original merged samples. Without this the round only saw its own 60-minute
+    # crawl and the pool could not grow between runs.
+    for f in ("audit/crawl_accumulated.txt",
+              "audit/fresh_news_merged_20261124.txt",
+              "audit/fresh_news_merged2_20261125.txt"):
         prior |= col(f)
-    crawl = col("audit/fresh_%s.txt" % tag)
+    # --resume-crawl passes an existing file whose name carries an EARLIER
+    # tag; read that path directly instead of the fresh-tag name (the old
+    # code silently dropped the resumed corpus from the held-out pool).
+    crawl = col(crawl_path or ("audit/fresh_%s.txt" % tag))
     merged = prior | crawl
     gold = set()
     for ln in io.open(os.path.join(ROOT, "data", "gold", "gold.tsv"), encoding="utf-8"):
         q = ln.rstrip("\n").split("\t")
         if len(q) >= 2:
             gold.add(q[1])
-    lex = col("nspc/data/verified_lexicon.tsv")
+    # The pool must exclude the FULL runtime lexicon, not just the governed
+    # file: curated tadbhava entries are already pinned by the engine, so
+    # offering them as "unseen" words starved the judge (pool = 0 every round).
+    from nspc.core import lexicon as _lexmod
+    lex = set(_lexmod.default()._entries)
     judged = col("audit/daily_judgements.tsv", 0, 1)
     unseen = col("audit/loop/BASE_unseen.tsv")
+    # Owner-ruled corrupt words (OCR/typo noise) never enter the review pool:
+    # they are not lexical items and must not be "passed as correct".
+    corrupt = _corrupt.load()
 
     import unicodedata
 
@@ -93,7 +112,8 @@ def build_heldout(tag):
                 and not unicodedata.category(w[0]).startswith("M"))
 
     holdout = {w for w in merged if valid(w) and w not in gold
-               and w not in lex and w not in judged and w not in unseen}
+               and w not in lex and w not in judged and w not in unseen
+               and w not in corrupt}
     mf = os.path.join(ROOT, "audit", "fresh_merged_%s.txt" % tag)
     hf = os.path.join(ROOT, "audit", "fresh_holdout_%s.txt" % tag)
     with io.open(mf, "w", encoding="utf-8", newline="\n") as fh:
@@ -102,7 +122,16 @@ def build_heldout(tag):
     with io.open(hf, "w", encoding="utf-8", newline="\n") as fh:
         for w in sorted(holdout):
             fh.write(w + "\n")
-    return len(crawl), len(merged), len(holdout), hf
+    # Freshness audit: how many pool words were never offered in an earlier
+    # round. If this stays 0, the crawl is re-reading old content.
+    seen_path = os.path.join(ROOT, "audit", "heldout_seen.txt")
+    seen = col("audit/heldout_seen.txt")
+    new_words = holdout - seen
+    if new_words:
+        with io.open(seen_path, "a", encoding="utf-8", newline="\n") as fh:
+            for w in sorted(new_words):
+                fh.write(w + "\n")
+    return len(crawl), len(merged), len(holdout), hf, len(new_words)
 
 
 def main():
@@ -133,26 +162,47 @@ def main():
             p = run([sys.executable, os.path.join(ROOT, "tools", "crawl_fresh_corpus.py"),
                      "--out", crawl_out, "--counts-out",
                      "audit/fresh_%s_freq.tsv" % tag, "--max-pages", "5000",
-                     "--pages-per-home", "60", "--depth", "2",
-                     "--links-per-article", "15", "--sleep", "0.8",
+                     "--pages-per-home", "60", "--hub-links", "400",
+                     "--depth", "2", "--links-per-article", "15", "--sleep", "0.6",
+                     "--frontier", "audit/crawl_frontier.txt",
+                     "--visited", "audit/crawl_visited.txt",
                      "--deadline-minutes", str(args.crawl_minutes)])
             if p.returncode != 0:
-                log("crawl failed; stopping"); break
+                err = ((p.stderr or "") + (p.stdout or "")).strip().splitlines()
+                log("crawl rc=%d: %s" % (p.returncode,
+                                         err[-1] if err else "(no output)"))
+                # A killed/failed crawler leaves an incremental word file
+                # behind. Keep the round alive on it instead of throwing the
+                # work away; the held-out gate below still enforces freshness.
+                partial = len(col(crawl_out)) if os.path.exists(
+                    os.path.join(ROOT, crawl_out)) else 0
+                if partial >= 100:
+                    log("crawl failed; resuming from partial %s (%d words)"
+                        % (crawl_out, partial))
+                else:
+                    log("crawl failed; stopping"); break
             log("crawl done: " + " | ".join((p.stdout or "").strip().splitlines()[-2:]))
 
         # 2. held-out
-        ncrawl, nmerged, nhold, hf = build_heldout(tag)
-        log("corpus crawl=%d merged=%d heldout=%d" % (ncrawl, nmerged, nhold))
+        ncrawl, nmerged, nhold, hf, nfresh = build_heldout(tag, crawl_out)
+        log("corpus crawl=%d merged=%d heldout=%d fresh_new=%d" %
+            (ncrawl, nmerged, nhold, nfresh))
+        if nfresh == 0:
+            log("WARNING: no words new to the audit this round (stale crawl)")
         if nhold < 100:
             log("too few held-out words; stopping"); break
 
         # 3. strict cycle
-        log("strict cycle (%d min)..." % args.cycle_minutes)
+        log("strict cycle (%g min)..." % args.cycle_minutes)
         p = run([sys.executable, os.path.join(ROOT, "tools", "autonomous_strict_loop.py"),
                  "--words", os.path.relpath(hf, ROOT),
                  "--minutes", str(args.cycle_minutes), "--slice", "200",
                  "--apply-threshold", str(args.apply_threshold),
                  "--escalate", str(args.escalate)])
+        if p.returncode != 0:
+            err = ((p.stderr or "") + (p.stdout or "")).strip().splitlines()
+            log("WARNING: strict cycle rc=%d: %s" %
+                (p.returncode, err[-1] if err else "(no output)"))
         log((p.stdout or "").strip()[-2000:])
 
         # 4. error hunter on the held-out pool — actively looks for WRONG
@@ -179,10 +229,9 @@ def main():
                 % (nfind, args.escalate))
             break
 
-        # 4-auto. autonomously resolve routine findings (Silver fixes for
-        #         y-glide/Gold-root/compound-schwa; leave homographs/loan codas)
-        p = run([sys.executable, os.path.join(ROOT, "tools", "resolve_findings_auto.py"),
-                 "--apply"])
+        # 4-auto. report routine findings (Silver proposals only; Silver is the
+        #         independent cross-check and is NEVER rewritten by the loop)
+        p = run([sys.executable, os.path.join(ROOT, "tools", "resolve_findings_auto.py")])
         log("auto-resolve findings:\n" + (p.stdout or "").strip()[-1200:])
 
         # 4a. discover evolving loan codas from error-hunt findings and
@@ -216,9 +265,19 @@ def main():
         p = run([sys.executable, os.path.join(ROOT, "tools", "detect_name_suffix_schwa.py"),
                  "--words", os.path.relpath(hf, ROOT), "--out", ns])
         log("name-suffix detection: " + " ".join((p.stdout or "").splitlines()[:1]))
+        # whole-corpus two-source scan: provable joins the shortlists never
+        # see (ट्रान्सफर/ह्यान्डबल class). HOLD classes (-सित/-तः/-सहित)
+        # are never auto-FIX; candidates go to the strict review.
+        c2s = "audit/loop/CORPUS2SRC_%s.tsv" % tag
+        p = run([sys.executable, os.path.join(ROOT, "tools", "scan_two_source_corpus.py"),
+                 "--fresh", crawl_out, "--out", c2s])
+        log("corpus two-source: " + " ".join((p.stdout or "").splitlines()[:1]))
         short = "audit/loop/SHORTLIST_%s.tsv" % tag
-        p = run([sys.executable, os.path.join(ROOT, "tools", "build_error_shortlist.py")])
-        log("error shortlist: " + " ".join((p.stdout or "").splitlines()[:1]))
+        p = run([sys.executable, os.path.join(ROOT, "tools", "build_error_shortlist.py"),
+                 "--productive", prod, "--out", short])
+        log("error shortlist: " + " ".join((p.stdout or "").splitlines()[-2:]))
+        if p.returncode != 0:
+            log("WARNING: shortlist builder rc=%d" % p.returncode)
         sample_out = "audit/loop/OWNER_SAMPLE_%s.tsv" % tag
         run([sys.executable, os.path.join(ROOT, "tools", "make_owner_sample.py"),
              "--pool", os.path.relpath(hf, ROOT), "--medial", "audit/loop/ERROR_SHORTLIST.tsv",

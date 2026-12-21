@@ -196,6 +196,8 @@ def _maybe_neural_refine(s, tokens, tags, eval_mode, override, use_neural,
     ):
         return tokens, tags
     enabled = _neural.is_enabled() if use_neural is None else bool(use_neural)
+    # Rule-based by default: optional refinement requires explicit True or
+    # NSPC_ENABLE_NEURAL=1. Corpus labeling must not silently select a model.
     if not enabled:
         return tokens, tags
     model = _neural.default_model()

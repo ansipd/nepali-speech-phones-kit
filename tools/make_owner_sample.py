@@ -17,6 +17,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from nspc.core.text import phonemize_text     # noqa: E402
+from tools import corrupt_words as _corrupt     # noqa: E402
 
 
 def rd(w):
@@ -38,6 +39,10 @@ def main():
 
     words = [ln.strip().split("\t")[0] for ln in io.open(args.pool, encoding="utf-8")
              if ln.strip() and not ln.startswith("#")]
+    # Owner-ruled corrupt words are not lexical items: keep them out of the
+    # sample even if a caller passes an unfiltered pool.
+    _bad = _corrupt.load()
+    words = [w for w in words if w not in _bad]
     random.seed(args.seed or 20261129)
     rnd = random.sample(words, min(args.random, len(words)))
 

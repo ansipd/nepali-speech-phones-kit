@@ -38,11 +38,9 @@ from tools.oov_batch_audit import flags_for, FIX          # noqa: E402
 from nspc.core import lexicon as _lex                     # noqa: E402
 from nspc.core import normalize_text as _nt               # noqa: E402
 
-SOURCES = [
-    "https://www.setopati.com/",
-    "https://www.onlinekhabar.com/",
-    "https://ekantipur.com/",
-]
+from tools import scrape_corpus as _scrape      # noqa: E402
+
+SOURCES = list(_scrape.SOURCES)
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 SCRIPT = re.compile(r"<(script|style)[^>]*>.*?</\1>", re.I | re.S)

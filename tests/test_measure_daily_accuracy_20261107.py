@@ -30,9 +30,11 @@ def test_band_table_math_and_coverage_totals():
     freq, gold, lex = _inputs()
     res = m.measure(freq, gold, lex, m.DEFAULT_BANDS)
     assert res["source_tokens"] == 372837
-    assert res["gold_rows"] == 3689
-    # 9993 + 2 owner-ruled rows (2026-12-04: ब्रेनवास, वारेन) = 9995
-    assert res["lexicon_rows"] == 9995
+    assert res["gold_rows"] == 3721
+    # 9689 + 8 cycle-1 rows (2026-11-12) = 9697
+    # + 31 cycle-2 rows + 6 cycle-3 rows (2026-11-16) + 4 daily batches 004/006/012/013 (+owner review 2026-11-19) = 10499 (+152 auto_094238 2026-12-05) (+119 auto_114235 2026-12-05) (+14 strict review 20261205_194346) (-3 va package prunes 2026-12-05) (+8 compound-schwa fixes 2026-12-06) (+4 owner rulings 2026-12-06)
+    # (+14 strict review 20261205_194346)
+    assert res["lexicon_rows"] == 14557
     assert res["has_frozen_reference"] is False, "no accuracy claim without a reference"
     shares = [r["token_share_pct"] for r in res["bands"]]
     assert shares == [42.11, 53.31, 79.82, 88.54], shares

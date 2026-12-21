@@ -23,6 +23,7 @@ import struct
 import tempfile
 import threading
 import zlib
+import sys
 from typing import Dict, List, Optional, Sequence, Tuple, Union
 
 from . import inventory as _inventory
@@ -41,6 +42,11 @@ _LN_EPS = 1e-5
 
 
 def _load_c_kernel():
+    # Bundled `_pure_neural_kernel.so` is Linux ELF. Windows can block
+    # inside ctypes.CDLL trying to load the incompatible image, before the
+    # OSError fallback can execute. Never call that native API cross-platform.
+    if sys.platform != "linux":
+        return None
     if not os.path.exists(_KERNEL_SO_PATH):
         return None
     try:

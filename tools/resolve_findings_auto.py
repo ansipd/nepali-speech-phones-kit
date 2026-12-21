@@ -9,6 +9,13 @@ Handles ONLY patterns with a clear authoritative basis:
 Anything NOT confidently resolvable is reported as UNRESOLVED for the owner.
 
 Usage: python tools/resolve_findings_auto.py --findings <glob>
+
+Silver rewrite guard (owner followup 2026-12-17): `Google Gold.tsv` is the
+independent cross-check source, so routine findings MUST NOT silently rewrite
+it. Report `FIX-SILVER` proposals only; writing Silver requires the explicit
+`--apply-silver` opt-in. The legacy `--apply` flag is accepted for caller
+compatibility but applies nothing (lexicon fixes are always queued, never
+applied here).
 """
 import argparse
 import glob
@@ -45,7 +52,10 @@ def rule_reading(w):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--findings", default="audit/loop/ERROR_HUNT_*.tsv")
-    ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--apply", action="store_true",
+                    help="deprecated no-op; kept for old loop callers")
+    ap.add_argument("--apply-silver", dest="apply_silver", action="store_true",
+                    help="explicit opt-in to rewrite data/gold/Google Gold.tsv")
     args = ap.parse_args()
 
     # most recent findings file only
@@ -167,7 +177,10 @@ def main():
     for w, kind, why in unresolved:
         print("  UNRESOLVED", w, kind, "-", why)
 
-    if fixes and args.apply:
+    if fixes and not args.apply_silver:
+        print("Silver write SKIPPED (cross-check preserved; pass --apply-silver "
+              "to opt in): %d proposed fixes" % len(fixes))
+    if fixes and args.apply_silver:
         lines = io.open(SILVER, encoding="utf-8").read().splitlines()
         fmap = {w: n for w, _, n, _ in fixes}
         out = []

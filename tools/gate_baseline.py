@@ -63,10 +63,23 @@ a re-inline is caught even though it would change no behaviour.
 # The 2026-10-05 extension is ADDITIVE (append-only). No existing row's reading
 # was altered by it; the one in-place Gold correction of that day
 # (परराष्ट्रमन्त्री, row 2329, owner ruling) is row-count neutral.
-#   3684  -> 3689   (2026-12-04: OWNER GOLD EXTENSION, +5 append-only rows,
-#                    ids 3686..3690: बिजनेस, ब्रेनवास, वारेन, गृहकार्य, व्यवसायिक.
-#                    Engine agreement 3689/3689 = 100.0%, rules-only 93.0%.)
-EXPECTED_GOLD = 3689
+#   3684  -> 3689   (2026-12-05: the partial sibling-branch adoption added 5
+#                    owner-approved Gold rows, ids 3686..3690: बिजनेस,
+#                    ब्रेनवास, वारेन, गृहकार्य, व्यवसायिक. Append-only; engine
+#                    agreement 3689/3689. L3 moved because the snapshot is
+#                    per Gold word in 3 eval modes (+5 x 3 rows); see delta.)
+#   3689  -> 3695   (2026-12-06: gold_owner_20261206 promoted six owner-ruled
+#                    words from the governed lexicon into Gold: तर्ज, बाइकर्ज,
+#                    मेघाहर्ज, भोल्ज, वाल्ट्ज and the canonical spelling
+#                    गद्दीनशीन. Append-only; engine agreement 3695/3695 in all
+#                    three eval modes. L3 +6 x 3 rows.)
+#   3695  -> 3711   (2026-12-09: gold_admit_20261209 promoted sixteen readings
+#                    that already had TWO independent sources and were pinned
+#                    in the governed lexicon: the 12 round-094811 fixes, the
+#                    3 round-074140 two-source fixes and the owner-ruled
+#                    पाखेर = पाकेर. Append-only; engine agreement 3711/3711 in
+#                    all three eval modes. L3 +16 x 3 = +48 snapshot rows.)
+EXPECTED_GOLD = 3721
 
 # L3 = sha256 of `tools/segment_snapshot.py` (default tag SNAP).
 #
@@ -178,4 +191,23 @@ EXPECTED_GOLD = 3689
 #   Gold-verified DELETE neighbour (सुन/गुन/धुन/जुन/दिन/पान) are UNCHANGED.
 #   0 lexicon rows changed, 0 unexplained rows.
 #   See D:\nspc_output\20261106_gold_amendment.md.
-EXPECTED_L3 = "df9fc79256f24e52f89c5e6c9e746b687ca64ff3a2edf9dbdf7b08c90bdd27f2"
+# 454373ae delta = PROVEN by TWO INDEPENDENT FRESH PROCESSES (tags MERGE1 /
+# MERGE2, byte-identical, rows 11052 -> 11067). The delta vs the stale Nov-6
+# 5e8d8dcc baseline is EXACTLY:
+#   added 15  = the 5 owner-approved Gold rows (ids 3686..3690) x 3 eval modes.
+#   removed 0
+#   CHANGED 39, every one named:
+#     30 = क्षा glide already accepted by the 2026-12-05 क्ष scope ruling
+#          (कक्षा/कक्षाकोठा/कक्षाकोठाबाहिर/कक्षागत/परीक्षा/प्रतीक्षा/रक्षा/
+#           शिक्षामन्त्री/समीक्षा/सुरक्षा x 3 modes: `ch a:` -> `ch y a:`).
+#           These were never folded into the Nov-6 snapshot.
+#      2 = जन open-head (V1_JAN, accepted): जनसंख्या/जनसङ्ख्या, NO_GOLD_DERIVED
+#          `j a n s...` -> `j a n a s...`.
+#      1 = वर्षअघि vowel-join guard (V1_AGHI, accepted), NO_GOLD_DERIVED
+#          `b a r s a gh i` -> `b a r s a a gh i`.
+#      6 = THIS MERGE's `-िक` tatsama suffix: अद्यावधिक, मानसिक, मानसिकता,
+#          व्यवहारिक, व्यावसायिक, व्यावहारिक (NO_GOLD_DERIVED only). Gold AND
+#          Silver AND the sibling repo all give the NEW reading, e.g.
+#          मानसिक = m a: n a s i k, व्यवहारिक = b y a b a h a: r i k.
+#   Zero collateral: no other Gold word moved in any mode. Gold stays 100 %.
+EXPECTED_L3 = "decf8291641c6f9bd55e48bfe8e9ba2051d62c3fe0417bb3c24e6dca214255c8"

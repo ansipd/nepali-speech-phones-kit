@@ -78,7 +78,7 @@ class InertLayerPins(unittest.TestCase):
     def test_j_normal_mode_retains_production(self):
         self.assertEqual(phones("यस"), "y a s")
         self.assertEqual(phones("ऐन"), "ai n")
-        self.assertEqual(phones("सक्षमता"), "s a k ch y a m t a:")
+        self.assertEqual(phones("सक्षमता"), "s a ch y a m t a:")
         self.assertEqual(phones("खित्कामा"), "kh i t k a: m a:")
         self.assertEqual(phones("व्यवसायी"), "b y a b a s a: y i")
 

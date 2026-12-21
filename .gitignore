@@ -49,7 +49,9 @@ audit/corpus_latin_ignored.txt
 audit/corpus_hindi_ignored.txt
 # 2026-11-06: token-frequency output of tools/scrape_corpus.py --counts-out.
 # Regenerated on every crawl; the tracked corpus_latest.txt is unchanged.
-# The FROZEN baseline audit/corpus_freq_baseline_20261106.tsv IS tracked, so
+# Local safety backup archives stay in local history, not public releases.
+audit/backups/
+
 # tools/measure_daily_accuracy.py has a reproducible default in a clean clone.
 audit/corpus_freq.tsv
 audit/segment_snapshot_*.txt
@@ -69,3 +71,7 @@ audit/scheduler_launcher_manifest.json
 # governed-lexicon write). Regenerated per resolve() cycle, not source.
 audit/repetition_proposals.tsv
 audit/repetition_promote_summary.json
+
+# Local runtime status, exclusive writer lock and stop control: never publish.
+audit/automation/
+audit/loop/STOP

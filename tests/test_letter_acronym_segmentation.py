@@ -257,3 +257,46 @@ def test_native_words_are_not_reclassified_as_acronyms():
     assert not wrong, (
         "The >= 3-letter guard must keep native words on the ordinary path — "
         "got %s" % wrong)
+
+
+# --------------------------------------------------------------------------- #
+# 2026-12-08 — postposition attachment must not cancel the acronym.           #
+#                                                                             #
+# `_letter_acronym_len` already stripped case markers/postpositions, but      #
+# seven Nepali postpositions were absent from its list, so the whole surface  #
+# re-parsed as ordinary syllables and inserted an /a/ no letter owns:         #
+#   एमबीपीएसलगायत -> e m a b i p i e s l a g a: y a t   (want e m b i p i...) #
+# The suffix list is now `_ACRONYM_ATTACH_SUFFIXES` (general noun list + the  #
+# seven). The non-acronym controls below must stay on the ordinary path.      #
+# --------------------------------------------------------------------------- #
+
+ACRONYM_POSTPOSITIONS = {
+    "एमबीपीएसलगायत": "e m b i p i e s l a g a: y a t",
+    "एमबीपीएससमेत": "e m b i p i e s s a m e t",
+    "एमबीपीएसरहित": "e m b i p i e s r a h i t",
+    "एमबीपीएसबिना": "e m b i p i e s b i n a:",
+    "एमबीपीएसमाथि": "e m b i p i e s m a: th i",
+    "एमबीपीएससाथ": "e m b i p i e s s a: th",
+    "एमबीपीएसजन्य": "e m b i p i e s j a n y a",
+}
+
+NON_ACRONYM_CONTROLS = {
+    "रामलगायत": "r a: m l a g a: y a t",
+    "जलवायुजन्य": "j a l b a: y u j a n y a",
+}
+
+
+def test_acronym_stem_stays_atomic_under_postposition_attachment():
+    wrong = {w: (_read(w), want)
+             for w, want in ACRONYM_POSTPOSITIONS.items() if _read(w) != want}
+    assert not wrong, (
+        "An acronym must stay letter-by-letter when a postposition attaches; "
+        "the seven missing suffixes were the defect — got %s" % wrong)
+
+
+def test_postposition_suffix_does_not_promote_native_words():
+    wrong = {w: (_read(w), want)
+             for w, want in NON_ACRONYM_CONTROLS.items() if _read(w) != want}
+    assert not wrong, (
+        "Native hosts ending in the same postpositions keep their own rule "
+        "reading — got %s" % wrong)

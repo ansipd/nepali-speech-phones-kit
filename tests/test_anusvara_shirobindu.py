@@ -46,7 +46,7 @@ def test_shirobindu_y():
 
 def test_shirobindu_r():
     """ं before र -> m (canonical शिरविन्दु)"""
-    assert _ph("संरक्षण") == "s a m r a k ch y a N"
+    assert _ph("संरक्षण") == "s a m r a ch y a N"
     assert _ph("संरचना") == "s a m r a c a n a:"
 
 
@@ -284,7 +284,7 @@ def test_parasvarna_stop_vs_shirobindu_nonstop():
     assert _ph("संकल्प") == "s a ng k a l p a"     # ं before क (velar) -> ng
     # Canonical Shirobindu (non-stop)
     assert _ph("संयम") == "s a m y a m"            # ं before य -> m
-    assert _ph("संरक्षण") == "s a m r a k ch y a N"   # ं before र -> m
+    assert _ph("संरक्षण") == "s a m r a ch y a N"   # ं before र -> m
     assert _ph("संलग्न") == "s a m l a g n a"      # ं before ल -> m
     assert _ph("संवाद") == "s a m b a: d"          # ं before व -> m
     assert _ph("संशय") == "s a m s a y a"         # ं before श -> m

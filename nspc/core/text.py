@@ -71,10 +71,13 @@ def _classify_char(ch):
 
 
 def _scan(text):
-    """Split normalized text into raw tokens {surface, kind}.
-    kinds: devanagari | latin | digit | boundary | other
-    Whitespace is dropped; punctuation is emitted as 'other' except genuine
-    sentence boundaries, which are emitted as 'boundary'."""
+    """Split normalized text into raw ``{surface, kind, punct_after}`` tokens.
+
+    Contiguous trailing punctuation stays attached to the preceding word,
+    while genuine sentence boundaries remain separate for existing CLR
+    segmentation. A trailing boundary is sentence-final even if whitespace
+    separates it from the last word.
+    """
     out = []
     buf = ""
     bufkind = None
@@ -82,7 +85,8 @@ def _scan(text):
     def flush():
         nonlocal buf, bufkind
         if buf:
-            out.append({"surface": buf, "kind": bufkind})
+            out.append({"surface": buf, "kind": bufkind,
+                        "punct_after": ""})
             buf, bufkind = "", None
 
     n = len(text)
@@ -118,7 +122,39 @@ def _scan(text):
             buf, bufkind = ch, kind
         i += 1
     flush()
+
+    # Punctuation is metadata, never a canonical phone. Adjacent suffixes
+    # do not change the existing word tokenization or contextual neighbors.
+    last_word = None
+    previous = None
+    for i, tok in enumerate(out):
+        if tok["kind"] == "other":
+            if last_word is not None and previous == i - 1:
+                out[last_word]["punct_after"] += tok["surface"]
+        elif tok["kind"] == "boundary":
+            if last_word is not None:
+                out[last_word]["punct_after"] += tok["surface"]
+            last_word = None
+        elif tok["kind"] == "space":
+            # Whitespace does not interrupt punctuation attachment.
+            continue
+        elif tok["kind"] in ("devanagari", "latin"):
+            last_word = i
+        else:
+            # Digits are transformed before becoming result records. Keep the
+            # prior real word so a following sentence marker is not lost.
+            pass
+        previous = i
     return out
+
+
+def pause_after(punct_after):
+    """Map original text punctuation to bounded TTS pause metadata."""
+    if any(c in punct_after for c in ".!?।…"):
+        return "long"
+    if any(c in punct_after for c in ",;:—–"):
+        return "short"
+    return "none"
 
 
 def _ocr_clean(surface):
@@ -153,6 +189,7 @@ def tokenize_occurrences(text, formal=False):
             "token_index": idx,
             "surface": surface,
             "kind": tok["kind"],
+            "punct_after": tok["punct_after"],
         })
         idx += 1
     return occurrences
@@ -233,6 +270,37 @@ def phonemize_word(word, prev=None, nxt=None, mode="default", window=None):
     """
     surface = _ocr_clean(word)
     lx = _lex_default()
+    if any("\u0966" <= ch <= "\u096f" for ch in surface) and \
+            not _LATIN_RUN.search(surface):
+        # Numerals expand through the same number pipeline the sentence path
+        # uses (owner correction 2026-12-10): १४औँ must be c au dh a au~,
+        # not just the ordinal tail au~. Scoped to Devanagari-digit surfaces
+        # with no Latin letters so mixed loan tokens (MP3, COVID19) keep the
+        # old one-token behavior. The expanded parts carry no digits, so this
+        # cannot recurse.
+        occs = [o for o in tokenize_occurrences(surface, formal=False)
+                if o["kind"] in ("devanagari", "latin")]
+        if occs:
+            tokens, tags, branch, retain, source = [], {}, "C6", False, "rule"
+            for k, occ in enumerate(occs):
+                part = phonemize_word(
+                    occ["surface"],
+                    prev=prev if k == 0 else None,
+                    nxt=nxt if k == len(occs) - 1 else None,
+                    mode=mode,
+                    window=window if k == 0 else None,
+                )
+                tokens.extend(part["tokens"])
+                tags.update(part["tags"])
+                branch = part["branch"] or branch
+                retain = retain or part["retain"]
+                source = part["source"] or source
+            return {
+                "text": surface, "tokens": tokens,
+                "phones": " ".join(tokens), "ipa": _inv.to_ipa(tokens),
+                "branch": branch, "retain": retain, "source": source,
+                "tags": dict(tags), "prev": prev, "nxt": nxt, "clr": None,
+            }
     if _LATIN_RUN.fullmatch(surface) and not _DEVANAGARI_RUN.fullmatch(surface):
         # ONE English path: the same table + converter the sentence pipeline
         # uses. This replaces the old second dictionary and the raw-ASCII
@@ -274,75 +342,31 @@ def phonemize_word(word, prev=None, nxt=None, mode="default", window=None):
     }
 
 
-_SHORT_PAUSE_CHARS = frozenset(",;:\u2013\u2014-")
-
-
-def _punct_and_pause_after(raw, raw_idx):
-    """Return (punct_after, pause) immediately following raw[raw_idx] before the
-    next word token, for TTS prosody phrasing."""
-    punct_parts = []
-    pause = "none"
-    j = raw_idx + 1
-    while j < len(raw):
-        kind = raw[j]["kind"]
-        if kind in _WORD_KINDS:
-            break
-        surf = raw[j]["surface"]
-        punct_parts.append(surf)
-        if kind == "boundary":
-            pause = "long"
-        elif pause != "long" and any(ch in _SHORT_PAUSE_CHARS for ch in surf):
-            pause = "short"
-        j += 1
-    return "".join(punct_parts), pause
-
-
 def phonemize_text(text, mode="default", formal=False):
     """Phonemize a full text through the single public pipeline.
 
     Returns an ordered list of occurrence records (word tokens only):
       {"sentence_id", "token_index", "text", "phones", "ipa", "tokens",
-       "branch", "retain", "source", "tags", "prev", "nxt",
-       "window", "punct_after", "pause"}
+       "branch", "retain", "source", "tags", "prev", "nxt", "window"}
     Repeated spellings keep every occurrence as its own record.
     """
-    prepped = _prep(text, formal=formal)
-    raw = _scan(prepped)
-    occs = []
-    raw_indices = []
-    sent_id = 0
-    idx = 0
-    for r_i, tok in enumerate(raw):
-        if tok["kind"] == "boundary":
-            sent_id += 1
-            idx = 0
-            continue
-        surface = _ocr_clean(tok["surface"])
-        if not surface:
-            continue
-        occs.append({
-            "sentence_id": sent_id,
-            "token_index": idx,
-            "surface": surface,
-            "kind": tok["kind"],
-        })
-        raw_indices.append(r_i)
-        idx += 1
-
+    occs = tokenize_occurrences(text, formal=formal)
     results = []
     for i, occ in enumerate(occs):
         if occ["kind"] not in ("devanagari", "latin"):
             continue
         prev, nxt = _neighbors(occs, i)
         window = _clause_window(occs, i)
-        punct_after, pause = _punct_and_pause_after(raw, raw_indices[i])
         rec = phonemize_word(occ["surface"], prev=prev, nxt=nxt, mode=mode,
                              window=window)
         rec["sentence_id"] = occ["sentence_id"]
         rec["token_index"] = occ["token_index"]
+        # Expose the same-clause pre-context window used by CLR so traces and
+        # the web workbench can replay the exact decision (sibling branch
+        # 2026-12-04). It is debug metadata and does not alter `phones`.
+        rec["punct_after"] = occ["punct_after"]
+        rec["pause"] = pause_after(rec["punct_after"])
         rec["window"] = window
-        rec["punct_after"] = punct_after
-        rec["pause"] = pause
         results.append(rec)
     return results
 

@@ -1,0 +1,20 @@
+{
+  "generated": "2026-12-05",
+  "seed": 20261205,
+  "requested_words": 500,
+  "words": 500,
+  "area_probes": 28,
+  "bands": [
+    500,
+    1000,
+    5000,
+    10000
+  ],
+  "source_sha256": {
+    "freq": "6325646354f656b6335a9ea3fb2b188005360a86eaf3998c458aa20a5cfe3fcd",
+    "gold": "787466fb03415a6e0fbc49b6747b3a4f8a09fb9ad2db699187d3ee1ff19fb06b",
+    "lexicon": "58424a99e10cc7f64b07a7f4ffe10b3fdf5ee3e96056998f86ee9d9e2d4ab401"
+  },
+  "word_sheet_sha256": "94070ecebeb90eef3758626fdc959b528d8ed8a8c6b5a3c9bb195afdeaa88324",
+  "area_sheet_sha256": "b14e0ae228de001f3aeaf0b136a45582fb177e60f59a0cba2b46a681083e4c43"
+}

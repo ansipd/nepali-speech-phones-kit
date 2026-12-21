@@ -1,0 +1,7 @@
+{
+  "schema": "nspc-reviewed-gold-fingerprint-v1",
+  "rows": 3721,
+  "sha256": "4741f1a231edcec40c1274255dbbc8e6ec9cb5deb82d302a9e1c73092589b3e0",
+  "reviewed_source_commit": "aea79d1eda5cd0d15d1c4b0645470c9793acbee0",
+  "policy": "Existing owner-reviewed Gold is preserved byte-for-byte in the synchronization. A deliberate future owner Gold revision must update its row count and fingerprint. Automation never updates this manifest or Gold."
+}

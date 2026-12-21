@@ -63,10 +63,17 @@ from nspc.core import normalize as _nz            # noqa: E402
 from nspc.core.normalize import canonicalize  # noqa: E402
 from tools import typo_guard as _typo            # noqa: E402
 from tools import ingest_filters as _filters     # noqa: E402
+from tools import corrupt_words as _corrupt      # noqa: E402
 
 LEX = os.path.join(ROOT, "nspc", "data", "verified_lexicon.tsv")
 GOLD = os.path.join(ROOT, "data", "gold", "gold.tsv")
 OUT_D = os.path.join(ROOT, "audit", "zt_discards.tsv")
+
+# Blind held-out set (2026-12-05). These words are deliberately unverified: the
+# rules alone read them so the out-of-sample number is real. Pinning one would
+# silently convert the held-out test into an in-sample one, so the append path
+# refuses them. See audit/heldout/PROTOCOL.md.
+HELDOUT = os.path.join(ROOT, "audit", "heldout", "HELDOUT_WORDS.tsv")
 
 
 def bypassed_reading(lx, word):
@@ -87,6 +94,20 @@ def bypassed_reading(lx, word):
     finally:
         if saved is not None:
             lx._entries[s] = saved                         # noqa: SLF001
+
+
+def load_heldout_words(path=HELDOUT):
+    """Words reserved for the blind held-out set; never pin them."""
+    if not os.path.isfile(path):
+        return set()
+    out = set()
+    with io.open(path, encoding="utf-8-sig") as fh:
+        fh.readline()                       # header
+        for line in fh:
+            p = line.rstrip("\n").split("\t")
+            if len(p) > 2 and p[1] == "word" and p[2].strip():
+                out.add(p[2].strip())
+    return out
 
 
 def load_targets(path):
@@ -214,9 +235,26 @@ def main():
     typo_rejected = []
     discards = []
     nt_skipped = []
+    heldout_skipped = []
+    corrupt_skipped = []
+    heldout = load_heldout_words()
+    corrupt = _corrupt.load()
     gold_buckets = _typo._buckets(gold)
     for w, ph in rulings:
         if w in seen:
+            continue
+        # --- owner-ruled CORRUPT words: NEVER pin (2026-12-05) --------------
+        # OCR/typo noise is not a lexical item. Pinning it would manufacture a
+        # "correct" reading for garbage and poison the governed registry.
+        if w in corrupt:
+            corrupt_skipped.append(w)
+            continue
+        # --- blind held-out set: NEVER pin (2026-12-05) ---------------------
+        # These words must stay rules-only so the out-of-sample measurement is
+        # honest. Skipping here leaves an existing row untouched (there is
+        # none by construction) and refuses a new append.
+        if w in heldout:
+            heldout_skipped.append(w)
             continue
         # the target may have been REWRITTEN by trap 1 / trap 4 above
         ph = want.get(w, ph)
@@ -303,6 +341,14 @@ def main():
     print("nt-skipped       : %d  (ण्ट spelling of an already-pinned न्ट word; "
           "existing rows untouched)" % len(nt_skipped))
     for w in nt_skipped[:20]:
+        print("    - %s" % w)
+    print("heldout-skipped  : %d  (blind held-out word; must stay rules-only)"
+          % len(heldout_skipped))
+    for w in heldout_skipped[:20]:
+        print("    - %s" % w)
+    print("corrupt-skipped  : %d  (owner-ruled corrupt word; never pinned)"
+          % len(corrupt_skipped))
+    for w in corrupt_skipped[:20]:
         print("    - %s" % w)
     print("typo-rejected    : %d  (one medial matra from a Gold word; "
           "routed to zt_discards, never appended)" % len(typo_rejected))

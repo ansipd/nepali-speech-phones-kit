@@ -1,0 +1,8 @@
+{
+  "head": "3bc8be4ed6689bae10b65a4b554b4b814a6da80d",
+  "focused_tests": "22 passed",
+  "self_check": "PASS",
+  "structured_text_cases": 12,
+  "loan_cases": 7,
+  "note": "Feature-coverage baseline only; not an accuracy claim."
+}

@@ -43,7 +43,7 @@ def test_sam_semivowel_m():
     assert _ph("संलग्न") == "s a m l a g n a"
     assert _ph("संयुक्त") == "s a m y u k t a"
     assert _ph("संयोजक") == "s a m y o j a k"
-    assert _ph("संरक्षण") == "s a m r a k ch y a N"
+    assert _ph("संरक्षण") == "s a m r a ch y a N"
     assert _ph("संरचना") == "s a m r a c a n a:"
 
 

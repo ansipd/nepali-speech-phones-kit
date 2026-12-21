@@ -35,6 +35,7 @@ import os
 import struct
 import tempfile
 import zlib
+import sys
 from typing import Dict, List, Optional, Sequence, Tuple, Union
 
 from . import neural_align as _na
@@ -125,6 +126,10 @@ def _unpack_bundle_to_cache(bundle_path: str) -> Tuple[str, ...]:
 
 def _load_c_kernel():
     """Load optional C11 SIMD accelerator library via ctypes (None if unavailable)."""
+    # See pure_neural_g2p: the preserved .so is Linux-only. The Python
+    # fallback is portable and must be selected without loading it on Windows.
+    if sys.platform != "linux":
+        return None
     if not os.path.exists(_KERNEL_SO_PATH):
         return None
     try:
@@ -789,7 +794,14 @@ def default_model(
 
 
 def is_enabled() -> bool:
-    """Return True unless NSPC_DISABLE_NEURAL=1 is explicitly set in the environment."""
-    v = os.environ.get("NSPC_DISABLE_NEURAL", "").strip().lower()
-    return v not in ("1", "true", "yes", "on")
+    """Opt-in only. The ordinary NSPC pipeline is deterministic by default.
+
+    ``use_neural=True`` is a separate direct API selection in lexicon.py.
+    NSPC_DISABLE_NEURAL=1 remains a hard disable in both modes.
+    """
+    disabled = os.environ.get("NSPC_DISABLE_NEURAL", "").strip().lower()
+    if disabled in ("1", "true", "yes", "on"):
+        return False
+    enabled = os.environ.get("NSPC_ENABLE_NEURAL", "").strip().lower()
+    return enabled in ("1", "true", "yes", "on")
 

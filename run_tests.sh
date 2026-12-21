@@ -110,6 +110,14 @@ TMPDIR="$_abs_root/.pytest_tmp/$$"
 export TMPDIR
 mkdir -p "$TMPDIR"
 
+# Optional development-only parallel test execution. A caller's explicit
+# PYTEST_ADDOPTS is never overwritten. With the optional dev extra enabled,
+# module-grouped workers retain readable scheduling and preserve the whole
+# corpus, fixtures, checks and fuzz engine. No optional model dependency.
+if [ -z "${PYTEST_ADDOPTS:-}" ] && "$PY" -c 'import xdist' >/dev/null 2>&1; then
+    export PYTEST_ADDOPTS="-n ${NSPC_TEST_WORKERS:-8} --dist loadscope"
+fi
+
 echo "[1/2] Test suite..."
 "$PY" -m pytest -q || {
     echo
@@ -120,7 +128,7 @@ echo "[1/2] Test suite..."
 rm -rf "$TMPDIR" 2>/dev/null || true
 
 echo "[2/2] Fuzz engine (fail-fast, 900s hang watchdog)..."
-"$PY" tools/fuzz_engine.py --fail-fast --timeout 900 || {
+"$PY" tools/fuzz_engine.py --fail-fast --timeout 900 --workers "${NSPC_FUZZ_WORKERS:-8}" || {
     echo
     echo "RESULT: FAIL - fuzz engine detected a crash/hang. Commit blocked."
     exit 1

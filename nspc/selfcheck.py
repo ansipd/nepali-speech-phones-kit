@@ -124,7 +124,7 @@ def run():
             "NSPC_NT%d models=%d params=%d size=%.1fKB int8=%s backend=%s"
             % (m.version, n_models, m.n_params, sz_kb, m.is_int8, m.backend)
         )
-    checks.append(("neural G2P transformer loads", _neural_ok))
+    checks.append(("experimental neural asset loads (optional, not default inference)", _neural_ok))
 
     # Representative smoke words -> valid phones.
     def _smoke():

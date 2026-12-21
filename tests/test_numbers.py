@@ -19,7 +19,7 @@ Native-validated expectations:
   - .5         -> शून्य पोइन्ट पाँच  (bare fraction -> शून्य)
   - 0.5        -> शून्य पोइन्ट पाँच  (leading zero accepted)
   - -१५ (deva)-> माइनस पन्ध्र          (direct API: Devanagari digits + minus)
-  - 9849658494 / ९८४९६५८४९४ -> नौं आठ चार नौं छ पाँच आठ चार नौं चार
+  - 9849658494 / ९८४९६५८४९४ -> नौ आठ चार नौ छ पाँच आठ चार नौ चार
     (10-digit run starting with 9 -> mobile number, read digit-by-digit;
      bypasses all thousand/lakh/crore math)
   - १/२ / 1/2   -> एक बाइ दुई        (fraction: "a बाइ b", modern spoken)
@@ -74,7 +74,7 @@ def main():
                         ["माइनस", "पन्ध्र"]) else 1
 
     # ---- mobile phone number fallback (10 digits, leading 9) ----
-    mob = ["नौं", "आठ", "चार", "नौं", "छ", "पाँच", "आठ", "चार", "नौं", "चार"]
+    mob = ["नौ", "आठ", "चार", "नौ", "छ", "पाँच", "आठ", "चार", "नौ", "चार"]
     fails += 0 if check("9849658494", N.verbalize_digit_run("9849658494"), mob) else 1
     fails += 0 if check("९८४९६५८४९४ (deva)",
                         N.verbalize_digit_run("९८४९६५८४९४"), mob) else 1
@@ -96,14 +96,14 @@ def main():
         return ok
 
     fails += 0 if check_text("landline 01-5429319", "01-5429319",
-                             "शून्य एक पाँच चार दुई नौं तीन एक नौं") else 1
+                             "शून्य एक पाँच चार दुई नौ तीन एक नौ") else 1
     fails += 0 if check_text("intl 977-01-5135000", "977-01-5135000",
-                             "नौं सात सात शून्य एक पाँच एक तीन पाँच शून्य शून्य शून्य") else 1
+                             "नौ सात सात शून्य एक पाँच एक तीन पाँच शून्य शून्य शून्य") else 1
     fails += 0 if check_text("fiscal+slash १४१७/०७६-२०७७", "१४१७/०७६-२०७७",
                              "एक चार एक सात शून्य सात छ दुई शून्य सात सात") else 1
     # YYYY-MM-DD: final (day) chunk reads as a single paired quantity
     fails += 0 if check_text("date 2026-09-24", "2026-09-24",
-                             "दुई शून्य दुई छ शून्य नौं चौबिस") else 1
+                             "दुई शून्य दुई छ शून्य नौ चौबिस") else 1
 
     # GUARD: the 2026-09-20 fiscal-range ruling must survive — a 2-part range
     # without a leading zero stays a QUANTITY, not digit-by-digit.

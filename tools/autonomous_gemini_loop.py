@@ -237,6 +237,9 @@ async def gemini_review(items, tag):
 
 
 def main():
+    raise SystemExit(
+        "Legacy Gemini/queue-only mutation runner is disabled. Use "
+        "tools/forever_loop.py for the guarded canonical automation.")
     ap = argparse.ArgumentParser()
     ap.add_argument("--minutes", type=int, default=120)
     ap.add_argument("--source", choices=("corpus", "google"), default="corpus")

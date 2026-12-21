@@ -1,0 +1,29 @@
+id	kind	item	token_count	ear_verdict	ear_phones	notes	prescreen	suggest
+A001	date	२०८२/०५/१९	1			agent pre-screen passed: 	OK	d u i s u n y a a: Th d u i s u n y a p a:~ c u n n a: i s
+A002	date	२०८२-०५-१९	1			agent pre-screen passed: 	OK	d u i s u n y a a: Th d u i s u n y a p a:~ c u n n a: i s
+A003	date	२०२६.०९.२४	1			agent pre-screen passed: 	OK	d u i s u n y a d u i ch a s u n y a n au c au b i s
+A004	date	२०८२ साल मंसिर १९ गते	1			agent pre-screen passed: 	OK	d u i h a j a: r b a y a: s i s a: l m a m s i r u n n a: i s g a t e
+A005	phone	९८४१२३४५६७	1			agent pre-screen passed: 	OK	n au a: Th c a: r e k d u i t i n c a: r p a:~ c ch a s a: t
+A006	phone	०१-४४४४४४४	1			agent pre-screen passed: 	OK	s u n y a e k c a: r c a: r c a: r c a: r c a: r c a: r c a: r
+A007	phone	+९७७-१-४७९०१७६	1			agent pre-screen passed: 	OK	n au s a: t s a: t e k c a: r s a: t n au s u n y a e k s a: t ch a
+A008	phone	9841234567	1			agent pre-screen passed: 	OK	n au a: Th c a: r e k d u i t i n c a: r p a:~ c ch a s a: t
+A009	abbrev	कि.मि.	1	OWNER_OK	k i m i	owner ear ruling 2026-12-05: OWNER RULING 2026-12-05: read literally, no expansion	OK	k i m i
+A010	abbrev	वि.सं. २०८२	1	OWNER_OK	b i s a~ d u i h a j a: r b a y a: s i	owner ear ruling 2026-12-05: OWNER RULING 2026-12-05: read literally, no expansion	OK	b i s a~ d u i h a j a: r b a y a: s i
+A011	abbrev	रु. ५००	1	OWNER_OK	r u p a:~ c s a y a	owner ear ruling 2026-12-05: OWNER RULING 2026-12-05: read literally, no expansion	OK	r u p a:~ c s a y a
+A012	abbrev	डा. साहेब	1	OWNER_OK	D a: s a: h e b	owner ear ruling 2026-12-05: OWNER RULING 2026-12-05: read literally, no expansion	OK	D a: s a: h e b
+A013	abbrev	प्रा. दाहाल	1	OWNER_OK	p r a: d a: h a: l	owner ear ruling 2026-12-05: OWNER RULING 2026-12-05: read literally, no expansion	OK	p r a: d a: h a: l
+A014	mixed	नेपाली TTS बनाउँदै	1			agent pre-screen passed: 	OK	n e p a: l i T i T i e s b a n a: u~ d ai
+A015	mixed	यो COVID-19 को असर	1			agent pre-screen passed: 	OK	y o k o bh i D u n n a: i s k o a s a r
+A016	mixed	facebook मा	1			agent pre-screen passed: 	OK	ph e s b u k m a:
+A017	mixed	NEPSE बजार	1			agent pre-screen passed: 	OK	n e p s e b a j a: r
+A018	colloquial	होइन नि, खै के भन्ने?	1			agent pre-screen passed: 	OK	h o i n a n i kh ai k e bh a n n e
+A019	colloquial	अँ, ल त!	1			agent pre-screen passed: 	OK	a~ l a t a
+A020	colloquial	के भन्नु?	1			agent pre-screen passed: 	OK	k e bh a n n u
+A021	colloquial	साढे तीन बजे	1			agent pre-screen passed: 	OK	s a: Dh e t i n b a j e
+A022	colloquial	पौने चार बजे	1			agent pre-screen passed: 	OK	p au n e c a: r b a j e
+A023	quantity	रु १,५००	1			agent pre-screen passed: 	OK	r u e k h a j a: r p a:~ c s a y a
+A024	quantity	१०% वृद्धि	1			agent pre-screen passed: 	OK	d a s p r a t i s a t b ri d dh i
+A025	quantity	१/२	1			agent pre-screen passed: 	OK	e k b a: i d u i
+A026	quantity	२.५	1			agent pre-screen passed: 	OK	d u i p o i n T p a:~ c
+A027	quantity	दुई करोड पचास लाख	1			agent pre-screen passed: 	OK	d u i k a r o D p a c a: s l a: kh
+A028	punct	उहाँले भन्नुभयो कि “म जान्छु”।	1			agent pre-screen passed: 	OK	u h a:~ l e bh a n n u bh a y o k i m a j a: n ch u

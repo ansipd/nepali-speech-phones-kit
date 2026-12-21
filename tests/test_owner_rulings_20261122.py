@@ -19,7 +19,7 @@ EXPECTED = {
     "ठिङ्ग": "Th i ng g a",
     "जेहेनदार": "j e h e n d a: r",
     "ट्रयाकसुट": "T r y a: k s u T",
-    "ताररहित": "t a: r a r a h i t",
+    "ताररहित": "t a: r r a h i t",
     "दुलही": "d u l a h i",
     "नाचको": "n a: c k o",
 }

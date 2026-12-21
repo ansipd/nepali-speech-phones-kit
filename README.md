@@ -2,13 +2,25 @@
 
 Rule-based grapheme-to-phoneme (G2P) frontend for **Standard Nepali**. Takes
 Devanagari text (with Latin code-switch) and emits a canonical phoneme token
-sequence for TTS training. No trained model, no external phonemizer, no
-dictionary lookup required at runtime for OOV words.
+sequence for TTS training. No external phonemizer is required at runtime for
+OOV words. Optional trained neural models are available explicitly; they never
+replace the deterministic default pipeline.
 
 - **Version:** 1.1.0
 - **Python:** >= 3.10
 - **Runtime dependencies:** none
 - **License:** MIT
+
+The primary `main` branch of this repository keeps the **deterministic
+NSPC rule engine**. Neural code and trained artifacts are retained, but
+require an explicit choice. They are not a silent default G2P policy, an
+accuracy replacement, or an automatic source of training labels.
+
+The original neural frontend is preserved on the separate
+[`neural-experimental`](https://github.com/ansipd/nepali-speech-phones-kit/tree/neural-experimental)
+branch, including its training sources, model weights, and original test files.
+This avoids mixing the newer primary rules with older frontend-dependent tests.
+If you want the primary speech-phones kit, use the normal `main` branch.
 
 ## Why this exists
 
@@ -32,8 +44,9 @@ Two design commitments follow from that:
 pip install .
 ```
 
-Runtime data ships inside the package (`nspc/data/*.tsv`) and is located via
-`importlib.resources`, so an installed wheel is self-contained.
+Runtime data ships inside the package (`nspc/data/*.tsv`), neural models are
+included (`nspc/data/*.b64`), and `importlib.resources` locates both so an
+installed wheel is self-contained.
 
 For development:
 
@@ -68,8 +81,33 @@ phonemize_text("नमस्ते संसार")     # per-occurrence record
 ```
 
 `phonemize_text` returns one record per token occurrence, carrying the surface
-text, canonical tokens, the resolved branch, and an `oov` flag — context is
-resolved per occurrence, so the same surface form can differ by position.
+text, canonical tokens, the resolved branch, tags, occurrence context, and
+`punct_after`/`pause` metadata for a TTS adapter. Punctuation never becomes a
+phone; `pause` is `none`, `short` or `long`.
+
+## Optional neural backends
+
+The default `nspc` APIs above stay deterministic. The repository also retains
+two **explicitly selected, experimentally separate** neural components:
+
+- `nspc.core.pure_neural_g2p`: standalone neural inference with supplied model
+  bundles, plus its pure-Python fallback.
+- `nspc.core.neural_g2p`: optional neural refinement from a deterministic
+  rule prior.
+
+Refinement is **off by default**. Opt in with `use_neural=True` at the lexicon
+API or `NSPC_ENABLE_NEURAL=1` for that explicit process. `NSPC_DISABLE_NEURAL=1`
+remains an ordinary-mode disable. Calling an experimental model directly
+always requires a deliberate loader/inference call. See
+[`nspc/neural/README.md`](nspc/neural/README.md) for direct usage, backend
+limitations, packaging, and the separate training/evaluation boundary.
+
+```python
+from nspc.neural import load_pure_neural
+model = load_pure_neural()             # explicit selection only
+assert model is not None
+print(model.phonemize_word("नमस्ते"))
+```
 
 ## The canonical inventory
 
@@ -103,7 +141,7 @@ assimilates to a following stop (`कंठ` → `k a N Th a`).
 ```
 text
  └─ normalize        NFC, ZWJ/ZWNJ, punctuation, mixed-script split
-     └─ tokenize     one record per occurrence, with prev/next context
+             └─ tokenize     per occurrence; punctuation and pause metadata
          └─ CLR      Contextual Lexical Resolution (per-occurrence disambiguation)
              └─ lexicon / rules
                  ├─ verified_lexicon.tsv   labelled pronunciation exceptions
@@ -126,7 +164,7 @@ Key modules:
 
 ## The authoritative Gold
 
-`data/gold/gold.tsv` (3,684 rows) is the user-reviewed pronunciation truth:
+`data/gold/gold.tsv` (3,721 rows) is the user-reviewed pronunciation truth:
 
 ```
 id | word | phones | ipa | schwa_labels
@@ -140,13 +178,13 @@ Standing policy: **Gold is evidence, not engine output.** When production
 disagrees with the Gold, investigate the engine first — do not rewrite the
 Gold to match the engine.
 
-Current state (2026-10-27): **3,684 / 3,684 = 100.0%**, allowlist still empty.
+Current state (2026-12-21): **3,721 / 3,721 = 100.0%**, allowlist still empty.
 The 3,566-row / 507-test figures below are the frozen v1.0 milestone, kept for
 the record.
 
 ## The word list (lexicon)
 
-`nspc/data/verified_lexicon.tsv` — **9,577 rows**. Each row is one word plus the
+`nspc/data/verified_lexicon.tsv` — **14,557 rows**. Each row is one word plus the
 pronunciation that word must have. Before the rules run, the pipeline looks the
 word up here, and a hit wins over the rules. That is all a row does.
 
@@ -155,23 +193,18 @@ the engine reads every row the same way and never consults the label when it
 decides a pronunciation. The label says where a reading came from — not whether
 to believe it.
 
-| label | rows | what it means in plain words |
-|---|---|---|
-| `YES` | 1,360 | a human decision stands behind this word — your ear, a Gold row, or a documented audit. Not machine output |
-| `AUTO` | 8,106 | the machine produced it and accepted it (the autonomous loop). Reviewed in bulk and expected to be right 90–100% of the time, but nobody listened to *this particular* word |
-| `LEGACY` | 111 | old curated entries that carry grammar tags only and have no pronunciation written down |
+| label | what it means in plain words |
+|---|---|
+| `TOKEN_OVERRIDE` | one stored token pronunciation; presence is not proof of external accuracy |
+| `TAG_EXCEPTION` | curated grammatical tags rather than an independent pronunciation ruling |
 
-Honest breakdown of the 1,360: **509 were heard by a human** (Gold rows, the
-owner's OOV batches, native rulings); **846 come from documented systematic
-decisions** — 726 of them the व → w retirement upgrade, plus audit and sweep
-findings; **5 were added 2026-10-27** — 3 reference-derived joins and 2 owner
-rulings. None of the three groups is machine output, which is what separates
-them from `AUTO`.
+Provenance remains necessary for review and training. Labels are not a licence
+to auto-promote engine output into Gold. The recorded review ledger separates
+KEEP/CORRECT from HOLD/CORRUPT, and `gold_extended.tsv` retains its different
+annotation tiers. `tools/export_reviewed_reference.py` exports only Gold and
+explicit owner/audit reviews, excluding raw Silver agreement and generated
+lexicon expansions. See `audit/heldout/PROTOCOL.md` and `data/TRAINING_DATA.md`.
 
-**Owner ruling (2026-10-27): the word list is used at full trust.** `AUTO` does
-not mean "suspect" and is not a reason to change a reading — it means "trusted,
-but not heard by a human ear". Gold stays the only 100%-by-ear source, and the
-engine's accuracy is measured against Gold alone.
 
 ## Loan words
 
@@ -211,17 +244,15 @@ The documented, reviewed Gold-vs-engine differences live in
 `tests/test_gold_derived_consistency.py` fails — so any engine change that
 breaks a Gold row is a visible, reviewable event.
 
-The engine agrees with the Gold on **100% of rows (3,684 / 3,684)** as of
-2026-10-27, with a **zero-length allowlist** — every disagreement has been
+The engine agrees with the Gold on **100% of rows (3,721 / 3,721)** as of
+2026-12-21, with a **zero-length allowlist** — every disagreement has been
 resolved in data or rules, not suppressed. The development audit trail (change
 ledger, engine review, per-change before/after captures) is deliberately not
 shipped in this repository; it is archived next to it.
 
 ## Local CI — the v1.0 regression gate
 
-This is a local, unpublished project, so continuous integration is a
-**local safeguard** rather than a hosted workflow. The gate runs the full test
-suite and then the fuzz engine, and exits non-zero on the first failure.
+This public repository uses **local CI safeguards**, not a hosted CI claim.
 
 ```bash
 # Windows
@@ -246,9 +277,12 @@ or non-canonical output (`--fail-fast` aborts on the first one), and its
 `--timeout` arms a wall-clock watchdog that dumps the stacks and exits non-zero
 if the run wedges.
 
-A **Git pre-commit hook** (`.git/hooks/pre-commit`) delegates to the same
-runner, so a failing suite or fuzz blocks the commit automatically. Bypass it
-only in an emergency with `git commit --no-verify`.
+The **local project gate** is a pre-commit safeguard. The unattended worker
+runs this full gate **explicitly** before its scoped commits, even when a clean
+clone has no `.git/hooks/pre-commit` installed. Local hooks can delegate to the
+same runner for manual commits. Parallel tests use `pytest-xdist` when the
+`dev` extra provides it; serial execution and the complete fuzz corpus remain
+required fallbacks. Coverage is never reduced for a timeout.
 
 ### v1.0 benchmark (historical milestone)
 
@@ -282,9 +316,11 @@ For the complete gate (tests **and** fuzzing), use `run_tests.bat` /
 
 ```
 nspc/              the package
-  core/            pipeline, rules, lexicon, inventory, schema
-  data/            runtime TSVs (lexicon, hosts, standalone words)
   cli.py           command line frontend (no linguistic rules)
+  core/            normalization, CLR, lexicon, rules and text pipeline
+  neural/          explicit experimental neural loaders (not the default)
+  data/            runtime TSVs and preserved model bundles
+  neural-legacy-tests/ preserved legacy neural fixtures (separate validation track)
 data/gold/         the authoritative Gold
 audit/             harvest working folder (corpus snapshot, pending queue)
 tools/             the gate, the fuzz engine and the harvest pipeline
@@ -293,8 +329,35 @@ run_tests.bat      local CI gate (Windows)
 run_tests.sh       local CI gate (POSIX / Git Bash)
 ```
 
-The repository carries a single release commit. The development history and the
-per-change audit trail are archived outside the repository.
+`audit/corpus_vocabulary.txt` contains distinct candidate word observations;
+it is not Gold. Large historical crawl logs, raw audit output and backup
+archives remain local rather than being duplicated into the public toolkit.
+The original upstream history and these curated release commits remain in Git.
+The corpus/vocabulary rebuild tolerates a missing historical crawl archive,
+so clean installations are not tied to the original workspace.
+
+## Guarded corpus automation
+
+The canonical entry point is `tools/autonomous_cycle.py` (or
+`tools/forever_loop.py` as its compatibility launcher).
+
+- Read fresh public-news vocabulary, generate observations, and preserve a
+  review record. **Default operation is read-only.**
+- Gold and the frozen held-out set remain read-only inputs.
+- Only bounded, independently anchored structural confirmations are recorded;
+  ambiguous general words receive HOLD instead of fabricated native decisions.
+- Only explicit owner-recorded corrections can pass the guarded correction
+  matrix. Apply, exact target verification, full gate and scoped commit are
+  one rollback-protected transaction.
+- `data/verified/automatic_reviews.tsv` records machine structural provenance;
+  it is separate from explicit owner/audit judgments.
+- `gold_extended.tsv` excludes automatic Google/Silver matches.
+  `reviewed_reference.tsv` is the separate explicit-reference export.
+- `audit/loop/STOP` requests an orderly stop and is never automatically erased.
+
+Before a continuous launch, run an actual read-only round and validate the
+rollback and staging tests. The new process owns an isolated checkout; never
+point the applying loop at a checkout containing unrelated work.
 
 ## License
 

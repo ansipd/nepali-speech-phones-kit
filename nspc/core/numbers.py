@@ -63,8 +63,10 @@ PUNCT = set("।,;.!?\"'()[]{}:/-")
 # ---------------------------------------------------------------------------
 # 0-99 cardinals (idiosyncratic per Nepali grammar).
 # ---------------------------------------------------------------------------
-# Digit-by-digit names differ from plain cardinals for 9:
-#   digit 9 = "नौं" (with anusvara), cardinal 9 = "नौ"
+# Owner ruling 2026-12-05: the digit name equals the cardinal. Earlier the
+# digit-by-digit table used "नौं" (with anusvara), but Gold, Silver and the
+# cardinal table all give "नौ" (n au), and the owner confirmed it.
+#   digit 9 = "नौ", cardinal 9 = "नौ"
 DIGIT_NAMES = {
     0: "शून्य",
     1: "एक",
@@ -75,7 +77,7 @@ DIGIT_NAMES = {
     6: "छ",
     7: "सात",
     8: "आठ",
-    9: "नौं",
+    9: "नौ",
 }
 CARDINALS_0_99 = {
     0: "शून्य",

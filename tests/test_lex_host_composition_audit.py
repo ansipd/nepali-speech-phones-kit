@@ -176,7 +176,7 @@ class LexHostCompositionAudit(unittest.TestCase):
             "समूह": "s a m u h a",
             "घटना": "gh a T a n a:",
             "परिवार": "p a r i b a: r",   # 2026-09-13: gold b (user ruling)
-            "सक्षमता": "s a k ch y a m t a:",
+            "सक्षमता": "s a ch y a m t a:",
         }
         for w, ph in pins.items():
             self.assertEqual(phonemize_word(w)["phones"], ph, w)
