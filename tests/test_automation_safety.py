@@ -82,6 +82,13 @@ def test_stop_is_persistive_and_never_autoerased(tmp_path, monkeypatch):
     assert (tmp_path / "STOP").exists()
 
 
+
+
+def test_live_gold_gate_runs_real_measure():
+    # Both the actual scorer and its regex/formatting are exercised here.
+    ac._score_gold()
+
+
 def test_second_process_cannot_acquire_same_lock(tmp_path, monkeypatch):
     monkeypatch.setattr(ac, "RUN", str(tmp_path))
     held = ac._proc_lock()

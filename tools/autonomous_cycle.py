@@ -225,7 +225,7 @@ def _score_gold():
                        os.path.join(ROOT, "tools", "measure_gold_accuracy.py"),
                        "--mode", "WITH WORD LIST"], timeout=180)
     if result.returncode != 0 or not re.search(
-            r"^ALL\s+%d\s+%d\s+100\.0%" % (len(authoritative_words(ROOT)), len(authoritative_words(ROOT))),
+            r"^ALL\s+%d\s+%d\s+100\.0%%" % (len(authoritative_words(ROOT)), len(authoritative_words(ROOT))),
             result.stdout or "", re.M):
         raise RuntimeError("owner Gold integrity/measurement failed: " +
                            (result.stdout or "")[-1500:] + (result.stderr or "")[-500:])
