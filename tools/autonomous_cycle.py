@@ -511,9 +511,15 @@ def main(argv=None):
         parser.error("--apply-corrections requires --apply; by default it is audit-only")
     if args.run_dir and args.apply:
         parser.error("--run-dir is only for isolated readonly runs")
-    global RUN
+    global RUN, LOOP, STOP
     if args.run_dir:
+        if args.stop:
+            parser.error("use --stop without --run-dir; stop always names the production pause")
+        if os.path.normcase(os.path.abspath(args.run_dir)) == os.path.normcase(ROOT):
+            parser.error("--run-dir must not be the project checkout root")
         RUN = os.path.abspath(args.run_dir)
+        LOOP = os.path.join(RUN, "loop")
+        STOP = os.path.join(LOOP, "STOP")
     if args.stop:
         atomic_text(STOP, "Orderly stop requested by owner/operator. Resume requires an explicit operator action.\n")
         state("STOP REQUESTED", stop=STOP)
