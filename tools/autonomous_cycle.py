@@ -460,7 +460,9 @@ def _apply_batch(args, tag, candidates, confirmed, held, corrections, review_fil
             for script in ("build_gold_extended.py", "export_reviewed_reference.py"):
                 result = _command([sys.executable, os.path.join(ROOT, "tools", script)], timeout=600)
                 if result.returncode:
-                    raise RuntimeError("training rebuild failed: " + script)
+                    raise RuntimeError(
+                        "training rebuild failed: " + script + ": " +
+                        (result.stdout or "")[-1500:] + "\n" + (result.stderr or "")[-2000:])
             _score_gold()
         commit = _commit_scope(tag)
         state("ACCEPTED" if commit else "NO_MUTATION_NEEDED", tag=tag,
