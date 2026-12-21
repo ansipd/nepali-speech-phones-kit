@@ -12,6 +12,9 @@ def test_holds_are_retained_without_training_or_native_claims(tmp_path, monkeypa
     audited = tmp_path / "owned_audit.tsv"
     audited.write_text("word\tverdict\treading\tnote\tcorrection_of\truled_date\truled_by\tsource\n", encoding="utf-8")
     monkeypatch.setattr(auto, "DERIVED_LEDGER", str(ledger))
+    monkeypatch.setattr(auto, "RUN", str(tmp_path / "runtime"))
+    monkeypatch.setattr(auto, "LOOP", str(tmp_path / "loop"))
+    monkeypatch.setattr(auto, "STOP", str(tmp_path / "loop" / "STOP"))
     monkeypatch.setattr(auto, "_score_gold", lambda: None)
     monkeypatch.setattr(auto, "_commit_scope", lambda tag: "validated-test-commit")
     held = {"word": "अज्ञात", "verdict": "HOLD", "reading": "",
