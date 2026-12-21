@@ -14,6 +14,7 @@ import re
 
 from nspc.core import inventory as INV
 from nspc.core.normalize import canonicalize
+from nspc.core import rules as RULES
 from nspc.core.text import phonemize_text
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -39,7 +40,7 @@ def sha256(path):
     return digest.hexdigest()
 
 
-def load_anchors(root=ROOT):
+def load_anchors(root=ROOT, provenance=None):
     """Read ONLY reviewed anchors from the rebuilt extended file, not Silver."""
     result = {}
     path = os.path.join(root, "data", "gold", "gold_extended.tsv")
@@ -49,6 +50,8 @@ def load_anchors(root=ROOT):
     with io.open(path, encoding="utf-8-sig", newline="") as fh:
         reader = csv.DictReader(fh, delimiter="\t")
         for row in reader:
+            if provenance is not None and row.get("provenance") != provenance:
+                continue
             if row.get("provenance") not in REVIEWED_PROVENANCE:
                 continue
             word = (row.get("word") or "").strip()
@@ -60,12 +63,17 @@ def load_anchors(root=ROOT):
     return result
 
 
+CASE_MARKERS = frozenset({"मा", "ले", "लाई", "को", "का", "की", "हरू", "देखि", "सم्म", "बाट", "सँग"})
+
+
 class StructuralReviewer:
     """Evaluate exact verified component composition, never outside-list votes."""
 
-    def __init__(self, anchors, phonemize=phones):
+    def __init__(self, anchors, phonemize=phones, case_hosts=None):
         self.anchors = dict(anchors)
         self.phonemize = phonemize
+        # Only an explicit authoritative Gold subset may anchor case endings.
+        self.case_hosts = dict(case_hosts or {})
         self._suffixes = sorted(
             (w for w in self.anchors if len(w) >= 2),
             key=len, reverse=True)
@@ -80,6 +88,10 @@ class StructuralReviewer:
         reading = self.phonemize(word)
         if not reading or any(t not in INV.VALID for t in reading.split()):
             return self._hold(word, "engine failed inventory validity")
+        if self.case_hosts:
+            case_result = self._case_review(word, reading)
+            if case_result is not None:
+                return case_result
         for host in self._hosts:
             if len(host) < 3 or len(host) + 2 > len(word):
                 continue
@@ -103,6 +115,27 @@ class StructuralReviewer:
                     "component composition conflicts with observed context")
         return self._hold(word,
             "no independent reviewed component analysis; no auto-pronunciation")
+
+    def _case_review(self, word, reading):
+        """Verify only Gold-host + curated grammatical-marker concatenations."""
+        for marker in sorted(CASE_MARKERS, key=len, reverse=True):
+            if marker not in RULES._POSTPOS_SET or len(word) <= len(marker):
+                continue
+            if not word.endswith(marker):
+                continue
+            host = word[:-len(marker)]
+            if host not in self.case_hosts:
+                continue
+            proposed = self.case_hosts[host] + " " + self.phonemize(marker)
+            if proposed != reading:
+                return self._hold(word,
+                    "case-marker composition conflicts with the observed reading")
+            return {"word": word, "verdict": "KEEP", "reading": reading,
+                    "note": "bounded case-marker confirmation with an authoritative "
+                            "Gold host; not a human listening verdict",
+                    "correction_of": "", "ruled_by": "automatic_rule_review",
+                    "source": "gold_host=" + host + ";marker=" + marker}
+        return None
 
     @staticmethod
     def _hold(word, note):

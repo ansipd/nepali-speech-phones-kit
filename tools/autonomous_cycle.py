@@ -318,8 +318,14 @@ def restore_after_failure(backup):
             shutil.copy2(saved, path)
 
 
-def select_words(path, limit):
-    """Fresh, unreviewed, unknown words sorted by observed frequency."""
+def select_words(path, limit, frequencies_path=None):
+    """Review unknown words by observed frequency, never by a pronunciation vote."""
+    observed = {}
+    if frequencies_path and os.path.isfile(frequencies_path):
+        for line in io.open(frequencies_path, encoding="utf-8-sig"):
+            fields = line.strip().split("\t")
+            if len(fields) >= 2 and fields[1].isdigit():
+                observed[fields[0]] = int(fields[1])
     protected_gold = authoritative_words(ROOT)
     heldout = load_heldout(ROOT)
     lexicon = set(LEXICON.default()._entries)
@@ -335,7 +341,7 @@ def select_words(path, limit):
     for line in io.open(path, encoding="utf-8-sig"):
         fields = line.strip().split("\t")
         word = fields[0]
-        freq = int(fields[1]) if len(fields) > 1 and fields[1].isdigit() else 0
+        freq = observed.get(word, int(fields[1]) if len(fields) > 1 and fields[1].isdigit() else 0)
         if not DEV.fullmatch(word) or word in protected_gold or word in heldout:
             continue
         if word in lexicon or word in already:
@@ -353,14 +359,22 @@ def run_once(args):
     os.makedirs(LOOP, exist_ok=True)
     tag = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d_%H%M%S_UTC")
     corpus_file = args.resume_corpus
+    frequencies_file = ""
+    if corpus_file:
+        source_path = os.path.abspath(corpus_file)
+        candidate = os.path.join(os.path.dirname(source_path),
+                                 os.path.basename(source_path).replace("corpus_", "words_", 1))
+        if os.path.isfile(candidate):
+            frequencies_file = candidate
     state("crawling", tag=tag, apply=args.apply)
     if not corpus_file:
         corpus_file = os.path.join(RUN, "corpus_%s.txt" % tag)
         prefix = os.path.join(RUN, "frontier_%s" % tag)
+        frequencies_file = os.path.join(RUN, "words_%s.tsv" % tag)
         result = _command([sys.executable,
                            os.path.join(ROOT, "tools", "crawl_fresh_corpus.py"),
                            "--out", corpus_file,
-                           "--counts-out", os.path.join(RUN, "words_%s.tsv" % tag),
+                           "--counts-out", frequencies_file,
                            "--max-pages", str(args.max_pages),
                            "--pages-per-home", str(args.pages_per_home),
                            "--depth", str(args.depth),
@@ -377,8 +391,8 @@ def run_once(args):
     if not args.resume_corpus and not usable:
         raise RuntimeError("no usable words from fresh crawl; not a successful fresh-input round")
     state("reviewing", tag=tag, corpus_words=len(usable), apply=args.apply)
-    candidates = select_words(corpus_file, args.limit)
-    reviewer = StructuralReviewer(load_anchors(ROOT))
+    candidates = select_words(corpus_file, args.limit, frequencies_file)
+    reviewer = StructuralReviewer(load_anchors(ROOT), case_hosts=load_anchors(ROOT, "verified"))
     decisions = [reviewer.review(word) for word in candidates]
     held = [r for r in decisions if r["verdict"] == "HOLD"]
     confirmed = [r for r in decisions if r["verdict"] == "KEEP"]
