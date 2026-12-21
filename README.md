@@ -1,3 +1,19 @@
+# Neural-experimental companion
+
+This branch preserves the original neural G2P engine, bundled model weights,
+training sources and validation fixtures. It is **not** the primary toolkit
+branch. The improved deterministic NSPC engine is maintained in `main`.
+
+Its models are not silently mixed into the ordinary production pipeline of
+`main`, and its older rule-prior test expectations are not promoted as new
+Gold truth. It preserves the historical implementation for separate neural
+research, not as evidence of an unseen-word accuracy improvement.
+
+The historical README below describes this companion implementation, not the
+new synchronized main engine.
+
+---
+
 # NSPC-Kit — Nepali Speech Phones Kit
 
 Rule-based grapheme-to-phoneme (G2P) frontend for **Standard Nepali**. Takes

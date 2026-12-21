@@ -33,6 +33,7 @@ import hashlib
 import math
 import os
 import struct
+import sys
 import tempfile
 import zlib
 from typing import Dict, List, Optional, Sequence, Tuple, Union
@@ -125,6 +126,10 @@ def _unpack_bundle_to_cache(bundle_path: str) -> Tuple[str, ...]:
 
 def _load_c_kernel():
     """Load optional C11 SIMD accelerator library via ctypes (None if unavailable)."""
+    # This repository's .so is Linux-only; portable Python fallback is used
+    # on other platforms without entering the incompatible native loader.
+    if sys.platform != "linux":
+        return None
     if not os.path.exists(_KERNEL_SO_PATH):
         return None
     try:

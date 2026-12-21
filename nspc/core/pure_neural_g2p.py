@@ -22,6 +22,7 @@ import re
 import struct
 import tempfile
 import threading
+import sys
 import zlib
 from typing import Dict, List, Optional, Sequence, Tuple, Union
 
@@ -41,6 +42,10 @@ _LN_EPS = 1e-5
 
 
 def _load_c_kernel():
+    # Bundled .so is Linux ELF. Do not call Windows ctypes.CDLL on it: the
+    # foreign loader can hang before Python receives OSError.
+    if sys.platform != "linux":
+        return None
     if not os.path.exists(_KERNEL_SO_PATH):
         return None
     try:
