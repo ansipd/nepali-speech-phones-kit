@@ -344,15 +344,25 @@ The canonical entry point is `tools/autonomous_cycle.py` (or
 - Read fresh public-news vocabulary, generate observations, and preserve a
   review record. **Default operation is read-only.**
 - Gold and the frozen held-out set remain read-only inputs.
-- Only bounded, independently anchored structural confirmations are recorded;
-  ambiguous general words receive HOLD instead of fabricated native decisions.
+- Bounded, independently anchored confirmations and unresolved HOLDs are
+  retained in the review ledger. Previously reviewed cases do not block later
+  news rounds. Ambiguous words never receive an invented native decision.
 - Only explicit owner-recorded corrections can pass the guarded correction
   matrix. Apply, exact target verification, full gate and scoped commit are
-  one rollback-protected transaction.
-- `data/verified/automatic_reviews.tsv` records machine structural provenance;
-  it is separate from explicit owner/audit judgments.
+  one rollback-protected transaction. Bounded Gold-host case endings update
+  the derived dataset incrementally; unlike lexical corrections, those new
+  rows do not require invalidating all historical derived rows.
+- `data/verified/automatic_reviews.tsv` records machine structural provenance
+  and unresolved HOLD cases, not owner or native-speaker authority. Only its
+  supported confirmations can enter derived training; it is separate from
+  explicit owner/audit judgments.
 - `gold_extended.tsv` excludes automatic Google/Silver matches.
   `reviewed_reference.tsv` is the separate explicit-reference export.
+- `tools/safe_corpus_rebuild.py` isolates a native-fatal unverified word,
+  records it as HOLD in `data/verified/corpus_quarantine.tsv`, and retries
+  without inventing a reading or production pin. Gold and explicit owner/audit
+  rulings are never skipped. Ordinary errors and protected-word faults abort
+  the rebuild; the quarantine is not training-reference data.
 - `audit/loop/STOP` requests an orderly stop and is never automatically erased.
 
 Before a continuous launch, run an actual read-only round and validate the

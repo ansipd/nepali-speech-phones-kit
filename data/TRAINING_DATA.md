@@ -15,7 +15,9 @@ the live engine still reads the word differently.
 | `verified/owner_rulings.tsv` | historical owner rulings (VERIFIED / CORRUPT) | 521 |
 | `verified/owner_review_*.tsv` | per-session owner review verdicts | — |
 | `verified/review_ledger.tsv` | append-only ledger of every reviewed word (KEEP / CORRECT / HOLD / CORRUPT) | — |
+| `verified/automatic_reviews.tsv` | bounded machine confirmations and unresolved HOLDs; HOLD is excluded from training and no word is treated as reviewed merely by engine agreement | — |
 | `verified/owner_conflicts.tsv` | owner readings that did **not** override Gold or a later ruling; kept for the record | — |
+| `verified/corpus_quarantine.tsv` | operational HOLD cases encountered during native fault isolation; **never** automatic pronunciation labels or training references | — |
 
 ## Precedence
 
@@ -63,6 +65,14 @@ python -m pytest tests\test_gold_extended_20261210.py -q  # guard
 Engine fixes accepted during an audit round already reach the training set:
 the applier writes them to `nspc/data/verified_lexicon.tsv`, and the builder
 re-emits governed lexicon rows.
+
+A bounded Gold-host case ending (`automatic_rule_confirmation`) may instead
+use `tools/incremental_training.py`. It verifies the complete phoneme sequence
+against both the authoritative host and the live engine, then atomically adds or
+deduplicates only that case row. It does not rewrite owner rulings or require a
+whole-corpus rebuild for an independent addition. Explicit corrections still
+use the complete reviewed rebuild. A crash outside a traceable word, or on a
+protected word, stops acceptance; it is not silently converted into training data.
 
 `HOLD` rows are the only reviewed words that wait: they are recorded in full
 but excluded until the conflict is resolved.

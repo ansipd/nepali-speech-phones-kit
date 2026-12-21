@@ -130,6 +130,7 @@ def _managed_outputs():
         DERIVED_LEDGER, EXTENDED, VOCABULARY,
         os.path.join(ROOT, "data", "gold", "reviewed_reference.tsv"),
         os.path.join(ROOT, "data", "verified", "owner_conflicts.tsv"),
+        os.path.join(ROOT, "data", "verified", "corpus_quarantine.tsv"),
     ]
 
 
@@ -335,6 +336,10 @@ def select_words(path, limit, frequencies_path=None):
         with io.open(ledger_path, encoding="utf-8-sig", newline="") as fh:
             for r in csv.DictReader(fh, delimiter="\t"):
                 already.add((r.get("word") or "").strip())
+    quarantine_path = os.path.join(ROOT, "data", "verified", "corpus_quarantine.tsv")
+    if os.path.isfile(quarantine_path):
+        with io.open(quarantine_path, encoding="utf-8-sig", newline="") as fh:
+            already.update((r.get("word") or "").strip() for r in csv.DictReader(fh, delimiter="\t"))
     already |= set(latest_phrase_records(DERIVED_LEDGER ))
     already |= corrupt_words.load()
     arr = []
@@ -392,7 +397,7 @@ def run_once(args):
         raise RuntimeError("no usable words from fresh crawl; not a successful fresh-input round")
     state("reviewing", tag=tag, corpus_words=len(usable), apply=args.apply)
     candidates = select_words(corpus_file, args.limit, frequencies_file)
-    reviewer = StructuralReviewer(load_anchors(ROOT), case_hosts=load_anchors(ROOT, "verified"))
+    reviewer = StructuralReviewer(load_anchors(ROOT), case_hosts=load_anchors(ROOT, "verified"), heldout=load_heldout(ROOT))
     decisions = [reviewer.review(word) for word in candidates]
     held = [r for r in decisions if r["verdict"] == "HOLD"]
     confirmed = [r for r in decisions if r["verdict"] == "KEEP"]
@@ -450,19 +455,30 @@ def _apply_batch(args, tag, candidates, confirmed, held, corrections, review_fil
               proposed_corrections=len(corrections))
         if corrections:
             transaction(corrections, tag)
-        if confirmed:
+        if confirmed or held:
             now = datetime.date.today().isoformat()
             previous = latest_phrase_records(DERIVED_LEDGER)
-            previous.update({r["word"]: dict(r, ruled_date=now) for r in confirmed})
+            previous.update({r["word"]: dict(r, ruled_date=now) for r in confirmed + held})
             _tx_write_review(DERIVED_LEDGER, list(previous.values()))
         if corrections or confirmed:
             added = refresh_vocabulary(VOCABULARY, corpus_words)
-            for script in ("build_gold_extended.py", "export_reviewed_reference.py"):
-                result = _command([sys.executable, os.path.join(ROOT, "tools", script)], timeout=600)
+            if corrections:
+                # Explicit lexical changes may invalidate dependent derivation.
+                for script in ("safe_corpus_rebuild.py", "export_reviewed_reference.py"):
+                    result = _command([sys.executable, os.path.join(ROOT, "tools", script)],
+                                      timeout=1200 if script == "safe_corpus_rebuild.py" else 600)
+                    if result.returncode:
+                        raise RuntimeError(
+                            "training rebuild failed: " + script + ": " +
+                            (result.stdout or "")[-1500:] + "\n" + (result.stderr or "")[-2000:])
+            elif confirmed or held:
+                # Bounded Gold host + case-marker confirmations are independent
+                # additions: do not invalidate or rebuild unrelated historical rows.
+                result = _command([sys.executable, os.path.join(ROOT, "tools", "incremental_training.py")],
+                                  timeout=180)
                 if result.returncode:
-                    raise RuntimeError(
-                        "training rebuild failed: " + script + ": " +
-                        (result.stdout or "")[-1500:] + "\n" + (result.stderr or "")[-2000:])
+                    raise RuntimeError("incremental training update failed: " +
+                                       (result.stdout or "")[-1000:] + "\n" + (result.stderr or "")[-1500:])
             _score_gold()
         commit = _commit_scope(tag)
         state("ACCEPTED" if commit else "NO_MUTATION_NEEDED", tag=tag,

@@ -40,3 +40,23 @@ def test_known_host_with_conflicting_case_reading_stays_quarantined():
     reviewer = StructuralReviewer({}, phonemize=lambda _: "n e p a l a",
                                    case_hosts={"नेपाल": "n e p a: l"})
     assert reviewer.review("नेपालमा")["verdict"] == "HOLD"
+
+
+def relational_pronouncer(word):
+    return {"वर्ष": "b a r s a", "भित्र": "bh i t r a", "वर्षभित्र": "b a r s a bh i t r a",
+            "नेपालतिर": "n e p a: l t i r a"}.get(word, "t i r a")
+
+
+def test_curated_relational_marker_requires_exact_host_plus_marker_phones():
+    reviewer = StructuralReviewer({}, phonemize=relational_pronouncer,
+                                   case_hosts={"वर्ष": "b a r s a"})
+    assert reviewer.review("वर्षभित्र")["verdict"] == "KEEP"
+
+
+def test_frozen_target_is_not_automatically_added_to_training():
+    reviewer = StructuralReviewer({}, phonemize=relational_pronouncer,
+                                   case_hosts={"नेपाल": "n e p a: l"},
+                                   heldout={"नेपालतिर"})
+    row = reviewer.review("नेपालतिर")
+    assert row["verdict"] == "HOLD"
+    assert "held-out" in row["note"]

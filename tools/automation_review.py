@@ -63,17 +63,27 @@ def load_anchors(root=ROOT, provenance=None):
     return result
 
 
-CASE_MARKERS = frozenset({"मा", "ले", "लाई", "को", "का", "की", "हरू", "देखि", "सم्म", "बाट", "सँग"})
+BASE_CASE_MARKERS = frozenset({"मा", "ले", "लाई", "को", "का", "की", "हरू", "देखि", "सم्म", "बाट", "सँग"})
+
+
+CASE_MARKERS = BASE_CASE_MARKERS | frozenset({
+    "\u0924\u093f\u0930", "\u0924\u0930\u094d\u092b", "\u0905\u0918\u093f", "\u092a\u091b\u093f", "\u092a\u091b\u093e\u0921\u093f",
+    "\u092c\u093f\u0928\u093e", "\u0935\u093f\u0928\u093e", "\u0935\u093f\u0930\u0941\u0926\u094d\u0927", "\u0915\u0948",
+    "\u0905\u0917\u093e\u0921\u093f", "\u092a\u094d\u0930\u0924\u093f", "\u092c\u093e\u0930\u0947", "\u092e\u093e\u0925\u093f", "\u0928\u091c\u093f\u0915",
+    "\u0932\u0917\u093e\u092f\u0924", "\u0935\u0930\u093f\u092a\u0930\u093f",
+})
+CASE_MARKERS |= RULES._POSTPOS_SET - frozenset({"पनि", "पहिले", "भरि", "मै", "सम्मै", "साथै"})
 
 
 class StructuralReviewer:
     """Evaluate exact verified component composition, never outside-list votes."""
 
-    def __init__(self, anchors, phonemize=phones, case_hosts=None):
+    def __init__(self, anchors, phonemize=phones, case_hosts=None, heldout=None):
         self.anchors = dict(anchors)
         self.phonemize = phonemize
         # Only an explicit authoritative Gold subset may anchor case endings.
         self.case_hosts = dict(case_hosts or {})
+        self.heldout = frozenset(heldout or ())
         self._suffixes = sorted(
             (w for w in self.anchors if len(w) >= 2),
             key=len, reverse=True)
@@ -83,6 +93,8 @@ class StructuralReviewer:
         word = word.strip()
         if not DEV.fullmatch(word) or canonicalize(word) != word:
             return self._hold(word, "noncanonical spelling or script")
+        if word in self.heldout:
+            return self._hold(word, "frozen held-out target; not training material")
         if word in self.anchors:
             return self._hold(word, "already independently reviewed; no new fact")
         reading = self.phonemize(word)
@@ -119,7 +131,7 @@ class StructuralReviewer:
     def _case_review(self, word, reading):
         """Verify only Gold-host + curated grammatical-marker concatenations."""
         for marker in sorted(CASE_MARKERS, key=len, reverse=True):
-            if marker not in RULES._POSTPOS_SET or len(word) <= len(marker):
+            if marker not in (RULES._POSTPOS_SET | RULES._RELATIONAL_ELEMENTS) or len(word) <= len(marker):
                 continue
             if not word.endswith(marker):
                 continue

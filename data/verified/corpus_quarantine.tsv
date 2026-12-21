@@ -1,0 +1,4 @@
+word	verdict	reason	process_exit	first_seen	builder
+खतलाई	HOLD	native_fatal_during_derived_rebuild	-1073741819	2026-12-21T14:23:41.074668+00:00	build_gold_extended.py
+प्रतिमानहरूको	HOLD	native_fatal_during_derived_rebuild	-1073741819	2026-12-21T14:31:20.144736+00:00	build_gold_extended.py
+प्रयोगहरूले	HOLD	native_fatal_during_derived_rebuild	-1073741819	2026-12-21T14:31:56.396328+00:00	build_gold_extended.py
